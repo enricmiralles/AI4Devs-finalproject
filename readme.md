@@ -15,51 +15,121 @@
 
 ### **0.1. Tu nombre completo:**
 
+Enric Miralles Andreu
+
 ### **0.2. Nombre del proyecto:**
+
+Irregular Verbs
 
 ### **0.3. Descripción breve del proyecto:**
 
+Plataforma web que permite a los estudiantes de la asignatura de inglés, practicar y autoevaluarse en la memorización de los verbos irregulares.
+
+No tiene, ni pretende llegar a abarcar, fines evaluativos válidos a nivel académicos. Se trata únicamente de un sistema pensado para facilitar el aprendizaje incremental y que el propio alumno pueda evaluar su evolución y grado de asolimiento. Inicialmente se contempla solo para alumnos cuya lengua habitual sea el español o catalan.
+
+#### Proyecto montado sobre una base de código ya existente:
+
+Se parte de un proyecto base que ya incluye el esqueleto inicial de funcionamiento. 
+
+**Se usa el proyecto base como punto de partida para simular un proyecto brownflield no documentado**, de forma que el código se importa sin documentación funcional,  (si contiene instrucciones y reglas de implementación).
+
+Este proyecto base del cual se parte se ha ido generando de forma paralela a la realización de las primeras sesiones del curso AI4Devs de LIDR. Se realizó en paralelo como proyecto de pruebas, además de servir como  plantilla reutilizable para otros proyectos basados en la misma arquitectura, stack tecnológico.
+
+
+El proyecto base del cual se parte implementa un sistema de autenticación completo (basado en cookies de sesión). Además reaprovecha la autenticación ya existentee como mecanismo para autenticación en un servidor OpenID Connect (implementado mediante Openiddict). Esto permite que las apis definidas en el proyecto puedan ser expuestas y reaprovechadas por sistemas externos que precisen autenticarse con otros sistemas.
+
+
+
 ### **0.4. URL del proyecto:**
 
-> Puede ser pública o privada, en cuyo caso deberás compartir los accesos de manera segura. Puedes enviarlos a [alvaro@lidr.co](mailto:alvaro@lidr.co) usando algún servicio como [onetimesecret](https://onetimesecret.com/).
+***TBD***
+
 
 ### 0.5. URL o archivo comprimido del repositorio
 
-> Puedes tenerlo alojado en público o en privado, en cuyo caso deberás compartir los accesos de manera segura. Puedes enviarlos a [alvaro@lidr.co](mailto:alvaro@lidr.co) usando algún servicio como [onetimesecret](https://onetimesecret.com/). También puedes compartir por correo un archivo zip con el contenido
+> [Github - Fork del curso: https://github.com/enricmiralles/AI4Devs-finalproject](https://github.com/enricmiralles/AI4Devs-finalproject)
 
 
 ---
 
 ## 1. Descripción general del producto
 
-> Describe en detalle los siguientes aspectos del producto:
 
 ### **1.1. Objetivo:**
 
-> Propósito del producto. Qué valor aporta, qué soluciona, y para quién.
+El proposito del proyecto es facilitar a los alumnos el aperendizaje y memorización incremental de verbos irregulares.
+
+Aprota a los alumnos la capacidad de realizar una autoevaluación (no acadmémica), previa a la realización de las pruebas reales en el aula.
+
+Sigue la metodologia de aprendizaje incremental: Hay un conjunto de verbos sobre los que se les evaluara. En este conjunto de verbos cada semana se introducen nuevos verbos en el conjunto a memorizar. 
+
+En clase se les evalua de forma que se les da alguna forma verbal de cada verbo (Infinitivo, Past Simple, Past Pariciple, o la traducción), y los alumons deben completar el resto de fromas y/o traducción. 
+
+> A los alumnos les aporta una herramienta para facilitar la autoevaluzación y conocer su nivel de apredizaje.
+
+> A los profesores les aporta la posibilidad de ver la dedicación que cada alumno ha dedicado en casa (más allá del resultado de las pruebas que realicen en clase).
 
 ### **1.2. Características y funcionalidades principales:**
 
-> Enumera y describe las características y funcionalidades específicas que tiene el producto para satisfacer las necesidades identificadas.
+El producto permite registrar usuarios, que poderán ser profefores o alumnos. 
+
+Los profedores serán responsables de crear y gestionar sus grupos o aulas.
+
+En cada grupo su profesor podrá:
+
+    - Definir los alumonos que forman parte de ese grupo. 
+
+    - Crear rondas semanales (normalmente serán semanales, auque no tiene porque ser así). En cada ronda incluirá un conjunto de verbos (podrán ser verbos nuevos, o ya usados en rondas anteriores).
+
+    - Ver el número de intentos y resultado máximo de cada alumno / ronda.
+
+Los alumnos podrán: 
+
+    - Acceder a las rondas activas de las clases en las que estén registrados. En cada ronda podrán:
+
+        -Practicar de forma libre con los verbos de esa ronda (ellos eligen la forma verbal que se les da como ejemplo, y rellenan el resto).
+
+        - Realizar una autoevaluación o prueba, simulando el sistema de evaluación que reptien en el aula (El sistema escogerá al hazar un número máximo de verbos de cada ronda, y para cada verbo una forma verbal que se usará como pregunta o pista. Con esta forma verbal ya dada, los alumnos deberán completar el resto de formas verbales). Al finalizar la ronda obtendrán una puntuación.
+
+    - Acceder al historial de rondas pasadas, y consultar el contenido, número de practicas, nº de pruebas realizadas y puntuación máxima obtenida.
+
+
 
 ### **1.3. Diseño y experiencia de usuario:**
 
-> Proporciona imágenes y/o videotutorial mostrando la experiencia del usuario desde que aterriza en la aplicación, pasando por todas las funcionalidades principales.
+Inicialmente únicamente se plantea que cada verbo aparezca como una tarjeta, donde constarán las 3 formas verbales la taducción, y una imagen asociado a cada verbo para facilitar la memorización.
 
 ### **1.4. Instrucciones de instalación:**
-> Documenta de manera precisa las instrucciones para instalar y poner en marcha el proyecto en local (librerías, backend, frontend, servidor, base de datos, migraciones y semillas de datos, etc.)
 
----
+***TBD***
 
 ## 2. Arquitectura del Sistema
 
 ### **2.1. Diagrama de arquitectura:**
-> Usa el formato que consideres más adecuado para representar los componentes principales de la aplicación y las tecnologías utilizadas. Explica si sigue algún patrón predefinido, justifica por qué se ha elegido esta arquitectura, y destaca los beneficios principales que aportan al proyecto y justifican su uso, así como sacrificios o déficits que implica.
+
 
 
 ### **2.2. Descripción de componentes principales:**
 
-> Describe los componentes más importantes, incluyendo la tecnología utilizada
+Stack tecnológico:
+
+    .Net 10.
+    
+    Backend API y Frontend basado en Blazor (usando render mode Auto: SSR interactivo, Static Server, Webassembly). 
+
+    Autenticaicón compatible con OpenID connect (mediante openIddict). Páginas / componentes de autenticación con ejecución privada en modo servidor html estático.
+
+    Base de datos postgreSQL.
+
+    Canal de comunicación servidor / clientes via push a tiempo real con  websockets / SignalR.
+    
+    Implementación bajo arquitectura hexagonal / clean code. CQRS
+
+    Backend y Frontend desplegados como un único servicio conjunto (bajo un mismo hostname, configuración y proceso)    
+
+
+*Esta arquitectura responde a la necesidad de desplegar aplicaciones de la forma más rápida y facil posible. Indicada para proyectos de baja carga / prototipaje. En proyectos donde la escalabilidad sea un requisito esta arquitectura no es la indicada. En su lugar se separaria el frontend del backend (Separado por responsabilidades o controladores. El servidor de autenticación openID conservaria los componentes UI de autenticación*
+
 
 ### **2.3. Descripción de alto nivel del proyecto y estructura de ficheros**
 
