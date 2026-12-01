@@ -1,0 +1,167 @@
+@page "/Account/ExternalLogin"
+
+
+@using IrregularVerbs.Application.Usuario.Auth.Registration
+@using MediatR
+@using IrregularVerbs.Application.Usuario.Auth.Login
+
+@inject IMediator Mediator
+@inject IdentityRedirectManager RedirectManager
+@inject ILogger<ExternalLogin> Logger
+@inject IStringLocalizer<RecursosApp> L
+@inject Microsoft.Extensions.Options.IOptions<IrregularVerbs.Application.Configuration.AutenticacionSettings> Autenticacion
+
+<PageTitle>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Register)]</PageTitle>
+
+<StatusMessage Message="@message" />
+<h1>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Register)]</h1>
+<h5>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.AssociateYourAccount), ProviderDisplayName ?? string.Empty]</h5>
+<hr />
+
+@* El email es el que entrega el proveedor: la persona solo puede aceptar el alta o cancelarla. *@
+@if (!Autenticacion.Value.UserRegistration)
+{
+    @* Sin registro abierto las cuentas las crea el Administrador: si no hay ninguna con este email, no se puede entrar. *@
+    <div class="alert alert-danger" role="alert">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.AltaExternaNoDisponible), externalLoginInfo?.Email ?? string.Empty]</div>
+    <a href="Account/Login" class="btn btn-secondary">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.VolverAIniciarSesion)]</a>
+}
+else if (string.IsNullOrWhiteSpace(externalLoginInfo?.Email))
+{
+    <div class="alert alert-danger" role="alert">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.AltaExternaSinCorreo), ProviderDisplayName ?? string.Empty]</div>
+    <a href="Account/Login" class="btn btn-secondary">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonCancelar)]</a>
+}
+else if (!externalLoginInfo.CorreoVerificado)
+{
+    @* La cuenta nacería con el email confirmado: solo si el proveedor lo ha verificado. *@
+    <div class="alert alert-danger" role="alert">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.AltaExternaCorreoNoVerificado), ProviderDisplayName ?? string.Empty, externalLoginInfo.Email]</div>
+    <a href="Account/Login" class="btn btn-secondary">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonCancelar)]</a>
+}
+else
+{
+    <div class="alert alert-info">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.AltaExternaExplicacion), ProviderDisplayName ?? string.Empty]</div>
+
+    <form method="post" @formname="confirmation" @onsubmit="AceptarAsync">
+        <AntiforgeryToken />
+        <div class="form-floating mb-3">
+            <input id="Email" class="form-control" value="@externalLoginInfo.Email" readonly />
+            <label for="Email" class="form-label">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Email)]</label>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-lg btn-primary">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonAceptar)]</button>
+            @* Volver al inicio de sesión descarta la identidad externa (Login.razor la borra en cada GET). *@
+            <a href="Account/Login" class="btn btn-lg btn-secondary">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonCancelar)]</a>
+        </div>
+    </form>
+}
+
+<HeaderRenderInfo Texto="ExternalLogin" />
+
+@code {
+    public const string LoginCallbackAction = "LoginCallback";
+
+    private string? message;
+    private ExternalLoginInfoDto? externalLoginInfo;
+
+    [CascadingParameter]
+    private HttpContext HttpContext { get; set; } = default!;
+
+    [SupplyParameterFromQuery]
+    private string? RemoteError { get; set; }
+
+    [SupplyParameterFromQuery]
+    private string? ReturnUrl { get; set; }
+
+    [SupplyParameterFromQuery]
+    private string? Action { get; set; }
+
+    private string? ProviderDisplayName => externalLoginInfo?.ProviderDisplayName;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (RemoteError is not null)
+        {
+            RedirectManager.RedirectToWithStatus("Account/Login", LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ErrorFromExternalProvider), RemoteError].Value, HttpContext);
+            return;
+        }
+
+        var info = await Mediator.Send(new GetExternalLoginInfoQuery());
+        if (info is null)
+        {
+            RedirectManager.RedirectToWithStatus("Account/Login", LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ErrorLoadingExternalLoginInfo)].Value, HttpContext);
+            return;
+        }
+
+        externalLoginInfo = info;
+
+        if (HttpMethods.IsGet(HttpContext.Request.Method))
+        {
+            if (Action == LoginCallbackAction)
+            {
+                await OnLoginCallbackAsync();
+                return;
+            }
+
+            // We should only reach this page via the login callback, so redirect back to
+            // the login page if we get here some other way.
+            RedirectManager.RedirectTo("Account/Login");
+        }
+    }
+
+    private async Task OnLoginCallbackAsync()
+    {
+        if (externalLoginInfo is null)
+        {
+            RedirectManager.RedirectToWithStatus("Account/Login", LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ErrorLoadingExternalLoginInfo)].Value, HttpContext);
+            return;
+        }
+
+        // Sign in the user with this external login provider if the user already has a login.
+        var result = await Mediator.Send(new ExternalLoginSignInCommand(externalLoginInfo.LoginProvider, externalLoginInfo.ProviderKey));
+
+        if (result.Succeeded)
+        {
+            Logger.LogInformation(
+                "User logged in with {LoginProvider} provider.",
+                externalLoginInfo.LoginProvider);
+            RedirectManager.RedirectTo(ReturnUrl);
+        }
+        else if (result.IsLockedOut)
+        {
+            RedirectManager.RedirectTo("Account/Lockout");
+        }
+        else if (result.TokenCorreoSinConfirmar is not null)
+        {
+            RedirectManager.RedirectTo(CorreoSinConfirmar.Ruta, new() { ["t"] = result.TokenCorreoSinConfirmar });
+        }
+        else if (result.CorreoNoVerificado)
+        {
+            RedirectManager.RedirectToWithStatus("Account/Login",
+                L[nameof(IrregularVerbs.Idioma.Recursos.Textos.LoginExternoCorreoNoVerificado), ProviderDisplayName ?? string.Empty, externalLoginInfo.Email ?? string.Empty].Value,
+                HttpContext);
+        }
+
+        // Si la identidad externa no tiene cuenta (ni hay ninguna con su email, que se vincularía), la página muestra el alta
+        // con el email del proveedor o, si el registro está cerrado, el aviso de que debe darle de alta el Administrador.
+    }
+
+    private async Task AceptarAsync()
+    {
+        if (externalLoginInfo is null)
+        {
+            RedirectManager.RedirectToWithStatus("Account/Login", LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ErrorLoadingExternalLoginInfoConfirmation)].Value, HttpContext);
+            return;
+        }
+
+        var result = await Mediator.Send(new CompleteExternalRegistrationCommand());
+
+        if (!result.Succeeded)
+        {
+            message = LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ErrorWithDetail), string.Join(",", result.Errors)].Value;
+            return;
+        }
+
+        Logger.LogInformation("User created an account using {Name} provider.", externalLoginInfo.LoginProvider);
+
+        RedirectManager.RedirectTo(ReturnUrl);
+    }
+}

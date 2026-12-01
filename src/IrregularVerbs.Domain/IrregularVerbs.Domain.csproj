@@ -1,0 +1,52 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<!-- Habilitar estilo de código durante la compilación -->
+		<EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+
+		<!-- Ejecutar analizadores durante la compilación y en tiempo real -->
+		<RunAnalyzersDuringBuild>true</RunAnalyzersDuringBuild>
+		<RunAnalyzersDuringLiveAnalysis>true</RunAnalyzersDuringLiveAnalysis>
+	</PropertyGroup>
+	
+  <PropertyGroup Label="Globals">
+    <SccProjectName>SAK</SccProjectName>
+    <SccProvider>SAK</SccProvider>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccLocalPath>SAK</SccLocalPath>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="BiloopApi\**" />
+    <Compile Remove="Contactos\**" />
+    <Compile Remove="UsuarioCargaTrabajoDiaria\**" />
+    <Compile Remove="UsuarioRegistroJornadaLaboral\**" />
+    <Compile Remove="UsuarioVisibilidad\**" />
+    <EmbeddedResource Remove="BiloopApi\**" />
+    <EmbeddedResource Remove="Contactos\**" />
+    <EmbeddedResource Remove="UsuarioCargaTrabajoDiaria\**" />
+    <EmbeddedResource Remove="UsuarioRegistroJornadaLaboral\**" />
+    <EmbeddedResource Remove="UsuarioVisibilidad\**" />
+    <None Remove="BiloopApi\**" />
+    <None Remove="Contactos\**" />
+    <None Remove="UsuarioCargaTrabajoDiaria\**" />
+    <None Remove="UsuarioRegistroJornadaLaboral\**" />
+    <None Remove="UsuarioVisibilidad\**" />
+  </ItemGroup>
+
+	<ItemGroup>
+		<!-- DomainEventNotification implementa INotification de MediatR. -->
+		<PackageReference Include="MediatR" Version="14.2.0" />
+		<PackageReference Include="Microsoft.Extensions.Identity.Stores" Version="10.0.14" />
+	</ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\IrregularVerbs.Shared\IrregularVerbs.Shared.csproj" />
+  </ItemGroup>
+
+</Project>

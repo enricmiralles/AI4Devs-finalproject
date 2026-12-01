@@ -1,0 +1,67 @@
+@inherits ErrorBoundary
+
+@inject IClientLogsService ClientLogsService
+@inject NavigationManager Navigation
+@inject IStringLocalizer<RecursosApp> L
+
+@* ErrorBoundary de la plataforma. Las páginas son interactivas una a una (@rendermode en cada página) y el layout es estático,
+   así que cada página envuelve su contenido con este componente. Captura los errores de ese contenido y de sus componentes
+   hijos, pero no los del propio ciclo de vida de la página que lo contiene (p. ej. su OnInitializedAsync). *@
+@if (CurrentException is null)
+{
+    @ChildContent
+}
+else if (ErrorContent is not null)
+{
+    @ErrorContent(CurrentException)
+}
+else
+{
+    <div class="alert alert-danger" role="alert" data-error-cliente>
+        <p class="mb-2">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ErrorNoControlado)]</p>
+        @if (identificador is not null)
+        {
+            <p class="small mb-2">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ErrorIdSolicitud)] <code>@identificador</code></p>
+        }
+        <button type="button" class="btn btn-sm btn-outline-danger" @onclick="Reintentar">
+            @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.Reintentar)]
+        </button>
+    </div>
+}
+
+@code {
+    // Identificador de la petición que ha registrado el error en el servidor: permite cruzar el aviso con el log.
+    private string? identificador;
+
+    protected override async Task OnErrorAsync(Exception exception)
+    {
+        // Lo deja también en la consola del navegador (o en el log del servidor, si la página se ejecuta en él).
+        await base.OnErrorAsync(exception);
+
+        try
+        {
+            var respuesta = await ClientLogsService.RegistrarErrorAsync(new ErrorClienteDTO
+            {
+                Mensaje = string.IsNullOrWhiteSpace(exception.Message) ? exception.GetType().FullName ?? "-" : exception.Message,
+                Detalle = exception.ToString(),
+                Direccion = Navigation.ToBaseRelativePath(Navigation.Uri),
+            });
+
+            if (respuesta.Success && !string.IsNullOrWhiteSpace(respuesta.RequestId))
+            {
+                identificador = respuesta.RequestId;
+                await InvokeAsync(StateHasChanged);
+            }
+        }
+        catch (Exception)
+        {
+            // Una excepción en OnErrorAsync haría fallar todo el circuito: si no se puede registrar, se queda solo en la consola.
+        }
+    }
+
+    private void Reintentar()
+    {
+        identificador = null;
+        Recover();
+    }
+}

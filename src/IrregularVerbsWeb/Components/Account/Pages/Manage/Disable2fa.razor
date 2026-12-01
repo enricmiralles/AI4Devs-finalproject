@@ -1,0 +1,74 @@
+@page "/Account/Manage/Disable2fa"
+
+
+@using IrregularVerbs.Application.Usuario.Auth.ManageTwoFactor
+@using MediatR
+
+@inject IMediator Mediator
+@inject IdentityRedirectManager RedirectManager
+@inject ILogger<Disable2fa> Logger
+
+<PageTitle>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Disable2faTitle)]</PageTitle>
+
+<StatusMessage />
+<h5>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Disable2faTitle)]</h5>
+
+<div class="alert alert-warning" role="alert">
+    <p>
+        <strong>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Disable2faOnlyDisables)]</strong>
+    </p>
+    <p>
+        @LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Disable2faKeysNote)] <a href="Account/Manage/ResetAuthenticator">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ResetAuthenticatorKeysLink)]</a>
+    </p>
+</div>
+
+<div>
+    <form @formname="disable-2fa" @onsubmit="OnSubmitAsync" method="post">
+        <AntiforgeryToken />
+        <button class="btn btn-danger" type="submit">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Disable2fa)]</button>
+    </form>
+</div>
+
+<HeaderRenderInfo Texto="Manage/Disable2fa" />
+
+@code {
+    [CascadingParameter]
+    private HttpContext HttpContext { get; set; } = default!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var status = await Mediator.Send(new GetTwoFactorStatusQuery(HttpContext.User));
+        if (status is null)
+        {
+            RedirectManager.RedirectToInvalidUser(HttpContext);
+            return;
+        }
+
+        if (HttpMethods.IsGet(HttpContext.Request.Method) && !status.Is2faEnabled)
+        {
+            throw new InvalidOperationException("Cannot disable 2FA for user as it's not currently enabled.");
+        }
+    }
+
+    private async Task OnSubmitAsync()
+    {
+        var result = await Mediator.Send(new Disable2faCommand(HttpContext.User));
+
+        if (!result.UserFound)
+        {
+            RedirectManager.RedirectToInvalidUser(HttpContext);
+            return;
+        }
+
+        if (!result.Succeeded)
+        {
+            throw new InvalidOperationException("Unexpected error occurred disabling 2FA.");
+        }
+
+        Logger.LogInformation("User has disabled 2fa.");
+        RedirectManager.RedirectToWithStatus(
+            "Account/Manage/TwoFactorAuthentication",
+            LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.TwoFactorDisabledMessage)].Value,
+            HttpContext);
+    }
+}

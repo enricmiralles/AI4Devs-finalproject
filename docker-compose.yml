@@ -1,0 +1,87 @@
+# Entorno de desarrollo en Docker: PostgreSQL (con pgvector) + aplicación.
+#   - VS Code: tarea "Docker: levantar" y configuración de depuración "Docker: IrregularVerbs PostgreSQL (web + db)".
+#   - Visual Studio: el perfil "Docker" de launchSettings.json arranca solo el servicio 'db' (aquí) y ejecuta la
+#     aplicación con el mismo Dockerfile; ambos comparten la red 'irregularverbs-postgresql-net'.
+# No sustituye a appsettings*.json. Los valores sensibles (cadenas de conexión, contraseñas de los certificados de OpenIddict y
+# cuenta administradora inicial) no están en el repositorio: se leen del fichero `.env` de la raíz (copiar `.env.example`),
+# que Compose usa para interpolar y que el servicio 'web' recibe como variables de entorno (ver `env_file`).
+
+name: irregularverbs-postgresql 
+
+services:
+  db:
+    # PostgreSQL con la extensión pgvector (la versión de pgvector y la de PostgreSQL, fijadas). La misma imagen que los tests de integración.
+    image: pgvector/pgvector:0.8.7-pg19
+    container_name: irregularverbs-postgresql-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD, copia .env.example a .env}"
+    ports:
+      - "15432:5432" # Puerto distinto de 5432 para no chocar con un PostgreSQL local (psql/pgAdmin: localhost:15432)
+    volumes:
+      # Desde PostgreSQL 18 la imagen guarda los datos en /var/lib/postgresql/<versión>/docker: se monta el directorio padre.
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+    networks:
+      - irregularverbs-postgresql-net
+
+  web:
+    build:
+      context: .
+      dockerfile: src/IrregularVerbsWeb/Dockerfile
+      target: debug
+      args:
+        BUILD_CONFIGURATION: Debug # Igual que `dotnet run`: los workers de #if DEBUG siguen desactivados
+    image: irregularverbs-postgresql-web:dev
+    container_name: irregularverbs-postgresql-web
+    depends_on:
+      db:
+        condition: service_healthy
+    # Valores sensibles de la configuración (ConnectionStrings__*, OpenIddict__*, Autenticacion__*, Smtp__*): ver .env.example
+    env_file:
+      - .env
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ASPNETCORE_HTTPS_PORTS: "8081"
+      ASPNETCORE_HTTPS_PORT: "7087" # Puerto público del HTTPS, para UseHttpsRedirection
+      ASPNETCORE_Kestrel__Certificates__Default__Path: /https/IrregularVerbsWeb.pfx
+      ASPNETCORE_Kestrel__Certificates__Default__Password: ${DEV_CERT_PASSWORD:-IrregularVerbsDevCert}
+      # Dentro del contenedor "localhost:7087" no existe (es solo el puerto publicado): el servidor se llama a sí mismo por 8081.
+      # BaseURL (7087) sigue siendo la dirección pública y el emisor de los tokens; el contenedor no confía en el certificado de desarrollo.
+      Server__InternalURL: "https://localhost:8081"
+      Server__InternalAllowUntrustedCertificate: "true"
+    ports:
+      - "7087:8081" # https://localhost:7087 (coincide con Server:BaseURL)
+      - "5096:8080"
+    volumes:
+      # Certificado de desarrollo exportado con la tarea "Docker: certificado HTTPS" (ver .vscode/tasks.json)
+      - ${DEV_CERT_DIR:-${USERPROFILE:-${HOME}}/.aspnet/https}:/https:ro
+      # Persiste las claves de DataProtection y los certificados de desarrollo de OpenIddict (almacén X509 del usuario)
+      # entre reinicios: sin él, los tokens emitidos antes de reiniciar dejarían de ser válidos.
+      - webhome:/home/app
+    cap_add:
+      - SYS_PTRACE # Necesario para que vsdbg se enganche al proceso
+    healthcheck:
+      test: ["CMD-SHELL", "curl -ksS -o /dev/null https://localhost:8081/"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    networks:
+      - irregularverbs-postgresql-net
+
+volumes:
+  pgdata:
+    name: irregularverbs-postgresql-pgdata
+  webhome:
+    name: irregularverbs-postgresql-webhome
+
+networks:
+  irregularverbs-postgresql-net:
+    name: irregularverbs-postgresql-net

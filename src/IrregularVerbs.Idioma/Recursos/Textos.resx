@@ -1,0 +1,889 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  
+  <data name="SQL_Error_Timeout" xml:space="preserve">
+    <value>La operación ha tardado demasiado o ha entrado en conflicto con otra. Inténtalo de nuevo.</value>
+  </data>
+  <data name="ErrorSinPermiso" xml:space="preserve">
+    <value>No tienes permiso para realizar esta operación.</value>
+  </data>
+  <data name="ErrorInesperado" xml:space="preserve">
+    <value>Se ha producido un error inesperado. Identificador del error: {0}</value>
+  </data>
+  <data name="ErrorPeticionInvalida" xml:space="preserve">
+    <value>No se ha podido completar la operación.</value>
+  </data>
+  <data name="Cargando" xml:space="preserve">
+    <value>Cargando...</value>
+  </data>
+  <data name="ColumnaNombre" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="ColumnaEmail" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="ColumnaAcciones" xml:space="preserve">
+    <value>Acciones</value>
+  </data>
+  <data name="BotonGuardar" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="BotonCancelar" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="BotonEliminar" xml:space="preserve">
+    <value>Eliminar</value>
+  </data>
+  <data name="BotonConfirmarEliminar" xml:space="preserve">
+    <value>Confirmar eliminación</value>
+  </data>
+  <data name="CuentaEmailEnUso" xml:space="preserve">
+    <value>Ya existe otra cuenta con ese email.</value>
+  </data>
+  <data name="MenuAdministracion" xml:space="preserve">
+    <value>Administración</value>
+  </data>
+   <data name="CorreoSinConfirmarTitulo" xml:space="preserve">
+    <value>Confirma tu correo electrónico</value>
+  </data>
+  <data name="CorreoSinConfirmarExplicacion" xml:space="preserve">
+    <value>Tu cuenta {0} todavía no ha confirmado su correo electrónico. Para poder iniciar sesión, abre el enlace que te enviamos por correo electrónico al registrarte.</value>
+  </data>
+  <data name="CorreoSinConfirmarAyudaReenvio" xml:space="preserve">
+    <value>Si no encuentras el correo, revisa la carpeta de correo no deseado o pide que te lo enviemos de nuevo.</value>
+  </data>
+  <data name="CorreoSinConfirmarEnlaceNoValido" xml:space="preserve">
+    <value>Esta página ha caducado. Vuelve a iniciar sesión para continuar.</value>
+  </data>
+  <data name="CorreoSinConfirmarYaConfirmado" xml:space="preserve">
+    <value>Tu correo electrónico ya está confirmado. Ya puedes iniciar sesión.</value>
+  </data>
+  <data name="VolverAIniciarSesion" xml:space="preserve">
+    <value>Ir a iniciar sesión</value>
+  </data>
+  <data name="AltaExternaExplicacion" xml:space="preserve">
+    <value>Te has identificado con {0}. Se creará tu cuenta en la plataforma con este correo electrónico. ¿Quieres continuar?</value>
+  </data>
+  <data name="AltaExternaSinCorreo" xml:space="preserve">
+    <value>{0} no ha facilitado ninguna dirección de correo electrónico, así que no se puede crear la cuenta.</value>
+  </data>
+  <data name="AltaExternaNoDisponible" xml:space="preserve">
+    <value>No hay ninguna cuenta en la plataforma con el correo electrónico {0} y el registro de nuevos usuarios está desactivado. Pide al administrador que te dé de alta.</value>
+  </data>
+  <data name="BotonAceptar" xml:space="preserve">
+    <value>Aceptar</value>
+  </data>
+  <data name="MenuUsuarios" xml:space="preserve">
+    <value>Usuarios</value>
+  </data>
+  <data name="UsuariosTitulo" xml:space="preserve">
+    <value>Usuarios</value>
+  </data>
+  <data name="UsuariosIntro" xml:space="preserve">
+    <value>Todas las cuentas de la plataforma, en cualquier estado. Desde aquí puedes dar de alta cuentas nuevas, bloquearlas, desbloquearlas o exigir que cambien su contraseña.</value>
+  </data>
+  <data name="UsuariosNuevo" xml:space="preserve">
+    <value>Nuevo usuario</value>
+  </data>
+  <data name="UsuariosEmailEtiqueta" xml:space="preserve">
+    <value>Correo electrónico</value>
+  </data>
+  <data name="UsuariosNombreEtiqueta" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="UsuariosApellidosEtiqueta" xml:space="preserve">
+    <value>Apellidos</value>
+  </data>
+  <data name="UsuariosPasswordEtiqueta" xml:space="preserve">
+    <value>Contraseña inicial</value>
+  </data>
+  <data name="UsuariosConfirmarPasswordEtiqueta" xml:space="preserve">
+    <value>Confirmar contraseña</value>
+  </data>
+  <data name="UsuariosExigirCambioEtiqueta" xml:space="preserve">
+    <value>Exigir que cambie la contraseña en su primer inicio de sesión</value>
+  </data>
+  <data name="UsuariosSinPasswordAviso" xml:space="preserve">
+    <value>La plataforma no admite usuario y contraseña: la cuenta se crea sin contraseña. La persona entrará con Microsoft o Google usando este correo electrónico, y la cuenta se vinculará automáticamente.</value>
+  </data>
+  <data name="UsuariosCrear" xml:space="preserve">
+    <value>Crear usuario</value>
+  </data>
+  <data name="UsuariosCreado" xml:space="preserve">
+    <value>Usuario creado.</value>
+  </data>
+  <data name="UsuariosBuscar" xml:space="preserve">
+    <value>Buscar por nombre o correo electrónico</value>
+  </data>
+  <data name="UsuariosVacio" xml:space="preserve">
+    <value>No hay ningún usuario que coincida.</value>
+  </data>
+  <data name="UsuariosColumnaEstado" xml:space="preserve">
+    <value>Estado</value>
+  </data>
+  <data name="UsuariosColumnaAcceso" xml:space="preserve">
+    <value>Acceso</value>
+  </data>
+  <data name="UsuariosColumnaRoles" xml:space="preserve">
+    <value>Roles</value>
+  </data>
+  <data name="UsuariosColumnaAlta" xml:space="preserve">
+    <value>Alta</value>
+  </data>
+  <data name="UsuariosCuentaPropia" xml:space="preserve">
+    <value>(tú)</value>
+  </data>
+  <data name="UsuariosEstadoActivo" xml:space="preserve">
+    <value>Activo</value>
+  </data>
+  <data name="UsuariosEstadoBloqueado" xml:space="preserve">
+    <value>Bloqueado</value>
+  </data>
+  <data name="UsuariosEstadoBloqueadoHasta" xml:space="preserve">
+    <value>Bloqueado hasta {0}</value>
+  </data>
+  <data name="UsuariosEstadoCorreoSinConfirmar" xml:space="preserve">
+    <value>Correo sin confirmar</value>
+  </data>
+  <data name="UsuariosEstadoDebeCambiarPassword" xml:space="preserve">
+    <value>Debe cambiar la contraseña</value>
+  </data>
+  <data name="UsuariosAccesoPassword" xml:space="preserve">
+    <value>Contraseña</value>
+  </data>
+  <data name="UsuariosAccesoNinguno" xml:space="preserve">
+    <value>Sin acceso todavía</value>
+  </data>
+  <data name="UsuariosBloquear" xml:space="preserve">
+    <value>Bloquear</value>
+  </data>
+  <data name="UsuariosDesbloquear" xml:space="preserve">
+    <value>Desbloquear</value>
+  </data>
+  <data name="UsuariosExigirCambioPassword" xml:space="preserve">
+    <value>Exigir cambio de contraseña</value>
+  </data>
+  <data name="UsuariosBloqueado" xml:space="preserve">
+    <value>Usuario bloqueado.</value>
+  </data>
+  <data name="UsuariosDesbloqueado" xml:space="preserve">
+    <value>Usuario desbloqueado.</value>
+  </data>
+  <data name="UsuariosCambioPasswordExigido" xml:space="preserve">
+    <value>Se le pedirá que cambie la contraseña en su próximo inicio de sesión.</value>
+  </data>
+  <data name="UsuarioEmailInvalido" xml:space="preserve">
+    <value>El correo electrónico no es válido.</value>
+  </data>
+  <data name="UsuarioEmailEnUso" xml:space="preserve">
+    <value>Ya existe una cuenta con ese correo electrónico.</value>
+  </data>
+  <data name="UsuarioPasswordObligatoria" xml:space="preserve">
+    <value>La contraseña inicial es obligatoria.</value>
+  </data>
+  <data name="UsuarioPasswordLongitud" xml:space="preserve">
+    <value>La contraseña inicial debe tener entre 6 y 100 caracteres.</value>
+  </data>
+  <data name="UsuarioPasswordNoAdmitida" xml:space="preserve">
+    <value>La plataforma no admite usuario y contraseña: la cuenta se crea sin contraseña.</value>
+  </data>
+  <data name="UsuarioNoCreado" xml:space="preserve">
+    <value>No se ha podido crear la cuenta.</value>
+  </data>
+  <data name="UsuarioNoEncontrado" xml:space="preserve">
+    <value>El usuario no existe.</value>
+  </data>
+  <data name="UsuarioNoPuedeBloquearseASiMismo" xml:space="preserve">
+    <value>No puedes bloquear tu propia cuenta.</value>
+  </data>
+  <data name="RolDesconocido" xml:space="preserve">
+    <value>El rol indicado no existe.</value>
+  </data>
+  <data name="RolAdministradorPropio" xml:space="preserve">
+    <value>No puedes retirarte a ti mismo el rol de administrador.</value>
+  </data>
+  <data name="RolAdministrador" xml:space="preserve">
+    <value>Administrador</value>
+  </data>
+  <data name="UsuariosRoles" xml:space="preserve">
+    <value>Roles</value>
+  </data>
+  <data name="UsuariosSinRoles" xml:space="preserve">
+    <value>Sin rol</value>
+  </data>
+  <data name="UsuariosFiltroRol" xml:space="preserve">
+    <value>Filtrar por rol</value>
+  </data>
+  <data name="UsuariosFiltroTodosLosRoles" xml:space="preserve">
+    <value>Todos los roles</value>
+  </data>
+  <data name="UsuariosFiltroSinRol" xml:space="preserve">
+    <value>Sin rol</value>
+  </data>
+  <data name="RolesModalTitulo" xml:space="preserve">
+    <value>Roles de {0}</value>
+  </data>
+  <data name="RolesModalAviso" xml:space="preserve">
+    <value>Los cambios se aplican la próxima vez que la persona inicie sesión o renueve su sesión.</value>
+  </data>
+  <data name="RolesAdministradorPropioAyuda" xml:space="preserve">
+    <value>No puedes retirarte a ti mismo el rol de administrador.</value>
+  </data>
+  <data name="UsuariosRolesGuardados" xml:space="preserve">
+    <value>Roles actualizados.</value>
+  </data>
+  <data name="UsuarioSinPasswordLocal" xml:space="preserve">
+    <value>Esta cuenta no tiene una contraseña que se pueda cambiar.</value>
+  </data>
+  <data name="UsuarioNoActualizado" xml:space="preserve">
+    <value>No se ha podido actualizar la cuenta.</value>
+  </data>
+  <data name="CambioPasswordTitulo" xml:space="preserve">
+    <value>Cambia tu contraseña</value>
+  </data>
+  <data name="CambioPasswordExplicacion" xml:space="preserve">
+    <value>Antes de continuar tienes que cambiar tu contraseña. Si la has recibido por correo electrónico o te la ha dado el administrador, elige ahora una propia.</value>
+  </data>
+  <data name="UsuariosEnviarPorCorreoEtiqueta" xml:space="preserve">
+    <value>Generar una contraseña aleatoria y enviarla por correo electrónico</value>
+  </data>
+  <data name="UsuariosEnviarPorCorreoAyuda" xml:space="preserve">
+    <value>La persona recibirá un correo con su usuario y una contraseña generada automáticamente, y tendrá que cambiarla en su primer inicio de sesión.</value>
+  </data>
+  <data name="UsuariosCreadoYEnviado" xml:space="preserve">
+    <value>Usuario creado. Se le ha enviado un correo con su contraseña.</value>
+  </data>
+  <data name="UsuariosRestablecerPassword" xml:space="preserve">
+    <value>Restablecer y enviar contraseña</value>
+  </data>
+  <data name="UsuariosConfirmarRestablecimiento" xml:space="preserve">
+    <value>Se generará una contraseña nueva y se enviará por correo. La actual dejará de servir.</value>
+  </data>
+  <data name="UsuariosConfirmar" xml:space="preserve">
+    <value>Confirmar</value>
+  </data>
+  <data name="UsuariosPasswordRestablecida" xml:space="preserve">
+    <value>Se ha enviado una contraseña nueva por correo. Tendrá que cambiarla en su próximo inicio de sesión.</value>
+  </data>
+  <data name="UsuarioPasswordConEnvioPorCorreo" xml:space="preserve">
+    <value>Si la contraseña se envía por correo, la genera la plataforma: no hay que escribirla.</value>
+  </data>
+  <data name="UsuarioEnvioCorreoNoDisponible" xml:space="preserve">
+    <value>No hay ningún servicio de correo configurado para enviar contraseñas.</value>
+  </data>
+  <data name="CorreoCuentaCreadaAsunto" xml:space="preserve">
+    <value>Se ha creado tu cuenta en la plataforma</value>
+  </data>
+  <data name="CorreoCuentaCreadaCuerpo" xml:space="preserve">
+    <value>&lt;p&gt;Hola, {0}:&lt;/p&gt;&lt;p&gt;El administrador te ha creado una cuenta en la plataforma.&lt;/p&gt;&lt;p&gt;Usuario: &lt;strong&gt;{1}&lt;/strong&gt;&lt;br /&gt;Contraseña: &lt;strong&gt;{2}&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Por seguridad, la primera vez que inicies sesión tendrás que cambiar esta contraseña por una propia.&lt;/p&gt;&lt;p&gt;&lt;a href="{3}"&gt;Iniciar sesión&lt;/a&gt;&lt;/p&gt;</value>
+  </data>
+  <data name="CorreoPasswordRestablecidaAsunto" xml:space="preserve">
+    <value>Tu contraseña se ha restablecido</value>
+  </data>
+  <data name="CorreoPasswordRestablecidaCuerpo" xml:space="preserve">
+    <value>&lt;p&gt;Hola, {0}:&lt;/p&gt;&lt;p&gt;El administrador ha restablecido la contraseña de tu cuenta en la plataforma. La contraseña anterior ya no sirve.&lt;/p&gt;&lt;p&gt;Usuario: &lt;strong&gt;{1}&lt;/strong&gt;&lt;br /&gt;Contraseña nueva: &lt;strong&gt;{2}&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Por seguridad, la próxima vez que inicies sesión tendrás que cambiar esta contraseña por una propia.&lt;/p&gt;&lt;p&gt;&lt;a href="{3}"&gt;Iniciar sesión&lt;/a&gt;&lt;/p&gt;</value>
+  </data>
+  <data name="CambioPasswordIgualALaActual" xml:space="preserve">
+    <value>La contraseña nueva tiene que ser distinta de la actual.</value>
+  </data>
+  <data name="SelectorIdiomaEtiqueta" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="IdiomaEs" xml:space="preserve">
+    <value>Español</value>
+  </data>
+  <data name="IdiomaCa" xml:space="preserve">
+    <value>Català</value>
+  </data>
+  <data name="ErrorNoControlado" xml:space="preserve">
+    <value>Se ha producido un error no controlado.</value>
+  </data>
+  <data name="Recargar" xml:space="preserve">
+    <value>Recargar</value>
+  </data>
+  <data name="MenuLogin" xml:space="preserve">
+    <value>Iniciar sesión</value>
+  </data>
+  <data name="MenuLogout" xml:space="preserve">
+    <value>Cerrar sesión</value>
+  </data>
+  <data name="MenuAlternarNavegacion" xml:space="preserve">
+    <value>Mostrar u ocultar el menú</value>
+  </data>
+  <data name="ReconexionPrimerIntento" xml:space="preserve">
+    <value>Reconectando con el servidor...</value>
+  </data>
+  <data name="ReconexionReintentoAntes" xml:space="preserve">
+    <value>No se ha podido reconectar... nuevo intento en </value>
+  </data>
+  <data name="ReconexionReintentoDespues" xml:space="preserve">
+    <value> segundos.</value>
+  </data>
+  <data name="ReconexionFallida" xml:space="preserve">
+    <value>No se ha podido reconectar.</value>
+  </data>
+  <data name="ReconexionReintentarORecargar" xml:space="preserve">
+    <value>Reinténtalo o recarga la página.</value>
+  </data>
+  <data name="ReconexionReintentar" xml:space="preserve">
+    <value>Reintentar</value>
+  </data>
+  <data name="SesionPausada" xml:space="preserve">
+    <value>El servidor ha pausado la sesión.</value>
+  </data>
+  <data name="SesionReanudacionFallida" xml:space="preserve">
+    <value>No se ha podido reanudar la sesión.</value>
+  </data>
+  <data name="SesionReanudar" xml:space="preserve">
+    <value>Reanudar</value>
+  </data>
+  <data name="NoEncontradaTitulo" xml:space="preserve">
+    <value>Página no encontrada</value>
+  </data>
+  <data name="NoEncontradaMensaje" xml:space="preserve">
+    <value>Lo sentimos, el contenido que buscas no existe.</value>
+  </data>
+  <data name="GestionCuentaTitulo" xml:space="preserve">
+    <value>Gestiona tu cuenta</value>
+  </data>
+  <data name="GestionCuentaSubtitulo" xml:space="preserve">
+    <value>Cambia la configuración de tu cuenta</value>
+  </data>
+  <data name="ManagePerfil" xml:space="preserve">
+    <value>Perfil</value>
+  </data>
+  <data name="ManageCorreo" xml:space="preserve">
+    <value>Correo electrónico</value>
+  </data>
+  <data name="ManagePassword" xml:space="preserve">
+    <value>Contraseña</value>
+  </data>
+  <data name="ManageLoginsExternos" xml:space="preserve">
+    <value>Inicios de sesión externos</value>
+  </data>
+  <data name="ManageDosFactores" xml:space="preserve">
+    <value>Verificación en dos pasos</value>
+  </data>
+  <data name="ManageDatosPersonales" xml:space="preserve">
+    <value>Datos personales</value>
+  </data>
+  <data name="CodigosRecuperacionTitulo" xml:space="preserve">
+    <value>Códigos de recuperación</value>
+  </data>
+  <data name="CodigosRecuperacionGuardar" xml:space="preserve">
+    <value>Guarda estos códigos en un lugar seguro.</value>
+  </data>
+  <data name="CodigosRecuperacionAviso" xml:space="preserve">
+    <value>Si pierdes tu dispositivo y no tienes los códigos de recuperación, perderás el acceso a tu cuenta.</value>
+  </data>
+  <data name="LoginExternoSinProveedores" xml:space="preserve">
+    <value>No hay servicios de autenticación externos configurados.</value>
+  </data>
+  <data name="LoginExternoSinProveedoresEnlace" xml:space="preserve">
+    <value>Más información sobre cómo configurar esta aplicación ASP.NET para iniciar sesión con servicios externos</value>
+  </data>
+  <data name="LoginExternoTitulo" xml:space="preserve">
+    <value>Iniciar sesión con tu cuenta de {0}</value>
+  </data>
+  <data name="ErrorUsuarioNoCargado" xml:space="preserve">
+    <value>Error: no se ha podido cargar el usuario con identificador '{0}'.</value>
+  </data>
+  <data name="ErrorConMensaje" xml:space="preserve">
+    <value>Error: {0}</value>
+  </data>
+  <data name="ErrorTituloPagina" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="ErrorProcesandoPeticion" xml:space="preserve">
+    <value>Se ha producido un error al procesar tu solicitud.</value>
+  </data>
+  <data name="ErrorIdSolicitud" xml:space="preserve">
+    <value>Identificador de la solicitud:</value>
+  </data>
+  <data name="ErrorModoDesarrollo" xml:space="preserve">
+    <value>Modo de desarrollo</value>
+  </data>
+  <data name="ErrorModoDesarrolloDetalle" xml:space="preserve">
+    <value>Cambiar al entorno Development mostrará información más detallada sobre el error producido.</value>
+  </data>
+  <data name="ErrorModoDesarrolloAviso" xml:space="preserve">
+    <value>El entorno Development no debe activarse en las aplicaciones desplegadas.</value>
+  </data>
+  <data name="ErrorModoDesarrolloSensible" xml:space="preserve">
+    <value>Puede mostrar a los usuarios información sensible de las excepciones. Para depurar en local, activa el entorno Development definiendo la variable de entorno ASPNETCORE_ENVIRONMENT con el valor Development y reiniciando la aplicación.</value>
+  </data>
+  <data name="CorreoConfirmarEmailAsunto" xml:space="preserve">
+    <value>Confirma tu correo electrónico</value>
+  </data>
+  <data name="CorreoConfirmarEmailCuerpo" xml:space="preserve">
+    <value>Confirma tu cuenta &lt;a href='{0}'&gt;haciendo clic aquí&lt;/a&gt;.</value>
+  </data>
+  <data name="CorreoRestablecerEnlaceAsunto" xml:space="preserve">
+    <value>Restablece tu contraseña</value>
+  </data>
+  <data name="CorreoRestablecerEnlaceCuerpo" xml:space="preserve">
+    <value>Restablece tu contraseña &lt;a href='{0}'&gt;haciendo clic aquí&lt;/a&gt;.</value>
+  </data>
+  <data name="CorreoRestablecerCodigoAsunto" xml:space="preserve">
+    <value>Restablece tu contraseña</value>
+  </data>
+  <data name="CorreoRestablecerCodigoCuerpo" xml:space="preserve">
+    <value>Restablece tu contraseña con el siguiente código: {0}</value>
+  </data>
+  <data name="InicioTitulo" xml:space="preserve">
+    <value>Inicio</value>
+  </data>
+  <data name="InicioBienvenida" xml:space="preserve">
+    <value>IrregularVerbs de aplicación Blazor con autenticación, OpenID Connect y administración de usuarios.</value>
+  </data>
+  <data name="InicioIniciarSesion" xml:space="preserve">
+    <value>Inicia sesión para continuar.</value>
+  </data>
+  <data name="InicioTuCuenta" xml:space="preserve">
+    <value>Tu cuenta</value>
+  </data>
+  <data name="NuevaVersionDisponible" xml:space="preserve">
+    <value>Hay una nueva versión disponible.</value>
+  </data>
+  <data name="Actualizar" xml:space="preserve">
+    <value>Actualizar</value>
+  </data>
+  <data name="VersionClienteObsoleta" xml:space="preserve">
+    <value>Hay una nueva versión de la aplicación. Se recargará la página para actualizarla.</value>
+  </data>
+  <data name="MenuClientes" xml:space="preserve">
+    <value>Clientes</value>
+  </data>
+  <data name="ClientesTitulo" xml:space="preserve">
+    <value>Clientes</value>
+  </data>
+  <data name="ClientesIntro" xml:space="preserve">
+    <value>Alta, edición y baja de clientes.</value>
+  </data>
+  <data name="ClientesNuevo" xml:space="preserve">
+    <value>Nuevo cliente</value>
+  </data>
+  <data name="ClientesEditarTitulo" xml:space="preserve">
+    <value>Editar cliente</value>
+  </data>
+  <data name="ClientesEditar" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="ClientesVacio" xml:space="preserve">
+    <value>No hay clientes.</value>
+  </data>
+  <data name="ClientesColumnaId" xml:space="preserve">
+    <value>Id</value>
+  </data>
+  <data name="ClientesColumnaEstado" xml:space="preserve">
+    <value>Estado</value>
+  </data>
+  <data name="ClientesNombreEtiqueta" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="ClientesEstadoEtiqueta" xml:space="preserve">
+    <value>Estado</value>
+  </data>
+  <data name="ClientesEstadoActivo" xml:space="preserve">
+    <value>Activo</value>
+  </data>
+  <data name="ClientesEstadoPotencial" xml:space="preserve">
+    <value>Potencial</value>
+  </data>
+  <data name="ClientesEstadoObsoleto" xml:space="preserve">
+    <value>Obsoleto</value>
+  </data>
+  <data name="ClientesCreado" xml:space="preserve">
+    <value>Cliente creado.</value>
+  </data>
+  <data name="ClientesActualizado" xml:space="preserve">
+    <value>Cliente actualizado.</value>
+  </data>
+  <data name="ClientesEliminado" xml:space="preserve">
+    <value>Cliente eliminado.</value>
+  </data>
+  <data name="ClientesConfirmarEliminar" xml:space="preserve">
+    <value>¿Eliminar este cliente?</value>
+  </data>
+  <data name="ClienteNoEncontrado" xml:space="preserve">
+    <value>El cliente no existe.</value>
+  </data>
+  <data name="ClienteNombreObligatorio" xml:space="preserve">
+    <value>El nombre del cliente es obligatorio.</value>
+  </data>
+  <data name="ClienteNombreLongitud" xml:space="preserve">
+    <value>El nombre del cliente no puede superar los 200 caracteres.</value>
+  </data>
+  <data name="ClienteEstadoNoValido" xml:space="preserve">
+    <value>El estado del cliente no es válido.</value>
+  </data>
+  <data name="MenuTareas" xml:space="preserve">
+    <value>Tareas</value>
+  </data>
+  <data name="TareasTitulo" xml:space="preserve">
+    <value>Tareas</value>
+  </data>
+  <data name="TareasIntro" xml:space="preserve">
+    <value>Alta, edición y baja de tareas. Cada tarea se asigna a un cliente; al crear una tarea, un cliente potencial pasa a activo.</value>
+  </data>
+  <data name="TareasNueva" xml:space="preserve">
+    <value>Nueva tarea</value>
+  </data>
+  <data name="TareasEditarTitulo" xml:space="preserve">
+    <value>Editar tarea</value>
+  </data>
+  <data name="TareasVacio" xml:space="preserve">
+    <value>No hay tareas.</value>
+  </data>
+  <data name="TareasSinClientes" xml:space="preserve">
+    <value>Para crear tareas hace falta al menos un cliente.</value>
+  </data>
+  <data name="TareasColumnaEstado" xml:space="preserve">
+    <value>Estado</value>
+  </data>
+  <data name="TareasColumnaCliente" xml:space="preserve">
+    <value>Cliente</value>
+  </data>
+  <data name="TareasNombreEtiqueta" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="TareasEstadoEtiqueta" xml:space="preserve">
+    <value>Estado</value>
+  </data>
+  <data name="TareasClienteEtiqueta" xml:space="preserve">
+    <value>Cliente</value>
+  </data>
+  <data name="TareasEstadoPendiente" xml:space="preserve">
+    <value>Pendiente</value>
+  </data>
+  <data name="TareasEstadoEnCurso" xml:space="preserve">
+    <value>En curso</value>
+  </data>
+  <data name="TareasEstadoCompletado" xml:space="preserve">
+    <value>Completado</value>
+  </data>
+  <data name="TareasCreada" xml:space="preserve">
+    <value>Tarea creada.</value>
+  </data>
+  <data name="TareasActualizada" xml:space="preserve">
+    <value>Tarea actualizada.</value>
+  </data>
+  <data name="TareasEliminada" xml:space="preserve">
+    <value>Tarea eliminada.</value>
+  </data>
+  <data name="TareasConfirmarEliminar" xml:space="preserve">
+    <value>¿Eliminar esta tarea?</value>
+  </data>
+  <data name="TareaNoEncontrada" xml:space="preserve">
+    <value>La tarea no existe.</value>
+  </data>
+  <data name="TareaNombreObligatorio" xml:space="preserve">
+    <value>El nombre de la tarea es obligatorio.</value>
+  </data>
+  <data name="TareaNombreLongitud" xml:space="preserve">
+    <value>El nombre de la tarea no puede superar los 200 caracteres.</value>
+  </data>
+  <data name="TareaEstadoNoValido" xml:space="preserve">
+    <value>El estado de la tarea no es válido.</value>
+  </data>
+  <data name="ClienteConTareas" xml:space="preserve">
+    <value>El cliente tiene tareas asignadas: elimina o reasigna sus tareas antes de borrarlo.</value>
+  </data>
+  <data name="ConsentimientoTitulo" xml:space="preserve">
+    <value>Autorizar el acceso</value>
+  </data>
+  <data name="ConsentimientoPregunta" xml:space="preserve">
+    <value>{0} quiere acceder a tu cuenta ({1}) con estos permisos:</value>
+  </data>
+  <data name="ConsentimientoAviso" xml:space="preserve">
+    <value>Permite el acceso solo si has iniciado tú esta conexión desde esa aplicación.</value>
+  </data>
+  <data name="ConsentimientoRecordar" xml:space="preserve">
+    <value>No se te volverá a preguntar mientras esta aplicación no pida permisos nuevos.</value>
+  </data>
+  <data name="ConsentimientoPermitir" xml:space="preserve">
+    <value>Permitir</value>
+  </data>
+  <data name="ConsentimientoDenegar" xml:space="preserve">
+    <value>Denegar</value>
+  </data>
+  <data name="ScopeOpenId" xml:space="preserve">
+    <value>Identificarte</value>
+  </data>
+  <data name="ScopeProfile" xml:space="preserve">
+    <value>Ver tu nombre de usuario</value>
+  </data>
+  <data name="ScopeEmail" xml:space="preserve">
+    <value>Ver tu email</value>
+  </data>
+  <data name="ScopeRoles" xml:space="preserve">
+    <value>Ver tus roles</value>
+  </data>
+  <data name="ScopeOfflineAccess" xml:space="preserve">
+    <value>Mantener el acceso sin que vuelvas a iniciar sesión</value>
+  </data>
+  <data name="ScopeApi" xml:space="preserve">
+    <value>Acceder a la API de la aplicación</value>
+  </data>
+  <data name="ConsentimientoNoValido" xml:space="preserve">
+    <value>La solicitud de autorización ha caducado o no es válida. Vuelve a iniciar la conexión desde la aplicación.</value>
+  </data>
+  <data name="Reintentar" xml:space="preserve">
+    <value>Reintentar</value>
+  </data>
+  <data name="LogClienteMensajeObligatorio" xml:space="preserve">
+    <value>El mensaje del error es obligatorio.</value>
+  </data>
+  <data name="LogClienteDireccionObligatoria" xml:space="preserve">
+    <value>La dirección de la página es obligatoria.</value>
+  </data>
+  <data name="UsuariosTelefonoEtiqueta" xml:space="preserve">
+    <value>Teléfono</value>
+  </data>
+  <data name="UsuariosEditar" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="UsuariosEditarTitulo" xml:space="preserve">
+    <value>Editar usuario</value>
+  </data>
+  <data name="UsuariosEditado" xml:space="preserve">
+    <value>Usuario modificado.</value>
+  </data>
+  <data name="UsuariosEliminado" xml:space="preserve">
+    <value>Usuario eliminado.</value>
+  </data>
+  <data name="UsuariosConfirmarEliminar" xml:space="preserve">
+    <value>¿Eliminar definitivamente esta cuenta?</value>
+  </data>
+  <data name="UsuarioNoPuedeEliminarseASiMismo" xml:space="preserve">
+    <value>No puedes eliminar tu propia cuenta.</value>
+  </data>
+  <data name="UsuarioTelefonoInvalido" xml:space="preserve">
+    <value>El teléfono no es válido.</value>
+  </data>
+  <data name="UsuarioDatosLongitud" xml:space="preserve">
+    <value>El nombre o los apellidos son demasiado largos.</value>
+  </data>
+  <data name="UsuariosFiltroEstado" xml:space="preserve">
+    <value>Estado</value>
+  </data>
+  <data name="UsuariosFiltroActivos" xml:space="preserve">
+    <value>Activos</value>
+  </data>
+  <data name="UsuariosFiltroBloqueados" xml:space="preserve">
+    <value>Bloqueados</value>
+  </data>
+  <data name="UsuariosFiltroTodos" xml:space="preserve">
+    <value>Todos</value>
+  </data>
+  <data name="AltaExternaCorreoNoVerificado" xml:space="preserve">
+    <value>{0} no ha verificado la dirección de correo electrónico {1}, así que no se puede crear la cuenta.</value>
+  </data>
+  <data name="LoginExternoCorreoNoVerificado" xml:space="preserve">
+    <value>Error: {0} no ha verificado la dirección de correo electrónico {1}, así que no se puede vincular a la cuenta que la usa. Inicia sesión de otra forma y vincula {0} desde "Gestiona tu cuenta".</value>
+  </data>
+  <data name="LoginExternoSinIdentidad" xml:space="preserve">
+    <value>el proveedor no ha confirmado tu identidad.</value>
+  </data>
+  <data name="IdentityDefaultError" xml:space="preserve">
+    <value>Se ha producido un error desconocido.</value>
+  </data>
+  <data name="IdentityConcurrencyFailure" xml:space="preserve">
+    <value>Error de concurrencia optimista: el registro se ha modificado.</value>
+  </data>
+  <data name="IdentityPasswordMismatch" xml:space="preserve">
+    <value>Contraseña incorrecta.</value>
+  </data>
+  <data name="IdentityInvalidToken" xml:space="preserve">
+    <value>El token no es válido.</value>
+  </data>
+  <data name="IdentityRecoveryCodeRedemptionFailed" xml:space="preserve">
+    <value>No se ha podido usar el código de recuperación.</value>
+  </data>
+  <data name="IdentityLoginAlreadyAssociated" xml:space="preserve">
+    <value>Ya existe una cuenta con este inicio de sesión externo.</value>
+  </data>
+  <data name="IdentityInvalidUserName" xml:space="preserve">
+    <value>El nombre de usuario '{0}' no es válido: solo puede contener letras o dígitos.</value>
+  </data>
+  <data name="IdentityInvalidEmail" xml:space="preserve">
+    <value>El correo electrónico '{0}' no es válido.</value>
+  </data>
+  <data name="IdentityDuplicateUserName" xml:space="preserve">
+    <value>El nombre de usuario '{0}' ya está en uso.</value>
+  </data>
+  <data name="IdentityDuplicateEmail" xml:space="preserve">
+    <value>El correo electrónico '{0}' ya está en uso.</value>
+  </data>
+  <data name="IdentityInvalidRoleName" xml:space="preserve">
+    <value>El nombre de rol '{0}' no es válido.</value>
+  </data>
+  <data name="IdentityDuplicateRoleName" xml:space="preserve">
+    <value>El nombre de rol '{0}' ya está en uso.</value>
+  </data>
+  <data name="IdentityUserAlreadyHasPassword" xml:space="preserve">
+    <value>La cuenta ya tiene una contraseña.</value>
+  </data>
+  <data name="IdentityUserLockoutNotEnabled" xml:space="preserve">
+    <value>El bloqueo no está activado para esta cuenta.</value>
+  </data>
+  <data name="IdentityUserAlreadyInRole" xml:space="preserve">
+    <value>La cuenta ya tiene el rol '{0}'.</value>
+  </data>
+  <data name="IdentityUserNotInRole" xml:space="preserve">
+    <value>La cuenta no tiene el rol '{0}'.</value>
+  </data>
+  <data name="IdentityPasswordTooShort" xml:space="preserve">
+    <value>La contraseña debe tener al menos {0} caracteres.</value>
+  </data>
+  <data name="IdentityPasswordRequiresUniqueChars" xml:space="preserve">
+    <value>La contraseña debe tener al menos {0} caracteres distintos.</value>
+  </data>
+  <data name="IdentityPasswordRequiresNonAlphanumeric" xml:space="preserve">
+    <value>La contraseña debe tener al menos un carácter que no sea una letra ni un dígito.</value>
+  </data>
+  <data name="IdentityPasswordRequiresDigit" xml:space="preserve">
+    <value>La contraseña debe tener al menos un dígito ('0'-'9').</value>
+  </data>
+  <data name="IdentityPasswordRequiresLower" xml:space="preserve">
+    <value>La contraseña debe tener al menos una minúscula ('a'-'z').</value>
+  </data>
+  <data name="IdentityPasswordRequiresUpper" xml:space="preserve">
+    <value>La contraseña debe tener al menos una mayúscula ('A'-'Z').</value>
+  </data>
+  <data name="RegistroNoDisponible" xml:space="preserve">
+    <value>El registro de nuevos usuarios no está disponible.</value>
+  </data>
+  <data name="LoginExternoInfoNoDisponible" xml:space="preserve">
+    <value>No se ha podido cargar la información del inicio de sesión externo.</value>
+  </data>
+  <data name="LoginExternoSinCorreo" xml:space="preserve">
+    <value>El proveedor externo no ha facilitado ninguna dirección de correo electrónico.</value>
+  </data>
+  <data name="LoginExternoCorreoSinVerificar" xml:space="preserve">
+    <value>El proveedor externo no ha verificado la dirección de correo electrónico.</value>
+  </data>
+  <data name="UsuarioEmailConAcentos" xml:space="preserve">
+    <value>El correo electrónico no puede tener acentos ni otros caracteres especiales: solo letras sin acentos, dígitos y los caracteres - . _ @ +.</value>
+  </data>
+  <data name="ConfirmarCorreoContinuar" xml:space="preserve">
+    <value>Continuar</value>
+  </data>
+</root>

@@ -1,0 +1,46 @@
+<Solution>
+  <Folder Name="/docs/">
+    <File Path="AGENTS.md" />
+    <File Path="CLAUDE.md" />
+    <File Path="docker-compose.yml" />
+    <File Path="docs/dev-standards/backend.md" />
+    <File Path="docs/dev-standards/frontend.md" />
+    <File Path="docs/dev-standards/tests.md" />
+    <File Path="docs/documentacion.md" />
+    <File Path="docs/funcional/prd.md" />
+    <File Path="docs/funcional/adr-negocio/README.md" />
+    <File Path="docs/funcional/adr-negocio/plantilla.md" />
+    <File Path="docs/adr-tecnico/ADR-T-0001-sesion-persona-o-aplicacion.md" />
+    <File Path="docs/adr-tecnico/ADR-T-0002-trazabilidad-por-nombre-de-usuario.md" />
+    <File Path="docs/adr-tecnico/ADR-T-0003-certificados-desarrollo-openiddict.md" />
+    <File Path="docs/adr-tecnico/ADR-T-0004-postgresql-con-pgvector.md" />
+    <File Path="docs/adr-tecnico/ADR-T-0005-requests-concurrentes-sin-transaccion-compartida.md" />
+    <File Path="docs/adr-tecnico/ADR-T-0006-formato-madr.md" />
+    <File Path="docs/adr-tecnico/README.md" />
+    <File Path="docs/adr-tecnico/plantilla.md" />
+    <File Path="README-legacy.md" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/IrregularVerbs.DTO/IrregularVerbs.DTO.csproj" />
+    <Project Path="src/IrregularVerbs.Idioma/IrregularVerbs.Idioma.csproj" />
+    <Project Path="src/IrregularVerbs.Shared/IrregularVerbs.Shared.csproj" />
+    <Project Path="src/IrregularVerbsWeb.Client/IrregularVerbsWeb.Client.csproj" />
+    <Project Path="src/IrregularVerbsWeb/IrregularVerbsWeb.csproj" />
+  </Folder>
+  <Folder Name="/src/BL/">
+    <Project Path="src/IrregularVerbs.Application/IrregularVerbs.Application.csproj" />
+    <Project Path="src/IrregularVerbs.Domain/IrregularVerbs.Domain.csproj" />
+    <Project Path="src/IrregularVerbs.Infrastructure/IrregularVerbs.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/E2E/">
+    <Project Path="tests/E2E/Tests.IrregularVerbs.E2E/Tests.IrregularVerbs.E2E.csproj" />
+  </Folder>
+  <Folder Name="/tests/IntegrationTests/">
+    <Project Path="tests/IntegrationTests/Tests.IrregularVerbs.IntegrationTests/Tests.IrregularVerbs.IntegrationTests.csproj" />
+  </Folder>
+  <Folder Name="/tests/UnitTests/">
+    <Project Path="tests/UnitTests/Application/Tests.IrregularVerbs.UnitTests.Application/Tests.IrregularVerbs.UnitTests.Application.csproj" />
+    <Project Path="tests/UnitTests/Domain/Tests.IrregularVerbs.UnitTests.Domain/Tests.IrregularVerbs.UnitTests.Domain.csproj" Id="fb0b64fc-d6f8-46f3-848a-54f8336f2f3b" />
+  </Folder>
+</Solution>

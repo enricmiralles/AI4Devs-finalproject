@@ -1,0 +1,35 @@
+using IrregularVerbs.DTO.Respuestas;
+using IrregularVerbs.DTO.Usuarios;
+using Microsoft.AspNetCore.Components;
+using Microsoft.Extensions.Localization;
+using RecursosApp = IrregularVerbs.Idioma.Textos;
+
+namespace IrregularVerbsWeb.Client.Services;
+
+public sealed class UsuariosService : ApiServiceBase, IUsuariosService
+{
+    public UsuariosService(IHttpClientFactory httpClientFactory, IStringLocalizer<RecursosApp> localizer, NavigationManager navigation)
+        : base(httpClientFactory, localizer, navigation)
+    {
+    }
+
+    public Task<RespuestaApi<AdministracionUsuariosDTO>> ListarAsync() => this.GetAsync<AdministracionUsuariosDTO>("usuarios");
+
+    public Task<RespuestaApi<CrearUsuarioResultadoDTO>> CrearAsync(CrearUsuarioRequest datos)
+        => this.PostAsync<CrearUsuarioResultadoDTO>("usuarios", datos);
+
+    public Task<RespuestaApi> EditarAsync(int idUsuario, EditarUsuarioRequest datos) => this.PutAsync($"usuarios/{idUsuario}", datos);
+
+    public Task<RespuestaApi> EliminarAsync(int idUsuario) => this.DeleteAsync($"usuarios/{idUsuario}");
+
+    public Task<RespuestaApi> BloquearAsync(int idUsuario) => this.PostAsync($"usuarios/{idUsuario}/bloqueo");
+
+    public Task<RespuestaApi> DesbloquearAsync(int idUsuario) => this.DeleteAsync($"usuarios/{idUsuario}/bloqueo");
+
+    public Task<RespuestaApi> ExigirCambioPasswordAsync(int idUsuario) => this.PostAsync($"usuarios/{idUsuario}/cambio-password");
+
+    public Task<RespuestaApi> RestablecerPasswordAsync(int idUsuario) => this.PostAsync($"usuarios/{idUsuario}/restablecimiento-password");
+
+    public Task<RespuestaApi<RolesUsuarioDTO>> ActualizarRolesAsync(int idUsuario, IReadOnlyCollection<string> roles)
+        => this.PutAsync<RolesUsuarioDTO>($"usuarios/{idUsuario}/roles", new ActualizarRolesUsuarioRequest { Roles = roles.ToList() });
+}

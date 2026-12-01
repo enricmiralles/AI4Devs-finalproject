@@ -1,0 +1,65 @@
+@page "/Account/ConfirmEmailChange"
+
+
+@using IrregularVerbs.Application.Usuario.Auth.Registration
+@using MediatR
+
+@inject IMediator Mediator
+@inject IdentityRedirectManager RedirectManager
+
+<PageTitle>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ConfirmEmailChange)]</PageTitle>
+
+<h1>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ConfirmEmailChange)]</h1>
+
+<StatusMessage Message="@message" />
+
+<HeaderRenderInfo Texto="ConfirmEmailChange" />
+
+@code {
+    private string? message;
+
+    [CascadingParameter]
+    private HttpContext HttpContext { get; set; } = default!;
+
+    [SupplyParameterFromQuery]
+    private string? UserId { get; set; }
+
+    [SupplyParameterFromQuery]
+    private string? Email { get; set; }
+
+    [SupplyParameterFromQuery]
+    private string? Code { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (UserId is null || Email is null || Code is null)
+        {
+            RedirectManager.RedirectToWithStatus(
+                "Account/Login", LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ErrorInvalidEmailChangeLink)].Value, HttpContext);
+            return;
+        }
+
+        var result = await Mediator.Send(new ConfirmEmailChangeCommand(UserId, Email, Code));
+        if (!result.UserFound)
+        {
+            message = LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.UnableToFindUserWithId), UserId].Value;
+            return;
+        }
+
+        if (!result.EmailChangeSucceeded)
+        {
+            message = LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ErrorChangingEmail)].Value;
+            return;
+        }
+
+        // In our UI email and user name are one and the same, so when we update the email
+        // we need to update the user name.
+        if (!result.UserNameChangeSucceeded)
+        {
+            message = LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ErrorChangingUserName)].Value;
+            return;
+        }
+
+        message = LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ThankYouForConfirmingEmailChange)].Value;
+    }
+}

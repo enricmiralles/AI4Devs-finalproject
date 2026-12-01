@@ -1,0 +1,108 @@
+@page "/Account/Manage/TwoFactorAuthentication"
+
+
+@using Microsoft.AspNetCore.Http.Features
+@using IrregularVerbs.Application.Usuario.Auth.ManageTwoFactor
+@using MediatR
+
+@inject IMediator Mediator
+@inject IdentityRedirectManager RedirectManager
+
+<PageTitle>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.TwoFactorAuthentication2fa)]</PageTitle>
+
+<StatusMessage />
+<h5>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.TwoFactorAuthentication2fa)]</h5>
+@if (canTrack)
+{
+    if (is2faEnabled)
+    {
+        if (recoveryCodesLeft == 0)
+        {
+            <div class="alert alert-danger">
+                <strong>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.NoRecoveryCodesLeft)]</strong>
+                <p>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.YouMustPrefix)] <a href="Account/Manage/GenerateRecoveryCodes">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.GenerateNewRecoveryCodesLink)]</a> @LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.BeforeLoginWithRecoveryCodeSuffix)]</p>
+            </div>
+        }
+        else if (recoveryCodesLeft == 1)
+        {
+            <div class="alert alert-danger">
+                <strong>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.OneRecoveryCodeLeft)]</strong>
+                <p>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.YouCanPrefix)] <a href="Account/Manage/GenerateRecoveryCodes">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.GenerateNewRecoveryCodesLink)]</a>.</p>
+            </div>
+        }
+        else if (recoveryCodesLeft <= 3)
+        {
+            <div class="alert alert-warning">
+                <strong>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.RecoveryCodesLeft), recoveryCodesLeft]</strong>
+                <p>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.YouShouldPrefix)] <a href="Account/Manage/GenerateRecoveryCodes">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.GenerateNewRecoveryCodesLink)]</a>.</p>
+            </div>
+        }
+
+        if (isMachineRemembered)
+        {
+            <form style="display: inline-block" @formname="forget-browser" @onsubmit="OnSubmitForgetBrowserAsync" method="post">
+                <AntiforgeryToken />
+                <button type="submit" class="btn btn-primary">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ForgetThisBrowser)]</button>
+            </form>
+        }
+
+        <a href="Account/Manage/Disable2fa" class="btn btn-primary">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Disable2fa)]</a>
+        <a href="Account/Manage/GenerateRecoveryCodes" class="btn btn-primary">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ResetRecoveryCodes)]</a>
+    }
+
+    <h4>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.AuthenticatorApp)]</h4>
+    @if (!hasAuthenticator)
+    {
+        <a href="Account/Manage/EnableAuthenticator" class="btn btn-primary">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.AddAuthenticatorApp)]</a>
+    }
+    else
+    {
+        <a href="Account/Manage/EnableAuthenticator" class="btn btn-primary">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.SetUpAuthenticatorApp)]</a>
+        <a href="Account/Manage/ResetAuthenticator" class="btn btn-primary">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ResetAuthenticatorApp)]</a>
+    }
+}
+else
+{
+    <div class="alert alert-danger">
+        <strong>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.PrivacyPolicyNotAccepted)]</strong>
+        <p>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.MustAcceptPolicy)]</p>
+    </div>
+}
+
+<HeaderRenderInfo Texto="Manage/TwoFactorAuthentication" />
+
+@code {
+    private bool canTrack;
+    private bool hasAuthenticator;
+    private int recoveryCodesLeft;
+    private bool is2faEnabled;
+    private bool isMachineRemembered;
+
+    [CascadingParameter]
+    private HttpContext HttpContext { get; set; } = default!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var status = await Mediator.Send(new GetTwoFactorStatusQuery(HttpContext.User));
+        if (status is null)
+        {
+            RedirectManager.RedirectToInvalidUser(HttpContext);
+            return;
+        }
+
+        canTrack = HttpContext.Features.Get<ITrackingConsentFeature>()?.CanTrack ?? true;
+        hasAuthenticator = status.HasAuthenticator;
+        is2faEnabled = status.Is2faEnabled;
+        isMachineRemembered = status.IsMachineRemembered;
+        recoveryCodesLeft = status.RecoveryCodesLeft;
+    }
+
+    private async Task OnSubmitForgetBrowserAsync()
+    {
+        await Mediator.Send(new ForgetTwoFactorClientCommand());
+
+        RedirectManager.RedirectToCurrentPageWithStatus(
+            LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.BrowserForgotten)].Value,
+            HttpContext);
+    }
+}

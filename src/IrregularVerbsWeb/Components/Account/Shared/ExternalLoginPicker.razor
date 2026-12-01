@@ -1,0 +1,45 @@
+﻿
+@using MediatR
+
+@using IrregularVerbs.Application.Usuario.Auth.Login
+
+@inject IMediator Mediator
+@inject IdentityRedirectManager RedirectManager
+@inject IStringLocalizer<RecursosApp> L
+
+@if (externalLogins.Length == 0)
+{
+    <div>
+        <p>
+            @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.LoginExternoSinProveedores)]
+            <a href="https://go.microsoft.com/fwlink/?LinkID=532715">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.LoginExternoSinProveedoresEnlace)]</a>.
+        </p>
+    </div>
+}
+else
+{
+    <form class="form-horizontal" action="Account/PerformExternalLogin" method="post">
+        <div>
+            <AntiforgeryToken />
+            <input type="hidden" name="ReturnUrl" value="@ReturnUrl" />
+            <p>
+                @foreach (var provider in externalLogins)
+                {
+                    <button type="submit" class="btn btn-primary" name="provider" value="@provider" title="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.LoginExternoTitulo), provider]">@provider</button>
+                }
+            </p>
+        </div>
+    </form>
+}
+
+@code {
+    private string[] externalLogins = [];
+
+    [SupplyParameterFromQuery]
+    private string? ReturnUrl { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        externalLogins = (await Mediator.Send(new GetExternalLoginProvidersQuery())).ToArray();
+    }
+}

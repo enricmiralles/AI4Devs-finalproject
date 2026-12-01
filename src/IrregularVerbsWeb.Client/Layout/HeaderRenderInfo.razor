@@ -1,0 +1,75 @@
+@* Punto de color con el modo de render del componente: gris = estático (SSR), azul = interactivo en Server, verde = interactivo en
+   WebAssembly, naranja = otro. El detalle (modo asignado, nombre, interactividad y prerender) sale en el tooltip. *@
+
+@implements IDisposable
+@inject PersistentComponentState EstadoPersistente
+
+<span class="render-mode-dot @ClaseColor" role="img" title="@Detalle" aria-label="@Detalle"></span>
+
+@code {
+    [Parameter]
+    public string Texto { get; set; } = "";
+
+    /// <summary>
+    /// Si el componente se prerenderizó en el servidor. Motivo: desde el render interactivo es la única forma de saberlo: el
+    /// prerender (no interactivo) persiste una marca y el render interactivo la recibe. Sin marca, no pasó por el prerender
+    /// (p. ej. navegación en el cliente). No se usa <c>[PersistentState]</c> porque se registra en toda instancia y falla en
+    /// las páginas de SSR estático (sin modo de render asignado): "The registered callback PersistProperty must be associated
+    /// with a component or define an explicit render mode type".
+    /// </summary>
+    private bool prerenderizadoEnServidor;
+
+    private PersistingComponentStateSubscription? suscripcion;
+
+    private string Clave => $"HeaderRenderInfo:{Texto}";
+
+    private bool Interactivo => RendererInfo.IsInteractive;
+
+    private string ClaseColor => RendererInfo.Name switch
+    {
+        "Static" => "render-static",
+        "Server" => "render-server",
+        "WebAssembly" => "render-webassembly",
+        _ => "render-otro",
+    };
+
+    private string ModoAsignado => AssignedRenderMode switch
+    {
+        InteractiveAutoRenderMode => "InteractiveAuto",
+        InteractiveServerRenderMode => "InteractiveServer",
+        InteractiveWebAssemblyRenderMode => "InteractiveWebAssembly",
+        null => "(ninguno)",
+        _ => AssignedRenderMode.GetType().Name,
+    };
+
+    private string Prerender => !Interactivo
+        ? "n/a (render estático)"
+        : prerenderizadoEnServidor ? "sí" : "no";
+
+    private string Detalle => string.Join("\n",
+        string.IsNullOrWhiteSpace(Texto) ? "Render mode" : Texto,
+        $"RendererInfo.Name: {RendererInfo.Name}",
+        $"Interactivo: {(Interactivo ? "sí" : "no")}",
+        $"Modo asignado: {ModoAsignado}",
+        $"Prerender en el servidor: {Prerender}");
+
+    protected override void OnInitialized()
+    {
+        if (RendererInfo.IsInteractive)
+        {
+            prerenderizadoEnServidor = EstadoPersistente.TryTakeFromJson<bool>(Clave, out bool marca) && marca;
+        }
+        else if (AssignedRenderMode is not null)
+        {
+            // Prerender de un componente que será interactivo: se persiste la marca para el render interactivo. Un componente de
+            // SSR estático (sin modo asignado) no persiste nada.
+            suscripcion = EstadoPersistente.RegisterOnPersisting(() =>
+            {
+                EstadoPersistente.PersistAsJson(Clave, true);
+                return Task.CompletedTask;
+            }, AssignedRenderMode);
+        }
+    }
+
+    public void Dispose() => suscripcion?.Dispose();
+}

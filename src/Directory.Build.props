@@ -1,0 +1,14 @@
+<Project>
+
+  <!--
+    Solo en el contenedor de hot reload (fase 'watch' del Dockerfile, docker-compose.watch.yml), que define
+    IRREGULARVERBS_WATCH=true: el código está montado en solo lectura, así que la salida de compilación (bin/obj) va al
+    volumen /artifacts en lugar de a las carpetas de cada proyecto. Así no se mezcla con la compilación del host.
+    Fuera de ese contenedor no cambia nada.
+  -->
+  <PropertyGroup Condition="'$(IRREGULARVERBS_WATCH)' == 'true'">
+    <UseArtifactsOutput>true</UseArtifactsOutput>
+    <ArtifactsPath>/artifacts</ArtifactsPath>
+  </PropertyGroup>
+
+</Project>

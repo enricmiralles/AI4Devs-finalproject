@@ -1,0 +1,49 @@
+
+@using MediatR
+
+@using IrregularVerbs.Application.Usuario.Auth.Login
+
+
+@inject IMediator Mediator
+@inject IStringLocalizer<RecursosApp> L
+@inject Microsoft.Extensions.Options.IOptions<IrregularVerbs.Application.Configuration.AutenticacionSettings> Autenticacion
+
+<ul class="nav nav-pills flex-column">
+    <li class="nav-item">
+        <NavLink class="nav-link" href="Account/Manage" Match="NavLinkMatch.All">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ManagePerfil)]</NavLink>
+    </li>
+    <li class="nav-item">
+        <NavLink class="nav-link" href="Account/Manage/Email">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ManageCorreo)]</NavLink>
+    </li>
+    @* Contraseña y verificación en dos pasos solo existen con usuarios locales (Autenticacion:LocalUsers). *@
+    @if (Autenticacion.Value.LocalUsers)
+    {
+    <li class="nav-item">
+        <NavLink class="nav-link" href="Account/Manage/ChangePassword">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ManagePassword)]</NavLink>
+    </li>
+    }
+    @if (hasExternalLogins)
+    {
+        <li class="nav-item">
+            <NavLink class="nav-link" href="Account/Manage/ExternalLogins">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ManageLoginsExternos)]</NavLink>
+        </li>
+    }
+    @if (Autenticacion.Value.LocalUsers)
+    {
+    <li class="nav-item">
+        <NavLink class="nav-link" href="Account/Manage/TwoFactorAuthentication">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ManageDosFactores)]</NavLink>
+    </li>
+    }
+    <li class="nav-item">
+        <NavLink class="nav-link" href="Account/Manage/PersonalData">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ManageDatosPersonales)]</NavLink>
+    </li>
+</ul>
+
+@code {
+    private bool hasExternalLogins;
+
+    protected override async Task OnInitializedAsync()
+    {
+        hasExternalLogins = (await Mediator.Send(new GetExternalLoginProvidersQuery())).Count > 0;
+    }
+}

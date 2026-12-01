@@ -1,0 +1,76 @@
+@page "/Account/LoginWithRecoveryCode"
+
+
+@using MediatR
+@using IrregularVerbs.Application.Usuario.Auth.Login
+
+@inject IMediator Mediator
+@inject IdentityRedirectManager RedirectManager
+@inject ILogger<LoginWithRecoveryCode> Logger
+
+<PageTitle>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.RecoveryCodeVerification)]</PageTitle>
+
+<h1>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.RecoveryCodeVerification)]</h1>
+<hr />
+<StatusMessage Message="@message" />
+<p>
+    @LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.RecoveryCodeLoginIntro)]
+</p>
+<div class="d-flex flex-wrap gap-4">
+    <div class="flex-fill">
+        <EditForm Model="Input" FormName="login-with-recovery-code" OnValidSubmit="OnValidSubmitAsync" method="post">
+            <DataAnnotationsValidator />
+            <ValidationSummary class="text-danger" role="alert" />
+            <div class="form-floating mb-3">
+                <InputText @bind-Value="Input.RecoveryCode" id="Input.RecoveryCode" class="form-control" autocomplete="off" placeholder="@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.RecoveryCode)]" />
+                <label for="Input.RecoveryCode" class="form-label">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.RecoveryCode)]</label>
+                <ValidationMessage For="() => Input.RecoveryCode" class="text-danger" />
+            </div>
+            <button type="submit" class="w-100 btn btn-lg btn-primary">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.LogIn)]</button>
+        </EditForm>
+    </div>
+</div>
+
+<HeaderRenderInfo Texto="LoginWithRecoveryCode" />
+
+@code {
+    private string? message;
+
+    [SupplyParameterFromForm]
+    private LoginWithRecoveryCodeInputModel Input { get; set; } = default!;
+
+    [SupplyParameterFromQuery]
+    private string? ReturnUrl { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        Input ??= new();
+
+        // Ensure the user has gone through the username & password screen first
+        if (!await Mediator.Send(new GetTwoFactorAuthenticationUserQuery()))
+        {
+            throw new InvalidOperationException("Unable to load two-factor authentication user.");
+        }
+    }
+
+    private async Task OnValidSubmitAsync()
+    {
+        var result = await Mediator.Send(new LoginWithRecoveryCodeCommand(Input.RecoveryCode));
+
+        if (result.Succeeded)
+        {
+            Logger.LogInformation("User logged in with a recovery code.");
+            RedirectManager.RedirectTo(ReturnUrl);
+        }
+        else if (result.IsLockedOut)
+        {
+            Logger.LogWarning("User account locked out.");
+            RedirectManager.RedirectTo("Account/Lockout");
+        }
+        else
+        {
+            Logger.LogWarning("Invalid recovery code entered.");
+            message = LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ErrorInvalidRecoveryCode)].Value;
+        }
+    }
+}

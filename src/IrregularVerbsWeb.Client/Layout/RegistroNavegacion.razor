@@ -1,0 +1,51 @@
+@implements IDisposable
+
+@inject NavigationManager Navigation
+@inject IClientLogsService ClientLogsService
+
+@* Isla InteractiveWebAssembly sin prerender (ver MainLayout) que no pinta nada: guarda como estadística de uso cada navegación
+   entre páginas (la de la carga inicial y las de LocationChanged). Si la llamada falla, la navegación no se registra. *@
+
+@code {
+    // Última ruta registrada en esta pestaña. Es estática para que, si la navegación mejorada vuelve a crear la isla, la instancia
+    // nueva no repita la ruta que ya registró la anterior con LocationChanged. Solo se ejecuta en WebAssembly (un runtime por pestaña).
+    private static string? ultimaRuta;
+
+    protected override void OnInitialized()
+    {
+        Navigation.LocationChanged += AlCambiarDireccion;
+        _ = RegistrarAsync(Navigation.Uri);
+    }
+
+    private void AlCambiarDireccion(object? sender, LocationChangedEventArgs e) => _ = RegistrarAsync(e.Location);
+
+    private async Task RegistrarAsync(string direccion)
+    {
+        // Solo la ruta: la consulta puede llevar datos personales y un cambio de fragmento (#) no es otra página.
+        string ruta = "/" + Navigation.ToBaseRelativePath(direccion);
+        int corte = ruta.IndexOfAny(['?', '#']);
+
+        if (corte >= 0)
+        {
+            ruta = ruta[..corte];
+        }
+
+        if (ruta == ultimaRuta)
+        {
+            return;
+        }
+
+        ultimaRuta = ruta;
+
+        try
+        {
+            await ClientLogsService.RegistrarNavegacionAsync(new NavegacionClienteDTO { Direccion = ruta });
+        }
+        catch (Exception)
+        {
+            // La estadística no debe afectar a la navegación.
+        }
+    }
+
+    public void Dispose() => Navigation.LocationChanged -= AlCambiarDireccion;
+}

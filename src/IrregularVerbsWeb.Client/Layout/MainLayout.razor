@@ -1,0 +1,24 @@
+﻿@inherits LayoutComponentBase
+
+@inject IStringLocalizer<RecursosApp> L
+
+<div class="page d-flex flex-column justify-content-start align-items-stretch  overflow-auto">
+    <AvisoNuevaVersion @rendermode="new InteractiveWebAssemblyRenderMode(prerender: false)" />
+    <RegistroNavegacion @rendermode="new InteractiveWebAssemblyRenderMode(prerender: false)" />
+
+    <header>
+        <NavMenu />
+    </header>
+    
+    <main class="d-flex flex-column justify-content-start align-items-stretch overflow-auto px-2 pt-2 flex-fill">
+        
+            @Body
+        
+    </main>
+</div>
+
+<div id="blazor-error-ui" data-nosnippet>
+    @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ErrorNoControlado)]
+    <a href="." class="reload">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.Recargar)]</a>
+    <span class="dismiss">🗙</span>
+</div>

@@ -1,0 +1,124 @@
+﻿@implements IDisposable
+
+@using System.Globalization
+@using CulturasPlataforma = IrregularVerbs.Idioma.CulturasPlataforma
+
+@inject NavigationManager NavigationManager
+@inject IStringLocalizer<RecursosApp> L
+
+
+<nav class="navbar navbar-expand-lg  sticky-top bg-body-tertiary">
+    <div class="container-fluid px-2">
+        <a class="navbar-brand" href="">IrregularVerbsWeb</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+                aria-controls="menuPrincipal" aria-expanded="false" aria-label="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MenuAlternarNavegacion)]">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <AuthorizeView>
+                    <li class="nav-item">
+                        <NavLink class="nav-link" href="clientes">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MenuClientes)]</NavLink>
+                    </li>
+                    <li class="nav-item">
+                        <NavLink class="nav-link" href="tareas">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MenuTareas)]</NavLink>
+                    </li>
+                </AuthorizeView>
+                <AuthorizeView Policy="@nameof(Rol.Administrador)">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MenuAdministracion)]
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><NavLink class="dropdown-item" href="usuarios">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MenuUsuarios)]</NavLink></li>
+                        </ul>
+                    </li>
+                </AuthorizeView>
+            </ul>
+
+            <ul class="navbar-nav align-items-lg-center">
+                <li class="nav-item">
+                    <HeaderRenderInfo Texto="Main Layout" />
+                </li>
+
+                @* Selector de idioma, con y sin sesión. Los enlaces recargan la página completa (data-enhance-nav="false"):
+                   la cultura de WebAssembly se lee de <html lang> al cargar, así que no vale una navegación mejorada. *@
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"
+                       aria-label="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.SelectorIdiomaEtiqueta)]">
+                        @NombreIdioma(culturaActiva)
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        @foreach (var cultura in CulturasPlataforma.Soportadas)
+                        {
+                            var activa = cultura == culturaActiva;
+                            <li>
+                                <a class="dropdown-item @(activa ? "active" : null)" data-enhance-nav="false"
+                                   aria-current="@(activa ? "true" : null)" lang="@cultura"
+                                   href="@UrlCambioIdioma(cultura)">@NombreIdioma(cultura)</a>
+                            </li>
+                        }
+                    </ul>
+                </li>
+
+                <AuthorizeView>
+                    <Authorized>
+                        <li class="nav-item">
+                            <NavLink class="nav-link" href="Account/Manage">@context.User.Identity?.Name</NavLink>
+                        </li>
+                        <li class="nav-item">
+                            <form action="Account/Logout" method="post">
+                                <AntiforgeryToken />
+                                <input type="hidden" name="ReturnUrl" value="@currentUrl" />
+                                <button type="submit" class="nav-link">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MenuLogout)]</button>
+                            </form>
+                        </li>
+                    </Authorized>
+                    <NotAuthorized>
+                        @* Solo "Login": el registro se ofrece desde la pantalla de inicio de sesión. *@
+                        <li class="nav-item">
+                            <NavLink class="nav-link" href="Account/Login">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MenuLogin)]</NavLink>
+                        </li>
+                    </NotAuthorized>
+                </AuthorizeView>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+@code {
+    private string? currentUrl;
+    private string culturaActiva = CulturasPlataforma.PorDefecto;
+
+    protected override void OnInitialized()
+    {
+        currentUrl = NavigationManager.ToBaseRelativePath(NavigationManager.Uri);
+        culturaActiva = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+        NavigationManager.LocationChanged += OnLocationChanged;
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+    {
+        currentUrl = NavigationManager.ToBaseRelativePath(e.Location);
+        StateHasChanged();
+    }
+
+    // Endónimo de la cultura ("Español", "Català"), de la clave IdiomaEs / IdiomaCa del recurso. Una cultura nueva de
+    // CulturasPlataforma necesita su rama aquí; sin ella se muestra su código.
+    private string NombreIdioma(string cultura) => cultura switch
+    {
+        "es" => L[nameof(IrregularVerbs.Idioma.Recursos.Textos.IdiomaEs)],
+        "ca" => L[nameof(IrregularVerbs.Idioma.Recursos.Textos.IdiomaCa)],
+        _ => cultura
+    };
+
+    private string UrlCambioIdioma(string cultura) =>
+        $"Culture/Set?culture={cultura}&redirectUri={Uri.EscapeDataString("/" + currentUrl)}";
+
+    public void Dispose()
+    {
+        NavigationManager.LocationChanged -= OnLocationChanged;
+    }
+}

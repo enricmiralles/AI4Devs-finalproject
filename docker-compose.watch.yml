@@ -1,0 +1,29 @@
+# Hot reload en Docker: se combina con docker-compose.yml y sustituye la imagen del servicio 'web' por la fase 'watch' del
+# Dockerfile (SDK + `dotnet watch`), con el código de src/ montado en solo lectura.
+#   docker compose -f docker-compose.yml -f docker-compose.watch.yml up -d --build --wait
+#   - VS Code: configuración de depuración "Docker: IrregularVerbs hot reload (dotnet watch)" o tarea "docker: levantar (hot reload)".
+# Los cambios de C#, Razor y CSS se aplican al guardar; un cambio que no admite hot reload reinicia la app sola
+# (DOTNET_WATCH_RESTART_ON_RUDE_EDIT). La salida de compilación va al volumen 'artifacts' (src/Directory.Build.props), no a
+# las carpetas bin/obj del host. El mismo contenedor (irregularverbs-postgresql-web) y los mismos puertos que el modo normal:
+# no pueden estar los dos en marcha (al levantar uno se recrea el contenedor).
+
+services:
+  web:
+    build:
+      target: watch
+    image: irregularverbs-postgresql-web:watch
+    ports:
+      # Servidor de recarga del navegador de dotnet watch (refresco de la página y CSS, hot reload de WebAssembly). Anuncia
+      # ws://localhost:5098; dentro del contenedor socat lo expone en 5099 (ver la fase 'watch' del Dockerfile).
+      - "5098:5099"
+    volumes:
+      - ./src:/src:ro
+      - artifacts:/artifacts
+    healthcheck:
+      # La primera compilación dentro del contenedor tarda (restore + build de toda la solución).
+      start_period: 300s
+      retries: 60
+
+volumes:
+  artifacts:
+    name: irregularverbs-postgresql-artifacts

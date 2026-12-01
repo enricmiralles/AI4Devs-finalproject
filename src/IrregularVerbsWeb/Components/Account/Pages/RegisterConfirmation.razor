@@ -1,0 +1,30 @@
+@page "/Account/RegisterConfirmation"
+
+@inject IdentityRedirectManager RedirectManager
+
+@*
+    Solo se llega aquí cuando se exige confirmar el email, y en ese caso siempre hay un proveedor de correo real (si no, la
+    aplicación no arranca): la página nunca ofrece confirmar la cuenta sin abrir el correo. Tampoco consulta si la cuenta
+    existe, para no revelar qué emails están registrados.
+*@
+
+<PageTitle>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.RegisterConfirmation)]</PageTitle>
+
+<h1>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.RegisterConfirmation)]</h1>
+
+<p role="alert">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.CheckEmailToConfirmAccount)]</p>
+
+<HeaderRenderInfo Texto="RegisterConfirmation" />
+
+@code {
+    [SupplyParameterFromQuery]
+    private string? Email { get; set; }
+
+    protected override void OnInitialized()
+    {
+        if (Email is null)
+        {
+            RedirectManager.RedirectTo("");
+        }
+    }
+}

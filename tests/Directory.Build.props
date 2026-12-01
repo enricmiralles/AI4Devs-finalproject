@@ -1,0 +1,15 @@
+<Project>
+
+  <!--
+    Propiedades comunes a todos los proyectos de test.
+    xUnit v3 se registra por defecto como aplicación de Microsoft.Testing.Platform (MTP), y con el SDK de .NET 10 el
+    `dotnet test` clásico (VSTest) falla con "Testing with VSTest target is no longer supported". Se mantiene VSTest
+    (xunit.runner.visualstudio) para conservar los comandos documentados de AGENTS.md (filtro por Category) y
+    coverlet.collector.
+  -->
+  <PropertyGroup>
+    <IsTestingPlatformApplication>false</IsTestingPlatformApplication>
+    <UseMicrosoftTestingPlatformRunner>false</UseMicrosoftTestingPlatformRunner>
+  </PropertyGroup>
+
+</Project>

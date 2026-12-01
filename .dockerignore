@@ -1,0 +1,15 @@
+**/.git
+**/.vs
+**/.vscode
+**/bin
+**/obj
+**/node_modules
+**/*.user
+tests
+docs
+.claude
+.github
+
+.env
+.env.tests
+**/certs

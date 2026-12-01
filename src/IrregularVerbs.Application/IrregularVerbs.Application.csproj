@@ -1,0 +1,42 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- Habilitar estilo de código durante la compilación -->
+		<EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+
+		<!-- Ejecutar analizadores durante la compilación y en tiempo real -->
+		<RunAnalyzersDuringBuild>true</RunAnalyzersDuringBuild>
+		<RunAnalyzersDuringLiveAnalysis>true</RunAnalyzersDuringLiveAnalysis>
+	</PropertyGroup>
+	
+  <PropertyGroup Label="Globals">
+    <SccProjectName>SAK</SccProjectName>
+    <SccProvider>SAK</SccProvider>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccLocalPath>SAK</SccLocalPath>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Los handlers de Identity usan SignInManager, IEmailSender<>, DataProtection y WebUtilities. -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <!-- TransactionResult e IGenericApplicationDbContext usan las transacciones de EF Core. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.14" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\IrregularVerbs.Domain\IrregularVerbs.Domain.csproj" />
+    <ProjectReference Include="..\IrregularVerbs.DTO\IrregularVerbs.DTO.csproj" />
+  </ItemGroup>
+
+
+	<ItemGroup>
+	  <Folder Include="Usuario\EventHandlers\" />
+	</ItemGroup>
+
+</Project>

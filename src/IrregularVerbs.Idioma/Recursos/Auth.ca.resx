@@ -1,0 +1,588 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="LogIn" xml:space="preserve">
+    <value>Iniciar sessió</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Contrasenya</value>
+  </data>
+  <data name="RememberMe" xml:space="preserve">
+    <value>Mantenir-me conectat</value>
+  </data>
+  <data name="Usuario" xml:space="preserve">
+    <value>Usuari</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Correu electrònic</value>
+  </data>
+  <data name="ConfirmPassword" xml:space="preserve">
+    <value>Confirma la contrasenya</value>
+  </data>
+  <data name="NewPassword" xml:space="preserve">
+    <value>Nova contrasenya</value>
+  </data>
+  <data name="CurrentPassword" xml:space="preserve">
+    <value>Contrasenya actual</value>
+  </data>
+  <data name="NewEmail" xml:space="preserve">
+    <value>Nou correu electrònic</value>
+  </data>
+  <data name="PhoneNumber" xml:space="preserve">
+    <value>Número de telèfon</value>
+  </data>
+  <data name="AuthenticatorCode" xml:space="preserve">
+    <value>Codi de l'autenticador</value>
+  </data>
+  <data name="VerificationCode" xml:space="preserve">
+    <value>Codi de verificació</value>
+  </data>
+  <data name="RecoveryCode" xml:space="preserve">
+    <value>Codi de recuperació</value>
+  </data>
+  <data name="RememberMachine" xml:space="preserve">
+    <value>Recorda aquest equip</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>Codi</value>
+  </data>
+  <data name="UseLocalAccountToLogIn" xml:space="preserve">
+    <value>Utilitza un compte local per a iniciar sessió.</value>
+  </data>
+  <data name="ForgotYourPassword" xml:space="preserve">
+    <value>Has oblidat la contrasenya?</value>
+  </data>
+  <data name="RegisterAsNewUser" xml:space="preserve">
+    <value>Registra't com a nou usuari</value>
+  </data>
+  <data name="ResendEmailConfirmation" xml:space="preserve">
+    <value>Reenvia la confirmació del correu electrònic</value>
+  </data>
+  <data name="UseAnotherServiceToLogIn" xml:space="preserve">
+    <value>Utilitza un altre servei per iniciar sessió.</value>
+  </data>
+  <data name="ErrorInvalidLoginAttempt" xml:space="preserve">
+    <value>Error: Intent d'inici de sessió no vàlid.</value>
+  </data>
+  <data name="ErrorWithDetail" xml:space="preserve">
+    <value>Error: {0}</value>
+  </data>
+  <data name="AccessDenied" xml:space="preserve">
+    <value>Accés denegat</value>
+  </data>
+  <data name="AccessDeniedMessage" xml:space="preserve">
+    <value>No tens accés a aquest recurs.</value>
+  </data>
+  <data name="ConfirmEmail" xml:space="preserve">
+    <value>Confirma el correu electrònic</value>
+  </data>
+  <data name="ErrorLoadingUserWithId" xml:space="preserve">
+    <value>Error en carregar l'usuari amb ID {0}</value>
+  </data>
+  <data name="ThankYouForConfirmingEmail" xml:space="preserve">
+    <value>Gràcies per confirmar el teu correu electrònic.</value>
+  </data>
+  <data name="ErrorConfirmingEmail" xml:space="preserve">
+    <value>Error en confirmar el teu correu electrònic.</value>
+  </data>
+  <data name="ConfirmEmailChange" xml:space="preserve">
+    <value>Confirma el canvi de correu electrònic</value>
+  </data>
+  <data name="ErrorInvalidEmailChangeLink" xml:space="preserve">
+    <value>Error: L'enllaç de confirmació de canvi de correu electrònic no és vàlid.</value>
+  </data>
+  <data name="UnableToFindUserWithId" xml:space="preserve">
+    <value>No es pot trobar l'usuari amb Id '{0}'</value>
+  </data>
+  <data name="ErrorChangingEmail" xml:space="preserve">
+    <value>Error en canviar el correu electrònic.</value>
+  </data>
+  <data name="ErrorChangingUserName" xml:space="preserve">
+    <value>Error en canviar el nom d'usuari.</value>
+  </data>
+  <data name="ThankYouForConfirmingEmailChange" xml:space="preserve">
+    <value>Gràcies per confirmar el canvi del teu correu electrònic.</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>Registra't</value>
+  </data>
+  <data name="AssociateYourAccount" xml:space="preserve">
+    <value>Associa el teu compte de {0}.</value>
+  </data>
+  <data name="ErrorFromExternalProvider" xml:space="preserve">
+    <value>Error del proveïdor extern: {0}</value>
+  </data>
+  <data name="ErrorLoadingExternalLoginInfo" xml:space="preserve">
+    <value>Error en carregar la informació d'inici de sessió extern.</value>
+  </data>
+  <data name="ErrorLoadingExternalLoginInfoConfirmation" xml:space="preserve">
+    <value>Error en carregar la informació d'inici de sessió extern durant la confirmació.</value>
+  </data>
+  <data name="EnterYourEmail" xml:space="preserve">
+    <value>Introdueix el teu correu electrònic.</value>
+  </data>
+  <data name="ResetPassword" xml:space="preserve">
+    <value>Restableix la contrasenya</value>
+  </data>
+  <data name="ForgotPasswordConfirmation" xml:space="preserve">
+    <value>Confirmació de contrasenya oblidada</value>
+  </data>
+  <data name="CheckEmailToResetPassword" xml:space="preserve">
+    <value>Revisa el teu correu electrònic per restablir la contrasenya.</value>
+  </data>
+  <data name="InvalidPasswordReset" xml:space="preserve">
+    <value>Restabliment de contrasenya no vàlid</value>
+  </data>
+  <data name="InvalidPasswordResetMessage" xml:space="preserve">
+    <value>L'enllaç de restabliment de contrasenya no és vàlid.</value>
+  </data>
+  <data name="InvalidUser" xml:space="preserve">
+    <value>Usuari no vàlid</value>
+  </data>
+  <data name="LockedOut" xml:space="preserve">
+    <value>Compte bloquejat</value>
+  </data>
+  <data name="LockedOutMessage" xml:space="preserve">
+    <value>Aquest compte ha estat bloquejat, torna-ho a provar més tard.</value>
+  </data>
+  <data name="TwoFactorAuthentication" xml:space="preserve">
+    <value>Autenticació de dos factors</value>
+  </data>
+  <data name="TwoFactorAuthentication2fa" xml:space="preserve">
+    <value>Autenticació de dos factors (2FA)</value>
+  </data>
+  <data name="LoginProtectedByAuthenticator" xml:space="preserve">
+    <value>El teu inici de sessió està protegit amb una aplicació d'autenticació. Introdueix a continuació el codi del teu autenticador.</value>
+  </data>
+  <data name="NoAccessToAuthenticator" xml:space="preserve">
+    <value>No tens accés al teu dispositiu autenticador? Pots</value>
+  </data>
+  <data name="LogInWithRecoveryCodeLink" xml:space="preserve">
+    <value>iniciar sessió amb un codi de recuperació</value>
+  </data>
+  <data name="ErrorInvalidAuthenticatorCode" xml:space="preserve">
+    <value>Error: Codi d'autenticador no vàlid.</value>
+  </data>
+  <data name="RecoveryCodeVerification" xml:space="preserve">
+    <value>Verificació del codi de recuperació</value>
+  </data>
+  <data name="RecoveryCodeLoginIntro" xml:space="preserve">
+    <value>Has sol·licitat iniciar sessió amb un codi de recuperació. Aquest inici de sessió no es recordarà fins que introdueixis un codi de l'aplicació d'autenticació en iniciar sessió o deshabilitis 2FA i iniciïs sessió de nou.</value>
+  </data>
+  <data name="ErrorInvalidRecoveryCode" xml:space="preserve">
+    <value>Error: Codi de recuperació no vàlid.</value>
+  </data>
+  <data name="RegisterConfirmation" xml:space="preserve">
+    <value>Confirmació de registre</value>
+  </data>
+  <data name="CheckEmailToConfirmAccount" xml:space="preserve">
+    <value>Revisa el teu correu electrònic per confirmar el teu compte.</value>
+  </data>
+  <data name="VerificationEmailSent" xml:space="preserve">
+    <value>Correu de verificació enviat. Revisa el teu correu electrònic.</value>
+  </data>
+  <data name="ResetYourPassword" xml:space="preserve">
+    <value>Restableix la teva contrasenya.</value>
+  </data>
+  <data name="PleaseEnterYourPassword" xml:space="preserve">
+    <value>Introdueix la teva contrasenya.</value>
+  </data>
+  <data name="PleaseConfirmYourPassword" xml:space="preserve">
+    <value>Confirma la teva contrasenya.</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Restableix</value>
+  </data>
+  <data name="ResetPasswordConfirmation" xml:space="preserve">
+    <value>Confirmació de restabliment de contrasenya</value>
+  </data>
+  <data name="PasswordHasBeenReset" xml:space="preserve">
+    <value>La teva contrasenya s'ha restablert. Si us plau,</value>
+  </data>
+  <data name="ClickHereToLogIn" xml:space="preserve">
+    <value>fes clic aquí per iniciar sessió</value>
+  </data>
+  <data name="ChangePassword" xml:space="preserve">
+    <value>Canvia la contrasenya</value>
+  </data>
+  <data name="EnterTheOldPassword" xml:space="preserve">
+    <value>Introdueix la contrasenya actual</value>
+  </data>
+  <data name="EnterTheNewPassword" xml:space="preserve">
+    <value>Introdueix la nova contrasenya</value>
+  </data>
+  <data name="UpdatePassword" xml:space="preserve">
+    <value>Actualitza la contrasenya</value>
+  </data>
+  <data name="PasswordChanged" xml:space="preserve">
+    <value>La teva contrasenya ha estat canviada</value>
+  </data>
+  <data name="DeletePersonalData" xml:space="preserve">
+    <value>Elimina les dades personals</value>
+  </data>
+  <data name="DeletePersonalDataWarning" xml:space="preserve">
+    <value>Eliminar aquestes dades eliminarà permanentment el teu compte i no es podrà recuperar.</value>
+  </data>
+  <data name="DeleteDataAndCloseAccount" xml:space="preserve">
+    <value>Elimina les dades i tanca el meu compte</value>
+  </data>
+  <data name="ErrorIncorrectPassword" xml:space="preserve">
+    <value>Error: Contrasenya incorrecta.</value>
+  </data>
+  <data name="Disable2faTitle" xml:space="preserve">
+    <value>Deshabilita l'autenticació de dos factors (2FA)</value>
+  </data>
+  <data name="Disable2faOnlyDisables" xml:space="preserve">
+    <value>Aquesta acció només deshabilita 2FA.</value>
+  </data>
+  <data name="Disable2faKeysNote" xml:space="preserve">
+    <value>Deshabilitar 2FA no canvia les claus utilitzades a les aplicacions d'autenticació. Si vols canviar la clau utilitzada en una aplicació d'autenticació hauries de</value>
+  </data>
+  <data name="ResetAuthenticatorKeysLink" xml:space="preserve">
+    <value>restablir les teves claus d'autenticació.</value>
+  </data>
+  <data name="Disable2fa" xml:space="preserve">
+    <value>Deshabilita 2FA</value>
+  </data>
+  <data name="TwoFactorDisabledMessage" xml:space="preserve">
+    <value>2FA s'ha deshabilitat. Pots tornar-lo a habilitar quan configuris una aplicació d'autenticació.</value>
+  </data>
+  <data name="ManageEmail" xml:space="preserve">
+    <value>Gestiona el correu electrònic</value>
+  </data>
+  <data name="EnterYourEmailPlaceholder" xml:space="preserve">
+    <value>Introdueix el teu correu electrònic</value>
+  </data>
+  <data name="SendVerificationEmail" xml:space="preserve">
+    <value>Envia el correu de verificació</value>
+  </data>
+  <data name="EnterANewEmail" xml:space="preserve">
+    <value>Introdueix un nou correu electrònic</value>
+  </data>
+  <data name="ChangeEmail" xml:space="preserve">
+    <value>Canvia el correu electrònic</value>
+  </data>
+  <data name="EmailUnchanged" xml:space="preserve">
+    <value>El teu correu electrònic no ha canviat.</value>
+  </data>
+  <data name="ConfirmationLinkSent" xml:space="preserve">
+    <value>Enllaç de confirmació per canviar el correu electrònic enviat. Revisa el teu correu electrònic.</value>
+  </data>
+  <data name="ConfigureAuthenticatorApp" xml:space="preserve">
+    <value>Configura l'aplicació d'autenticació</value>
+  </data>
+  <data name="AuthenticatorSteps" xml:space="preserve">
+    <value>Per utilitzar una aplicació d'autenticació segueix aquests passos:</value>
+  </data>
+  <data name="DownloadAuthenticatorMicrosoft" xml:space="preserve">
+    <value>Descarrega una aplicació d'autenticació de dos factors com Microsoft Authenticator per a</value>
+  </data>
+  <data name="DownloadAuthenticatorGoogle" xml:space="preserve">
+    <value>Google Authenticator per a</value>
+  </data>
+  <data name="And" xml:space="preserve">
+    <value>i</value>
+  </data>
+  <data name="Or" xml:space="preserve">
+    <value>o</value>
+  </data>
+  <data name="ScanQrOrEnterKey" xml:space="preserve">
+    <value>Escaneja el codi QR o introdueix aquesta clau</value>
+  </data>
+  <data name="IntoAuthenticatorSpacesNote" xml:space="preserve">
+    <value>a la teva aplicació d'autenticació de dos factors. Els espais i les majúscules no importen.</value>
+  </data>
+  <data name="EnterCodeInstructions" xml:space="preserve">
+    <value>Un cop hagis escanejat el codi QR o introduït la clau anterior, la teva aplicació d'autenticació de dos factors et proporcionarà un codi únic. Introdueix el codi al quadre de confirmació de sota.</value>
+  </data>
+  <data name="EnterTheCode" xml:space="preserve">
+    <value>Introdueix el codi</value>
+  </data>
+  <data name="Verify" xml:space="preserve">
+    <value>Verifica</value>
+  </data>
+  <data name="ErrorVerificationCodeInvalid" xml:space="preserve">
+    <value>Error: El codi de verificació no és vàlid.</value>
+  </data>
+  <data name="AuthenticatorAppVerified" xml:space="preserve">
+    <value>La teva aplicació d'autenticació ha estat verificada.</value>
+  </data>
+  <data name="ManageExternalLogins" xml:space="preserve">
+    <value>Gestiona els teus inicis de sessió externs</value>
+  </data>
+  <data name="RegisteredLogins" xml:space="preserve">
+    <value>Inicis de sessió registrats</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Elimina</value>
+  </data>
+  <data name="RemoveLoginTitle" xml:space="preserve">
+    <value>Elimina aquest inici de sessió de {0} del teu compte</value>
+  </data>
+  <data name="AddAnotherService" xml:space="preserve">
+    <value>Afegeix un altre servei per iniciar sessió.</value>
+  </data>
+  <data name="LogInUsingYourAccount" xml:space="preserve">
+    <value>Inicia sessió amb el teu compte de {0}</value>
+  </data>
+  <data name="ErrorExternalLoginNotRemoved" xml:space="preserve">
+    <value>Error: No s'ha eliminat l'inici de sessió extern.</value>
+  </data>
+  <data name="ExternalLoginRemoved" xml:space="preserve">
+    <value>S'ha eliminat l'inici de sessió extern.</value>
+  </data>
+  <data name="ErrorCouldNotLoadExternalLoginInfo" xml:space="preserve">
+    <value>Error: No s'ha pogut carregar la informació d'inici de sessió extern.</value>
+  </data>
+  <data name="ExternalLoginAdded" xml:space="preserve">
+    <value>S'ha afegit l'inici de sessió extern.</value>
+  </data>
+  <data name="ErrorExternalLoginNotAdded" xml:space="preserve">
+    <value>Error: No s'ha afegit l'inici de sessió extern. Els inicis de sessió externs només es poden associar a un compte.</value>
+  </data>
+  <data name="GenerateRecoveryCodesTitle" xml:space="preserve">
+    <value>Genera codis de recuperació d'autenticació de dos factors (2FA)</value>
+  </data>
+  <data name="PutCodesInSafePlace" xml:space="preserve">
+    <value>Guarda aquests codis en un lloc segur.</value>
+  </data>
+  <data name="LoseDeviceWarning" xml:space="preserve">
+    <value>Si perds el teu dispositiu i no tens els codis de recuperació perdràs l'accés al teu compte.</value>
+  </data>
+  <data name="GenerateRecoveryCodesKeysNote" xml:space="preserve">
+    <value>Generar nous codis de recuperació no canvia les claus utilitzades a les aplicacions d'autenticació. Si vols canviar la clau utilitzada en una aplicació d'autenticació hauries de</value>
+  </data>
+  <data name="GenerateRecoveryCodesButton" xml:space="preserve">
+    <value>Genera codis de recuperació</value>
+  </data>
+  <data name="NewRecoveryCodesGenerated" xml:space="preserve">
+    <value>Has generat nous codis de recuperació.</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Perfil</value>
+  </data>
+  <data name="ChooseYourUsername" xml:space="preserve">
+    <value>Tria el teu nom d'usuari.</value>
+  </data>
+  <data name="EnterYourPhoneNumber" xml:space="preserve">
+    <value>Introdueix el teu número de telèfon</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Desa</value>
+  </data>
+  <data name="ErrorFailedToSetPhone" xml:space="preserve">
+    <value>Error: No s'ha pogut establir el número de telèfon.</value>
+  </data>
+  <data name="ProfileUpdated" xml:space="preserve">
+    <value>El teu perfil ha estat actualitzat</value>
+  </data>
+  <data name="PersonalData" xml:space="preserve">
+    <value>Dades personals</value>
+  </data>
+  <data name="PersonalDataIntro" xml:space="preserve">
+    <value>El teu compte conté dades personals que ens has proporcionat. Aquesta pàgina et permet descarregar o eliminar aquestes dades.</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Descarrega</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Elimina</value>
+  </data>
+  <data name="ResetAuthenticatorKey" xml:space="preserve">
+    <value>Restableix la clau de l'autenticador</value>
+  </data>
+  <data name="ResetAuthenticatorWarning" xml:space="preserve">
+    <value>Si restableixes la clau de l'autenticador, la teva aplicació d'autenticació no funcionarà fins que la tornis a configurar.</value>
+  </data>
+  <data name="ResetAuthenticatorNote" xml:space="preserve">
+    <value>Aquest procés deshabilita 2FA fins que verifiquis la teva aplicació d'autenticació. Si no completes la configuració de l'aplicació d'autenticació podries perdre l'accés al teu compte.</value>
+  </data>
+  <data name="AuthenticatorKeyResetMessage" xml:space="preserve">
+    <value>La clau de la teva aplicació d'autenticació s'ha restablert, hauràs de configurar la teva aplicació d'autenticació amb la nova clau.</value>
+  </data>
+  <data name="SetYourPassword" xml:space="preserve">
+    <value>Estableix la teva contrasenya</value>
+  </data>
+  <data name="NoLocalPasswordInfo" xml:space="preserve">
+    <value>No tens un usuari/contrasenya local per a aquest lloc. Afegeix un compte local per poder iniciar sessió sense un inici de sessió extern.</value>
+  </data>
+  <data name="SetPassword" xml:space="preserve">
+    <value>Estableix la contrasenya</value>
+  </data>
+  <data name="PasswordHasBeenSet" xml:space="preserve">
+    <value>La teva contrasenya ha estat establerta.</value>
+  </data>
+  <data name="NoRecoveryCodesLeft" xml:space="preserve">
+    <value>No et queden codis de recuperació.</value>
+  </data>
+  <data name="YouMustPrefix" xml:space="preserve">
+    <value>Has de</value>
+  </data>
+  <data name="GenerateNewRecoveryCodesLink" xml:space="preserve">
+    <value>generar un nou conjunt de codis de recuperació</value>
+  </data>
+  <data name="BeforeLoginWithRecoveryCodeSuffix" xml:space="preserve">
+    <value>abans de poder iniciar sessió amb un codi de recuperació.</value>
+  </data>
+  <data name="OneRecoveryCodeLeft" xml:space="preserve">
+    <value>Et queda 1 codi de recuperació.</value>
+  </data>
+  <data name="RecoveryCodesLeft" xml:space="preserve">
+    <value>Et queden {0} codis de recuperació.</value>
+  </data>
+  <data name="YouCanPrefix" xml:space="preserve">
+    <value>Pots</value>
+  </data>
+  <data name="YouShouldPrefix" xml:space="preserve">
+    <value>Hauries de</value>
+  </data>
+  <data name="ForgetThisBrowser" xml:space="preserve">
+    <value>Oblida aquest navegador</value>
+  </data>
+  <data name="ResetRecoveryCodes" xml:space="preserve">
+    <value>Restableix els codis de recuperació</value>
+  </data>
+  <data name="AuthenticatorApp" xml:space="preserve">
+    <value>Aplicació d'autenticació</value>
+  </data>
+  <data name="AddAuthenticatorApp" xml:space="preserve">
+    <value>Afegeix una aplicació d'autenticació</value>
+  </data>
+  <data name="SetUpAuthenticatorApp" xml:space="preserve">
+    <value>Configura l'aplicació d'autenticació</value>
+  </data>
+  <data name="ResetAuthenticatorApp" xml:space="preserve">
+    <value>Restableix l'aplicació d'autenticació</value>
+  </data>
+  <data name="PrivacyPolicyNotAccepted" xml:space="preserve">
+    <value>No s'ha acceptat la política de privadesa i galetes.</value>
+  </data>
+  <data name="MustAcceptPolicy" xml:space="preserve">
+    <value>Has d'acceptar la política abans de poder habilitar l'autenticació de dos factors.</value>
+  </data>
+  <data name="BrowserForgotten" xml:space="preserve">
+    <value>El navegador actual ha estat oblidat. Quan iniciïs sessió de nou des d'aquest navegador se't demanarà el teu codi 2FA.</value>
+  </data>
+  <data name="CreateNewAccount" xml:space="preserve">
+    <value>Crea un compte nou.</value>
+  </data>
+  <data name="UseAnotherServiceToRegister" xml:space="preserve">
+    <value>Utilitza un altre servei per registrar-te.</value>
+  </data>
+</root>

@@ -1,0 +1,144 @@
+@page "/Account/Manage/ExternalLogins"
+
+
+@using IrregularVerbs.Application.Usuario.Auth.ManageExternalLogins
+@using MediatR
+
+@inject IMediator Mediator
+@inject IdentityRedirectManager RedirectManager
+
+<PageTitle>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ManageExternalLogins)]</PageTitle>
+
+<StatusMessage />
+@if (currentLogins?.Count > 0)
+{
+    <h5>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.RegisteredLogins)]</h5>
+    <table class="table">
+        <tbody>
+            @foreach (var login in currentLogins)
+            {
+                <tr>
+                    <td>@login.ProviderDisplayName</td>
+                    <td>
+                        @if (showRemoveButton)
+                        {
+                            <form @formname="@($"remove-login-{login.LoginProvider}")" @onsubmit="OnSubmitAsync" method="post">
+                                <AntiforgeryToken />
+                                <div>
+                                    <input type="hidden" name="@nameof(LoginProvider)" value="@login.LoginProvider" />
+                                    <input type="hidden" name="@nameof(ProviderKey)" value="@login.ProviderKey" />
+                                    <button type="submit" class="btn btn-primary" title="@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.RemoveLoginTitle), login.ProviderDisplayName]">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Remove)]</button>
+                                </div>
+                            </form>
+                        }
+                        else
+                        {
+                            @: &nbsp;
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+@if (otherLogins?.Count > 0)
+{
+    <h4>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.AddAnotherService)]</h4>
+    <hr />
+    <form class="form-horizontal" action="Account/Manage/LinkExternalLogin" method="post">
+        <AntiforgeryToken />
+        <div>
+            <p>
+                @foreach (var provider in otherLogins)
+                {
+                    <button type="submit" class="btn btn-primary" name="Provider" value="@provider" title="@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.LogInUsingYourAccount), provider]">
+                        @provider
+                    </button>
+                }
+            </p>
+        </div>
+    </form>
+}
+
+<HeaderRenderInfo Texto="Manage/ExternalLogins" />
+
+@code {
+    public const string LinkLoginCallbackAction = "LinkLoginCallback";
+
+    private IReadOnlyList<ExternalLoginEntryDto>? currentLogins;
+    private IReadOnlyList<string>? otherLogins;
+    private bool showRemoveButton;
+
+    [CascadingParameter]
+    private HttpContext HttpContext { get; set; } = default!;
+
+    [SupplyParameterFromForm]
+    private string? LoginProvider { get; set; }
+
+    [SupplyParameterFromForm]
+    private string? ProviderKey { get; set; }
+
+    [SupplyParameterFromQuery]
+    private string? Action { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        var externalLogins = await Mediator.Send(new GetExternalLoginsQuery(HttpContext.User));
+        if (externalLogins is null)
+        {
+            RedirectManager.RedirectToInvalidUser(HttpContext);
+            return;
+        }
+
+        currentLogins = externalLogins.CurrentLogins;
+        otherLogins = externalLogins.OtherLogins;
+        showRemoveButton = externalLogins.ShowRemoveButton;
+
+        if (HttpMethods.IsGet(HttpContext.Request.Method) && Action == LinkLoginCallbackAction)
+        {
+            await OnGetLinkLoginCallbackAsync();
+        }
+    }
+
+    private async Task OnSubmitAsync()
+    {
+        var result = await Mediator.Send(new RemoveExternalLoginCommand(HttpContext.User, LoginProvider!, ProviderKey!));
+        if (!result.UserFound)
+        {
+            RedirectManager.RedirectToInvalidUser(HttpContext);
+        }
+        else if (!result.Succeeded)
+        {
+            RedirectManager.RedirectToCurrentPageWithStatus(LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ErrorExternalLoginNotRemoved)].Value, HttpContext);
+        }
+        else
+        {
+            RedirectManager.RedirectToCurrentPageWithStatus(LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ExternalLoginRemoved)].Value, HttpContext);
+        }
+    }
+
+    private async Task OnGetLinkLoginCallbackAsync()
+    {
+        var result = await Mediator.Send(new LinkExternalLoginCallbackCommand(HttpContext.User));
+        if (!result.UserFound)
+        {
+            RedirectManager.RedirectToInvalidUser(HttpContext);
+            return;
+        }
+
+        if (!result.InfoFound)
+        {
+            RedirectManager.RedirectToCurrentPageWithStatus(LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ErrorCouldNotLoadExternalLoginInfo)].Value, HttpContext);
+            return;
+        }
+
+        if (result.Succeeded)
+        {
+            RedirectManager.RedirectToCurrentPageWithStatus(LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ExternalLoginAdded)].Value, HttpContext);
+        }
+        else
+        {
+            RedirectManager.RedirectToCurrentPageWithStatus(LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ErrorExternalLoginNotAdded)].Value, HttpContext);
+        }
+    }
+}

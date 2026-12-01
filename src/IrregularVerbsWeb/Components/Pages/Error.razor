@@ -1,0 +1,37 @@
+﻿@page "/Error"
+@rendermode InteractiveAuto
+@using System.Diagnostics
+
+@inject IStringLocalizer<RecursosApp> L
+
+<PageTitle>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ErrorTituloPagina)]</PageTitle>
+
+<h1 class="text-danger">@(L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ErrorTituloPagina)].Value + ".")</h1>
+<h2 class="text-danger">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ErrorProcesandoPeticion)]</h2>
+
+@if (ShowRequestId)
+{
+    <p>
+        <strong>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ErrorIdSolicitud)]</strong> <code>@RequestId</code>
+    </p>
+}
+
+<h3>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ErrorModoDesarrollo)]</h3>
+<p>
+    @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ErrorModoDesarrolloDetalle)]
+</p>
+<p>
+    <strong>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ErrorModoDesarrolloAviso)]</strong>
+    @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ErrorModoDesarrolloSensible)]
+</p>
+
+@code{
+    [CascadingParameter]
+    private HttpContext? HttpContext { get; set; }
+
+    private string? RequestId { get; set; }
+    private bool ShowRequestId => !string.IsNullOrEmpty(RequestId);
+
+    protected override void OnInitialized() =>
+        RequestId = Activity.Current?.Id ?? HttpContext?.TraceIdentifier;
+}

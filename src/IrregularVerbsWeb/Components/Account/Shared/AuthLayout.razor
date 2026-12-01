@@ -1,0 +1,16 @@
+
+@inherits LayoutComponentBase
+
+<div class="auth-page d-flex flex-column align-items-center justify-content-center gap-2">
+    <div class="auth-background" aria-hidden="true">
+        <div class="auth-blob auth-blob-1"></div>
+        <div class="auth-blob auth-blob-2"></div>
+        <div class="auth-blob auth-blob-3"></div>
+    </div>
+    <main class="auth-content">
+        <div class="auth-card">
+            @Body
+        </div>
+    </main>
+    <HeaderRenderInfo Texto="Auth Layout" />
+</div>

@@ -1,0 +1,49 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            // Compila la imagen, recrea los contenedores (docker compose) y engancha vsdbg al proceso de irregularverbs-postgresql-web.
+            // La aplicación es el PID 1 del contenedor (ENTRYPOINT del Dockerfile); vsdbg está en /vsdbg (fase 'debug').
+            "name": "Docker: IrregularVerbs PostgreSQL (web + db)",
+            "type": "coreclr",
+            "request": "attach",
+            "processId": "1",
+            "preLaunchTask": "docker: iniciar depuración",
+            "pipeTransport": {
+                "pipeProgram": "docker",
+                "pipeArgs": [ "exec", "-i", "irregularverbs-postgresql-web" ],
+                "pipeCwd": "${workspaceFolder}",
+                "debuggerPath": "/vsdbg/vsdbg",
+                "quoteArgs": false
+            },
+            // Los .pdb se compilan en /src (fase 'build' del Dockerfile)
+            "sourceFileMap": {
+                "/src": "${workspaceFolder}/src"
+            },
+            "justMyCode": true
+        },
+        {
+            // Hot reload: levanta el stack con `dotnet watch` (docker-compose.watch.yml), abre el navegador y engancha vsdbg
+            // al proceso de la app por su nombre (IrregularVerbsWeb, no el de `dotnet watch`: el PID cambia en cada reinicio).
+            // Si un cambio obliga a reiniciar la app, el depurador se desconecta: se vuelve a enganchar con F5.
+            // Para usar solo hot reload, sin depurador, basta con la tarea "docker: iniciar hot reload".
+            "name": "Docker: IrregularVerbs hot reload (dotnet watch)",
+            "type": "coreclr",
+            "request": "attach",
+            "processName": "IrregularVerbsWeb",
+            "preLaunchTask": "docker: iniciar hot reload",
+            "pipeTransport": {
+                "pipeProgram": "docker",
+                "pipeArgs": [ "exec", "-i", "irregularverbs-postgresql-web" ],
+                "pipeCwd": "${workspaceFolder}",
+                "debuggerPath": "/vsdbg/vsdbg",
+                "quoteArgs": false
+            },
+            // El código está montado en /src: las rutas coinciden con las del workspace.
+            "sourceFileMap": {
+                "/src": "${workspaceFolder}/src"
+            },
+            "justMyCode": true
+        }
+    ]
+}
