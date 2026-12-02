@@ -16,7 +16,9 @@ registrado en `RegistroServiciosCliente.AddServiciosCliente`, que usan los `Prog
 con caché de datos maestros se registran distinto en cada lado, ver "Carga de datos en el prerender" en
 [frontend.md](frontend.md)). Todos heredan de `ApiServiceBase`, que centraliza el tratamiento de
 errores y devuelve a la página el envoltorio de la API (`RespuestaApi<T>` / `RespuestaApi`, ver "Errores entre la API y
-el cliente").
+el cliente"). Si la pestaña o el circuito está conectado a la sincronización de la caché, `ApiServiceBase` añade a cada
+llamada la cabecera `X-Conexion-Sincronizacion` (`ConexionSincronizacion`), con la que el servidor no le avisa de sus propios
+cambios (ver "Sincronización de la caché entre clientes" en [frontend.md](frontend.md)).
 
 ## DTO compartidos y validación
 

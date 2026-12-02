@@ -69,6 +69,11 @@ namespace IrregularVerbs.Infrastructure
 
             
             services.AddSingleton(sp => sp.GetRequiredService<IOptions<SignalRSettings>>().Value);
+
+            // Aviso a los clientes conectados de los cambios de las entidades que guardan en caché (ADR-T-0002). Se registra
+            // siempre: sin SignalR solo avisa a los circuitos de Server (canal en memoria).
+            services.AddSingleton<SincronizacionCache.CanalCambiosEntidadesLocal>();
+            services.AddScoped<IrregularVerbs.Application.SincronizacionCache.INotificadorCambiosEntidades, SincronizacionCache.NotificadorCambiosEntidades>();
             
 
             

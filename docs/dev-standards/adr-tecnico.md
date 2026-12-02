@@ -10,6 +10,7 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | ID | Título | Fecha | Estado |
 |---|---|---|---|
 | [ADR-T-0001](#adr-t-0001-router-interactivo-global-y-caché-persistida-de-datos-maestros) | Router interactivo global y caché persistida de datos maestros | 2026-12-02 | Aceptada |
+| [ADR-T-0002](#adr-t-0002-invalidación-de-la-caché-del-cliente-coordinada-por-el-servidor-con-eventos-de-dominio-y-signalr) | Invalidación de la caché del cliente coordinada por el servidor con eventos de dominio y SignalR | 2026-12-02 | Aceptada |
 
 ## Decisiones
 
@@ -116,6 +117,118 @@ Tests de integración y E2E (`AvisoNuevaVersionTests` con `PrepararWebAssemblyAs
 - Documentado en: "Modos de render", "Errores y navegación del cliente" y "Carga de datos en el prerender" de
   `docs/dev-standards/frontend.md`; "Servicios del cliente" y "Versión del cliente" de `docs/dev-standards/api-cliente.md`;
   "Tests E2E" de `docs/dev-standards/tests.md`.
+
+## ADR-T-0002: Invalidación de la caché del cliente coordinada por el servidor con eventos de dominio y SignalR
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-02
+- **Decisores:** Responsable técnico del proyecto
+
+### Contexto y planteamiento del problema
+
+Con [ADR-T-0001](#adr-t-0001-router-interactivo-global-y-caché-persistida-de-datos-maestros), los servicios del cliente
+guardan en caché los datos maestros durante toda la pestaña (WebAssembly) o el circuito (Server), y solo la vacían tras
+sus propias escrituras y al cerrar sesión. Un cambio de otra persona no se ve hasta la siguiente carga completa: la
+pestaña puede mostrar, durante horas, un catálogo que ya cambió. ¿Cómo se entera cada cliente de que un dato que tiene en
+caché ha cambiado en el servidor?
+
+### Factores de decisión
+
+- Que el cambio de otra persona se vea al navegar, sin recargar.
+- Que lo decida el servidor, donde está la regla de negocio que cambia el dato (también los cambios indirectos, como la
+  tarea que activa su cliente), y no cada página.
+- Que solo se avise de cambios confirmados (después del commit).
+- Que sea opcional por entidad: solo las que se guardan en caché.
+- Que funcione en los dos modos interactivos (Server y WebAssembly) y respete las capas (`Domain` ← `Application` ←
+  `Infrastructure`).
+
+### Opciones consideradas
+
+1. Caducidad por tiempo en la caché de cada servicio del cliente.
+2. Consulta periódica de una versión o marca de tiempo de cada entidad (*polling*).
+3. Aviso del servidor por SignalR desde el controller tras cada escritura.
+4. Aviso del servidor a partir de un evento de dominio del agregado, tratado en `Application` y enviado por `Infrastructure`
+   después del commit, por SignalR (WebAssembly) y por un canal en memoria (circuitos de Server).
+
+### Resultado de la decisión
+
+Opción elegida: «4. Evento de dominio, aviso post-commit y SignalR», porque es la única que avisa al momento de todos los
+cambios del agregado, también los indirectos, solo cuando se confirman y sin repartir la lógica por los controllers.
+
+- El agregado lanza un evento de dominio de cambio en cada alta, modificación o baja (en el ejemplo, `ClienteCambiadoEvent`,
+  con `TipoCambioEntidad`). En la baja se registra junto al evento de borrado y se publica antes del `DELETE`.
+- Un handler de `Application` (`ClienteCambiadoEventHandler`) lo convierte en un `CambioEntidadDto` (entidad, id y tipo) y
+  encola el aviso como acción post-commit (`IAccionesPostCommit`): si la transacción no se confirma, no se avisa.
+- `Infrastructure` implementa `INotificadorCambiosEntidades` (`NotificadorCambiosEntidades`): lo envía con el hub
+  (`IrregularVerbsHub`, método `EntidadCambiada`) a los clientes WebAssembly y con `CanalCambiosEntidadesLocal` a los
+  circuitos de Server del proceso. En los dos excluye la conexión que hizo la petición (cabecera
+  `X-Conexion-Sincronizacion`, que envía `ApiServiceBase`), que ya vació su caché al recibir la respuesta.
+- En el cliente, el componente `SincronizacionCache` del layout arranca, con sesión, el receptor del modo en que se ejecuta
+  (`ReceptorCambiosEntidadesSignalR` en WebAssembly, `ReceptorCambiosEntidadesServidor` en el host). El receptor vacía la
+  caché de los servicios cuya `IServicioConCache.EntidadesSincronizadas` contiene la entidad del aviso.
+- Se activa por entidad: un valor en `EntidadSincronizada`, el evento de cambio en el agregado, su handler en `Application` y
+  la entidad en `EntidadesSincronizadas` del servicio del cliente. Una entidad sin esas piezas no se sincroniza.
+
+#### Consecuencias
+
+- Bueno, porque los cambios de otras personas se ven en la siguiente consulta del dato (al navegar), sin recargar.
+- Bueno, porque el aviso sale del dominio: cubre cualquier command que cambie el agregado, también los cambios hechos por
+  un evento de otro agregado.
+- Bueno, porque el aviso es post-commit: un cambio rechazado o deshecho no invalida nada.
+- Malo, porque solo invalida: una página que ya está mostrando el dato no se actualiza hasta que vuelve a pedirlo.
+- Malo, porque sin backplane de SignalR (p. ej. Redis), con varias instancias del servidor cada una solo avisa a sus propias
+  conexiones; el canal en memoria tampoco cruza instancias.
+- Malo, porque se pierden los avisos mientras la conexión está cortada: al reconectar se vacían todas las cachés
+  sincronizadas, y si el cliente WebAssembly no consigue conectar (SignalR desactivado, `SignalR:Enabled = false`) la caché
+  vuelve a funcionar como en ADR-T-0001.
+- Neutral, porque el aviso solo lleva la entidad, el id y el tipo de cambio, y se envía a todas las conexiones con sesión
+  (no se filtra por permisos).
+- Neutral, porque el hub pasa a autenticar con la cookie y el token Bearer (antes, con el esquema de validación de
+  OpenIddict, que no está registrado).
+
+#### Confirmación
+
+Unit tests de los eventos de `Cliente`, de `ClienteCambiadoEventHandler`, de `CanalCambiosEntidadesLocal` y de
+`NotificadorCambiosEntidades`; tests de integración `SincronizacionCacheClientesTests` (alta, modificación, baja, baja
+rechazada, cambio indirecto por una tarea y exclusión del origen), y E2E `SincronizacionCacheTests`, que comprueban en
+WebAssembly y en Server que un alta hecha desde otra sesión se ve al navegar sin recargar.
+
+### Pros y contras de las opciones
+
+#### 1. Caducidad por tiempo
+
+- Bueno, porque es trivial y no necesita servidor.
+- Malo, porque el dato sigue desactualizado hasta que caduca, y una caducidad corta vuelve a repetir llamadas.
+
+#### 2. Consulta periódica de versiones
+
+- Bueno, porque no necesita conexión permanente.
+- Malo, porque añade llamadas periódicas por pestaña y un endpoint y una marca de versión por entidad; el aviso llega con
+  retraso.
+
+#### 3. Aviso desde el controller
+
+- Bueno, porque es sencillo.
+- Malo, porque cada controller debe acordarse de avisar, no cubre los cambios indirectos (eventos de otros agregados) y
+  avisaría antes de saber si el commit se confirma, o habría que repetirlo fuera del pipeline.
+
+#### 4. Evento de dominio, aviso post-commit y SignalR
+
+- Bueno, porque el aviso sale del agregado, después del commit, y respeta las capas.
+- Malo, porque cada entidad sincronizada necesita sus piezas (enum, evento, handler y servicio) y una conexión SignalR por
+  pestaña de WebAssembly.
+
+### Más información
+
+- Sustituye a: —
+- Componentes afectados: `IrregularVerbs.Shared` (`EntidadSincronizada`, `TipoCambioEntidad`), `IrregularVerbs.DTO/SignalR`
+  (`CambioEntidadDto`, `ContratoSincronizacionCache`), `Cliente` y `ClienteCambiadoEvent`, `ClienteCambiadoEventHandler`,
+  `Application/SincronizacionCache`, `Infrastructure/SincronizacionCache`, `IrregularVerbsHub`, `ApiServiceBase` y los
+  servicios del cliente, `Services/Sincronizacion`, `Layout/SincronizacionCache`, `Program.cs` del host y del cliente.
+- Relacionadas: ADR-T-0001 (caché de datos maestros que esta decisión mantiene al día).
+- Documentado en: "Sincronización de la caché entre clientes" de `docs/dev-standards/frontend.md`; "Eventos de dominio entre
+  agregados" y "Feature toggles" de `docs/dev-standards/backend.md`; "Servicios del cliente" de
+  `docs/dev-standards/api-cliente.md`.
 
 ## Plantilla de una decisión
 

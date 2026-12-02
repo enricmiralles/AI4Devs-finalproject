@@ -2,6 +2,7 @@ using IrregularVerbs.DTO.Respuestas;
 using IrregularVerbs.DTO.Tareas;
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Localization;
+using IrregularVerbsWeb.Client.Services.Sincronizacion;
 using RecursosApp = IrregularVerbs.Idioma.Textos;
 
 namespace IrregularVerbsWeb.Client.Services;
@@ -14,8 +15,9 @@ public sealed class TareasService : ApiServiceBase, ITareasService
         IHttpClientFactory httpClientFactory,
         IStringLocalizer<RecursosApp> localizer,
         NavigationManager navigation,
+        ConexionSincronizacion conexionSincronizacion,
         IClientesService clientesService)
-        : base(httpClientFactory, localizer, navigation)
+        : base(httpClientFactory, localizer, navigation, conexionSincronizacion)
     {
         this.clientesService = clientesService;
     }

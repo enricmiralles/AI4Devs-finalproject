@@ -2,6 +2,8 @@ using System.Net;
 using System.Net.Http.Json;
 using IrregularVerbs.DTO.Errores;
 using IrregularVerbs.DTO.Respuestas;
+using IrregularVerbs.DTO.SignalR;
+using IrregularVerbsWeb.Client.Services.Sincronizacion;
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Localization;
 using RecursosApp = IrregularVerbs.Idioma.Textos;
@@ -15,7 +17,9 @@ namespace IrregularVerbsWeb.Client.Services;
 /// <see cref="RespuestaApi.Mensaje"/> (ya traducido) informados. El servidor devuelve la clave y traduce aquí el cliente;
 /// solo el detalle que el servidor no puede expresar con una clave (<c>mensaje</c>, p. ej. los errores de Identity) llega
 /// ya traducido, en el idioma de la cabecera <c>X-Idioma</c> (<see cref="IdiomaClienteHandler"/>). Si el servidor no envía
-/// cuerpo (401, 403) o la llamada no llega, la respuesta se construye aquí.
+/// cuerpo (401, 403) o la llamada no llega, la respuesta se construye aquí. Si la pestaña o el circuito está conectado a la
+/// sincronización de la caché, cada llamada lleva su identificador (<see cref="ContratoSincronizacionCache.CabeceraConexion"/>),
+/// para que el servidor no le avise de sus propios cambios.
 /// <list type="bullet">
 /// <item>400: traduce <c>codigoError</c> con el recurso <c>Textos</c> y, si llega <c>mensaje</c>, lo añade como detalle; si la
 /// clave no existe o viene vacía usa solo <c>mensaje</c>; si <c>accion</c> es <c>Recargar</c>, recarga la página.</item>
@@ -29,15 +33,37 @@ public abstract class ApiServiceBase
     private readonly IHttpClientFactory httpClientFactory;
     private readonly IStringLocalizer<RecursosApp> localizer;
     private readonly NavigationManager navigation;
+    private readonly ConexionSincronizacion conexionSincronizacion;
 
-    protected ApiServiceBase(IHttpClientFactory httpClientFactory, IStringLocalizer<RecursosApp> localizer, NavigationManager navigation)
+    protected ApiServiceBase(
+        IHttpClientFactory httpClientFactory,
+        IStringLocalizer<RecursosApp> localizer,
+        NavigationManager navigation,
+        ConexionSincronizacion conexionSincronizacion)
     {
         this.httpClientFactory = httpClientFactory;
         this.localizer = localizer;
         this.navigation = navigation;
+        this.conexionSincronizacion = conexionSincronizacion;
     }
 
-    private HttpClient Client => this.httpClientFactory.CreateClient("ApiClient");
+    private HttpClient Client
+    {
+        get
+        {
+            HttpClient cliente = this.httpClientFactory.CreateClient("ApiClient");
+
+            // La cabecera se pone aquí y no en un DelegatingHandler: los handlers se crean en su propio scope y en el host no
+            // verían la ConexionSincronizacion del circuito.
+            string? idConexion = this.conexionSincronizacion.Id;
+            if (!string.IsNullOrEmpty(idConexion))
+            {
+                cliente.DefaultRequestHeaders.Add(ContratoSincronizacionCache.CabeceraConexion, idConexion);
+            }
+
+            return cliente;
+        }
+    }
 
     protected async Task<RespuestaApi<T>> GetAsync<T>(string url)
     {

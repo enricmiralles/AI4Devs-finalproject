@@ -2,14 +2,15 @@ using IrregularVerbs.DTO.MensajeLog;
 using IrregularVerbs.DTO.Respuestas;
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Localization;
+using IrregularVerbsWeb.Client.Services.Sincronizacion;
 using RecursosApp = IrregularVerbs.Idioma.Textos;
 
 namespace IrregularVerbsWeb.Client.Services;
 
 public sealed class ClientLogsService : ApiServiceBase, IClientLogsService
 {
-    public ClientLogsService(IHttpClientFactory httpClientFactory, IStringLocalizer<RecursosApp> localizer, NavigationManager navigation)
-        : base(httpClientFactory, localizer, navigation)
+    public ClientLogsService(IHttpClientFactory httpClientFactory, IStringLocalizer<RecursosApp> localizer, NavigationManager navigation, ConexionSincronizacion conexionSincronizacion)
+        : base(httpClientFactory, localizer, navigation, conexionSincronizacion)
     {
     }
 

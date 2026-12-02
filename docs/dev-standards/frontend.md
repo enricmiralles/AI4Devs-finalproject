@@ -102,7 +102,7 @@ clasificarse en uno de estos dos tipos:
     guarda los errores (la siguiente consulta lo reintenta).
   - Vacía la caché tras sus escrituras correctas y tras las de otros servicios que la dejen desactualizada (p. ej.
     `TareasService.CrearAsync`, porque crear una tarea puede activar su cliente). Los cambios de otras personas solo se ven
-    tras una carga completa.
+    tras una carga completa, salvo que la entidad esté sincronizada (ver "Sincronización de la caché entre clientes").
   - El cierre de sesión (`NavMenu`) llama a `LimpiarCache` de todos los `IServicioConCache`: en WebAssembly son singleton y
     conservarían los datos de la persona que sale.
 
@@ -126,3 +126,35 @@ Reglas de los datos de la página:
   con `[PersistentState]` o con la caché del servicio y MUST llevar encima un comentario `@* ... *@` con el motivo. Aplicado
   en `Usuarios`, `Clientes` y `Tareas`; `Home` (un dato pequeño) no lo necesita.
 - Las páginas de Identity (`Components/Account`) son de renderizado estático y no se ven afectadas.
+
+**Sincronización de la caché entre clientes.** El servidor avisa a los clientes conectados de los cambios de las entidades que
+guardan en caché, para que la vacíen y los cambios de otras personas se vean al navegar, sin recargar (ver
+[ADR-T-0002](adr-tecnico.md#adr-t-0002-invalidación-de-la-caché-del-cliente-coordinada-por-el-servidor-con-eventos-de-dominio-y-signalr)).
+Es opcional por entidad; hoy solo está activada para los clientes. Recorrido del aviso:
+1. **Dominio.** El agregado registra un evento de cambio en cada alta, modificación o baja, con `TipoCambioEntidad`
+   (`ClienteCambiadoEvent`, en el constructor, `Editar`, `ActivarSiEsPotencial` y `PrepararBorrado`). Si el id se asigna al
+   guardar, el evento lo lee del agregado al tratarse (se publica después de `SaveChanges`).
+2. **Aplicación.** Un handler (`ClienteCambiadoEventHandler`) crea el `CambioEntidadDto` (`EntidadSincronizada`, id y tipo) y
+   lo encola con `IAccionesPostCommit` para enviarlo con `INotificadorCambiosEntidades`. MUST NOT enviarlo directamente:
+   solo se avisa si la transacción se confirma (una baja rechazada no avisa).
+3. **Infraestructura.** `NotificadorCambiosEntidades` lo envía a los clientes WebAssembly por el hub `IrregularVerbsHub`
+   (método `EntidadCambiada`, solo con `SignalR:Enabled`) y a los circuitos de Server del proceso por
+   `CanalCambiosEntidadesLocal` (un circuito ya está en el servidor y no se conecta al hub). En los dos excluye la conexión
+   que hizo la petición, identificada por la cabecera `X-Conexion-Sincronizacion` (`ContratoSincronizacionCache`).
+4. **Cliente.** El componente `SincronizacionCache` de `MainLayout` arranca, tras el primer render interactivo y solo con
+   sesión, el `IReceptorCambiosEntidades` del modo en que se ejecuta: `ReceptorCambiosEntidadesSignalR` (WebAssembly,
+   singleton) o `ReceptorCambiosEntidadesServidor` (host, scoped por circuito). Al recibir un aviso, `InvalidadorCaches` llama a
+   `LimpiarCache` de los servicios cuya `EntidadesSincronizadas` contiene la entidad. El id de la conexión lo guarda
+   `ConexionSincronizacion` y lo añade `ApiServiceBase` a cada llamada.
+
+Reglas:
+- Solo invalida: la página que ya muestra el dato no se repinta; lo verá al volver a pedirlo al servicio (al navegar).
+- Quien hace el cambio no recibe su aviso: el servicio MUST seguir vaciando su caché tras sus propias escrituras y tras las
+  de otros servicios que la afecten.
+- En WebAssembly, si no consigue conectar al hub lo reintenta tres veces y desiste (la caché funciona sin avisos hasta la
+  siguiente carga completa). Al reconectar tras un corte vacía todas las cachés sincronizadas, porque ha podido perder avisos.
+- Sin backplane de SignalR, con varias instancias del servidor cada una solo avisa a sus conexiones.
+- Para sincronizar otra entidad: un valor en `EntidadSincronizada` (`IrregularVerbs.Shared`), el evento de cambio en su
+  agregado, su handler en `Application/<Agregado>/EventHandlers` (como `ClienteCambiadoEventHandler`) y la entidad en
+  `EntidadesSincronizadas` del servicio del cliente que la guarda. Un servicio con caché que no se sincroniza devuelve una
+  colección vacía.

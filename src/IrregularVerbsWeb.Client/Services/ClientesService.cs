@@ -1,7 +1,9 @@
 using IrregularVerbs.DTO.Clientes;
 using IrregularVerbs.DTO.Respuestas;
+using IrregularVerbs.Shared;
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Localization;
+using IrregularVerbsWeb.Client.Services.Sincronizacion;
 using RecursosApp = IrregularVerbs.Idioma.Textos;
 
 namespace IrregularVerbsWeb.Client.Services;
@@ -11,8 +13,8 @@ public sealed class ClientesService : ApiServiceBase, IClientesService
     // Llamada en curso: dos componentes que piden el listado a la vez comparten la misma llamada a la API.
     private Task<RespuestaApi<List<ClienteDTO>>>? listadoEnCurso;
 
-    public ClientesService(IHttpClientFactory httpClientFactory, IStringLocalizer<RecursosApp> localizer, NavigationManager navigation)
-        : base(httpClientFactory, localizer, navigation)
+    public ClientesService(IHttpClientFactory httpClientFactory, IStringLocalizer<RecursosApp> localizer, NavigationManager navigation, ConexionSincronizacion conexionSincronizacion)
+        : base(httpClientFactory, localizer, navigation, conexionSincronizacion)
     {
     }
 
@@ -22,6 +24,12 @@ public sealed class ClientesService : ApiServiceBase, IClientesService
     /// </summary>
     [PersistentState]
     public List<ClienteDTO>? Clientes { get; set; }
+
+    /// <summary>
+    /// El servidor avisa de las altas, modificaciones y bajas de clientes (ClienteCambiadoEvent), y la caché se vacía al
+    /// recibir el aviso: así se ven los cambios de otras personas sin recargar.
+    /// </summary>
+    public IReadOnlyCollection<EntidadSincronizada> EntidadesSincronizadas { get; } = [EntidadSincronizada.Clientes];
 
     public Task<RespuestaApi<List<ClienteDTO>>> ListarAsync()
     {

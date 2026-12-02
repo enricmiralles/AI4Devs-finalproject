@@ -22,6 +22,7 @@ namespace IrregularVerbs.Domain.Clientes
         {
             this.Nombre = ValidarNombre(nombre);
             this.Estado = ValidarEstado(estado);
+            this.AddDomainEvent(new ClienteCambiadoEvent(this, TipoCambioEntidad.Alta));
         }
 
         public long Id { get; private set; }
@@ -54,6 +55,7 @@ namespace IrregularVerbs.Domain.Clientes
             }
 
             this.Estado = EstadoCliente.Activo;
+            this.AddDomainEvent(new ClienteCambiadoEvent(this, TipoCambioEntidad.Modificacion));
 
             return true;
         }
@@ -64,6 +66,7 @@ namespace IrregularVerbs.Domain.Clientes
         public void PrepararBorrado()
         {
             this.AddDomainEvent(new ClienteEliminadoEvent(this.Id));
+            this.AddDomainEvent(new ClienteCambiadoEvent(this, TipoCambioEntidad.Baja));
         }
 
         public void Editar(string nombre, EstadoCliente estado)
@@ -74,6 +77,7 @@ namespace IrregularVerbs.Domain.Clientes
 
             this.Nombre = nombreValido;
             this.Estado = estadoValido;
+            this.AddDomainEvent(new ClienteCambiadoEvent(this, TipoCambioEntidad.Modificacion));
         }
 
         private static string ValidarNombre(string? nombre)

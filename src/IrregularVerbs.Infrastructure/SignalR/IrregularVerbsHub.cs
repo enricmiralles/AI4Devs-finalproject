@@ -1,14 +1,16 @@
 ﻿using IrregularVerbs.DTO.SignalR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.SignalR;
-using OpenIddict.Validation.AspNetCore;
 
 namespace IrregularVerbs.Infrastructure.SignalR
 {
     /// <summary>
-    /// Hub de SignalR de la aplicación (<c>/IrregularVerbsHub</c>). Se mantiene para proyectos que requieran comunicación en tiempo real (SignalR); inicialmente no se usa.
+    /// Hub de SignalR de la aplicación (<c>/IrregularVerbsHub</c>, <see cref="ContratoSincronizacionCache.RutaHub"/>). Lo usan los
+    /// clientes WebAssembly para recibir los avisos de cambio de las entidades que guardan en caché (ADR-T-0002,
+    /// <c>NotificadorCambiosEntidades</c>) y se conserva para otras notificaciones en tiempo real. Exige sesión: la cookie del
+    /// navegador o un token Bearer, igual que la API.
     /// </summary>
-    [Authorize(AuthenticationSchemes = OpenIddictValidationAspNetCoreDefaults.AuthenticationScheme)]
+    [Authorize(AuthenticationSchemes = "Identity.Application,Bearer")]
     public class IrregularVerbsHub : Hub
     {
         private UserHubClientsService userHubClientsService;

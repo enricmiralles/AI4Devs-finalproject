@@ -211,7 +211,10 @@ repositorio.
 - Los agregados de demostración traen un ejemplo de cada caso (ver "Agregados de demostración"):
   `ClienteEliminadoEvent` (paso 1: `ClienteEliminadoEventHandler`, en `Tareas/EventHandlers`, rechaza el borrado de un
   cliente con tareas con `ClienteConTareas`) y `TareaCreadaEvent` (paso 2: `TareaCreadaEventHandler`, en
-  `Clientes/EventHandlers`, activa el cliente de la tarea si era potencial y guarda su cambio).
+  `Clientes/EventHandlers`, activa el cliente de la tarea si era potencial y guarda su cambio). `ClienteCambiadoEvent` es el
+  ejemplo de evento tratado por la propia capa de aplicación del agregado para avisar a los clientes conectados de que
+  invaliden su caché, con una acción post-commit (ver "Sincronización de la caché entre clientes" en
+  [frontend.md](frontend.md) y ADR-T-0002).
 
 **Autenticación.** La autenticación por cookie y JWT bearer, el login externo, OpenIddict (clientes, scopes, PKCE y
 consentimiento), los claims de la persona, la revocación de sesiones y la configuración de las cuentas están en
@@ -238,7 +241,8 @@ relacionados. No es dominio de la plataforma: se elimina al empezar un proyecto 
   queries listar/obtener, repositorios y mapeo a DTO). Los commands de clientes exigen `Rol.Administrador`; los de tareas y
   todas las queries, una persona con sesión (`[RequiereUsuario]`).
 - Eventos de dominio: un cliente con tareas no se puede borrar (`ClienteEliminadoEvent`) y crear una tarea activa un
-  cliente potencial (`TareaCreadaEvent`). Ver "Eventos de dominio entre agregados".
+  cliente potencial (`TareaCreadaEvent`). Ver "Eventos de dominio entre agregados". Cada alta, modificación o baja de un
+  cliente lanza `ClienteCambiadoEvent`, que avisa a los clientes conectados para que invaliden su caché de clientes.
 - API: `ClientesController` (`/api/clientes`) y `TareasController` (`/api/tareas`), con `GET`, `GET {id}`, `POST`,
   `PUT {id}` y `DELETE {id}`.
 - Cliente: páginas `/clientes` y `/tareas` (`[Authorize]`, `[StreamRendering]`, `[PersistentState]`, formularios en
@@ -250,7 +254,8 @@ relacionados. No es dominio de la plataforma: se elimina al empezar un proyecto 
 Para eliminarlos se borran esas carpetas, ficheros y entradas, `EstadoCliente`/`EstadoTarea` de `IrregularVerbs.Shared`, los
 DTO de `IrregularVerbs.DTO/Clientes` y `Tareas`, los repositorios de `Persistence/Repositories/{Clientes,Tareas}` con sus
 configuraciones de EF y su registro en `DependencyInjection`, el registro de sus servicios del cliente en
-`RegistroServiciosCliente` y en el `RegisterPersistentService` del `Program.cs` del host, los `DbSet`, las claves `Cliente*`/`Tarea*`/`Menu*` de
+`RegistroServiciosCliente` y en el `RegisterPersistentService` del `Program.cs` del host, `ClienteCambiadoEvent` con su
+handler, el valor `Clientes` de `EntidadSincronizada`, los `DbSet`, las claves `Cliente*`/`Tarea*`/`Menu*` de
 `Textos` y se regenera la migración `EstructuraInicial` de `DbContext` (o se añade una que borre las tablas `Clientes` y
 `Tareas`).
 
@@ -272,8 +277,11 @@ configuraciones de EF y su registro en `DependencyInjection`, el registro de sus
 
 **Feature toggles.** Algunas funcionalidades (SignalR, proveedor de correo) se activan o desactivan con secciones de
 `appsettings.json` (`SignalR:Enabled`, `EmailProvider:Provider`) y solo se registran en DI cuando están habilitadas. SignalR
-(`IrregularVerbsHub`, `UserHubClientsService`, `INotificacionesRealtimeSender`) se conserva para proyectos que requieran comunicación
-en tiempo real.
+(`IrregularVerbsHub`, `UserHubClientsService`, `INotificacionesRealtimeSender`) lo usa la sincronización de la caché entre
+clientes WebAssembly (`NotificadorCambiosEntidades`, ver "Sincronización de la caché entre clientes" en
+[frontend.md](frontend.md)) y se conserva para otras comunicaciones en tiempo real. El hub exige sesión con la cookie o el
+token Bearer (`Identity.Application,Bearer`, como la API). Con `SignalR:Enabled = false` el hub no existe y solo se avisa a los
+circuitos de Server.
 
 **Fecha y hora.** El código que necesita la hora actual inyecta `TimeProvider` (registrado como `TimeProvider.System` en
 `IrregularVerbs.Infrastructure`), nunca `DateTime.Now`/`UtcNow`. Los tests de integración lo sustituyen por `RelojDePrueba` y

@@ -8,6 +8,9 @@ using IrregularVerbs.Infrastructure.AuthMail;
 using IrregularVerbs.Infrastructure.Mail;
 using IrregularVerbs.Infrastructure.Persistence;
 using IrregularVerbs.Infrastructure.SignalR;
+using IrregularVerbs.DTO.SignalR;
+using IrregularVerbsWeb.Client.Services.Sincronizacion;
+using IrregularVerbsWeb.InfrastructureWeb.SincronizacionCache;
 using IrregularVerbsWeb;
 using IrregularVerbsWeb.Client;
 using IrregularVerbsWeb.Client.Autorizacion;
@@ -401,6 +404,9 @@ builder.Services.AddHttpClient("ApiClient", client =>
 // servidor (prerender y circuito de Server); en ese caso usan el "ApiClient" del host, que reenvía la cookie. Los servicios con
 // caché se registran además con RegisterPersistentService (en AddRazorComponents).
 builder.Services.AddServiciosCliente(webAssembly: false);
+// Avisos de cambio que invalidan la caché de los servicios (ADR-T-0002). En un circuito de Server el receptor se suscribe al canal
+// en memoria del servidor (WebAssembly usa el hub de SignalR). Scoped: uno por circuito.
+builder.Services.AddScoped<IReceptorCambiosEntidades, ReceptorCambiosEntidadesServidor>();
 
 // ---------- Swagger / OpenAPI, wired to the OpenIddict endpoints for interactive testing ----------
 
@@ -778,7 +784,8 @@ app.MapCulturaEndpoints();
 
 if (builder.Configuration.GetValue<bool>("SignalR:enabled"))
 {
-    app.MapHub<IrregularVerbsHub>("/IrregularVerbsHub");
+    // Lo usan los clientes WebAssembly para recibir los avisos de cambio que invalidan su caché (ADR-T-0002).
+    app.MapHub<IrregularVerbsHub>(ContratoSincronizacionCache.RutaHub);
 }
 
 
