@@ -129,6 +129,11 @@ namespace Tests.IrregularVerbs.IntegrationTests
             // los User Secrets (los tests que lo prueban cerrado usan WithWebHostBuilder).
             builder.UseSetting("Autenticacion:UserRegistration", "true");
 
+            // Dirección con la que la app se llama a sí misma (prerender). En los tests no escucha en ningún puerto, así que se
+            // fija una que no sea la de desarrollo (7087): si no, con el stack de desarrollo en marcha, esas llamadas llegarían
+            // a otra app. Server:BaseURL no se toca (los tests comprueban sus valores por defecto).
+            builder.UseSetting("Server:InternalURL", "https://localhost:7287");
+
             // Reloj simulado y compartido por toda la colección: cada test que dependa de la fecha la fija al empezar.
             builder.ConfigureTestServices(services =>
             {
