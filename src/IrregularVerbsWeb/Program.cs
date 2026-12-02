@@ -19,6 +19,7 @@ using IrregularVerbsWeb.Infrastructure.Http;
 using IrregularVerbsWeb.InfrastructureWeb;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
@@ -50,7 +51,10 @@ builder.Services.AddRazorComponents()
     {
         // Permitir explícitamente que estos claims viajen al cliente en el RenderMode.Auto
         options.SerializeAllClaims = true;
-    });
+    })
+    // Caché de los servicios con datos maestros (IServicioConCache): lo que el prerender deja en sus propiedades [PersistentState]
+    // llega a la instancia interactiva (circuito o WebAssembly), así que la carga completa de una página no repite la llamada.
+    .RegisterPersistentService<IClientesService>(RenderMode.InteractiveAuto);
 
 #region Carga Settings Server
 
@@ -394,13 +398,9 @@ builder.Services.AddHttpClient("ApiClient", client =>
     // Idioma de la página que se está renderizando en el servidor (X-Idioma), igual que en WebAssembly.
     .AddHttpMessageHandler<IdiomaClienteHandler>();
 // Un servicio por controller. Se registran también aquí porque, en InteractiveAuto, una página puede ejecutarse en el
-// servidor antes de que cargue WebAssembly; en ese caso usan el "ApiClient" del host, que reenvía la cookie.
-builder.Services.AddScoped<IUsuariosService, UsuariosService>();
-builder.Services.AddScoped<IClientesService, ClientesService>();
-builder.Services.AddScoped<ITareasService, TareasService>();
-builder.Services.AddScoped<IMiCuentaService, MiCuentaService>();
-builder.Services.AddScoped<IVersionService, VersionService>();
-builder.Services.AddScoped<IClientLogsService, ClientLogsService>();
+// servidor (prerender y circuito de Server); en ese caso usan el "ApiClient" del host, que reenvía la cookie. Los servicios con
+// caché se registran además con RegisterPersistentService (en AddRazorComponents).
+builder.Services.AddServiciosCliente(webAssembly: false);
 
 // ---------- Swagger / OpenAPI, wired to the OpenIddict endpoints for interactive testing ----------
 

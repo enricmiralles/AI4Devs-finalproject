@@ -5,8 +5,9 @@
 @inject NavigationManager Navigation
 @inject IStringLocalizer<RecursosApp> L
 
-@* Isla InteractiveWebAssembly sin prerender (ver MainLayout): solo el runtime WebAssembly puede quedar obsoleto, así que no se
-   pinta nada en el HTML del servidor. Avisa, pero no recarga por su cuenta para no perder un formulario a medias. *@
+@* Componente del layout (ver MainLayout) con el modo del router, InteractiveAuto. Solo el runtime WebAssembly puede quedar
+   obsoleto; en Server la versión es siempre la desplegada y el aviso no aparece, pero la comprobación es inocua. No pinta nada en el
+   prerender (empieza en OnAfterRenderAsync). Avisa, pero no recarga por su cuenta para no perder un formulario a medias. *@
 @if (hayVersionNueva)
 {
     <div id="aviso-nueva-version" data-aviso-nueva-version class="alert alert-info shadow position-fixed bottom-0 end-0 m-3 d-flex align-items-center gap-3" style="z-index: 1080;" role="alert">
@@ -23,7 +24,16 @@
     private readonly CancellationTokenSource cancelacion = new();
     private bool hayVersionNueva;
 
-    protected override void OnInitialized() => _ = ComprobarPeriodicamenteAsync();
+    // En OnAfterRenderAsync y no en OnInitialized: no se ejecuta en el prerender, solo en el render interactivo.
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _ = ComprobarPeriodicamenteAsync();
+        }
+
+        return Task.CompletedTask;
+    }
 
     private async Task ComprobarPeriodicamenteAsync()
     {

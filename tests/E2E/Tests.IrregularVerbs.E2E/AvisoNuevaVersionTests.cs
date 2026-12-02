@@ -4,9 +4,11 @@ using Microsoft.Playwright;
 namespace Tests.IrregularVerbs.E2E
 {
     /// <summary>
-    /// specs/version-cliente: aviso de versión nueva. El aviso es una isla de WebAssembly sin prerender que consulta
-    /// <c>GET /api/version</c>; el test intercepta esa llamada para simular que el despliegue ya es otro. Los selectores se
-    /// apoyan en atributos <c>data-</c>, no en el texto de los recursos.
+    /// specs/version-cliente: aviso de versión nueva. El aviso es un componente del layout que consulta <c>GET /api/version</c>
+    /// después del primer render interactivo; el test intercepta esa llamada para simular que el despliegue ya es otro. Solo sale
+    /// del navegador en WebAssembly (en Server la hace el servidor), así que antes se prepara WebAssembly
+    /// (<see cref="E2ETestBase.PrepararWebAssemblyAsync"/>). Los selectores se apoyan en atributos <c>data-</c>, no en el texto
+    /// de los recursos.
     /// </summary>
     public class AvisoNuevaVersionTests : E2ETestBase
     {
@@ -27,6 +29,8 @@ namespace Tests.IrregularVerbs.E2E
         [Fact]
         public async Task Si_el_despliegue_tiene_otra_version_aparece_el_aviso_y_el_boton_recarga_la_pagina()
         {
+            await PrepararWebAssemblyAsync();
+
             // Versión que sirve el despliegue (la del cliente en marcha), antes de interceptar la consulta.
             var vigente = await Page.Context.APIRequest.GetAsync("/api/version");
             string versionServida = (await vigente.JsonAsync())!.Value.GetProperty("data").GetProperty("versionActual").GetString()!;
@@ -63,6 +67,8 @@ namespace Tests.IrregularVerbs.E2E
         [Fact]
         public async Task Con_la_version_al_dia_no_se_muestra_ningun_aviso()
         {
+            await PrepararWebAssemblyAsync();
+
             var respuesta = await Page.RunAndWaitForResponseAsync(
                 () => Page.GotoAsync("/"),
                 r => r.Url.Contains("/api/version"),

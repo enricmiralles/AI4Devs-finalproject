@@ -12,7 +12,9 @@ cliente. Las indicaciones generales están en [AGENTS.md](../../AGENTS.md); el r
 Domain/Application/Infrastructure directamente. Todo el acceso a datos desde el cliente pasa por los servicios del cliente, que llaman a los controllers `/api/*`. Cada controller tiene
 su propio servicio en `IrregularVerbsWeb.Client/Services` (interfaz `I<Nombre>Service` con todas las llamadas a los
 endpoints de ese controller e implementación `<Nombre>Service`; p. ej. `IUsuariosService` para `UsuariosController`),
-registrado en `Program.cs` del cliente y del host. Todos heredan de `ApiServiceBase`, que centraliza el tratamiento de
+registrado en `RegistroServiciosCliente.AddServiciosCliente`, que usan los `Program.cs` del cliente y del host (los servicios
+con caché de datos maestros se registran distinto en cada lado, ver "Carga de datos en el prerender" en
+[frontend.md](frontend.md)). Todos heredan de `ApiServiceBase`, que centraliza el tratamiento de
 errores y devuelve a la página el envoltorio de la API (`RespuestaApi<T>` / `RespuestaApi`, ver "Errores entre la API y
 el cliente").
 
@@ -138,10 +140,11 @@ llame a una API que ya cambió:
   de `[Authorize]` se produce antes que el rechazo por versión.
 - `GET /api/version` (anónimo, nunca rechazado por versión) devuelve `VersionClienteDTO`: la versión del cliente que sirve el
   despliegue (`VersionActual`) y si la del llamante está admitida (`Admitida`).
-- `AvisoNuevaVersion` (`Layout/MainLayout.razor`, isla `InteractiveWebAssembly` sin prerender) consulta `GET /api/version` al
-  iniciar y cada `Version:IntervaloComprobacionMinutos` (`IrregularVerbsWeb.Client/wwwroot/appsettings.json`, 5 por defecto) y, si
+- `AvisoNuevaVersion` (componente de `Layout/MainLayout.razor`, con el modo del router) consulta `GET /api/version` tras el
+  primer render interactivo (no en el prerender) y cada `Version:IntervaloComprobacionMinutos` (`IrregularVerbsWeb.Client/wwwroot/appsettings.json`, 5 por defecto) y, si
   la versión del despliegue es distinta de la suya, muestra un aviso con un botón que recarga la página. No recarga por su
-  cuenta, para no perder un formulario a medias. Si la llamada falla, no muestra nada y reintenta en el siguiente ciclo.
+  cuenta, para no perder un formulario a medias. Si la llamada falla, no muestra nada y reintenta en el siguiente ciclo. En
+  Server la versión del cliente es siempre la desplegada, así que el aviso solo puede aparecer en WebAssembly.
 - La aplicación **no arranca** si `VersionCliente.Actual` no está en `Version` (`ComprobarVersionClienteAdmitida` en
   `Program.cs`): rechazaría a sus propios clientes.
 

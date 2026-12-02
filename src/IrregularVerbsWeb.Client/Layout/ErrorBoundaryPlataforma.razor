@@ -4,9 +4,9 @@
 @inject NavigationManager Navigation
 @inject IStringLocalizer<RecursosApp> L
 
-@* ErrorBoundary de la plataforma. Las páginas son interactivas una a una (@rendermode en cada página) y el layout es estático,
-   así que cada página envuelve su contenido con este componente. Captura los errores de ese contenido y de sus componentes
-   hijos, pero no los del propio ciclo de vida de la página que lo contiene (p. ej. su OnInitializedAsync). *@
+@* ErrorBoundary de la plataforma. Está en MainLayout, alrededor de @Body: el router es interactivo (InteractiveAuto global), así
+   que captura los errores de cualquier página, incluidos los de su ciclo de vida (OnInitializedAsync), y de sus componentes
+   hijos. No cubre las páginas estáticas (Identity, Error), que quedan fuera del router interactivo. *@
 @if (CurrentException is null)
 {
     @ChildContent

@@ -3,17 +3,20 @@
 @inject IStringLocalizer<RecursosApp> L
 
 <div class="page d-flex flex-column justify-content-start align-items-stretch  overflow-auto">
-    <AvisoNuevaVersion @rendermode="new InteractiveWebAssemblyRenderMode(prerender: false)" />
-    <RegistroNavegacion @rendermode="new InteractiveWebAssemblyRenderMode(prerender: false)" />
+    @* Heredan el modo del router (InteractiveAuto): no pintan nada en el prerender y empiezan a trabajar en OnAfterRenderAsync. *@
+    <AvisoNuevaVersion />
+    <RegistroNavegacion />
 
     <header>
         <NavMenu />
     </header>
     
     <main class="d-flex flex-column justify-content-start align-items-stretch overflow-auto px-2 pt-2 flex-fill">
-        
+        @* El layout es interactivo (router global), así que un único ErrorBoundaryPlataforma captura los errores de todas las
+           páginas. Se recupera al navegar (OnParametersSet) para que un error no se quede en la página siguiente. *@
+        <ErrorBoundaryPlataforma @ref="errorBoundary">
             @Body
-        
+        </ErrorBoundaryPlataforma>
     </main>
 </div>
 
@@ -22,3 +25,9 @@
     <a href="." class="reload">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.Recargar)]</a>
     <span class="dismiss">🗙</span>
 </div>
+
+@code {
+    private ErrorBoundaryPlataforma? errorBoundary;
+
+    protected override void OnParametersSet() => errorBoundary?.Recover();
+}

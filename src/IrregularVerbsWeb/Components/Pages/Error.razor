@@ -1,5 +1,6 @@
 ﻿@page "/Error"
-@rendermode InteractiveAuto
+@* Estática (fuera del router interactivo): la muestra UseExceptionHandler y lee el HttpContext de la petición. *@
+@attribute [ExcludeFromInteractiveRouting]
 @using System.Diagnostics
 
 @inject IStringLocalizer<RecursosApp> L

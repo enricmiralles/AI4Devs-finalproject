@@ -242,14 +242,15 @@ relacionados. No es dominio de la plataforma: se elimina al empezar un proyecto 
 - API: `ClientesController` (`/api/clientes`) y `TareasController` (`/api/tareas`), con `GET`, `GET {id}`, `POST`,
   `PUT {id}` y `DELETE {id}`.
 - Cliente: páginas `/clientes` y `/tareas` (`[Authorize]`, `[StreamRendering]`, `[PersistentState]`, formularios en
-  `ModalBootstrap`), servicios `IClientesService`/`ITareasService` y entradas del menú en `NavMenu`.
+  `ModalBootstrap`), servicios `IClientesService` (con caché del listado de clientes, ejemplo de dato maestro) y
+  `ITareasService`, y entradas del menú en `NavMenu`.
 - Tests: `Tests.IrregularVerbs.UnitTests.Domain/{Clientes,Tareas}`, `Tests.IrregularVerbs.UnitTests.Application/{Clientes,Tareas}` y
   `Tests.IrregularVerbs.IntegrationTests/{Clientes,Tareas}`.
 
 Para eliminarlos se borran esas carpetas, ficheros y entradas, `EstadoCliente`/`EstadoTarea` de `IrregularVerbs.Shared`, los
 DTO de `IrregularVerbs.DTO/Clientes` y `Tareas`, los repositorios de `Persistence/Repositories/{Clientes,Tareas}` con sus
-configuraciones de EF y su registro en `DependencyInjection`, el registro de los servicios del cliente en los
-`Program.cs` del host y del cliente, los `DbSet`, las claves `Cliente*`/`Tarea*`/`Menu*` de
+configuraciones de EF y su registro en `DependencyInjection`, el registro de sus servicios del cliente en
+`RegistroServiciosCliente` y en el `RegisterPersistentService` del `Program.cs` del host, los `DbSet`, las claves `Cliente*`/`Tarea*`/`Menu*` de
 `Textos` y se regenera la migración `EstructuraInicial` de `DbContext` (o se añade una que borre las tablas `Clientes` y
 `Tareas`).
 

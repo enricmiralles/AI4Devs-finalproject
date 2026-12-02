@@ -3,18 +3,27 @@
 @inject NavigationManager Navigation
 @inject IClientLogsService ClientLogsService
 
-@* Isla InteractiveWebAssembly sin prerender (ver MainLayout) que no pinta nada: guarda como estadística de uso cada navegación
-   entre páginas (la de la carga inicial y las de LocationChanged). Si la llamada falla, la navegación no se registra. *@
+@* Componente del layout (ver MainLayout) con el modo del router, InteractiveAuto, que no pinta nada: guarda como estadística de
+   uso cada navegación entre páginas (la de la carga inicial y las de LocationChanged). Empieza en OnAfterRenderAsync, así que
+   no registra nada en el prerender. Si la llamada falla, la navegación no se registra. *@
 
 @code {
-    // Última ruta registrada en esta pestaña. Es estática para que, si la navegación mejorada vuelve a crear la isla, la instancia
-    // nueva no repita la ruta que ya registró la anterior con LocationChanged. Solo se ejecuta en WebAssembly (un runtime por pestaña).
-    private static string? ultimaRuta;
+    // Última ruta registrada. De instancia, no estática: en Server una estática se compartiría entre todos los circuitos. El
+    // layout es interactivo y vive mientras se navega, así que la instancia solo se crea de nuevo en una carga completa.
+    private string? ultimaRuta;
+    private bool suscrito;
 
-    protected override void OnInitialized()
+    // En OnAfterRenderAsync y no en OnInitialized: no se ejecuta en el prerender, solo en el render interactivo.
+    protected override Task OnAfterRenderAsync(bool firstRender)
     {
-        Navigation.LocationChanged += AlCambiarDireccion;
-        _ = RegistrarAsync(Navigation.Uri);
+        if (firstRender)
+        {
+            Navigation.LocationChanged += AlCambiarDireccion;
+            suscrito = true;
+            _ = RegistrarAsync(Navigation.Uri);
+        }
+
+        return Task.CompletedTask;
     }
 
     private void AlCambiarDireccion(object? sender, LocationChangedEventArgs e) => _ = RegistrarAsync(e.Location);
@@ -47,5 +56,11 @@
         }
     }
 
-    public void Dispose() => Navigation.LocationChanged -= AlCambiarDireccion;
+    public void Dispose()
+    {
+        if (suscrito)
+        {
+            Navigation.LocationChanged -= AlCambiarDireccion;
+        }
+    }
 }

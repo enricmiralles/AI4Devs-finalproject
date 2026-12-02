@@ -1,65 +1,60 @@
 @page "/"
-@rendermode InteractiveAuto
 @inject IMiCuentaService MiCuentaService
 @inject IStringLocalizer<RecursosApp> L
 
 <PageTitle>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.InicioTitulo)]</PageTitle>
 
-@* Captura los errores no controlados del contenido de la página: los registra en el servidor y muestra un aviso (ver
-   ErrorBoundaryPlataforma). *@
-<ErrorBoundaryPlataforma>
-    <h1>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.InicioTitulo)]</h1>
+<h1>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.InicioTitulo)]</h1>
 
-    <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.InicioBienvenida)]</p>
+<p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.InicioBienvenida)]</p>
 
-    <AuthorizeView>
-        <Authorized>
-            <div class="container-fluid">
-            @if (!string.IsNullOrEmpty(mensajeError))
+<AuthorizeView>
+    <Authorized>
+        <div class="container-fluid">
+        @if (!string.IsNullOrEmpty(mensajeError))
+        {
+            <div class="alert alert-danger" role="alert">@mensajeError</div>
+        }
+
+        @if (Cuenta is null)
+        {
+            @if (!cargaFallida)
             {
-                <div class="alert alert-danger" role="alert">@mensajeError</div>
+                <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.Cargando)]</p>
             }
-
-            @if (Cuenta is null)
-            {
-                @if (!cargaFallida)
-                {
-                    <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.Cargando)]</p>
-                }
-            }
-            else
-            {
-                <h2 class="h4">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.InicioTuCuenta)]</h2>
-                <dl class="row">
-                    <dt class="col-sm-3">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ColumnaNombre)]</dt>
-                    <dd class="col-sm-9">@Cuenta.Nombre</dd>
-                    <dt class="col-sm-3">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEmailEtiqueta)]</dt>
-                    <dd class="col-sm-9">@Cuenta.Email</dd>
-                    <dt class="col-sm-3">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosColumnaRoles)]</dt>
-                    <dd class="col-sm-9">
-                        @if (Cuenta.Roles.Count == 0)
+        }
+        else
+        {
+            <h2 class="h4">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.InicioTuCuenta)]</h2>
+            <dl class="row">
+                <dt class="col-sm-3">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ColumnaNombre)]</dt>
+                <dd class="col-sm-9">@Cuenta.Nombre</dd>
+                <dt class="col-sm-3">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEmailEtiqueta)]</dt>
+                <dd class="col-sm-9">@Cuenta.Email</dd>
+                <dt class="col-sm-3">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosColumnaRoles)]</dt>
+                <dd class="col-sm-9">
+                    @if (Cuenta.Roles.Count == 0)
+                    {
+                        @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosSinRoles)]
+                    }
+                    else
+                    {
+                        @foreach (var rol in Cuenta.Roles)
                         {
-                            @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosSinRoles)]
+                            <span class="badge text-bg-secondary me-1">@L.Texto(rol)</span>
                         }
-                        else
-                        {
-                            @foreach (var rol in Cuenta.Roles)
-                            {
-                                <span class="badge text-bg-secondary me-1">@L.Texto(rol)</span>
-                            }
-                        }
-                    </dd>
-                </dl>
-            }
-            </div>
-        </Authorized>
-        <NotAuthorized>
-            <p><a href="Account/Login">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.InicioIniciarSesion)]</a></p>
-        </NotAuthorized>
-    </AuthorizeView>
+                    }
+                </dd>
+            </dl>
+        }
+        </div>
+    </Authorized>
+    <NotAuthorized>
+        <p><a href="Account/Login">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.InicioIniciarSesion)]</a></p>
+    </NotAuthorized>
+</AuthorizeView>
 
-    <HeaderRenderInfo Texto="Home" />
-</ErrorBoundaryPlataforma>
+<HeaderRenderInfo Texto="Home" />
 
 @code {
     [CascadingParameter]

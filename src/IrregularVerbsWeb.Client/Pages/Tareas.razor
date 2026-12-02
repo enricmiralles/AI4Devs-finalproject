@@ -1,9 +1,9 @@
 @page "/tareas"
-@rendermode InteractiveAuto
 @attribute [Authorize]
 @* StreamRendering: el listado de tareas es una tabla que viene de la API. Motivo: sin él el prerender bloquea la respuesta HTML hasta
    que terminan las llamadas; con él el servidor envía enseguida la página con "Cargando…" y completa la tabla cuando llegan los datos.
-   Se combina con [PersistentState] (ver el código) para no repetir las llamadas en el render interactivo. *@
+   Se combina con [PersistentState] en las tareas (dato de la página) y con la caché de IClientesService en los clientes (dato
+   maestro) para no repetir las llamadas en el render interactivo. *@
 @attribute [StreamRendering]
 @inject ITareasService TareasService
 @inject IClientesService ClientesService
@@ -11,139 +11,135 @@
 
 <PageTitle>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.TareasTitulo)]</PageTitle>
 
-@* Captura los errores no controlados del contenido de la página: los registra en el servidor y muestra un aviso (ver
-   ErrorBoundaryPlataforma). *@
-<ErrorBoundaryPlataforma>
-    <h1>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.TareasTitulo)]</h1>
+<h1>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.TareasTitulo)]</h1>
 
-    <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.TareasIntro)]</p>
+<p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.TareasIntro)]</p>
 
-    @if (!string.IsNullOrEmpty(mensajeExito))
+@if (!string.IsNullOrEmpty(mensajeExito))
+{
+    <div class="alert alert-success" role="status">@mensajeExito</div>
+}
+
+@if (!string.IsNullOrEmpty(mensajeError))
+{
+    <div class="alert alert-danger" role="alert">@mensajeError</div>
+}
+
+@if (ListaTareas is not null && listaClientes is not null)
+{
+    @if (listaClientes.Count == 0)
     {
-        <div class="alert alert-success" role="status">@mensajeExito</div>
+        <div class="alert alert-info" role="status">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.TareasSinClientes)]</div>
     }
 
-    @if (!string.IsNullOrEmpty(mensajeError))
-    {
-        <div class="alert alert-danger" role="alert">@mensajeError</div>
-    }
+    <button type="button" class="btn btn-primary mb-3" disabled="@(ocupado || listaClientes.Count == 0)" @onclick="AbrirModalNueva">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.TareasNueva)]</button>
+}
 
-    @if (ListaTareas is not null && ListaClientes is not null)
+@if (ListaTareas is null || listaClientes is null)
+{
+    @if (!cargaFallida)
     {
-        @if (ListaClientes.Count == 0)
-        {
-            <div class="alert alert-info" role="status">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.TareasSinClientes)]</div>
-        }
-
-        <button type="button" class="btn btn-primary mb-3" disabled="@(ocupado || ListaClientes.Count == 0)" @onclick="AbrirModalNueva">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.TareasNueva)]</button>
+        <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.Cargando)]</p>
     }
-
-    @if (ListaTareas is null || ListaClientes is null)
-    {
-        @if (!cargaFallida)
-        {
-            <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.Cargando)]</p>
-        }
-    }
-    else if (ListaTareas.Count == 0)
-    {
-        <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.TareasVacio)]</p>
-    }
-    else
-    {
-        <div class="table-responsive">
-            <table class="table align-middle">
-                <thead>
-                    <tr>
-                        <th>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ColumnaNombre)]</th>
-                        <th>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.TareasColumnaCliente)]</th>
-                        <th>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.TareasColumnaEstado)]</th>
-                        <th>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ColumnaAcciones)]</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var tarea in ListaTareas)
-                    {
-                        <tr>
-                            <td>@tarea.Nombre</td>
-                            <td>@NombreCliente(tarea.IdCliente)</td>
-                            <td><span class="badge @ClaseEstado(tarea.Estado)">@TextoEstado(tarea.Estado)</span></td>
-                            <td class="text-nowrap">
-                                <button type="button" class="btn btn-outline-primary btn-sm me-1" disabled="@ocupado" @onclick="() => AbrirModalEdicion(tarea)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ClientesEditar)]</button>
-                                @* Eliminar es irreversible: se pide confirmación en la propia fila. *@
-                                @if (idConfirmarEliminar == tarea.Id)
-                                {
-                                    <span class="me-1">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.TareasConfirmarEliminar)]</span>
-                                    <button type="button" class="btn btn-danger btn-sm me-1" disabled="@ocupado" @onclick="() => EliminarAsync(tarea.Id)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonConfirmarEliminar)]</button>
-                                    <button type="button" class="btn btn-outline-secondary btn-sm" disabled="@ocupado" @onclick="() => idConfirmarEliminar = null">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonCancelar)]</button>
-                                }
-                                else
-                                {
-                                    <button type="button" class="btn btn-outline-danger btn-sm" disabled="@ocupado" @onclick="() => idConfirmarEliminar = tarea.Id">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonEliminar)]</button>
-                                }
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
-    }
-
-    @if (ListaTareas is not null && ListaClientes is not null)
-    {
-        <ModalBootstrap Visible="modalAbierto" Titulo="@(idEditando is null ? L[nameof(IrregularVerbs.Idioma.Recursos.Textos.TareasNueva)] : L[nameof(IrregularVerbs.Idioma.Recursos.Textos.TareasEditarTitulo)])" OnCerrar="CerrarModal">
-            <ChildContent>
-                @if (!string.IsNullOrEmpty(mensajeModal))
+}
+else if (ListaTareas.Count == 0)
+{
+    <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.TareasVacio)]</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ColumnaNombre)]</th>
+                    <th>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.TareasColumnaCliente)]</th>
+                    <th>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.TareasColumnaEstado)]</th>
+                    <th>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ColumnaAcciones)]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var tarea in ListaTareas)
                 {
-                    <div class="alert alert-danger" role="alert">@mensajeModal</div>
+                    <tr>
+                        <td>@tarea.Nombre</td>
+                        <td>@NombreCliente(tarea.IdCliente)</td>
+                        <td><span class="badge @ClaseEstado(tarea.Estado)">@TextoEstado(tarea.Estado)</span></td>
+                        <td class="text-nowrap">
+                            <button type="button" class="btn btn-outline-primary btn-sm me-1" disabled="@ocupado" @onclick="() => AbrirModalEdicion(tarea)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ClientesEditar)]</button>
+                            @* Eliminar es irreversible: se pide confirmación en la propia fila. *@
+                            @if (idConfirmarEliminar == tarea.Id)
+                            {
+                                <span class="me-1">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.TareasConfirmarEliminar)]</span>
+                                <button type="button" class="btn btn-danger btn-sm me-1" disabled="@ocupado" @onclick="() => EliminarAsync(tarea.Id)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonConfirmarEliminar)]</button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm" disabled="@ocupado" @onclick="() => idConfirmarEliminar = null">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonCancelar)]</button>
+                            }
+                            else
+                            {
+                                <button type="button" class="btn btn-outline-danger btn-sm" disabled="@ocupado" @onclick="() => idConfirmarEliminar = tarea.Id">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonEliminar)]</button>
+                            }
+                        </td>
+                    </tr>
                 }
+            </tbody>
+        </table>
+    </div>
+}
 
-                <EditForm Model="formulario" OnValidSubmit="GuardarAsync" id="formularioTarea">
-                    <DataAnnotationsValidator />
-                    <div class="row g-3">
-                        <div class="col-12">
-                            <div class="form-floating">
-                                <InputText @bind-Value="formulario.Nombre" id="tareaNombre" class="form-control" autocomplete="off" placeholder="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.TareasNombreEtiqueta)]" />
-                                <label for="tareaNombre">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.TareasNombreEtiqueta)]</label>
-                                <ValidationMessage For="() => formulario.Nombre" class="text-danger" />
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            <div class="form-floating">
-                                <InputSelect @bind-Value="formulario.Estado" id="tareaEstado" class="form-select">
-                                    @foreach (var estado in Enum.GetValues<EstadoTarea>())
-                                    {
-                                        <option value="@estado">@TextoEstado(estado)</option>
-                                    }
-                                </InputSelect>
-                                <label for="tareaEstado">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.TareasEstadoEtiqueta)]</label>
-                                <ValidationMessage For="() => formulario.Estado" class="text-danger" />
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            <div class="form-floating">
-                                <InputSelect @bind-Value="formulario.IdCliente" id="tareaCliente" class="form-select">
-                                    @foreach (var cliente in ListaClientes)
-                                    {
-                                        <option value="@cliente.Id">@cliente.Nombre</option>
-                                    }
-                                </InputSelect>
-                                <label for="tareaCliente">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.TareasClienteEtiqueta)]</label>
-                                <ValidationMessage For="() => formulario.IdCliente" class="text-danger" />
-                            </div>
+@if (ListaTareas is not null && listaClientes is not null)
+{
+    <ModalBootstrap Visible="modalAbierto" Titulo="@(idEditando is null ? L[nameof(IrregularVerbs.Idioma.Recursos.Textos.TareasNueva)] : L[nameof(IrregularVerbs.Idioma.Recursos.Textos.TareasEditarTitulo)])" OnCerrar="CerrarModal">
+        <ChildContent>
+            @if (!string.IsNullOrEmpty(mensajeModal))
+            {
+                <div class="alert alert-danger" role="alert">@mensajeModal</div>
+            }
+
+            <EditForm Model="formulario" OnValidSubmit="GuardarAsync" id="formularioTarea">
+                <DataAnnotationsValidator />
+                <div class="row g-3">
+                    <div class="col-12">
+                        <div class="form-floating">
+                            <InputText @bind-Value="formulario.Nombre" id="tareaNombre" class="form-control" autocomplete="off" placeholder="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.TareasNombreEtiqueta)]" />
+                            <label for="tareaNombre">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.TareasNombreEtiqueta)]</label>
+                            <ValidationMessage For="() => formulario.Nombre" class="text-danger" />
                         </div>
                     </div>
-                </EditForm>
-            </ChildContent>
-            <Pie>
-                <button type="button" class="btn btn-secondary" disabled="@ocupado" @onclick="CerrarModal">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonCancelar)]</button>
-                <button type="submit" form="formularioTarea" class="btn btn-primary" disabled="@ocupado">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonGuardar)]</button>
-            </Pie>
-        </ModalBootstrap>
-    }
+                    <div class="col-12">
+                        <div class="form-floating">
+                            <InputSelect @bind-Value="formulario.Estado" id="tareaEstado" class="form-select">
+                                @foreach (var estado in Enum.GetValues<EstadoTarea>())
+                                {
+                                    <option value="@estado">@TextoEstado(estado)</option>
+                                }
+                            </InputSelect>
+                            <label for="tareaEstado">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.TareasEstadoEtiqueta)]</label>
+                            <ValidationMessage For="() => formulario.Estado" class="text-danger" />
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-floating">
+                            <InputSelect @bind-Value="formulario.IdCliente" id="tareaCliente" class="form-select">
+                                @foreach (var cliente in listaClientes)
+                                {
+                                    <option value="@cliente.Id">@cliente.Nombre</option>
+                                }
+                            </InputSelect>
+                            <label for="tareaCliente">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.TareasClienteEtiqueta)]</label>
+                            <ValidationMessage For="() => formulario.IdCliente" class="text-danger" />
+                        </div>
+                    </div>
+                </div>
+            </EditForm>
+        </ChildContent>
+        <Pie>
+            <button type="button" class="btn btn-secondary" disabled="@ocupado" @onclick="CerrarModal">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonCancelar)]</button>
+            <button type="submit" form="formularioTarea" class="btn btn-primary" disabled="@ocupado">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonGuardar)]</button>
+        </Pie>
+    </ModalBootstrap>
+}
 
-    <HeaderRenderInfo Texto="Tareas" />
-</ErrorBoundaryPlataforma>
+<HeaderRenderInfo Texto="Tareas" />
 
 @code {
     private GuardarTareaRequest formulario = new();
@@ -155,11 +151,9 @@
     [PersistentState]
     public List<TareaDTO>? ListaTareas { get; set; }
 
-    /// <summary>
-    /// Clientes para el desplegable y para mostrar el nombre en la tabla. Se persiste por el mismo motivo que <see cref="ListaTareas"/>.
-    /// </summary>
-    [PersistentState]
-    public List<ClienteDTO>? ListaClientes { get; set; }
+    // Clientes para el desplegable y para mostrar el nombre en la tabla. Dato maestro: no lleva [PersistentState] porque lo guarda
+    // en caché IClientesService (persistida del prerender al render interactivo), así que pedirlo de nuevo no llama a la API.
+    private List<ClienteDTO>? listaClientes;
 
     private bool cargaFallida;
     private string? mensajeExito;
@@ -174,39 +168,37 @@
 
     protected override async Task OnInitializedAsync()
     {
-        // Guarda: tras el prerender los datos llegan ya rellenados (PersistentState), así que solo se cargan si falta alguno (primera
-        // carga o prerender fallido). Motivo: sin ella las llamadas a la API se repetirían en el render interactivo.
-        if (ListaTareas is null || ListaClientes is null)
-        {
-            await CargarAsync();
-        }
+        // Guarda: tras el prerender las tareas llegan ya rellenadas (PersistentState), así que solo se piden si son null (primera
+        // carga o prerender fallido). Motivo: sin ella la llamada a la API se repetiría en el render interactivo. Los clientes
+        // se piden siempre: salen de la caché del servicio.
+        await CargarAsync(cargarTareas: ListaTareas is null);
     }
 
-    private async Task CargarAsync()
+    private async Task CargarAsync(bool cargarTareas = true)
     {
-        var tareas = await TareasService.ListarAsync();
+        var tareas = cargarTareas ? await TareasService.ListarAsync() : null;
         var clientes = await ClientesService.ListarAsync();
 
         // Cada lista solo se asigna si su carga es correcta: un fallo en el prerender no se persiste y el render interactivo
         // vuelve a intentarlo.
-        if (tareas.Success)
+        if (tareas is { Success: true })
         {
             ListaTareas = tareas.Data;
         }
 
         if (clientes.Success)
         {
-            ListaClientes = clientes.Data;
+            listaClientes = clientes.Data;
         }
 
-        if (!tareas.Success || !clientes.Success)
+        if (tareas is { Success: false } || !clientes.Success)
         {
-            cargaFallida = ListaTareas is null || ListaClientes is null;
-            mensajeError = !tareas.Success ? tareas.Mensaje : clientes.Mensaje;
+            cargaFallida = ListaTareas is null || listaClientes is null;
+            mensajeError = tareas is { Success: false } ? tareas.Mensaje : clientes.Mensaje;
         }
     }
 
-    private string NombreCliente(long idCliente) => ListaClientes?.FirstOrDefault(c => c.Id == idCliente)?.Nombre ?? idCliente.ToString();
+    private string NombreCliente(long idCliente) => listaClientes?.FirstOrDefault(c => c.Id == idCliente)?.Nombre ?? idCliente.ToString();
 
     private string TextoEstado(EstadoTarea estado) => estado switch
     {
@@ -226,7 +218,7 @@
     private void AbrirModalNueva()
     {
         // El cliente se preselecciona: el desplegable muestra siempre una opción y el valor del modelo debe coincidir con ella.
-        formulario = new GuardarTareaRequest { IdCliente = ListaClientes!.First().Id };
+        formulario = new GuardarTareaRequest { IdCliente = listaClientes!.First().Id };
         AbrirModal(null);
     }
 

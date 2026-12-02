@@ -9,28 +9,37 @@ cuentas de usuario, en [autenticacion.md](autenticacion.md), y los tests, en [te
 
 ## Renderizado y ciclo de vida
 
-**Modos de render.** La interactividad es por página: el router y el layout (`Components/App.razor`, `MainLayout`) se
-renderizan en estático y cada página interactiva declara `@rendermode InteractiveAuto` (p. ej. `Home`, `Usuarios`). Una
-página nueva interactiva MUST declararlo. Con `InteractiveAuto`:
-- Toda página pasa primero por el **prerender** en el servidor (HTML inmediato, sin interactividad).
-- Si el runtime de WebAssembly aún no está descargado (primera visita, o tras un despliegue), la página se vuelve
-  interactiva en **Server** (circuito SignalR) mientras se descarga en segundo plano.
-- Cuando ya está en caché, las páginas siguientes son interactivas en **WebAssembly**, en el navegador. Una página ya
-  interactiva no cambia de modo: el cambio se nota en la siguiente que se cargue.
+**Modos de render.** El router es interactivo de forma global (ver [ADR-T-0001](adr-tecnico.md#adr-t-0001-router-interactivo-global-y-caché-persistida-de-datos-maestros)):
+`Components/App.razor` asigna `InteractiveAuto`, con prerender, a `<Routes>` y `<HeadOutlet>` (`PageRenderMode`). Las páginas,
+el layout (`MainLayout`, `NavMenu`) y sus componentes heredan ese modo: una página nueva MUST NOT declarar `@rendermode`, y
+un componente hijo no puede cambiarlo. Con `InteractiveAuto`:
+- Una **carga completa** (entrada, recarga, vuelta desde una página de Identity) pasa primero por el **prerender** en el
+  servidor (HTML inmediato, sin interactividad) y después se vuelve interactiva.
+- Si el runtime de WebAssembly aún no está descargado (primera visita, o tras un despliegue), la app es interactiva en
+  **Server** (circuito SignalR) mientras se descarga en segundo plano, y sigue en Server hasta la siguiente carga completa.
+- Cuando ya está en caché, la carga completa es interactiva en **WebAssembly**, en el navegador.
+- La **navegación** entre páginas se hace en el navegador (WebAssembly) o en el circuito (Server), sin volver a pedir la página
+  al servidor: no hay prerender.
 - Por tanto, el mismo componente se ejecuta en el servidor (prerender y Server) y en el navegador (WebAssembly): vive en
   `IrregularVerbsWeb.Client` y accede a los datos solo a través de los servicios del cliente (ver
-  [api-cliente.md](api-cliente.md)), nunca con MediatR ni `DbContext`, y su ciclo de vida se ejecuta dos veces (ver
-  "Carga de datos en el prerender").
+  [api-cliente.md](api-cliente.md)), nunca con MediatR ni `DbContext`, y en una carga completa su ciclo de vida se ejecuta
+  dos veces (ver "Carga de datos en el prerender").
 
-Las páginas de Identity bajo `Components/Account/Pages` se mantienen intencionadamente en renderizado estático del lado
-servidor (no interactivo), porque el sign-in/sign-out por cookie de ASP.NET Core Identity necesita una request/response
-HTTP real, que no existe en un circuito interactivo. Las islas que solo tienen sentido en el navegador
-(`AvisoNuevaVersion`, `RegistroNavegacion`) usan `InteractiveWebAssembly` sin prerender.
+Las páginas de Identity (`Components/Account/Pages`, `[ExcludeFromInteractiveRouting]` en su `_Imports.razor`) y la página
+`Error` quedan fuera del router interactivo y se renderizan en estático en el servidor: el sign-in/sign-out por cookie de
+ASP.NET Core Identity necesita una request/response HTTP real, que no existe en un circuito interactivo, y `Error` lee el
+`HttpContext`. Pasar de una de ellas a una página interactiva es una carga completa. Una página nueva que necesite el
+`HttpContext` MUST llevar `[ExcludeFromInteractiveRouting]`.
+
+Los componentes del layout que trabajan sin pintar nada en el prerender (`AvisoNuevaVersion`, `RegistroNavegacion`) empiezan
+en `OnAfterRenderAsync(firstRender)`, que solo se ejecuta en el render interactivo, y no en `OnInitialized`, que también se
+ejecuta en el prerender. No usan campos estáticos: en Server se compartirían entre todos los circuitos.
 
 `HeaderRenderInfo` (`IrregularVerbsWeb.Client/Layout`) es una ayuda de desarrollo: un punto de color que indica en qué modo se
 está renderizando el componente que lo contiene (gris: estático; azul: interactivo en Server; verde: interactivo en
 WebAssembly; naranja: otro), con el detalle (modo asignado, interactividad y si pasó por el prerender) en el tooltip. Está
-en `NavMenu` y en `Home`; en un proyecto real se puede quitar o mostrar solo en desarrollo.
+en `NavMenu` y en las páginas; los tests E2E lo usan para saber si la pestaña ya se ejecuta en WebAssembly
+(`E2ETestBase.PrepararWebAssemblyAsync`). En un proyecto real se puede mostrar solo en desarrollo, ajustando antes esos tests.
 
 **Errores y navegación del cliente.** Lo que ocurre en el navegador se registra en el servidor a través de
 `ClientLogsController` (`/api/logs-cliente`, servicio `IClientLogsService`):
@@ -39,12 +48,12 @@ en `NavMenu` y en `Home`; en un proyecto real se puede quitar o mostrar solo en 
   `ErrorBoundaryPlataforma` (`IrregularVerbsWeb.Client/Layout`, hereda de `ErrorBoundary`), que además deja el error en la
   consola y muestra un aviso con el `requestId` del registro y un botón "Reintentar" (`Recover`).
 - `POST /api/logs-cliente/navegaciones` (`RegistrarNavegacionClienteCommand`) guarda cada navegación en `EstadisticaUso`.
-  La envía `RegistroNavegacion`, isla `InteractiveWebAssembly` sin prerender de `MainLayout` (como `AvisoNuevaVersion`)
-  que registra la página inicial y cada `NavigationManager.LocationChanged`. No cubre las páginas con `AuthLayout`.
-- Las páginas son interactivas una a una y el layout es estático, así que un `ErrorBoundary` en el layout no captura nada:
-  toda página interactiva nueva MUST envolver su contenido (después de `<PageTitle>`) con `<ErrorBoundaryPlataforma>`. No
-  captura las excepciones del ciclo de vida de la propia página (su `OnInitializedAsync`), solo las de su marcado y sus
-  componentes hijos.
+  La envía `RegistroNavegacion`, componente de `MainLayout` (como `AvisoNuevaVersion`) que registra la página inicial y
+  cada `NavigationManager.LocationChanged`, en Server y en WebAssembly. No cubre las páginas con `AuthLayout`.
+- `ErrorBoundaryPlataforma` está en `MainLayout`, alrededor de `@Body`: como el layout es interactivo, captura los errores de
+  todas las páginas (incluido su `OnInitializedAsync`) y de sus componentes hijos. Se recupera al navegar
+  (`MainLayout.OnParametersSet` llama a `Recover`), para que el aviso de una página no se quede en la siguiente. Las páginas
+  no lo repiten. No cubre las páginas estáticas (Identity, `Error`).
 - El endpoint es **anónimo** (`[Authorize]` + `[AllowAnonymous]`: autentica la cookie o el token si los hay sin exigirlos).
   El usuario se toma siempre de la sesión (`null` sin ella), nunca del cuerpo. Las rutas se guardan sin consulta ni
   fragmento (pueden llevar datos personales o códigos de un solo uso) y los textos largos se recortan en lugar de
@@ -72,10 +81,33 @@ formularios largos (`modal-lg` con desplazamiento del cuerpo). Las excepciones s
 los separan en pestañas de Bootstrap (`nav nav-tabs`, con `role="tablist"`/`tab`/`tabpanel`) controladas con el estado de
 Blazor, sin JS interop, igual que el modal; solo se pinta el panel activo.
 
-**Carga de datos en el prerender (`PersistentState` y `StreamRendering`).** Con `InteractiveAuto` el ciclo de vida de la
-página se ejecuta dos veces (prerender en el servidor y render interactivo), así que una carga de la API repetía la llamada.
-Criterio:
-- Todo dato que una página interactiva pida al servidor al inicializarse MUST guardarse en una propiedad pública con
+**Carga de datos en el prerender (`PersistentState`, caché de los servicios y `StreamRendering`).** En una carga completa
+el ciclo de vida de la página se ejecuta dos veces (prerender en el servidor y render interactivo), así que una carga de la
+API repetiría la llamada; al navegar, en cambio, no hay prerender. Cada dato que una página pide al inicializarse MUST
+clasificarse en uno de estos dos tipos:
+- **Datos de la página** (consultas puntuales o específicas de esa página): se persisten en la página con
+  `[PersistentState]`, con las reglas de abajo. Se vuelven a pedir cada vez que se navega a la página.
+- **Datos generales o maestros** (los que se reutilizan en varias páginas: catálogos, listas para desplegables...): los
+  guarda en caché el servicio del cliente y la página no los persiste (ni `[PersistentState]` ni guarda): los pide siempre
+  al servicio, que llama a la API solo la primera vez. Ejemplo: el listado de clientes (`IClientesService.ListarAsync`), que
+  usan `Clientes` y `Tareas`. Reglas del servicio:
+  - Implementa `IServicioConCache` (`LimpiarCache`) y guarda el dato en una propiedad pública con `[PersistentState]`,
+    serializable con `System.Text.Json`. El host lo registra con `RegisterPersistentService<IServicio>(RenderMode.InteractiveAuto)`
+    (`AddRazorComponents` en `Program.cs`): lo que el prerender deja en esa propiedad llega a la instancia interactiva, así
+    que una carga completa solo llama una vez a la API.
+  - Se registra en `RegistroServiciosCliente.AddServiciosCliente`: scoped en el host (una instancia por petición o por
+    circuito) y **singleton en WebAssembly** (la persistencia de servicios los resuelve desde el contenedor raíz y, con scoped,
+    WebAssembly no arranca: `DirectScopedResolvedFromRootException`), y también como `IServicioConCache`.
+  - Guarda la llamada en curso (`Task`), para que dos componentes que piden el dato a la vez no hagan dos llamadas, y no
+    guarda los errores (la siguiente consulta lo reintenta).
+  - Vacía la caché tras sus escrituras correctas y tras las de otros servicios que la dejen desactualizada (p. ej.
+    `TareasService.CrearAsync`, porque crear una tarea puede activar su cliente). Los cambios de otras personas solo se ven
+    tras una carga completa.
+  - El cierre de sesión (`NavMenu`) llama a `LimpiarCache` de todos los `IServicioConCache`: en WebAssembly son singleton y
+    conservarían los datos de la persona que sale.
+
+Reglas de los datos de la página:
+- Todo dato de la página que una página pida al servidor al inicializarse MUST guardarse en una propiedad pública con
   `[PersistentState]` (no un campo privado). La propiedad y la guarda MUST llevar un comentario con el motivo (la
   propiedad, que se persiste porque la página se inicializa dos veces; la guarda, que evita repetir la llamada en el render
   interactivo), igual que en las páginas ya adaptadas.
@@ -90,6 +122,7 @@ Criterio:
   serializables con `System.Text.Json` y estar en `IrregularVerbs.DTO` (los lee el servidor y WebAssembly).
 - `[StreamRendering]` (`@attribute [StreamRendering]`) se aplica a las páginas cuyo contenido principal es una tabla o
   rejilla que viene de la API, o cuya llamada puede tardar: el servidor envía enseguida la página con "Cargando…" y completa
-  el HTML cuando llega el dato, en vez de bloquear la respuesta. Se combina con `[PersistentState]` y MUST llevar encima un
-  comentario `@* ... *@` con el motivo. Aplicado en `Usuarios`; `Home` (un dato pequeño) no lo necesita.
+  el HTML cuando llega el dato, en vez de bloquear la respuesta. Solo actúa en el prerender de una carga completa. Se combina
+  con `[PersistentState]` o con la caché del servicio y MUST llevar encima un comentario `@* ... *@` con el motivo. Aplicado
+  en `Usuarios`, `Clientes` y `Tareas`; `Home` (un dato pequeño) no lo necesita.
 - Las páginas de Identity (`Components/Account`) son de renderizado estático y no se ven afectadas.

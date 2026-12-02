@@ -21,6 +21,37 @@ namespace Tests.IrregularVerbs.E2E
             BaseURL = BaseUrl
         };
 
+        /// <summary>
+        /// Deja la pestaña con WebAssembly descargado y en marcha. Con el router en <c>InteractiveAuto</c>, la primera carga de un
+        /// contexto nuevo es interactiva en Server (WebAssembly se descarga mientras tanto) y solo las cargas completas siguientes
+        /// se ejecutan en WebAssembly. Recarga la página de inicio hasta que el punto de <c>HeaderRenderInfo</c> del menú indica
+        /// WebAssembly. Al terminar, la siguiente carga completa (<c>GotoAsync</c>) también se ejecuta en WebAssembly.
+        /// </summary>
+        protected async Task PrepararWebAssemblyAsync()
+        {
+            const int intentos = 10;
+
+            await Page.GotoAsync("/");
+
+            for (int i = 0; i < intentos; i++)
+            {
+                await Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+                await Page.ReloadAsync();
+
+                try
+                {
+                    await Page.Locator(".render-mode-dot.render-webassembly").First.WaitForAsync(new() { Timeout = 15_000 });
+                    return;
+                }
+                catch (TimeoutException)
+                {
+                    // Aún en Server: WebAssembly no ha terminado de descargarse.
+                }
+            }
+
+            throw new InvalidOperationException($"La página no se ejecuta en WebAssembly tras {intentos} recargas.");
+        }
+
         private static string LeerBaseUrl()
         {
             FicheroEnvTests.Cargar();

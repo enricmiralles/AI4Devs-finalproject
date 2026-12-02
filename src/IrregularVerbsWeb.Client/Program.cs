@@ -28,12 +28,9 @@ builder.Services.AddTransient<IdiomaClienteHandler>();
 builder.Services.AddHttpClient("ApiClient", client => client.BaseAddress = new Uri($"{builder.HostEnvironment.BaseAddress}api/"))
     .AddHttpMessageHandler<VersionClienteHandler>()
     .AddHttpMessageHandler<IdiomaClienteHandler>();
-builder.Services.AddScoped<IUsuariosService, UsuariosService>();
-builder.Services.AddScoped<IClientesService, ClientesService>();
-builder.Services.AddScoped<ITareasService, TareasService>();
-builder.Services.AddScoped<IMiCuentaService, MiCuentaService>();
-builder.Services.AddScoped<IVersionService, VersionService>();
-builder.Services.AddScoped<IClientLogsService, ClientLogsService>();
+// Servicios del cliente: el mismo registro que en el host, salvo los servicios con caché, que aquí son singleton (ver
+// RegistroServiciosCliente).
+builder.Services.AddServiciosCliente(webAssembly: true);
 
 var host = builder.Build();
 

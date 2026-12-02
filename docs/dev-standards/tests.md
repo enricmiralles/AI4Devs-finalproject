@@ -137,8 +137,10 @@ Los tests de integración y los E2E ejecutan la app en el entorno de ASP.NET **`
   resuelve la cultura con la cookie de cultura y `Accept-Language` (el Chromium de Playwright envía inglés, así que sin
   elección sale `es`), pero los selectores siguen sin depender del texto de los recursos: se apoyan en `html[lang]`, en las
   direcciones de los enlaces (`Culture/Set`) o en comparar textos entre idiomas (`SelectorIdiomaTests`).
-- Con `InteractiveAuto`, la primera página de un contexto nuevo se ejecuta en el servidor mientras se descarga
-  WebAssembly: para probar algo en el navegador, esperar a `NetworkIdle` antes de navegar a la página que se prueba.
+- Con el router en `InteractiveAuto`, un contexto nuevo se ejecuta en Server (mientras se descarga WebAssembly) hasta la
+  siguiente carga completa. Para probar algo que solo ocurre en el navegador (p. ej. una llamada a la API que el test
+  intercepta), llamar antes a `PrepararWebAssemblyAsync` (`E2ETestBase`), que recarga hasta que la página se ejecuta en
+  WebAssembly; la siguiente `GotoAsync` también lo hará.
 
 ## Añadir un nuevo proyecto de test
 

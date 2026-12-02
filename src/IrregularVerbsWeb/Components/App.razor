@@ -12,11 +12,11 @@
     <link rel="stylesheet" href="@Assets["IrregularVerbsWeb.styles.css"]" />
     <ImportMap />
     <link rel="icon" type="image/png" href="favicon.png" />
-    <HeadOutlet  />
+    <HeadOutlet @rendermode="PageRenderMode" />
 </head>
 
 <body>
-    <Routes  />
+    <Routes @rendermode="PageRenderMode" />
     <ReconnectModal />
     <script src="@Assets["lib/bootstrap/dist/js/bootstrap.bundle.min.js"]"></script>
     <script src="@Assets["navbar.js"]"></script>
@@ -31,6 +31,9 @@
     [CascadingParameter]
     private HttpContext HttpContext { get; set; } = default!;
 
-//     private IComponentRenderMode? PageRenderMode =>
-//         HttpContext.AcceptsInteractiveRouting() ? InteractiveAuto : null;
+    // Router interactivo global (InteractiveAuto, con prerender): la navegación entre páginas se hace en el navegador o en el
+    // circuito, sin volver a pedir la página al servidor. Las páginas con [ExcludeFromInteractiveRouting] (las de Identity, que
+    // necesitan una petición HTTP real para la cookie, y Error) se renderizan en estático.
+    private IComponentRenderMode? PageRenderMode =>
+        HttpContext.AcceptsInteractiveRouting() ? InteractiveAuto : null;
  }
