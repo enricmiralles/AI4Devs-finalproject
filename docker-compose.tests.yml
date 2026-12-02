@@ -6,7 +6,9 @@
 # `.env.tests.example`), el mismo fichero que leen los proyectos de test. Ambos servicios lo reciben con `env_file`, así
 # que no hace falta `--env-file`.
 # Es un stack aparte del de desarrollo (docker-compose.yml): otro nombre, otros contenedores y sin volúmenes, así que los
-# tests no tocan la BD de desarrollo. Publica los mismos puertos de la web (7087 y 5096): no pueden estar levantados a la vez.
+# tests no tocan la BD de desarrollo. Publica otros puertos (7187 y 5196, en vez de 7087 y 5096), así que puede estar en
+# marcha a la vez que el entorno de desarrollo y que los tests de integración: estos llaman a https://localhost:7087 desde el
+# prerender (Server:BaseURL por defecto) y, si allí respondiera esta app, la cookie de su sesión no valdría.
 
 name: irregularverbs-tests
 
@@ -54,15 +56,17 @@ services:
       ASPNETCORE_ENVIRONMENT: Test
       ASPNETCORE_HTTP_PORTS: "8080"
       ASPNETCORE_HTTPS_PORTS: "8081"
-      ASPNETCORE_HTTPS_PORT: "7087"
+      ASPNETCORE_HTTPS_PORT: "7187"
+      # Dirección pública (navegador, emisor de los tokens): la del puerto publicado de este stack.
+      Server__BaseURL: "https://localhost:7187"
       ASPNETCORE_Kestrel__Certificates__Default__Path: /https/IrregularVerbsWeb.pfx
       ASPNETCORE_Kestrel__Certificates__Default__Password: ${DEV_CERT_PASSWORD:-IrregularVerbsDevCert}
       # Igual que docker-compose.yml: el servidor se llama a sí mismo por 8081 y no confía en el certificado de desarrollo.
       Server__InternalURL: "https://localhost:8081"
       Server__InternalAllowUntrustedCertificate: "true"
     ports:
-      - "7087:8081" # https://localhost:7087 (coincide con Server:BaseURL y con E2E_BASE_URL por defecto)
-      - "5096:8080"
+      - "7187:8081" # https://localhost:7187 (coincide con Server__BaseURL y con E2E_BASE_URL por defecto)
+      - "5196:8080"
     volumes:
       # Certificado de desarrollo exportado (ver "Entorno Docker" en AGENTS.md). Sin volumen de /home/app: las claves de
       # DataProtection y los certificados de OpenIddict se regeneran en cada arranque.

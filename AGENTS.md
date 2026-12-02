@@ -180,7 +180,7 @@ docker compose down                    # conserva la BD; con --volumes la borra
 - No pueden estar activos a la vez el entorno de VS Code y el de Visual Studio (mismos puertos y mismo nombre de contenedor).
 - **Entorno de los tests E2E.** `docker-compose.tests.yml` levanta otro stack (`irregularverbs-tests`) con la app en el
   entorno `Test` y los valores de `.env.tests` (ver "Entorno `Test` y fichero `.env.tests`" en `docs/dev-standards/tests.md`).
-  Usa los mismos puertos de la web: no puede estar en marcha a la vez que el de desarrollo.
+  Publica la web en `https://localhost:7187` (y 5196), no en los puertos del de desarrollo: pueden estar en marcha a la vez.
 - **Nombre del stack.** El proyecto de Compose se llama `irregularverbs-postgresql` y todos sus recursos llevan ese prefijo
   (contenedores, imagen, red y volúmenes).
 - El Dockerfile compila en `Debug` por defecto (`ARG BUILD_CONFIGURATION`).

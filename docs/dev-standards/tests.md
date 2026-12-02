@@ -110,10 +110,12 @@ Los tests de integración y los E2E ejecutan la app en el entorno de ASP.NET **`
   ```
   `docker-compose.tests.yml` es un stack aparte del de desarrollo (proyecto `irregularverbs-tests`, contenedores
   `irregularverbs-tests-db`/`-web`, sin volúmenes; su PostgreSQL se publica en `localhost:15433`), así que los E2E no tocan
-  la BD de desarrollo. Publica los mismos puertos de la web (7087 y 5096) que `docker-compose.yml` y que `dotnet run`: no
-  pueden estar en marcha a la vez. Necesita el certificado HTTPS de desarrollo exportado (ver "Entorno Docker" en
+  la BD de desarrollo. Publica la web en otros puertos (`https://localhost:7187` y `5196`, con `Server__BaseURL` a juego) que
+  `docker-compose.yml` y `dotnet run` (7087 y 5096), así que pueden estar en marcha a la vez. Tampoco interfiere con los tests
+  de integración: su app se llama a sí misma desde el prerender en `https://localhost:7087` (`Server:BaseURL` por defecto) y,
+  si ahí respondiera la app de los E2E, la cookie de la sesión no valdría y las páginas redirigirían al login. Necesita el certificado HTTPS de desarrollo exportado (ver "Entorno Docker" en
   `AGENTS.md`). Cada `up` después de un `down` parte de una BD nueva con la cuenta administradora del seed.
-- La URL base se toma de `E2E_BASE_URL` (entorno o `.env.tests`), con `https://localhost:7087` por defecto.
+- La URL base se toma de `E2E_BASE_URL` (entorno o `.env.tests`), con `https://localhost:7187` por defecto (la de `docker-compose.tests.yml`).
   `E2ETestBase` ignora los errores de certificado HTTPS (certificado de desarrollo) y establece `BaseURL`, por lo que
   los tests usan URLs relativas: `await Page.GotoAsync("/")`.
 - Las clases de test deben heredar de `E2ETestBase` (que extiende el `PageTest` de Playwright: cada test recibe una
