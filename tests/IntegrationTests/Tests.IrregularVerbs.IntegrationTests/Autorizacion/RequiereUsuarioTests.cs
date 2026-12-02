@@ -57,8 +57,6 @@ namespace Tests.IrregularVerbs.IntegrationTests.Autorizacion
             using var servicio = factory.CrearClienteBearer(await factory.ObtenerTokenClientCredentialsAsync());
 
             Assert.Equal(HttpStatusCode.Forbidden, (await servicio.GetAsync("/api/mi-cuenta")).StatusCode);
-            Assert.Equal(HttpStatusCode.Forbidden, (await servicio.GetAsync("/api/tareas")).StatusCode);
-            Assert.Equal(HttpStatusCode.Forbidden, (await servicio.GetAsync("/api/clientes")).StatusCode);
         }
 
         [Fact]

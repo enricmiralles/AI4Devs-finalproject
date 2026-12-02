@@ -3,7 +3,7 @@ namespace IrregularVerbsWeb.Components.Account;
 /// <summary>
 /// Regla de las direcciones de vuelta (<c>ReturnUrl</c>) de las páginas de cuenta: solo se va a una dirección del mismo
 /// origen que la aplicación (esquema, host y puerto) y dentro de su dirección base (<c>PathBase</c>). Admite rutas con o sin
-/// barra inicial (<c>/clientes</c>, <c>Account/Manage</c>, <c>/connect/authorize?...</c>) y direcciones absolutas del propio
+/// barra inicial (<c>/usuarios</c>, <c>Account/Manage</c>, <c>/connect/authorize?...</c>) y direcciones absolutas del propio
 /// sitio. Cualquier otra (<c>//otro.com</c>, <c>https://otro.com</c>, <c>javascript:</c>, una dirección mal formada) se
 /// sustituye por la dirección base, sin error. Las aplicaciones cliente no necesitan más: vuelven a la app a través de
 /// <c>/connect/authorize</c> (local), y es OpenIddict quien redirige a su URI de redirección registrada.

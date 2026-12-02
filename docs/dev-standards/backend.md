@@ -12,7 +12,7 @@ Hay **dos contextos** independientes, cada uno con su cadena de conexión y sus 
 
 | Contexto | Contenido | Connection string | Migraciones |
 |---|---|---|---|
-| `DbContext` | Identity, OpenIddict, dominio (`Usuario`, `Cliente`, `Tarea`) | `DefaultConnection` | `Persistence/DBContext/Migrations` |
+| `DbContext` | Identity, OpenIddict, dominio (`Usuario`) | `DefaultConnection` | `Persistence/DBContext/Migrations` |
 | `LogDbContext` | `MensajeLog`, `EstadisticaUso`, `LogPerformanceEntity` | `LogConnection` (si no existe, usa `DefaultConnection`) | `Persistence/LogDBContext/Migrations` |
 
 `LogConnection` puede apuntar a la misma base de datos que `DefaultConnection` o a otra. Cada contexto tiene su propia tabla de
@@ -53,7 +53,7 @@ tal cual (EF los entrecomilla: en SQL a mano hay que escribirlos entre comillas 
   cual (como el `datetime` de SQL Server). Una fecha nueva MUST decidir una de las dos opciones: UTC
   (`timestamp with time zone`, por defecto) o local (`ConfiguracionPostgreSql.TipoFechaSinZona` + `ConversorFechaSinZona`).
 - **Errores de la BD.** Se reconocen por el `SqlState` de `PostgresException` (`PostgresErrorCodes`), nunca por el texto
-  del mensaje (p. ej. `ForeignKeyViolation` en `RepositoryTarea`).
+  del mensaje (p. ej. `ForeignKeyViolation` en `RepositoryTarea`, en la [rama de referencia](#rama-de-referencia-con-los-agregados-de-demostración)).
 
 **Collation y búsquedas por texto.** Las columnas de texto no declaran collation: usan la de la base de datos, la que
 crea la imagen por defecto (`en_US.utf8`, proveedor libc). Es determinista, así que las comparaciones y los índices únicos
@@ -68,9 +68,10 @@ distinguen mayúsculas, acentos y la ñ (`'José' <> 'jose'`, `'JOSE' <> 'jose'`
 - Si una búsqueda con `lower()` se hace sobre una tabla grande, se añade un índice de expresión en la migración
   (`CREATE INDEX ... ON "Tabla" (lower("Columna"))`), porque el índice normal de la columna no sirve.
 
-**Migraciones.** Cada contexto tiene una única migración `EstructuraInicial`: la de `DbContext` crea solo
+**Migraciones.** Cada contexto parte de una migración `EstructuraInicial`: la de `DbContext` crea
 las tablas de Identity, OpenIddict (`OpenIddictApplications`, `OpenIddictAuthorizations`, `OpenIddictScopes`,
-`OpenIddictTokens`), `Usuarios` y las de demostración `Clientes` y `Tareas`. Sin ella la app arranca, pero falla con `relation "OpenIddictScopes" does not exist`
+`OpenIddictTokens`), `Usuarios` y las de demostración `Clientes` y `Tareas`, que borra la siguiente,
+`EliminarAgregadosDemostracion` (ver "Rama de referencia con los agregados de demostración"). Sin ella la app arranca, pero falla con `relation "OpenIddictScopes" does not exist`
 al hacer el seed de OpenIddict. **Las BD de desarrollo creadas antes de esta migración hay que recrearlas** (borrar la BD
 local, o `docker compose down` y `docker volume rm irregularverbs-postgresql-pgdata`). Las migraciones de la época de SQL Server se
 eliminaron al pasar a PostgreSQL: una BD de SQL Server no se migra, se crea de nuevo.
@@ -132,7 +133,7 @@ el primero. `TransactionPipeline` lo impide con `CoordinadorTransacciones` (`Beh
 - `[RequiereUsuario]`: sin rol ni política, pero la sesión debe identificar a una persona con cuenta (cookie o token de
   un flujo con persona). Sin sesión responde 401 y con la de una aplicación (token de `client_credentials`), 403. Es la
   marca de cualquier request que lea la cuenta actual (`ICurrentUser.GetUserId`) o sus datos. Ejemplos:
-  `ObtenerMiCuentaQuery`, las queries de clientes y tareas y los commands de tareas (agregados de demostración).
+  `ObtenerMiCuentaQuery` (y, en la [rama de referencia](#rama-de-referencia-con-los-agregados-de-demostración), las queries de clientes y tareas y los commands de tareas).
 - `[RequiereSesion]`: basta con una sesión, sea de una persona o de una aplicación (401 sin ella). Para operaciones que
   también puede llamar un cliente de servicio y que no dependen de la cuenta. Hoy ningún request la usa.
 - `[SinReglasAcceso("motivo")]`: no se comprueba nada y el motivo es obligatorio (flujos de cuenta de `Usuario/Auth`,
@@ -190,9 +191,10 @@ repositorio.
 - **Excepción:** un borrado en cascada sin reglas de negocio (los dependientes se borran siempre, sin comprobar nada)
   se resuelve con una FK `OnDelete(DeleteBehavior.Cascade)` en la BD, sin evento.
   Si hay que comprobar algo o decidir qué se borra, se usa un evento.
-- La entidad que lanza la acción implementa `IHasDomainEvents` (`IrregularVerbs.Domain.Common.Events`, con `Cliente` y `Tarea` como
-  ejemplo: lista privada, `Events`, `AddDomainEvent`, `ClearEvents`) y su configuración de EF ignora `Events`. Un
-  método de dominio registra el evento (p. ej. un método de preborrado antes de `Remove`, como `Cliente.PrepararBorrado`).
+- La entidad que lanza la acción implementa `IHasDomainEvents` (`IrregularVerbs.Domain.Common.Events`, con `Usuario` como
+  ejemplo, y `Cliente` y `Tarea` en la [rama de referencia](#rama-de-referencia-con-los-agregados-de-demostración): lista privada, `Events`, `AddDomainEvent`, `ClearEvents`) y su
+  configuración de EF ignora `Events`. Un método de dominio registra el evento (p. ej. un método de preborrado antes de
+  `Remove`, como `Usuario.PrepararBorrado` o `Cliente.PrepararBorrado`).
 - El evento hereda de `DomainEvent` y vive en el dominio de quien lo lanza (`IrregularVerbs.Domain/<Aggregate>/Events`).
 - El `DbContext` publica los eventos al guardar (`SaveChanges`/`SaveChangesAsync`) a través de `IDomainEventService`,
   que los envuelve en `DomainEventNotification<T>` y los publica con MediatR. Orden de publicación al guardar:
@@ -208,7 +210,7 @@ repositorio.
 - El handler usa la misma instancia scoped de `DbContext` y la misma transacción que el command que originó el evento.
   En los eventos de borrado (paso 1) el handler MUST NOT llamar a `SaveChanges`: sus cambios los guarda la llamada en
   curso, en el mismo lote que el borrado. En los del paso 2 el handler sí guarda sus propios cambios con `SaveChanges`.
-- Los agregados de demostración traen un ejemplo de cada caso (ver "Agregados de demostración"):
+- Los agregados de demostración de la [rama de referencia](#rama-de-referencia-con-los-agregados-de-demostración) traen un ejemplo de cada caso:
   `ClienteEliminadoEvent` (paso 1: `ClienteEliminadoEventHandler`, en `Tareas/EventHandlers`, rechaza el borrado de un
   cliente con tareas con `ClienteConTareas`) y `TareaCreadaEvent` (paso 2: `TareaCreadaEventHandler`, en
   `Clientes/EventHandlers`, activa el cliente de la tarea si era potencial y guarda su cambio). `ClienteCambiadoEvent` es el
@@ -231,8 +233,17 @@ publicar toda la API en producción hay que ajustar `Program.cs` (servir tambié
 cambiar el filtro `DocInclusionPredicate`). El botón "Authorize" usa el flujo `authorization_code` con el cliente
 `irregularverbs` del seed, PKCE y el scope `api` (`ConfigurarOAuthSwagger` en `Program.cs`).
 
-**Agregados de demostración (`Cliente` y `Tarea`).** CRUD de ejemplo que muestra el recorrido completo con dos agregados
-relacionados. No es dominio de la plataforma: se elimina al empezar un proyecto real.
+## Rama de referencia con los agregados de demostración
+
+La base de código traía dos agregados de demostración, `Cliente` y `Tarea`: un CRUD de ejemplo con el recorrido completo de
+dos agregados relacionados. No eran dominio de la plataforma y se han eliminado del código, pero se conservan como
+referencia en la rama
+[`Estructura-código-inicial---Carga-brownfield`](https://github.com/enricmiralles/AI4Devs-finalproject/tree/Estructura-c%C3%B3digo-inicial---Carga-brownfield)
+(la carga *brownfield* inicial, sin dominio de verbos). Esa rama MUST NOT borrarse ni reescribirse: la documentación remite a
+ella para ver un ejemplo de lo que ya no muestra el código de `main`. Se consulta sin cambiar de rama con
+`git show "Estructura-código-inicial---Carga-brownfield:<ruta>"` o, para recorrerla, con un `git worktree add`.
+
+Qué contiene (rutas de esa rama):
 - Dominio: `IrregularVerbs.Domain/Clientes` (`Cliente`: nombre y `EstadoCliente` `Activo`/`Potencial`/`Obsoleto`) y
   `IrregularVerbs.Domain/Tareas` (`Tarea`: nombre, `EstadoTarea` `Pendiente`/`EnCurso`/`Completado` y el cliente asignado). Las
   reglas lanzan `ValidationException` con claves de `Textos` (`ClienteNombreObligatorio`, `TareaEstadoNoValido`...). La FK
@@ -240,24 +251,25 @@ relacionados. No es dominio de la plataforma: se elimina al empezar un proyecto 
 - Aplicación: `IrregularVerbs.Application/Clientes` y `IrregularVerbs.Application/Tareas` (commands crear/actualizar/eliminar,
   queries listar/obtener, repositorios y mapeo a DTO). Los commands de clientes exigen `Rol.Administrador`; los de tareas y
   todas las queries, una persona con sesión (`[RequiereUsuario]`).
-- Eventos de dominio: un cliente con tareas no se puede borrar (`ClienteEliminadoEvent`) y crear una tarea activa un
-  cliente potencial (`TareaCreadaEvent`). Ver "Eventos de dominio entre agregados". Cada alta, modificación o baja de un
-  cliente lanza `ClienteCambiadoEvent`, que avisa a los clientes conectados para que invaliden su caché de clientes.
+- Eventos de dominio entre agregados (ver "Eventos de dominio entre agregados"): un cliente con tareas no se puede borrar
+  (`ClienteEliminadoEvent`, publicado antes del `DELETE`) y crear una tarea activa un cliente potencial (`TareaCreadaEvent`,
+  publicado después de guardar).
+- Sincronización de la caché entre clientes (ver ese apartado en [frontend.md](frontend.md)): cada alta, modificación o baja
+  de un cliente lanza `ClienteCambiadoEvent`; `ClienteCambiadoEventHandler` encola el aviso como acción post-commit, el valor
+  `Clientes` de `EntidadSincronizada` lo identifica e `IClientesService` vacía su caché al recibirlo.
+- DTO y formularios (ver "DTO compartidos y validación" en [api-cliente.md](api-cliente.md)): `ClienteDTO` y `TareaDTO`
+  (`IrregularVerbs.DTO/Clientes` y `Tareas`), con `[Display]` y validaciones de DataAnnotations con recursos, usados como
+  modelo de los formularios en `ModalBootstrap`.
 - API: `ClientesController` (`/api/clientes`) y `TareasController` (`/api/tareas`), con `GET`, `GET {id}`, `POST`,
   `PUT {id}` y `DELETE {id}`.
-- Cliente: páginas `/clientes` y `/tareas` (`[Authorize]`, `[StreamRendering]`, `[PersistentState]`, formularios en
-  `ModalBootstrap`), servicios `IClientesService` (con caché del listado de clientes, ejemplo de dato maestro) y
-  `ITareasService`, y entradas del menú en `NavMenu`.
-- Tests: `Tests.IrregularVerbs.UnitTests.Domain/{Clientes,Tareas}`, `Tests.IrregularVerbs.UnitTests.Application/{Clientes,Tareas}` y
-  `Tests.IrregularVerbs.IntegrationTests/{Clientes,Tareas}`.
+- Cliente: páginas `/clientes` y `/tareas` (`[StreamRendering]`, `[PersistentState]`, formularios en `ModalBootstrap`),
+  servicios `IClientesService` (caché del listado de clientes, ejemplo de dato maestro con `IServicioConCache` y
+  `RegisterPersistentService`) e `ITareasService`, y entradas del menú en `NavMenu`.
+- Tests: `Tests.IrregularVerbs.UnitTests.Domain/{Clientes,Tareas}`, `Tests.IrregularVerbs.UnitTests.Application/{Clientes,Tareas}`,
+  `Tests.IrregularVerbs.IntegrationTests/{Clientes,Tareas}` y el E2E `SincronizacionCacheTests`.
 
-Para eliminarlos se borran esas carpetas, ficheros y entradas, `EstadoCliente`/`EstadoTarea` de `IrregularVerbs.Shared`, los
-DTO de `IrregularVerbs.DTO/Clientes` y `Tareas`, los repositorios de `Persistence/Repositories/{Clientes,Tareas}` con sus
-configuraciones de EF y su registro en `DependencyInjection`, el registro de sus servicios del cliente en
-`RegistroServiciosCliente` y en el `RegisterPersistentService` del `Program.cs` del host, `ClienteCambiadoEvent` con su
-handler, el valor `Clientes` de `EntidadSincronizada`, los `DbSet`, las claves `Cliente*`/`Tarea*`/`Menu*` de
-`Textos` y se regenera la migración `EstructuraInicial` de `DbContext` (o se añade una que borre las tablas `Clientes` y
-`Tareas`).
+En `main` se conserva la infraestructura genérica que usaban (eventos de dominio, `IServicioConCache`, sincronización de la
+caché por SignalR) y la migración `EliminarAgregadosDemostracion` borra sus tablas.
 
 **Configuración de `appsettings.json`** (sin valores sensibles; los sensibles están en "Configuración sensible" (`AGENTS.md`)):
 
@@ -273,7 +285,7 @@ handler, el valor `Clientes` de `EntidadSincronizada`, los `DbSet`, las claves `
 | `LogPerformance` | `Success`/`Errors` → `Enabled` (registrar las requests correctas/con error en `LogPerformanceEntity`) y `SaveContent` (guardar también el contenido de la request) | correctas sin contenido; errores con contenido |
 | `SignalR:Enabled` | Registra SignalR y el hub `/IrregularVerbsHub` | `true` |
 | `LogsCliente:PeticionesPorMinuto` | Límite de `/api/logs-cliente` (ver "Errores y navegación del cliente" (`docs/dev-standards/frontend.md`)) | `60` |
-| `Version` | Versiones admitidas del cliente WebAssembly (ver "Versión del cliente" en `api-cliente.md`) | `[ "20261030" ]` |
+| `Version` | Versiones admitidas del cliente WebAssembly (ver "Versión del cliente" en `api-cliente.md`) | `[ "20261202" ]` |
 
 **Feature toggles.** Algunas funcionalidades (SignalR, proveedor de correo) se activan o desactivan con secciones de
 `appsettings.json` (`SignalR:Enabled`, `EmailProvider:Provider`) y solo se registran en DI cuando están habilitadas. SignalR

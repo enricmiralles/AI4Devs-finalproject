@@ -54,10 +54,11 @@ builder.Services.AddRazorComponents()
     {
         // Permitir explícitamente que estos claims viajen al cliente en el RenderMode.Auto
         options.SerializeAllClaims = true;
-    })
-    // Caché de los servicios con datos maestros (IServicioConCache): lo que el prerender deja en sus propiedades [PersistentState]
-    // llega a la instancia interactiva (circuito o WebAssembly), así que la carga completa de una página no repite la llamada.
-    .RegisterPersistentService<IClientesService>(RenderMode.InteractiveAuto);
+    });
+// Caché de los servicios con datos maestros (IServicioConCache): cada uno se registra encadenando
+// .RegisterPersistentService<IServicio>(RenderMode.InteractiveAuto) a AddRazorComponents, para que lo que el prerender deja en
+// sus propiedades [PersistentState] llegue a la instancia interactiva (circuito o WebAssembly) y la carga completa de una
+// página no repita la llamada. Hoy no hay ninguno; ejemplo (IClientesService) en la rama Estructura-código-inicial---Carga-brownfield.
 
 #region Carga Settings Server
 

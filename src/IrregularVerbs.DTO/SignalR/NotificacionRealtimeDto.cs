@@ -18,17 +18,9 @@ namespace IrregularVerbs.DTO.SignalR
 
         public DateTime FechaUtc { get; set; }
 
-        public int? IdCliente { get; set; }
-
-        public string ClienteNombre { get; set; } = "";
-
         public int? IdExpediente { get; set; }
 
         public string ExpedienteNombre { get; set; } = "";
-
-        public int? IdTarea { get; set; }
-
-        public string TareaNombre { get; set; } = "";
 
         public int? IdUsuario { get; set; }
 
@@ -45,7 +37,5 @@ namespace IrregularVerbs.DTO.SignalR
     public enum NotificacionOrigenDto
     {
         Ninguno = 0,
-        Cliente = 1,
-        Tarea = 3,
     }
 }

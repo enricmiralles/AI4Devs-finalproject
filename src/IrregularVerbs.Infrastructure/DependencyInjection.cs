@@ -60,8 +60,6 @@ namespace IrregularVerbs.Infrastructure
             services.AddScoped<IrregularVerbs.Application.Interfaces.ILogAccionesRepositoryEF, Persistence.Repositories.LogAcciones.RepositoryLogAcciones>();
             services.AddScoped<IrregularVerbs.Application.MensajeLog.IRepositories.IRepositoryMensajeLog, IrregularVerbs.Infrastructure.Persistence.Repositories.MensajeLog.RepositoryMensajeLog>();
             services.AddScoped<IrregularVerbs.Application.Usuario.IRepositories.IRepositoryUsuario, IrregularVerbs.Infrastructure.Persistence.Repositories.Usuario.RepositoryUsuario>();
-            services.AddScoped<IrregularVerbs.Application.Clientes.IRepositories.IRepositoryCliente, IrregularVerbs.Infrastructure.Persistence.Repositories.Clientes.RepositoryCliente>();
-            services.AddScoped<IrregularVerbs.Application.Tareas.IRepositories.IRepositoryTarea, IrregularVerbs.Infrastructure.Persistence.Repositories.Tareas.RepositoryTarea>();
 
             services.AddScoped<Application.Interfaces.ICurrentUser, CurrentUser>();
 

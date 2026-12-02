@@ -30,8 +30,9 @@ de formularios). Stack: Blazor Web App sobre .NET 10 (Server + WebAssembly, modo
 Core Identity (autenticación por cookie), OpenIddict (servidor de autorización OAuth2/OIDC, para exponer la API a
 sistemas externos, + cliente para logins externos), MediatR (capa de aplicación CQRS), EF Core con PostgreSQL (imagen
 con la extensión pgvector) y notificaciones en tiempo real opcionales con SignalR. Además de `Usuario`, el dominio solo
-trae todavía los agregados de demostración `Cliente` y `Tarea` (CRUD de ejemplo, ver "Agregados de demostración" en
-`docs/dev-standards/backend.md`), que se eliminarán al implementar el dominio de los verbos irregulares.
+traía los agregados de demostración `Cliente` y `Tarea` (CRUD de ejemplo), ya eliminados; se conservan como referencia en
+la rama `Estructura-código-inicial---Carga-brownfield`, que MUST NOT borrarse (ver "Rama de referencia con los agregados de
+demostración" en `docs/dev-standards/backend.md`).
 
 
 ## Instrucciones específicas
@@ -41,7 +42,7 @@ fichero de instrucciones:
 
 | Fichero | Ámbito |
 |---|---|
-| [docs/dev-standards/backend.md](docs/dev-standards/backend.md) | Dominio, aplicación (CQRS, autorización, eventos de dominio), persistencia y EF Core, administración de usuarios y roles, configuración de `appsettings.json`, CORS, Swagger, agregados de demostración |
+| [docs/dev-standards/backend.md](docs/dev-standards/backend.md) | Dominio, aplicación (CQRS, autorización, eventos de dominio), persistencia y EF Core, administración de usuarios y roles, configuración de `appsettings.json`, CORS, Swagger, rama de referencia con los agregados de demostración |
 | [docs/dev-standards/autenticacion.md](docs/dev-standards/autenticacion.md) | Autenticación y cuentas de usuario: cookie y JWT bearer, login externo, OpenIddict (clientes, scopes, PKCE, consentimiento), claims de la persona, revocación de sesiones, configuración de las cuentas (sección `Autenticacion`), 2FA, redirecciones de las páginas de cuenta y nombre de usuario |
 | [docs/dev-standards/frontend.md](docs/dev-standards/frontend.md) | Cliente Blazor: modos de render, errores y navegación del cliente, modales y pestañas, `PersistentState`/`StreamRendering` |
 | [docs/dev-standards/api-cliente.md](docs/dev-standards/api-cliente.md) | Comunicación entre el cliente y la API: servicios del cliente (`ApiServiceBase`), DTO compartidos como modelo de los formularios, validación con DataAnnotations, envoltorio `RespuestaApi<T>`/`RespuestaApi`, tratamiento de errores (`ValidationException`, `FiltroErroresApi`, códigos HTTP) y versión del cliente |
@@ -195,16 +196,16 @@ Ver "Ejecutar tests" en [docs/dev-standards/tests.md](docs/dev-standards/tests.m
 ```
 IrregularVerbs.slnx
 src/
-  IrregularVerbs.Domain/            Entidades (Usuario, MensajesLog/EstadisticaUso) y agregados de demostración (Clientes, Tareas) con sus eventos;
+  IrregularVerbs.Domain/            Entidades (Usuario, MensajesLog/EstadisticaUso) con sus eventos;
                                Common/ con los bloques de dominio base (Entities: IEntity, IAggregateRoot...; Events: DomainEvent, IHasDomainEvents)
   IrregularVerbs.Application/       Commands/queries de MediatR + handlers (CQRS), pipeline behaviours (Authorization, LogPerformance,
                                Transaction: unit-of-work + acciones post-commit), Configuration/*Settings, Interfaces
   IrregularVerbs.Infrastructure/    EF Core (DbContext + LogDbContext), repositorios, correo (Microsoft Graph), SignalR
-  IrregularVerbs.DTO/               DTOs compartidos por servidor y cliente (Usuarios, Auth, Clientes, Tareas, MensajeLog, MSGraph, SignalR, Version),
+  IrregularVerbs.DTO/               DTOs compartidos por servidor y cliente (Usuarios, Auth, MensajeLog, MSGraph, SignalR, Version),
                                envoltorio de la API (Respuestas, Errores) y atributos de validación (ValidationExtensions)
   IrregularVerbs.Idioma/            Localización basada en .resx (Textos, Auth, Errores) — recursos ca + por defecto (es)
-  IrregularVerbs.Shared/            Enums/excepciones transversales sin otras dependencias (`Rol`, `Politicas`, TipoAviso, EstadoCliente,
-                               EstadoTarea, *Exception)
+  IrregularVerbs.Shared/            Enums/excepciones transversales sin otras dependencias (`Rol`, `Politicas`, TipoAviso,
+                               EntidadSincronizada, *Exception)
   IrregularVerbsWeb/                 Host del servidor: Program.cs, componentes Razor de Identity, Controllers, wwwroot
   IrregularVerbsWeb.Client/          Cliente Blazor WebAssembly: Pages, Layout, Services (ApiServiceBase + un servicio por controller)
 tests/                        Ver `docs/dev-standards/tests.md`
