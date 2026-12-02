@@ -10,7 +10,13 @@ Las instrucciones para trabajar con el código están aparte: [AGENTS.md](../AGE
 ```
 docs/
   documentacion.md            Este fichero
-  dev-standards/              Instrucciones de código (backend.md, frontend.md, tests.md...) y:
+  dev-standards/              Instrucciones de código y decisiones técnicas
+    backend.md                Servidor: dominio, aplicación (CQRS), persistencia y configuración
+    autenticacion.md          Autenticación y cuentas de usuario
+    api-cliente.md            Comunicación entre el cliente y la API
+    localizacion.md           Textos e idioma
+    frontend.md               Cliente Blazor
+    tests.md                  Proyectos de test y su ejecución
     adr-tecnico.md            Registro de decisiones técnicas y de arquitectura (MADR): índice, una sección por
                               decisión y plantilla
   funcional/                  Documentación funcional y de negocio (lenguaje no técnico)
@@ -37,6 +43,12 @@ docs/
 | `funcional/prd.md` | Visión del producto: problema, usuarios, objetivos, alcance y épicas | Negocio, producto, equipo | No técnico | Sí; es un documento vivo con historial de cambios |
 | `funcional/adr-negocio.md` | Decisiones funcionales y de negocio tomadas durante la vida del producto | Negocio, producto, equipo | No técnico | Solo se añaden entradas (ver "Reglas de los ADR") |
 | `dev-standards/adr-tecnico.md` | Decisiones técnicas y de arquitectura | Equipo técnico | Técnico | Solo se añaden entradas (ver "Reglas de los ADR") |
+| `dev-standards/backend.md` | Instrucciones del servidor: dominio, aplicación (CQRS, autorización, eventos de dominio), persistencia y EF Core, configuración | Equipo técnico, agentes IA | Técnico | Sí; se actualiza con cada cambio de su ámbito |
+| `dev-standards/autenticacion.md` | Autenticación y cuentas de usuario: cookie y JWT bearer, OpenIddict, sesiones, claims, configuración de las cuentas | Equipo técnico, agentes IA | Técnico | Sí; se actualiza con cada cambio de su ámbito |
+| `dev-standards/api-cliente.md` | Comunicación entre el cliente y la API: servicios del cliente, DTO y validación, `RespuestaApi`, errores, versión del cliente | Equipo técnico, agentes IA | Técnico | Sí; se actualiza con cada cambio de su ámbito |
+| `dev-standards/localizacion.md` | Textos e idioma: recursos `.resx`, claves con `nameof`, cultura del servidor y de WebAssembly, idioma de la API | Equipo técnico, agentes IA | Técnico | Sí; se actualiza con cada cambio de su ámbito |
+| `dev-standards/frontend.md` | Cliente Blazor: modos de render, errores y navegación, formularios, carga de datos y caché | Equipo técnico, agentes IA | Técnico | Sí; se actualiza con cada cambio de su ámbito |
+| `dev-standards/tests.md` | Proyectos de test (unit, integración, E2E), entorno `Test` y comandos | Equipo técnico, agentes IA | Técnico | Sí; se actualiza con cada cambio de su ámbito |
 | `funcional/epicas/<épica>/epica.md` | Objetivo y alcance de una épica e índice de sus historias | Negocio, producto, equipo | No técnico | Sí |
 | `funcional/epicas/<épica>/<historia>.md` | Una historia de usuario: descripción, requerimientos y criterios de aceptación | Negocio (para validarla), equipo | No técnico | Sí, hasta que se valida (ver "Historias de usuario") |
 
