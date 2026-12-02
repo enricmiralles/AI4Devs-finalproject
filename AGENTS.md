@@ -268,9 +268,9 @@ el dominio): una capa interior MUST NOT referenciar a una exterior, ni directa n
 
 ## Reglas de proceso
 
-- La rama es unidad de trabajo, no por petición. Antes de tocar código, mira en qué rama estás: si ya es una rama de trabajo —cualquiera que no sea `main`—, sigue en ella en vez de crear otra. Solo desde main crea una nueva (`git checkout -b feat/<slug>`). Nunca commitear directo en main.
+- La rama es por unidad de trabajo, no por petición. Antes de tocar código, mira en qué rama estás: si ya es una rama de trabajo —cualquiera que no sea `main`—, sigue en ella en vez de crear otra. Solo desde main crea una nueva (`git checkout -b feat/<slug>`). Nunca commitear directo en main.
 - El commit sí es por petición: al cerrar cada una, usar la skill /commit.
-- No des una unidad de trabajo por cerrada sin confirmación. Pregunta antes.
+- No des una unidad de trabajo por cerrada sin confirmación. Pregunta antes si la termina y lanza PR.
 - Al cerrar la unidad de trabajo, solicita permiso para lanzar un PR y créalo (`gh pr create` con una descripción completa de los cambios). Después lanza el agente `adversarial-reviewer` con el número del PR y publica su resultado como comentario del PR (`gh pr comment <n> --body-file <fichero>`). Si hay hallazgos críticos o altos, indícalo en el chat junto a la URL.
 - No repitas ese resumen en el chat: la sesión se va a perder, el PR no. Responde solo con la URL del PR y los hallazgos críticos.
 - Los ADR (`docs/dev-standards/adr-tecnico.md` y `docs/funcional/adr-negocio.md`) solo se escriben con la confirmación del usuario. Cuando una decisión merezca un ADR, el agente propone registrarlo (identificador, título y resumen de la decisión) y espera: registrarlo o no lo decide el usuario. Esto incluye cambiar el **Estado** de un ADR existente.
