@@ -228,7 +228,7 @@ builder.Services.AddIdentityCore<IrregularVerbs.Domain.Usuario.Usuario>(options 
 
 // Cada cuánto se comprueba el sello de seguridad de la cookie (y se recalculan sus claims): bloquear una cuenta, exigir o
 // restablecer su contraseña renuevan el sello, y la sesión cae como mucho en este intervalo. Por defecto serían 30 minutos. Los refresh tokens se
-// rechazan al instante (AuthorizationController.Exchange). Ver "Revocación de sesiones" en docs/dev-standards/backend.md.
+// rechazan al instante (AuthorizationController.Exchange). Ver "Revocación de sesiones" en docs/dev-standards/autenticacion.md.
 // El circuito de Blazor Server usa el mismo (IdentityRevalidatingAuthenticationStateProvider).
 builder.Services.Configure<SecurityStampValidatorOptions>(options => options.ValidationInterval = IdentityRevalidatingAuthenticationStateProvider.Intervalo);
 
@@ -275,7 +275,7 @@ builder.Services.AddOpenIddict()
 
         options.AllowAuthorizationCodeFlow()
                // PKCE opcional a nivel global, por compatibilidad con clientes externos que no lo admiten; se recomienda que cada
-               // cliente lo exija en su alta (los del seed lo hacen). Ver "PKCE" en docs/dev-standards/backend.md.
+               // cliente lo exija en su alta (los del seed lo hacen). Ver "PKCE" en docs/dev-standards/autenticacion.md.
                //.RequireProofKeyForCodeExchange()
                .AllowRefreshTokenFlow()
                .AllowClientCredentialsFlow();
@@ -877,7 +877,7 @@ static void ComprobarVersionClienteAdmitida(IConfiguration cfg)
         throw new InvalidOperationException(
             $"La versión del cliente que sirve la aplicación ('{VersionCliente.Actual}', IrregularVerbsWeb.Client/VersionCliente.cs) "
             + "no está en la entrada 'Version' de la configuración (appsettings.json, o variables de entorno Version__0, Version__1...). "
-            + "Añádela: si no, el servidor rechazaría a sus propios clientes. Ver AGENTS.md, sección \"Versión del cliente\".");
+            + "Añádela: si no, el servidor rechazaría a sus propios clientes. Ver \"Versión del cliente\" en docs/dev-standards/api-cliente.md.");
     }
 }
 

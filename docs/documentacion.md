@@ -2,23 +2,21 @@
 
 Este fichero describe qué documentación funcional y de decisiones mantiene el proyecto, dónde está y qué reglas sigue.
 Las instrucciones para trabajar con el código están aparte: [AGENTS.md](../AGENTS.md), [backend.md](dev-standards/backend.md),
-[frontend.md](dev-standards/frontend.md) y [tests.md](dev-standards/tests.md).
+[autenticacion.md](dev-standards/autenticacion.md),
+[api-cliente.md](dev-standards/api-cliente.md), [localizacion.md](dev-standards/localizacion.md), [frontend.md](dev-standards/frontend.md) y [tests.md](dev-standards/tests.md).
 
 ## Estructura
 
 ```
 docs/
   documentacion.md            Este fichero
-  adr-tecnico/                Registro de decisiones técnicas y de arquitectura (MADR)
-    README.md                 Índice de los ADR técnicos
-    plantilla.md              Plantilla MADR de un ADR técnico
-    ADR-T-0001-<titulo>.md    Un ADR por fichero
+  dev-standards/              Instrucciones de código (backend.md, frontend.md, tests.md...) y:
+    adr-tecnico.md            Registro de decisiones técnicas y de arquitectura (MADR): índice, una sección por
+                              decisión y plantilla
   funcional/                  Documentación funcional y de negocio (lenguaje no técnico)
     prd.md                    PRD: qué producto se construye y para quién
-    adr-negocio/              Registro de decisiones funcionales y de negocio (MADR)
-      README.md               Índice de los ADR de negocio
-      plantilla.md            Plantilla MADR de un ADR de negocio
-      ADR-N-0001-<titulo>.md  Un ADR por fichero
+    adr-negocio.md            Registro de decisiones funcionales y de negocio (MADR): índice, una sección por
+                              decisión y plantilla
     epicas/
       README.md               Índice de épicas
       E01-<nombre-epica>/
@@ -37,35 +35,37 @@ docs/
 | Documento | Para qué | Quién lo lee | Lenguaje | ¿Se modifica? |
 |---|---|---|---|---|
 | `funcional/prd.md` | Visión del producto: problema, usuarios, objetivos, alcance y épicas | Negocio, producto, equipo | No técnico | Sí; es un documento vivo con historial de cambios |
-| `funcional/adr-negocio/` | Decisiones funcionales y de negocio tomadas durante la vida del producto | Negocio, producto, equipo | No técnico | Solo se añaden entradas (ver "Reglas de los ADR") |
-| `adr-tecnico/` | Decisiones técnicas y de arquitectura | Equipo técnico | Técnico | Solo se añaden entradas (ver "Reglas de los ADR") |
+| `funcional/adr-negocio.md` | Decisiones funcionales y de negocio tomadas durante la vida del producto | Negocio, producto, equipo | No técnico | Solo se añaden entradas (ver "Reglas de los ADR") |
+| `dev-standards/adr-tecnico.md` | Decisiones técnicas y de arquitectura | Equipo técnico | Técnico | Solo se añaden entradas (ver "Reglas de los ADR") |
 | `funcional/epicas/<épica>/epica.md` | Objetivo y alcance de una épica e índice de sus historias | Negocio, producto, equipo | No técnico | Sí |
 | `funcional/epicas/<épica>/<historia>.md` | Una historia de usuario: descripción, requerimientos y criterios de aceptación | Negocio (para validarla), equipo | No técnico | Sí, hasta que se valida (ver "Historias de usuario") |
 
 ## PRD
 
 `funcional/prd.md` describe el producto que se va a construir desde el punto de vista de negocio. MUST NOT contener detalles
-técnicos (tecnologías, arquitectura, base de datos, API): esos van en `adr-tecnico/`,  y en las instrucciones de código.
+técnicos (tecnologías, arquitectura, base de datos, API): esos van en `dev-standards/adr-tecnico.md` y en las instrucciones de código.
 Es un documento vivo: se actualiza cuando cambia la visión o el alcance, y cada cambio se anota en su historial. Si el
-cambio responde a una decisión, se registra también en `funcional/adr-negocio/` y el PRD la enlaza.
+cambio responde a una decisión, se registra también en `funcional/adr-negocio.md` y el PRD la enlaza.
 
 ## Reglas de los ADR
 
 Los ADR siguen el formato [MADR 4.0](https://adr.github.io/madr/) (Markdown Architectural Decision Records), con los
-títulos de las secciones en español. Hay dos registros, `funcional/adr-negocio/` y `adr-tecnico/`, cada uno
-con su índice (`README.md`) y su plantilla (`plantilla.md`).
+títulos de las secciones en español. Hay dos registros, cada uno en un único documento:
+`funcional/adr-negocio.md` (negocio) y `dev-standards/adr-tecnico.md` (técnico). Cada documento tiene su índice, una sección por
+decisión y, al final, la plantilla de una decisión.
 
 **Formato.**
-- Cada decisión es un fichero `ADR-N-nnnn-<titulo-en-kebab-case>.md` (negocio) o `ADR-T-nnnn-<titulo-en-kebab-case>.md`
-  (técnico), creado copiando la `plantilla.md` de su registro. El identificador es correlativo y no se reutiliza nunca,
+- Cada decisión es una sección `## ADR-N-nnnn: <título>` (negocio) o `## ADR-T-nnnn: <título>` (técnico) de su documento,
+  no un fichero aparte: se crea copiando la plantilla del final del documento y se añade al final de "Decisiones". El identificador es correlativo y no se reutiliza nunca,
   aunque la decisión se rechace.
-- Los metadatos van en el front matter YAML, con las claves de MADR: `status`, `date` (`aaaa-mm-dd`), `decision-makers`
-  y, opcionales, `consulted` e `informed`.
-- Secciones, en este orden (las marcadas como opcionales se pueden omitir):
+- Los metadatos van en una lista al principio de la sección, con los campos de MADR: **Estado** (`status`), **Fecha**
+  (`date`, `aaaa-mm-dd`), **Decisores** (`decision-makers`) y, opcionales, **Consultados** (`consulted`) e
+  **Informados** (`informed`).
+- Apartados de cada decisión (subsecciones `###` de su sección), en este orden (los marcados como opcionales se pueden omitir):
 
   | Sección | Equivale en MADR a | Contenido |
   |---|---|---|
-  | `# ADR-X-nnnn: <título>` | título | El problema y la solución elegida, en breve |
+  | `## ADR-X-nnnn: <título>` | título | El problema y la solución elegida, en breve |
   | Contexto y planteamiento del problema | Context and Problem Statement | Qué obliga a decidir |
   | Factores de decisión (opcional) | Decision Drivers | Fuerzas o requisitos que pesan en la decisión |
   | Opciones consideradas | Considered Options | Lista numerada de opciones |
@@ -80,15 +80,15 @@ con su índice (`README.md`) y su plantilla (`plantilla.md`).
 - Un ADR aceptado MUST NOT modificarse ni borrarse: ni su contexto, ni sus opciones, ni su decisión, ni sus
   consecuencias.
 - Si una decisión se sustituye, se añade un ADR nuevo con la nueva decisión (su "Sustituye a" indica el original) y en el
-  original **solo** se cambia `status` a `Sustituida por ADR-X-nnnn`. Es la única edición permitida sobre un ADR
+  original **solo** se cambia su **Estado** a `Sustituida por ADR-X-nnnn`. Es la única edición permitida sobre un ADR
   existente, junto con la fila correspondiente del índice.
 - Si una decisión deja de aplicarse sin que otra la sustituya, se añade un ADR nuevo que lo decide y el original pasa a
   `Sustituida por` ese ADR.
-- Valores de `status`: `Propuesta` (en discusión), `Aceptada`, `Rechazada` (se conserva para saber que se valoró) y
+- Valores del **Estado**: `Propuesta` (en discusión), `Aceptada`, `Rechazada` (se conserva para saber que se valoró) y
   `Sustituida por ADR-X-nnnn`.
-- Todo ADR nuevo se registra en el índice (`README.md`) de su registro, con enlace al fichero.
-- Una decisión de negocio que tenga consecuencias técnicas se registra en `funcional/adr-negocio/` y la decisión técnica
-  que la implementa, en `adr-tecnico/`, enlazándose entre sí ("Relacionadas", en "Más información").
+- Todo ADR nuevo se registra en el índice de su documento, con enlace a su sección.
+- Una decisión de negocio que tenga consecuencias técnicas se registra en `funcional/adr-negocio.md` y la decisión técnica
+  que la implementa, en `dev-standards/adr-tecnico.md`, enlazándose entre sí ("Relacionadas", en "Más información").
 
 ## Épicas e historias de usuario
 
@@ -104,5 +104,5 @@ con su índice (`README.md`) y su plantilla (`plantilla.md`).
   negocio.
 - Estados de una historia: `Borrador` → `Pendiente de validar` → `Validada` (negocio la aprueba) → `Implementada`. También
   `Descartada`. Una historia `Validada` solo se modifica con una nueva validación de negocio, anotada en su historial.
-- Las decisiones que surjan al redactar o validar una historia se registran en `funcional/adr-negocio/` y la historia las enlaza.
+- Las decisiones que surjan al redactar o validar una historia se registran en `funcional/adr-negocio.md` y la historia las enlaza.
 - Las épicas y historias nuevas se crean a partir de las plantillas de `funcional/plantillas/`.

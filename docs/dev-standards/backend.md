@@ -2,8 +2,10 @@
 
 Instrucciones para trabajar en el servidor: `IrregularVerbs.Domain`, `IrregularVerbs.Application`, `IrregularVerbs.Infrastructure`,
 `IrregularVerbs.DTO`, `IrregularVerbs.Shared` y el host `IrregularVerbsWeb` (controllers, Identity, OpenIddict,
-configuración). Las indicaciones generales (comandos, estructura y capas) están en [AGENTS.md](../../AGENTS.md); el cliente
-Blazor, en [frontend.md](frontend.md), y los tests, en [tests.md](tests.md).
+configuración). Las indicaciones generales (comandos, estructura y capas) están en [AGENTS.md](../../AGENTS.md); la
+comunicación con el cliente (DTO, validación, `RespuestaApi`, errores), en [api-cliente.md](api-cliente.md); los textos y
+el idioma, en [localizacion.md](localizacion.md); la autenticación y las cuentas de usuario (Identity, OpenIddict, sesiones y configuración de las cuentas), en
+[autenticacion.md](autenticacion.md); el cliente Blazor, en [frontend.md](frontend.md), y los tests, en [tests.md](tests.md).
 
 ## EF Core
 Hay **dos contextos** independientes, cada uno con su cadena de conexión y sus migraciones (hay que indicar siempre `--context`):
@@ -62,7 +64,7 @@ distinguen mayúsculas, acentos y la ñ (`'José' <> 'jose'`, `'JOSE' <> 'jose'`
 - Identity no lo necesita: busca por sus columnas normalizadas (`NormalizedEmail`, `NormalizedUserName`, en mayúsculas),
   así que el login y la unicidad del email no distinguen mayúsculas.
 - Los acentos sí se distinguen. En los emails no hay ambigüedad, porque el nombre de usuario (el email) no admite acentos
-  (ver "Restricción del nombre de usuario").
+  (ver "Restricción del nombre de usuario" en [autenticacion.md](autenticacion.md)).
 - Si una búsqueda con `lower()` se hace sobre una tabla grande, se añade un índice de expresión en la migración
   (`CREATE INDEX ... ON "Tabla" (lower("Columna"))`), porque el índice normal de la columna no sirve.
 
@@ -152,110 +154,11 @@ puede coincidir con el de un rol (lo comprueba `ConvencionesAutorizacionTests`, 
 nombrada en un `[AuthorizeActions]` esté registrada). En el cliente se usan con `[Authorize(Policy = nameof(Rol.X))]` y
 `<AuthorizeView Policy="...">`, nunca con cadenas de rol (`Roles="..."`).
 
-**Claims de la persona.** Además de los claims de identidad y los roles, la cookie (y por tanto WebAssembly) y el access
-token llevan los datos de la persona de dos orígenes, que reúne `ClaimsUsuario` (`IrregularVerbsWeb/Infrastructure`):
-- los **guardados en la cuenta**: tabla estándar `AspNetUserClaims` (`UserManager.AddClaimAsync`/`RemoveClaimAsync`);
-- los **calculados** por el punto de extensión `IProveedorClaimsUsuario` (`IrregularVerbs.Application/Interfaces`, 0..n
-  implementaciones scoped registradas en DI), normalmente a partir de relaciones de `Usuario` en el dominio.
-
-Se obtienen de nuevo al iniciar sesión, al renovar el token (`Exchange` reconstruye la identidad desde cero y solo
-conserva los claims privados `oi_*` de OpenIddict, así que un dato que desaparece de la cuenta o del proveedor desaparece
-del token renovado) y en la revalidación periódica de la cookie (`CustomClaimsPrincipalFactory`, que no llama a la
-factoría base). No van en el token de identidad ni en `/connect/userinfo`, ni se emiten en `client_credentials`.
-`ClaimsUsuario` descarta, vengan del origen que vengan, los claims de tipo reservado (`sub`, `name`, `preferred_username`,
-`email`, `email_verified`, `role`, `amr`, los de `ClaimTypes` que usa Identity, el sello de seguridad y los de prefijo
-`oi_`) y deja un aviso en el log: los roles salen solo de la asignación de roles de la cuenta.
-- Riesgos: un claim puede estar desactualizado hasta la siguiente revalidación de la cookie (1 minuto, ver "Revocación de sesiones") o la
-  caducidad del access token, así que una regla relativa al recurso concreto MUST resolverse en el handler leyendo el
-  dato con `ICurrentUser.ObtenerClaim`/`ObtenerClaims` y filtrando con él (un registro ajeno se trata como inexistente,
-  `<Entidad>NoEncontrada`), y si necesita el valor al instante lo consulta en el dominio. Los claims deben ser pocos y
-  pequeños (identificadores, no listas largas): viajan en la cookie y en cada token.
-- Sin catálogo de claims, ni pantalla para gestionarlos: cada proyecto decide qué claims usa y cómo rellena la tabla.
-
-**Errores entre la API y el cliente.** Toda respuesta con cuerpo de `/api/*` es un envoltorio común
-(`IrregularVerbs.DTO.Respuestas`): `RespuestaApi` (`success`, `requestId`, `error`) y `RespuestaApi<T>` (añade `data`). El
-`requestId` es el identificador de la petición que `LogPerformanceBehaviour` guarda en el log
-(`ILogPerformanceRequestIdentifier`), en toda respuesta y no solo en los errores, para poder cruzarla con su traza.
-`error` es polimórfico con discriminador `type`: `peticionInvalida` (`RespuestaPeticionInvalida`: `codigoError`,
-`mensaje`, `accion`) o `errorInesperado` (`RespuestaError`, sin detalle técnico).
-
-Los controllers `/api/*` heredan de `BaseAPIController` (`IrregularVerbsWeb/Controllers`), cuyo constructor no pide nada (los
-controllers solo inyectan `IMediator`). Reglas de las acciones:
-- Declaran el tipo final: `Task<RespuestaApi<T>>` o `Task<RespuestaApi>` (sin datos), y lo construyen con los helpers
-  `this.Respuesta(datos)` / `this.Respuesta()`, que informan `requestId`. Nada se envuelve de forma implícita.
-- MUST NOT llevar `try`/`catch`: `FiltroErroresApi` (`IAsyncExceptionFilter`, aplicado a `BaseAPIController`) convierte
-  cualquier excepción en la respuesta del contrato. No se devuelven errores de otra forma (ni `BadRequest(...)` a mano ni
-  `StatusCode(...)`).
-- Una operación sin datos responde 200 con `RespuestaApi` (`success = true`, sin `data`), nunca 204.
-- Documentan con `[ProducesResponseType<RespuestaApi<T>>(200)]` (o `<RespuestaApi>`) y `[ProducesResponseType<RespuestaApi>]` en
-  400/500: ApiExplorer ignora el tipo de la firma en cuanto hay algún `ProducesResponseType`.
-- `ContratoApiConvencionTests` (en `Tests.IrregularVerbs.IntegrationTests`, corre con los unit tests) falla e indica
-  controller y acción si una acción de un `BaseAPIController` sin `[SinContratoApi]` no devuelve el envoltorio.
-- **Comprobación de la versión del cliente.** `BaseAPIController` aplica también `FiltroVersionCliente`: toda llamada a
-  una acción de `/api/*` que lleve la cabecera `X-Version-Cliente` se rechaza, antes de ejecutar la acción, si esa versión
-  no está en la entrada `Version` de la configuración. Un controller nuevo que herede de `BaseAPIController` la tiene sin
-  hacer nada. Solo quedan fuera las llamadas sin la cabecera (tokens Bearer, prerender) y las acciones con
-  `[SinComprobarVersion]` o `[SinContratoApi]`. Cualquier cambio de la API (DTO, rutas o reglas) MUST seguir el
-  procedimiento de despliegue de "Versión del cliente" en `docs/dev-standards/frontend.md`.
-
-`LogPerformanceBehaviour` registra cualquier excepción de una request y la envuelve en `RegisterdException`;
-`FiltroErroresApi` la desenvuelve con `GetBaseException()` y responde así (todas con `success = false` y `requestId`, salvo
-401 y 403, que no llevan cuerpo):
-
-| Excepción de origen | Código HTTP | Cuerpo |
-|---|---|---|
-| `UnauthorizedAccessException` | 401 | ninguno |
-| `IrregularVerbs.Shared.Exceptions.ForbidenException` (la lanza `AuthorizationBehaviour`) | 403 | ninguno |
-| `IrregularVerbs.Shared.Exceptions.ValidationException` | 400 | `error.type = "peticionInvalida"`: `codigoError`, `mensaje`, `accion` (`Mensaje` o `Recargar`) |
-| Timeout (de la conexión, del comando o `statement_timeout`) o interbloqueo de PostgreSQL | 400 | `error.type = "peticionInvalida"` con `codigoError = "SQL_Error_Timeout"` |
-| Cliente WebAssembly de una versión no admitida (no es una excepción: lo responde `FiltroVersionCliente` antes de ejecutar la acción) | 400 | `error.type = "peticionInvalida"` con `codigoError = "VersionClienteObsoleta"` y `accion = "Recargar"` (ver "Versión del cliente" en `docs/dev-standards/frontend.md`) |
-| Cualquier otra | 500 | `error.type = "errorInesperado"`; el `requestId` es el de la petición registrada (si no pasó por MediatR, el filtro la registra con `LogPerformanceAdd`) |
-
-`[SinContratoApi]` (`IrregularVerbsWeb/Controllers`, en una acción o en un controller) excluye una operación del contrato: el filtro
-no actúa sobre ella y responde con su propio formato. Solo para un consumidor que no puede leer el envoltorio (un fichero
-servido a un `<img>` o un enlace de descarga; el webhook de un sistema externo con su propio formato, p. ej. la validación
-de suscripciones de Microsoft Graph). La acción excluida MUST tratar sus propios errores y cada uso MUST documentarse
-aquí. Los endpoints de OpenIddict, Identity, los callbacks de proveedores externos y
-`/Culture/Set` no heredan de `BaseAPIController`, así que no cambian de formato.
-
-Reglas:
-- Las reglas de negocio, tanto en las entidades de dominio como en los handlers, MUST lanzar `ValidationException` con
-  `Codigo` igual a la **clave del recurso a traducir** (no un texto) y `Mensaje` vacío, salvo que haga falta un texto
-  alternativo para cuando la clave no exista o un detalle que no se puede expresar con una clave (los errores de Identity
-  de `UsuarioNoCreado` y `UsuarioNoActualizado`): ese texto se genera ya traducido, en el idioma de la petición. La excepción MUST NOT llevar excepción interna: `GetBaseException()`
-  devolvería la interna y se perdería la clave.
-- Para un recurso que no existe o que no pertenece al usuario se lanza `ValidationException` con una clave del tipo
-  `<Entidad>NoEncontrada` (400), igual en ambos casos para no revelar la existencia de datos ajenos (p. ej.
-  `UsuarioNoEncontrado`). No se responde 404. Si algún día hace falta un endpoint público que sirva un fichero a un
-  `<img>` (que no puede interpretar un cuerpo de error), se marca con `[SinContratoApi]`, se responde 404 con el cuerpo
-  vacío usando `Response.StatusCode` y `EmptyResult` (ni `NotFound()` ni `StatusCode(404)`: `[ApiController]` los convierte
-  en un `ProblemDetails` con cuerpo; por eso `FiltroErroresApi` responde así los 401 y 403) y se documenta aquí.
-- El servidor no traduce las claves de error: **traduce el cliente**. Los servicios del cliente devuelven a la página el
-  envoltorio (`RespuestaApi<T>` / `RespuestaApi`) y tratan las respuestas no correctas de forma común: 400 traduce
-  `codigoError` con el localizer del recurso y le añade `mensaje` como detalle si llega (usa solo `mensaje` si la clave no
-  existe o viene vacía; si `accion` es
-  `Recargar`, recarga la página); 401 lleva al inicio de sesión; 403 muestra un mensaje de falta de permiso; 500 muestra un
-  mensaje genérico con el `requestId`. `ApiServiceBase` informa `StatusCode` y `Mensaje` (ya traducido), dos propiedades
-  de `RespuestaApi` con `[JsonIgnore]` que no viajan por la red, y construye la respuesta cuando el servidor no envía cuerpo
-  (401, 403) o la llamada no llega (`StatusCode = null`). Las páginas leen `Success`, `Data` y `Mensaje`.
-- **Idioma de la API.** Lo que el servidor genera en texto para una respuesta de `/api/*` (el `mensaje` de detalle, los
-  errores de Identity) sale en el idioma de la cabecera `X-Idioma` (`CulturasPlataforma.CabeceraIdioma`; `es`, `ca` o
-  una variante como `ca-ES`). Sin ella, o con un idioma no soportado, en español (`CulturasPlataforma.PorDefecto`): en la
-  API no se usan la cookie de cultura ni `Accept-Language` (`CulturaApiRequestCultureProvider`, el primer proveedor de
-  `UseRequestLocalization`). Los servicios del cliente la envían siempre con el idioma de la persona
-  (`IdiomaClienteHandler`, en el `"ApiClient"` de WebAssembly y del host); un cliente externo que quiera las respuestas
-  en catalán la añade.
-- **Errores de Identity traducidos.** `IdentityErrorDescriberTraducido` (`IrregularVerbsWeb/Infrastructure`, registrado con
-  `AddErrorDescriber`) da los mensajes de Identity en el idioma de la petición (claves `Identity<Método>` de `Textos`),
-  conservando el código de Identity (`DuplicateEmail`, `PasswordTooShort`...). Los textos de los commands de cuenta
-  también salen de `Textos` (p. ej. `RegistroNoDisponible`): ningún mensaje que vea la persona se escribe en inglés.
-- Toda clave que pueda devolver la API (incluida `SQL_Error_Timeout`) MUST existir en el `.resx` por defecto y en el
-  `.ca.resx` del recurso que use el cliente.
-- `SuppressModelStateInvalidFilter` está activado: `[ApiController]` no responde por su cuenta a un modelo inválido, y
-  la validación MUST hacerse con `ValidationException`.
-- La cookie de Identity MUST NOT redirigir las peticiones a `/api/*`: sin sesión responde 401 y sin permiso 403, sin
-  cabecera `Location` (eventos `OnRedirectToLogin` y `OnRedirectToAccessDenied` en `AddIdentityCookies`). Las páginas
-  de cuenta y las páginas Blazor conservan la redirección a `/Account/Login` y `/Account/AccessDenied`.
+**Comunicación con el cliente.** El envoltorio de las respuestas de `/api/*` (`RespuestaApi<T>`/`RespuestaApi`), las
+reglas de los controllers (`BaseAPIController`, `FiltroErroresApi`), el tratamiento de los errores (`ValidationException`
+con clave de recurso, `<Entidad>NoEncontrada`, códigos HTTP) y la comprobación de la versión del cliente están en
+[api-cliente.md](api-cliente.md) ("Errores entre la API y el cliente"). El idioma de las respuestas de la API y los
+errores de Identity traducidos, en [localizacion.md](localizacion.md).
 
 **Persistencia.** Dos contextos independientes sobre PostgreSQL (`UseNpgsql`, ver "Proveedor (PostgreSQL)"):
 - `DbContext` (`IrregularVerbs.Infrastructure/Persistence/DBContext`) aloja juntos Identity, OpenIddict y las entidades de dominio
@@ -300,7 +203,7 @@ repositorio.
   2. Los eventos del resto de entidades se publican **después** de `base.SaveChanges` (`DispatchEvents`).
 - El handler (`INotificationHandler<DomainEventNotification<T>>`) vive en la capa `Application` del agregado afectado
   (`IrregularVerbs.Application/<Aggregate>/EventHandlers`). Hace allí las comprobaciones; si la acción no se puede
-  realizar, lanza `ValidationException` con su clave (mismas reglas que en "Errores entre la API y el cliente"): la
+  realizar, lanza `ValidationException` con su clave (mismas reglas que en "Errores entre la API y el cliente" de [api-cliente.md](api-cliente.md)): la
   excepción sale del `SaveChanges` en curso y `TransactionPipeline` hace rollback de toda la operación.
 - El handler usa la misma instancia scoped de `DbContext` y la misma transacción que el command que originó el evento.
   En los eventos de borrado (paso 1) el handler MUST NOT llamar a `SaveChanges`: sus cambios los guarda la llamada en
@@ -310,67 +213,9 @@ repositorio.
   cliente con tareas con `ClienteConTareas`) y `TareaCreadaEvent` (paso 2: `TareaCreadaEventHandler`, en
   `Clientes/EventHandlers`, activa el cliente de la tarea si era potencial y guarda su cambio).
 
-**Doble autenticación.** Están registradas tanto la autenticación por cookie (`Identity.Application`, ASP.NET Core
-Identity) como la JWT bearer (esquema llamado literalmente `"Bearer"`, validado contra el discovery document OpenID
-Connect de esta misma app); los controllers usan `[Authorize(AuthenticationSchemes = "Identity.Application,Bearer")]`.
-OpenIddict está configurado para los flujos `authorization_code` + `client_credentials` + refresh token y, mediante
-`AddClient`, puede actuar como cliente OIDC para login externo con Microsoft/Google, según estén o no configurados
-`Microsoft:Authentication:ClientId` / `Google:Authentication:ClientId`. Los botones de login externo (login, registro y
-`/Account/Manage/ExternalLogins`) salen de la lista fija de `ProveedoresLoginExterno` (`Usuario/Auth/Login`), no de los
-esquemas de autenticación registrados: cualquier esquema registrado con nombre visible (p. ej. por una librería) aparecería
-como proveedor de login. Un proveedor nuevo se añade a esa lista con la misma clave de configuración que lo registra en
-`Program.cs`. Los esquemas JWT bearer comparten sus opciones en `ConfigurarJwtBearer` (`Program.cs`): un esquema nuevo las
-reutiliza y solo cambia lo suyo (p. ej. la validación de la audiencia). `ConfigurarJwtBearer` solo admite access tokens
-(`ValidTypes` = `at+jwt`, RFC 9068): un ID token del mismo emisor, firmado con la misma clave, no autentica. El esquema
-`"Bearer"` no comprueba la audiencia y exige el scope `api` (`OnTokenValidated`): un access token sin él no autentica y
-la API responde 401. El callback de login externo es
-`/callback/login/{provider}` (`AuthenticationController`); un middleware de `Program.cs` quita el parámetro `iss` de la
-consulta solo en `/callback/login/google`, antes de que lo procese el cliente de OpenIddict (corrección para el login con
-Google). Si el proveedor no entrega una identidad autenticada, el callback vuelve al inicio de sesión con el error (por
-`/Account/ExternalLogin?RemoteError=...`), sin lanzar una excepción.
-
-**Correo verificado del proveedor externo.** El email de una identidad externa solo sirve para vincularla a una cuenta
-existente (`ExternalLoginSignInHandler`) o para crear una (`CompleteExternalRegistrationCommand`) si el proveedor indica
-que lo ha verificado (`ProveedoresLoginExterno.CorreoVerificado`): Google con `email_verified = true` y Microsoft solo con
-`xms_edov = true`, un claim opcional que hay que activar en el registro de la aplicación de Entra ID (sin él, Microsoft
-nunca vincula ni da de alta por email). Cada proveedor solo cuenta con su propio claim, que `AuthenticationController`
-copia a la cookie externa. Sin esa garantía, quien registrara en el proveedor el email de otra persona entraría en su
-cuenta. Un proveedor nuevo declara su claim en la lista de `ProveedoresLoginExterno`. Los tokens del proveedor se
-guardan sin cifrar en `AspNetUserTokens` de la cuenta con su email, para usarlos después en nombre de la persona (Microsoft
-Graph, Google Workspace); un proyecto que los use SHOULD cifrarlos.
-
-**Clientes de OpenIddict.** `OpenIddctWorker` crea al arrancar, si no existe, el scope `api` (recurso
-`resource_server`), y crea o actualiza dos clientes públicos con consentimiento implícito, `authorization_code` + PKCE y
-refresh token:
-
-| ClientId | Uso | URI de redirección | Scopes |
-|---|---|---|---|
-| `irregularverbs-wasm` | Cliente Blazor (WebAssembly) con tokens | `{ClientBaseURL}/authentication/login-callback` (logout: `/authentication/logout-callback`) | `email`, `profile`, `roles`, `api` |
-| `irregularverbs` | Pruebas interactivas (Swagger, Postman) | `{BaseURL}/swagger/oauth2-redirect.html`, `https://oauth.pstmn.io/v1/callback` | `email`, `profile`, `roles`, `api` |
-
-`{BaseURL}` es `Server:BaseURL` (Swagger lo sirve esta app) y `{ClientBaseURL}`, `Server:ClientBaseURL`, la dirección de
-un cliente WebAssembly con tokens desplegado aparte; si no se informa (`null` en `appsettings.json`), es `Server:BaseURL`
-(`UrlsServidor.Cliente`). Cada cliente del seed se crea si no existe y, si existe, se actualiza en
-cada arranque con su definición actual (`CrearOActualizarClienteAsync`: URI de redirección y de logout, permisos,
-requisitos, tipo y nombre visible), así que un cambio de configuración se aplica al reiniciar. Los clientes de
-`OpenIddictApplications` que no son del seed no se consultan ni se modifican (ni se borran).
-
-**Scopes.** Llamar a la API (`/api/*`) con un token Bearer exige el scope `api`, así que el cliente Blazor
-(`irregularverbs-wasm`) lo tiene permitido y MUST pedirlo, igual que cualquier cliente de servicio que llame a la API. Queda
-**pendiente de decidir qué scopes exigirá cada acción** (p. ej. scopes de lectura y escritura por recurso, comprobados con
-una política): hoy todas exigen el mismo scope `api`.
-
-**PKCE.** El servidor no exige PKCE a todos los clientes (`RequireProofKeyForCodeExchange` no está activado en
-`Program.cs`): se deja opcional para mantener la compatibilidad con clientes externos que no lo admiten. Se recomienda
-(SHOULD) que cada cliente lo exija con `Requirements.Features.ProofKeyForCodeExchange` en su alta, como hacen los dos del
-seed, y un cliente público nuevo SHOULD llevarlo siempre. Si todos los clientes lo admiten, se puede activar
-`RequireProofKeyForCodeExchange` para exigirlo a nivel global.
-
-Inicialmente no hay clientes de servicio (`client_credentials`). `OpenIddctWorker` incluye uno comentado como ejemplo,
-`EjemploAplicacionCliente`: cliente confidencial con permiso para el `endpoint` de token y el scope `api`, que se crea
-solo si existen `EjemploAplicacionCliente:ClientId` y `EjemploAplicacionCliente:ClientSecret` (en User Secrets o
-variables de entorno, nunca en `appsettings*.json`) y, como los del seed, se actualiza en cada arranque. Un cliente de servicio real se añade a partir de él, con su propia
-sección de configuración.
+**Autenticación.** La autenticación por cookie y JWT bearer, el login externo, OpenIddict (clientes, scopes, PKCE y
+consentimiento), los claims de la persona, la revocación de sesiones y la configuración de las cuentas están en
+[autenticacion.md](autenticacion.md).
 
 **CORS.** `Program.cs` registra una política (`_myAllowSpecificOrigins`) que admite cualquier origen, cabecera y método
 (`AllowAnyOrigin`/`AllowAnyHeader`/`AllowAnyMethod`) y la aplica a todo con `app.UseCors`. Es cómodo para probar la API
@@ -382,24 +227,6 @@ desde otros orígenes, pero un proyecto real SHOULD restringirla a los orígenes
 publicar toda la API en producción hay que ajustar `Program.cs` (servir también el documento `api` en `UseSwaggerUI` o
 cambiar el filtro `DocInclusionPredicate`). El botón "Authorize" usa el flujo `authorization_code` con el cliente
 `irregularverbs` del seed, PKCE y el scope `api` (`ConfigurarOAuthSwagger` en `Program.cs`).
-
-**Consentimiento OAuth.** `AuthorizationController.Authorize` respeta el `ConsentType` de cada cliente de OpenIddict. Los
-implícitos (`irregularverbs`, `irregularverbs-wasm`, los del seed) no ven ninguna pantalla; un cliente dado de alta con
-`ConsentType.Explicit` (o `Systematic`) pasa por la página de cuenta `/Account/Consentimiento`
-(`Components/Account/Pages/Consentimiento.razor`, estática y con `AuthLayout`, como el login). Hoy ningún cliente del
-seed lo es: se activa al dar de alta uno así.
-- El controller redirige a la página con un token cifrado de 10 minutos (`TokenConsentimientoOAuth`,
-  `IrregularVerbs.Application/Usuario/Auth/Consentimiento`, como `TokenCuenta`) con el cliente, la cuenta, los scopes y los
-  parámetros de la autorización; la página lo lee con `ObtenerConsentimientoOAuthQuery` y muestra los permisos traducidos
-  (claves `Consentimiento*` y `Scope*` de `Textos`; un scope nuevo necesita su clave `Scope<Nombre>` y su rama en
-  `DescripcionScope` de la página).
-- Su formulario reenvía la petición a `/connect/authorize` con la decisión (`consentimiento = permitir/denegar`) y un
-  token antifalsificación que se comprueba a mano (el endpoint ignora el antiforgery global, porque OpenIddict recibe
-  `POST` de otros orígenes).
-- Al permitir, se guarda una autorización permanente de OpenIddict (persona + cliente + scopes) y no se vuelve a preguntar
-  mientras no se pidan scopes nuevos (`prompt=consent` fuerza la pregunta; `Systematic` pregunta siempre). Denegar devuelve
-  `access_denied` y `prompt=none` sin consentimiento, `consent_required`.
-- La página no se puede enmarcar (`X-Frame-Options: DENY`, `frame-ancestors 'none'`) ni guardar en caché.
 
 **Agregados de demostración (`Cliente` y `Tarea`).** CRUD de ejemplo que muestra el recorrido completo con dos agregados
 relacionados. No es dominio de la plataforma: se elimina al empezar un proyecto real.
@@ -430,9 +257,9 @@ configuraciones de EF y su registro en `DependencyInjection`, el registro de los
 
 | Sección | Para qué | Valor por defecto |
 |---|---|---|
-| `Server` | `BaseURL`, `Issuer`, `InternalURL`, `InternalAllowUntrustedCertificate`, `ForwardedHeaders` (ver "Direcciones del servidor" (`AGENTS.md`)) y `ClientBaseURL` (ver "Clientes de OpenIddict") | `https://localhost:7087`; `ClientBaseURL` `null` (la misma); `InternalAllowUntrustedCertificate` `false` (`true` en `appsettings.Development.json`) |
+| `Server` | `BaseURL`, `Issuer`, `InternalURL`, `InternalAllowUntrustedCertificate`, `ForwardedHeaders` (ver "Direcciones del servidor" (`AGENTS.md`)) y `ClientBaseURL` (ver "Clientes de OpenIddict" en `autenticacion.md`) | `https://localhost:7087`; `ClientBaseURL` `null` (la misma); `InternalAllowUntrustedCertificate` `false` (`true` en `appsettings.Development.json`) |
 | `EmailProvider:Provider` | Proveedor de correo: `None` (no envía nada), `Microsoft` (Microsoft Graph) o `SMTP` (ver "Integraciones externas") | `None` |
-| `Autenticacion` | Ver "Configuración de la autenticación" | locales y registro activados, sin confirmar email |
+| `Autenticacion` | Ver "Configuración de la autenticación" en `autenticacion.md` | locales y registro activados, sin confirmar email |
 | `Microsoft:Authentication` | Login externo con Microsoft (`TenantID`, `ClientId`, `ClientSecret`, `RedirectURL`). Sin `ClientId` no se registra | vacío |
 | `Google:Authentication` | Login externo con Google (`ClientId`, `ClientSecret`, `RedirectURL`). No está en `appsettings.json`: se añade (o se define en User Secrets/variables de entorno) para activarlo | sin definir |
 | `Microsoft:MailSender` | Aplicación de Entra ID que envía el correo por Microsoft Graph | vacío |
@@ -440,7 +267,7 @@ configuraciones de EF y su registro en `DependencyInjection`, el registro de los
 | `LogPerformance` | `Success`/`Errors` → `Enabled` (registrar las requests correctas/con error en `LogPerformanceEntity`) y `SaveContent` (guardar también el contenido de la request) | correctas sin contenido; errores con contenido |
 | `SignalR:Enabled` | Registra SignalR y el hub `/IrregularVerbsHub` | `true` |
 | `LogsCliente:PeticionesPorMinuto` | Límite de `/api/logs-cliente` (ver "Errores y navegación del cliente" (`docs/dev-standards/frontend.md`)) | `60` |
-| `Version` | Versiones admitidas del cliente WebAssembly (ver "Versión del cliente" en `docs/dev-standards/frontend.md`) | `[ "20261030" ]` |
+| `Version` | Versiones admitidas del cliente WebAssembly (ver "Versión del cliente" en `api-cliente.md`) | `[ "20261030" ]` |
 
 **Feature toggles.** Algunas funcionalidades (SignalR, proveedor de correo) se activan o desactivan con secciones de
 `appsettings.json` (`SignalR:Enabled`, `EmailProvider:Provider`) y solo se registran en DI cuando están habilitadas. SignalR
@@ -454,55 +281,6 @@ los unit tests lo simulan con `Substitute.For<TimeProvider>()` (`GetUtcNow` y `L
 
 **Logging.** Se usa `ILogger<T>` de `Microsoft.Extensions.Logging`, configurado en la sección `Logging`. No hay otro
 framework de logging.
-
-**Configuración de la autenticación.** La sección `Autenticacion` (`AutenticacionSettings`) decide:
-- `RequiereConfirmarEmail`: si se exige confirmar el email para iniciar sesión (solo con usuarios locales). Si se exige y
-  el emisor de correos de cuenta es el que no envía nada (`INoOpEmailSender`, sin proveedor de correo real), la app
-  **no arranca**.
-- `LocalUsers`: si existen usuarios locales (usuario y contraseña). Sin ellos solo se entra con proveedores externos y la
-  app **no arranca** si no hay ninguno configurado.
-- `UserRegistration`: si las personas pueden darse de alta por sí mismas (con contraseña o con un proveedor externo).
-- `Bloqueo:IntentosMaximos` y `Bloqueo:MinutosBloqueo`: bloqueo temporal por intentos fallidos.
-
-El proveedor de correo (`EmailProvider:Provider`) también condiciona las páginas de cuenta: "hay proveedor de correo
-real" significa que el `IEmailSender<Usuario>` registrado no es `INoOpEmailSender` (el mismo criterio que la comprobación
-de arranque, que respeta las sustituciones de los tests). Las páginas de Identity son de render estático en el servidor,
-así que lo comprueban inyectando ese servicio y `IOptions<AutenticacionSettings>`, sin pasar por la API. Sin proveedor
-real, "Iniciar sesión" no ofrece "¿Has olvidado tu contraseña?" y `Manage/Email` no ofrece cambiar el correo (el enlace
-no llegaría); el botón "Enviar correo de verificación" solo aparece con proveedor real y `ExigeConfirmarEmail`. Los
-manejadores de `Manage/Email` repiten la comprobación, porque el formulario se puede enviar sin verlo.
-
-**Doble factor (2FA).** Las páginas de Identity de `/Account/Manage` permiten activar una app de autenticación (TOTP),
-generar códigos de recuperación y desactivarla. `EnableAuthenticator.razor` muestra la clave y un código QR del URI
-`otpauth://`, generado en el servidor como SVG con `Net.Codecrete.QrCodeGenerator` (sin JS).
-
-Las páginas de cuenta que dejan de tener sentido con esa configuración las filtra `DisponibilidadPaginasCuenta`
-(`Components/Account`), un middleware que va antes de la autenticación: redirige al login o responde 404. Sin proveedor de
-correo real, también redirige al login las páginas de recuperación de la contraseña. Una página de cuenta nueva que solo
-sirva a usuarios locales, al registro o que necesite enviar un correo MUST añadirse a sus listas. Los commands afectados
-(`LoginCommand`, `RegisterUserCommand`, `CompleteExternalRegistrationCommand`) comprueban la configuración también, como
-defensa adicional. Al entrar con un proveedor externo no vinculado, si existe una cuenta con el email del proveedor se
-vincula automáticamente (`ExternalLoginSignInHandler`).
-
-**Redirecciones de las páginas de cuenta.** Las direcciones de vuelta (`ReturnUrl`) solo pueden ser del propio sitio
-(`DireccionLocal`, `Components/Account`): resuelta contra la dirección base, la dirección MUST tener el mismo esquema,
-host y puerto y quedar dentro del `PathBase`. Si no, se va a la página de inicio, sin error. La usan
-`IdentityRedirectManager.RedirectTo` (login, 2FA, código de recuperación, registro, login externo, cambio de contraseña
-obligatorio), el cierre de sesión (`/Account/Logout`) y la confirmación del correo (`ConfirmEmail`, que ofrece
-"Continuar" hacia la `returnUrl` del enlace). Todo enlace de confirmación del correo lleva `returnUrl`: la del registro
-(`RegisterUserCommand`) o, si no hay, `/` (también en el reenvío, `ReenviarConfirmacionCorreoCommand`, y en
-`SendEmailVerificationCommand`). No se usa `Uri.IsWellFormedUriString(..., UriKind.Relative)`: da por
-relativa `//otro.com`, que el navegador abre en otro dominio. Las aplicaciones cliente vuelven a través de
-`/connect/authorize` (local) y OpenIddict las redirige a su URI registrada, así que esas URI MUST NOT admitirse como
-`ReturnUrl`. Una página de cuenta nueva que redirija a una dirección recibida MUST pasar por `DireccionLocal`.
-
-**Restricción del nombre de usuario.** El nombre de usuario es el correo y solo admite letras sin acentos, dígitos y
-`- . _ @ +` (`IrregularVerbs.Shared.NombreUsuario`, los mismos caracteres que Identity por defecto, fijados en
-`AllowedUserNameCharacters`). El registro (`RegisterInputModel`, `RegisterUserCommand`), el alta con proveedor externo
-(`CompleteExternalRegistrationCommand`) y el alta del Administrador (`CrearUsuarioRequest`, `CrearUsuarioCommand`, clave
-`UsuarioEmailConAcentos`) lo comprueban antes de llegar a Identity, con un mensaje propio: el DTO con
-`[RegularExpression(NombreUsuario.Patron)]` y el command con `NombreUsuario.CaracteresValidos`. Una página o un command
-nuevo que cree cuentas MUST hacer lo mismo.
 
 **Administración de usuarios.** La pantalla `/usuarios` (solo Administrador) y `UsuariosController` (`/api/usuarios`) listan
 todas las cuentas y permiten dar de alta (con contraseña inicial si hay usuarios locales; sin ella si no), editar los
@@ -524,22 +302,6 @@ envían por correo (alta y restablecimiento) las genera siempre `GeneradorPasswo
 demostrar ser titular de la cuenta ("Confirma tu correo electrónico", "Cambia tu contraseña") se identifican con un token
 cifrado de 30 minutos que hereda de `TokenCuenta`, con un propósito distinto por página.
 
-**Revocación de sesiones.** Bloquear una cuenta, exigir el cambio de su contraseña, restablecerla y, en general, todo lo
-que renueva el sello de seguridad de la cuenta (cambio de contraseña, 2FA, quitar un login externo...) cierra sus
-sesiones:
-- **Refresh tokens y códigos de autorización: al instante.** `ConstruirIdentidadAsync` (`AuthorizationController`) guarda
-  el sello en la identidad sin destino, así que solo viaja en el código y en el refresh token, nunca en los access ni en
-  los ID tokens. `Exchange` rechaza con `invalid_grant` un código o refresh token cuyo sello ya no es el de la cuenta (o
-  que no lo lleva) y el de una cuenta que no puede iniciar sesión o está bloqueada, también por intentos fallidos (que no
-  renuevan el sello).
-- **Cookie y circuito de Blazor Server: en la siguiente revalidación, como mucho 1 minuto.** El intervalo es
-  `IdentityRevalidatingAuthenticationStateProvider.Intervalo`, que usan el circuito y `SecurityStampValidatorOptions`
-  (`Program.cs`). Cada revalidación consulta la cuenta en la BD.
-- **Access tokens ya emitidos: hasta que caducan.** Son JWT que el esquema `Bearer` valida sin consultar la BD.
-
-Vincular un proveedor externo (`LinkExternalLoginCallbackCommand`) cierra solo la cookie externa del proveedor
-(`IdentityConstants.ExternalScheme`): la sesión de la aplicación sigue abierta.
-
 **Roles de las cuentas.** Los roles (el catálogo es el enum `IrregularVerbs.Shared.Rol`; hoy solo `Administrador`) se gestionan solo desde `/usuarios`: el
 botón "Roles" de cada cuenta abre un modal (`RolesUsuarioModal`, sobre el componente compartido `ModalBootstrap`, que se
 controla con el estado de Blazor y sin JS interop) con un switch por rol. Guarda el conjunto final con
@@ -558,9 +320,6 @@ administrador inicial dependen de él). Quitar un valor del enum no borra el rol
 la gestión de roles y se retira al guardar los roles de una cuenta que lo tenga. Si un rol no puede retirarse mientras la cuenta tenga
 datos de otro agregado, la regla se comprueba en `ActualizarRolesUsuarioCommand` con una lectura directa del repositorio
 de ese agregado (no hace falta un evento: no se modifica el otro agregado).
-
-Si el email está confirmado o no es un asunto exclusivo de la autenticación: el resto de la aplicación (roles,
-administración de usuarios y cualquier módulo futuro) MUST NOT comprobar `EmailConfirmed`.
 
 **Integraciones externas.** El envío de correo (`IEmailClient`, en `IrregularVerbs.Infrastructure/Mail`) depende de
 `EmailProvider:Provider`; con `None` (por defecto) no se envía nada:

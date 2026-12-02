@@ -94,4 +94,4 @@ usan los mismos puertos. Más detalle en [docs/dev-standards/tests.md](docs/dev-
 
 Cada despliegue que cambie la API sube `VersionCliente.Actual` (`src/IrregularVerbsWeb.Client/VersionCliente.cs`) y añade esa
 versión a la entrada `Version` de `appsettings.json` (en Docker, `Version__0`, `Version__1`...); la versión anterior se
-quita cuando deja de ser compatible. Ver "Versión del cliente" en `docs/dev-standards/frontend.md`.
+quita cuando deja de ser compatible. Ver "Versión del cliente" en `docs/dev-standards/api-cliente.md`.

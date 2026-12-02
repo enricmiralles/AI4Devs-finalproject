@@ -41,8 +41,11 @@ fichero de instrucciones:
 
 | Fichero | Ámbito |
 |---|---|
-| [docs/dev-standards/backend.md](docs/dev-standards/backend.md) | Dominio, aplicación (CQRS, autorización, eventos de dominio), persistencia y EF Core, contrato de errores de la API, autenticación (Identity, OpenIddict, 2FA), administración de usuarios y roles, configuración de `appsettings.json`, CORS, Swagger, agregados de demostración |
-| [docs/dev-standards/frontend.md](docs/dev-standards/frontend.md) | Cliente Blazor: modos de render, versión del cliente, errores y navegación del cliente, localización y claves `nameof`, formularios y DTO, modales y pestañas, `PersistentState`/`StreamRendering`, idioma |
+| [docs/dev-standards/backend.md](docs/dev-standards/backend.md) | Dominio, aplicación (CQRS, autorización, eventos de dominio), persistencia y EF Core, administración de usuarios y roles, configuración de `appsettings.json`, CORS, Swagger, agregados de demostración |
+| [docs/dev-standards/autenticacion.md](docs/dev-standards/autenticacion.md) | Autenticación y cuentas de usuario: cookie y JWT bearer, login externo, OpenIddict (clientes, scopes, PKCE, consentimiento), claims de la persona, revocación de sesiones, configuración de las cuentas (sección `Autenticacion`), 2FA, redirecciones de las páginas de cuenta y nombre de usuario |
+| [docs/dev-standards/frontend.md](docs/dev-standards/frontend.md) | Cliente Blazor: modos de render, errores y navegación del cliente, modales y pestañas, `PersistentState`/`StreamRendering` |
+| [docs/dev-standards/api-cliente.md](docs/dev-standards/api-cliente.md) | Comunicación entre el cliente y la API: servicios del cliente (`ApiServiceBase`), DTO compartidos como modelo de los formularios, validación con DataAnnotations, envoltorio `RespuestaApi<T>`/`RespuestaApi`, tratamiento de errores (`ValidationException`, `FiltroErroresApi`, códigos HTTP) y versión del cliente |
+| [docs/dev-standards/localizacion.md](docs/dev-standards/localizacion.md) | Textos e idioma: recursos `.resx` (`Textos`, `Auth`, `Errores`) en español y catalán, claves con `nameof`, resolución de la cultura (servidor y WebAssembly), idioma de la API (`X-Idioma`) y errores de Identity traducidos |
 | [docs/dev-standards/tests.md](docs/dev-standards/tests.md) | Proyectos de test (unit, integración, E2E), categorías, factoría de integración, Playwright y comandos |
 | [docs/documentacion.md](docs/documentacion.md) | Documentación funcional y de decisiones: PRD, ADR de negocio y técnicos (solo se añaden entradas), épicas e historias de usuario y sus plantillas |
 
@@ -166,7 +169,7 @@ docker compose down                    # conserva la BD; con --volumes la borra
   `docs/dev-standards/tests.md`): fuera de desarrollo y tests MUST quedarse en `false`.
 - **`Server:ClientBaseURL`** es la base de las URI de redirección del cliente `irregularverbs-wasm` del seed, para un cliente
   WebAssembly con tokens desplegado aparte; sin valor (por defecto) es `Server:BaseURL`. El cliente de Swagger usa siempre
-  `Server:BaseURL` (ver "Clientes de OpenIddict" en `docs/dev-standards/backend.md`).
+  `Server:BaseURL` (ver "Clientes de OpenIddict" en `docs/dev-standards/autenticacion.md`).
 - **Detrás de un proxy o túnel**: `Server:BaseURL` y `Server:Issuer` con la URL pública y `Server:ForwardedHeaders = true`
   (por defecto `false`). Un proxy o túnel puede reenviar las peticiones con otro `Host` (p. ej. `localhost:7087`); sin
   `ForwardedHeaders`, OpenIddict anunciaría sus `endpoint` (`authorize`, `token`...) con ese host, inalcanzable desde fuera.
@@ -209,7 +212,7 @@ tests/                        Ver `docs/dev-standards/tests.md`
   UnitTests/Application/Tests.IrregularVerbs.UnitTests.Application/   xUnit + NSubstitute, referencia a IrregularVerbs.Application (y a Domain, Idioma e Infrastructure)
   IntegrationTests/Tests.IrregularVerbs.IntegrationTests/             xUnit + Testcontainers (PostgreSQL real, con pgvector) + WebApplicationFactory
   E2E/Tests.IrregularVerbs.E2E/                                       xUnit + Playwright (navegador real contra la app en marcha)
-docs/                         Instrucciones específicas (dev-standards/: backend.md, frontend.md, tests.md) y documentación del producto (documentacion.md, funcional/)
+docs/                         Instrucciones específicas (dev-standards/: backend.md, autenticacion.md, api-cliente.md, localizacion.md, frontend.md, tests.md) y documentación del producto (documentacion.md, funcional/)
 ```
 
 ## Arquitectura
@@ -217,12 +220,8 @@ docs/                         Instrucciones específicas (dev-standards/: backen
 **Capas (sentido de las dependencias):** `Domain` ← `Application` ← `Infrastructure` ← `IrregularVerbsWeb` (host). `DTO`
 y `Shared` no dependen de las anteriores y las referencian tanto el servidor como el cliente. `IrregularVerbsWeb.Client`
 (WASM) referencia `IrregularVerbs.DTO` e `IrregularVerbs.Idioma` (los textos): nunca toca Domain/Application/Infrastructure directamente; todo el acceso a
-datos desde el cliente pasa por los servicios del cliente, que llaman a los controllers `/api/*`. Cada controller tiene
-su propio servicio en `IrregularVerbsWeb.Client/Services` (interfaz `I<Nombre>Service` con todas las llamadas a los
-endpoints de ese controller e implementación `<Nombre>Service`; p. ej. `IUsuariosService` para `UsuariosController`),
-registrado en `Program.cs` del cliente y del host. Todos heredan de `ApiServiceBase`, que centraliza el tratamiento de
-errores y devuelve a la página el envoltorio de la API (`RespuestaApi<T>` / `RespuestaApi`, ver "Errores entre la API y
-el cliente" en `docs/dev-standards/backend.md`).
+datos desde el cliente pasa por los servicios del cliente, que llaman a los controllers `/api/*` (ver
+`docs/dev-standards/api-cliente.md`).
 
 **Referencias entre proyectos (inversión de dependencias).** Las dependencias apuntan siempre hacia el interior (hacia
 el dominio): una capa interior MUST NOT referenciar a una exterior, ni directa ni transitivamente, y una
@@ -268,7 +267,12 @@ el dominio): una capa interior MUST NOT referenciar a una exterior, ni directa n
 
 
 ## Reglas de proceso
-- Antes de tocar código: crear una rama nueva (`git checkout -b feat/<slug>`). Nunca commitear directo en `main`.
-- No des una tarea por cerrada sin confirmación. Pregunta antes.
-- Al cerrar la tarea: usar la skill `/commit` (`.claude/skills/commit`), luego solicita permiso para lanzar un PR (`gh pr create` con una descripción completa de los cambios en el cuerpo del PR).
-- No repitas ese resumen en el chat: la sesión se va a perder, el PR no. Responde solo con la URL del PR.
+
+- La rama es unidad de trabajo, no por petición. Antes de tocar código, mira en qué rama estás: si ya es una rama de trabajo —cualquiera que no sea `main`—, sigue en ella en vez de crear otra. Solo desde main crea una nueva (`git checkout -b feat/<slug>`). Nunca commitear directo en main.
+- El commit sí es por petición: al cerrar cada una, usar la skill /commit.
+- No des una unidad de trabajo por cerrada sin confirmación. Pregunta antes.
+- Al cerrar la unidad de trabajo, solicita permiso para lanzar un PR y créalo (`gh pr create` con una descripción completa de los cambios). Después lanza el agente `adversarial-reviewer` con el número del PR y publica su resultado como comentario del PR (`gh pr comment <n> --body-file <fichero>`). Si hay hallazgos críticos o altos, indícalo en el chat junto a la URL.
+- No repitas ese resumen en el chat: la sesión se va a perder, el PR no. Responde solo con la URL del PR y los hallazgos críticos.
+- Los ADR (`docs/dev-standards/adr-tecnico.md` y `docs/funcional/adr-negocio.md`) solo se escriben con la confirmación del usuario. Cuando una decisión merezca un ADR, el agente propone registrarlo (identificador, título y resumen de la decisión) y espera: registrarlo o no lo decide el usuario. Esto incluye cambiar el **Estado** de un ADR existente.
+- Lo mismo se aplica a la documentación: el agente MUST pedir confirmación antes de reescribir `AGENTS.md`, `CLAUDE.md` o cualquier documento de `docs/` (instrucciones de `dev-standards/`, `documentacion.md`, PRD, épicas e historias). Propone el cambio y lo aplica solo si el usuario lo aprueba, salvo que el usuario lo haya pedido de forma explícita.
+

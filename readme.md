@@ -29,7 +29,7 @@ No tiene, ni pretende llegar a abarcar, fines evaluativos válidos a nivel acad�
 
 #### Proyecto montado sobre una base de código ya existente:
 
-Se parte de un proyecto base que ya incluye el esqueleto inicial de funcionamiento. 
+Se parte de un proyecto base que ya incluye la arquitectua inicial, y las opciones de autenticación. 
 
 **Se usa el proyecto base como punto de partida para simular un proyecto brownflield no documentado**, de forma que el código se importa sin documentación funcional,  (si contiene instrucciones y reglas de implementación).
 
@@ -37,6 +37,8 @@ Este proyecto base del cual se parte se ha ido generando de forma paralela a la 
 
 
 El proyecto base del cual se parte implementa un sistema de autenticación completo (basado en cookies de sesión). Además reaprovecha la autenticación ya existentee como mecanismo para autenticación en un servidor OpenID Connect (implementado mediante Openiddict). Esto permite que las apis definidas en el proyecto puedan ser expuestas y reaprovechadas por sistemas externos que precisen autenticarse con otros sistemas.
+Dado que se pensó la plantilla o carga incial como proyecto reaprovechable para varios proyectos, ofrece opciones de configuración según necesidades del proyecto (como permitir cuentas locales o solo integracion openID, validación de email, 2FA...)
+
 
 
 

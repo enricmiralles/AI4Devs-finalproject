@@ -1,7 +1,9 @@
 # Instrucciones de tests
 
 Instrucciones para los proyectos de `tests/`. Las indicaciones generales están en [AGENTS.md](../../AGENTS.md); el
-servidor, en [backend.md](backend.md), y el cliente, en [frontend.md](frontend.md).
+servidor, en [backend.md](backend.md); la autenticación, en [autenticacion.md](autenticacion.md); la comunicación
+entre el cliente y la API, en [api-cliente.md](api-cliente.md); los textos y el idioma, en [localizacion.md](localizacion.md),
+y el cliente, en [frontend.md](frontend.md).
 
 ## Proyectos de test
 
