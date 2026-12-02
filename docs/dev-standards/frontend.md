@@ -9,10 +9,23 @@ cuentas de usuario, en [autenticacion.md](autenticacion.md), y los tests, en [te
 
 ## Renderizado y ciclo de vida
 
-**Modos de render.** La app usa `InteractiveAuto` en todas partes por defecto (`Components/App.razor`). Las páginas de
-Identity bajo `Components/Account/Pages` se mantienen intencionadamente en renderizado estático del lado servidor (no
-interactivo), porque el sign-in/sign-out por cookie de ASP.NET Core Identity necesita una request/response HTTP real,
-que no existe en un circuito interactivo.
+**Modos de render.** La interactividad es por página: el router y el layout (`Components/App.razor`, `MainLayout`) se
+renderizan en estático y cada página interactiva declara `@rendermode InteractiveAuto` (p. ej. `Home`, `Usuarios`). Una
+página nueva interactiva MUST declararlo. Con `InteractiveAuto`:
+- Toda página pasa primero por el **prerender** en el servidor (HTML inmediato, sin interactividad).
+- Si el runtime de WebAssembly aún no está descargado (primera visita, o tras un despliegue), la página se vuelve
+  interactiva en **Server** (circuito SignalR) mientras se descarga en segundo plano.
+- Cuando ya está en caché, las páginas siguientes son interactivas en **WebAssembly**, en el navegador. Una página ya
+  interactiva no cambia de modo: el cambio se nota en la siguiente que se cargue.
+- Por tanto, el mismo componente se ejecuta en el servidor (prerender y Server) y en el navegador (WebAssembly): vive en
+  `IrregularVerbsWeb.Client` y accede a los datos solo a través de los servicios del cliente (ver
+  [api-cliente.md](api-cliente.md)), nunca con MediatR ni `DbContext`, y su ciclo de vida se ejecuta dos veces (ver
+  "Carga de datos en el prerender").
+
+Las páginas de Identity bajo `Components/Account/Pages` se mantienen intencionadamente en renderizado estático del lado
+servidor (no interactivo), porque el sign-in/sign-out por cookie de ASP.NET Core Identity necesita una request/response
+HTTP real, que no existe en un circuito interactivo. Las islas que solo tienen sentido en el navegador
+(`AvisoNuevaVersion`, `RegistroNavegacion`) usan `InteractiveWebAssembly` sin prerender.
 
 `HeaderRenderInfo` (`IrregularVerbsWeb.Client/Layout`) es una ayuda de desarrollo: un punto de color que indica en qué modo se
 está renderizando el componente que lo contiene (gris: estático; azul: interactivo en Server; verde: interactivo en
