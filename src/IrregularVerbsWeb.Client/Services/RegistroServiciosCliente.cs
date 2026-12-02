@@ -33,23 +33,18 @@ public static class RegistroServiciosCliente
         services.AddTransient<InvalidadorCaches>();
 
         services.AddScoped<IUsuariosService, UsuariosService>();
-        services.AddScoped<ITareasService, TareasService>();
         services.AddScoped<IMiCuentaService, MiCuentaService>();
         services.AddScoped<IVersionService, VersionService>();
         services.AddScoped<IClientLogsService, ClientLogsService>();
 
-        // Con caché (IServicioConCache). Un servicio con caché nuevo se registra igual (singleton en WebAssembly, scoped en el
-        // host), también como IServicioConCache para vaciarlo al cerrar sesión y con RegisterPersistentService en el host.
-        if (webAssembly)
-        {
-            services.AddSingleton<IClientesService, ClientesService>();
-        }
-        else
-        {
-            services.AddScoped<IClientesService, ClientesService>();
-        }
-
-        services.AddTransient<IServicioConCache>(sp => (IServicioConCache)sp.GetRequiredService<IClientesService>());
+        // Con caché (IServicioConCache): hoy no hay ninguno. Un servicio con caché se registra singleton en WebAssembly y scoped
+        // en el host, también como IServicioConCache (para vaciarlo al cerrar sesión y al recibir un aviso de sincronización) y
+        // con RegisterPersistentService en el host. Ejemplo completo (IClientesService) en la rama
+        // Estructura-código-inicial---Carga-brownfield:
+        //
+        //   if (webAssembly) services.AddSingleton<IClientesService, ClientesService>();
+        //   else services.AddScoped<IClientesService, ClientesService>();
+        //   services.AddTransient<IServicioConCache>(sp => (IServicioConCache)sp.GetRequiredService<IClientesService>());
 
         return services;
     }

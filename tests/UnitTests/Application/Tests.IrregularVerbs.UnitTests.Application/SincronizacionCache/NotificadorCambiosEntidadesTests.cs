@@ -13,7 +13,7 @@ namespace Tests.IrregularVerbs.UnitTests.Application.SincronizacionCache
     {
         private readonly CanalCambiosEntidadesLocal canal = new(NullLogger<CanalCambiosEntidadesLocal>.Instance);
         private readonly IHttpContextAccessor accessor = Substitute.For<IHttpContextAccessor>();
-        private readonly CambioEntidadDto cambio = new() { Entidad = EntidadSincronizada.Clientes, Id = 5, Tipo = TipoCambioEntidad.Modificacion };
+        private readonly CambioEntidadDto cambio = new() { Entidad = (EntidadSincronizada)1, Id = 5, Tipo = TipoCambioEntidad.Modificacion };
 
         private NotificadorCambiosEntidades Crear(IHubContext<IrregularVerbsHub>? hub)
         {

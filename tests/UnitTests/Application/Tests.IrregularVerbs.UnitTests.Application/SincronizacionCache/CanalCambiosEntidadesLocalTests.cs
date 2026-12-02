@@ -8,7 +8,7 @@ namespace Tests.IrregularVerbs.UnitTests.Application.SincronizacionCache
     public class CanalCambiosEntidadesLocalTests
     {
         private readonly CanalCambiosEntidadesLocal canal = new(NullLogger<CanalCambiosEntidadesLocal>.Instance);
-        private readonly CambioEntidadDto cambio = new() { Entidad = EntidadSincronizada.Clientes, Id = 1, Tipo = TipoCambioEntidad.Alta };
+        private readonly CambioEntidadDto cambio = new() { Entidad = (EntidadSincronizada)1, Id = 1, Tipo = TipoCambioEntidad.Alta };
 
         [Fact]
         public void Avisa_a_todos_los_suscriptores_salvo_al_origen()

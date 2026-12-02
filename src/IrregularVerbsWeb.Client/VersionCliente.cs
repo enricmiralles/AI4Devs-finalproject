@@ -9,7 +9,7 @@ namespace IrregularVerbsWeb.Client;
 public static class VersionCliente
 {
     /// <summary>Versión de este cliente; la envía en la cabecera <c>X-Version-Cliente</c> en cada llamada a <c>/api/*</c>.</summary>
-    public const string Actual = "20261030";
+    public const string Actual = "20261202";
 
     /// <summary>Cabecera HTTP con la que el cliente WebAssembly informa de su versión.</summary>
     public const string Cabecera = "X-Version-Cliente";

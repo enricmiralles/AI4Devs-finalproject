@@ -24,7 +24,11 @@ cambios (ver "Sincronización de la caché entre clientes" en [frontend.md](fron
 
 **Formularios, DTO y validación.** Los formularios del cliente NO definen sus propias clases de modelo: usan como modelo
 el DTO de `IrregularVerbs.DTO` que el controller recibe como entrada (`[FromBody]` o `[FromQuery]`), de modo que cliente y
-servidor comparten las mismas clases y reglas.
+servidor comparten las mismas clases y reglas. En `main` los ejemplos son los formularios de cuentas (`CrearUsuarioRequest`,
+`RegisterInputModel`); el de un CRUD completo con DTO, DataAnnotations con recursos y formulario en `ModalBootstrap`
+(`ClienteDTO`, `TareaDTO` y las páginas `Clientes` y `Tareas`) está en la rama
+[`Estructura-código-inicial---Carga-brownfield`](https://github.com/enricmiralles/AI4Devs-finalproject/tree/Estructura-c%C3%B3digo-inicial---Carga-brownfield) (ver
+"Rama de referencia con los agregados de demostración" en [backend.md](backend.md#rama-de-referencia-con-los-agregados-de-demostración)).
 - Cada propiedad del DTO declara `[Display(Name = nameof(<Recurso>.<Clave>), ResourceType = typeof(<Recurso>))]` con el
   recurso `IrregularVerbs.Idioma.Recursos.Textos` (etiqueta) y sus atributos de validación con
   `ErrorMessageResourceName = nameof(Errores.<Clave>)` y `ErrorMessageResourceType = typeof(Errores)`, siempre con
@@ -132,7 +136,7 @@ llame a una API que ya cambió:
 - El `"ApiClient"` del navegador (`VersionClienteHandler`) envía la versión en la cabecera `X-Version-Cliente` en cada llamada a
   `/api/*`. El `"ApiClient"` del host (prerender y circuito de Server) no la envía: lo que se ejecuta en el servidor es siempre lo
   desplegado.
-- El servidor admite las versiones de la entrada `Version` de `appsettings.json` (`"Version": [ "20261030" ]`; en Docker y
+- El servidor admite las versiones de la entrada `Version` de `appsettings.json` (`"Version": [ "20261202" ]`; en Docker y
   variables de entorno, `Version__0`, `Version__1`...). `VersionesCliente` (`IVersionesCliente`) la lee en cada comprobación: un
   cambio de `appsettings.json` se aplica sin reiniciar. La comparación es exacta.
 - `FiltroVersionCliente` (en `BaseAPIController`) rechaza una llamada con una versión que no está en la lista: 400
