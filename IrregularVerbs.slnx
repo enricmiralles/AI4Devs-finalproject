@@ -13,7 +13,7 @@
     <File Path="docs/funcional/prd.md" />
     <File Path="docs/funcional/adr-negocio.md" />
     <File Path="docs/dev-standards/adr-tecnico.md" />
-    <File Path="README-legacy.md" />
+    <File Path="readme-legacy.md" />
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/IrregularVerbs.DTO/IrregularVerbs.DTO.csproj" />
