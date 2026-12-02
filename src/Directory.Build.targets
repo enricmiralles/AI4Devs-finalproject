@@ -1,0 +1,12 @@
+<Project>
+
+  <!--
+    Solo en el contenedor de hot reload (ver Directory.Build.props). IrregularVerbsWeb.csproj fija DocumentationFile en
+    bin\ del proyecto, que allí es de solo lectura: se genera en obj (dentro de /artifacts) y el SDK lo copia igualmente
+    junto al ensamblado, donde lo lee Swagger. Se importa después del proyecto, así que prevalece sobre su valor.
+  -->
+  <PropertyGroup Condition="'$(IRREGULARVERBS_WATCH)' == 'true' And '$(DocumentationFile)' != ''">
+    <DocumentationFile>$(IntermediateOutputPath)$(MSBuildProjectName).xml</DocumentationFile>
+  </PropertyGroup>
+
+</Project>

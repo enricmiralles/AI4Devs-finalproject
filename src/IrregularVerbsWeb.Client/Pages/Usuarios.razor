@@ -1,0 +1,548 @@
+@page "/usuarios"
+@attribute [Authorize(Policy = nameof(Rol.Administrador))]
+@* StreamRendering: el listado de cuentas es una tabla que viene de la API. Motivo: sin él el prerender bloquea la respuesta HTML hasta
+   que termina la llamada; con él el servidor envía enseguida la página con "Cargando…" y completa la tabla cuando llega el dato.
+   Se combina con [PersistentState] (ver el código) para no repetir la llamada en el render interactivo. *@
+@attribute [StreamRendering]
+@inject IUsuariosService UsuariosService
+@inject IStringLocalizer<RecursosApp> L
+
+<PageTitle>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosTitulo)]</PageTitle>
+
+<h1>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosTitulo)]</h1>
+
+<p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosIntro)]</p>
+
+@if (!string.IsNullOrEmpty(mensajeExito))
+{
+    <div class="alert alert-success" role="status">@mensajeExito</div>
+}
+
+@if (!string.IsNullOrEmpty(mensajeError))
+{
+    <div class="alert alert-danger" role="alert">@mensajeError</div>
+}
+
+@if (Datos is not null)
+{
+    <button type="button" class="btn btn-primary mb-3" disabled="@ocupado" @onclick="AbrirModalNuevo">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosNuevo)]</button>
+}
+
+<div class="row g-2 mb-3">
+    <div class="col-md-6">
+        <input class="form-control" type="search" placeholder="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosBuscar)]" aria-label="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosBuscar)]" @bind="filtro" @bind:event="oninput" />
+    </div>
+    <div class="col-md-3">
+        <select class="form-select" aria-label="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosFiltroEstado)]" @bind="filtroEstado">
+            <option value="@FiltroActivos">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosFiltroActivos)]</option>
+            <option value="@FiltroBloqueados">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosFiltroBloqueados)]</option>
+            <option value="@FiltroTodos">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosFiltroTodos)]</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select class="form-select" aria-label="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosFiltroRol)]" @bind="filtroRol">
+            <option value="">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosFiltroTodosLosRoles)]</option>
+            @foreach (var rol in Datos?.RolesDisponibles ?? new List<string>())
+            {
+                <option value="@rol">@L.Texto(rol)</option>
+            }
+            <option value="@FiltroSinRol">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosFiltroSinRol)]</option>
+        </select>
+    </div>
+</div>
+
+@if (Datos is null)
+{
+    @if (!cargaFallida)
+    {
+        <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.Cargando)]</p>
+    }
+}
+else if (!UsuariosFiltrados.Any())
+{
+    <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosVacio)]</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ColumnaNombre)]</th>
+                    <th>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ColumnaEmail)]</th>
+                    <th>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosColumnaEstado)]</th>
+                    <th>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosColumnaAcceso)]</th>
+                    <th>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosColumnaRoles)]</th>
+                    <th>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosColumnaAlta)]</th>
+                    <th>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ColumnaAcciones)]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var usuario in UsuariosFiltrados)
+                {
+                    <tr>
+                        <td>
+                            @usuario.NombreCompleto
+                            @if (usuario.EsCuentaPropia)
+                            {
+                                <span class="text-body-secondary"> @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosCuentaPropia)]</span>
+                            }
+                        </td>
+                        <td>@usuario.Email</td>
+                        <td>
+                            @if (usuario.Bloqueado)
+                            {
+                                <span class="badge text-bg-danger me-1">
+                                    @(usuario.BloqueadoHasta is { } hasta ? L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEstadoBloqueadoHasta), hasta.ToLocalTime().ToString("g")] : L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEstadoBloqueado)])
+                                </span>
+                            }
+                            @if (!usuario.EmailConfirmado)
+                            {
+                                <span class="badge text-bg-warning me-1">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEstadoCorreoSinConfirmar)]</span>
+                            }
+                            @if (usuario.DebeCambiarPassword)
+                            {
+                                <span class="badge text-bg-info me-1">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEstadoDebeCambiarPassword)]</span>
+                            }
+                            @if (!usuario.Bloqueado && usuario.EmailConfirmado && !usuario.DebeCambiarPassword)
+                            {
+                                <span class="badge text-bg-success">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEstadoActivo)]</span>
+                            }
+                        </td>
+                        <td>@Acceso(usuario)</td>
+                        <td>
+                            @foreach (var rol in usuario.Roles)
+                            {
+                                <span class="badge text-bg-primary me-1">@L.Texto(rol)</span>
+                            }
+                        </td>
+                        <td>@usuario.FechaAlta.ToString("d")</td>
+                        <td class="text-nowrap">
+                            <button type="button" class="btn btn-outline-primary btn-sm me-1" disabled="@ocupado" @onclick="() => AbrirModalEdicion(usuario)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEditar)]</button>
+                            <button type="button" class="btn btn-outline-primary btn-sm me-1" disabled="@ocupado" @onclick="() => usuarioRoles = usuario">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosRoles)]</button>
+                            @if (usuario.Bloqueado)
+                            {
+                                <button type="button" class="btn btn-outline-success btn-sm me-1" disabled="@ocupado" @onclick="() => DesbloquearAsync(usuario.IdUsuario)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosDesbloquear)]</button>
+                            }
+                            else if (!usuario.EsCuentaPropia)
+                            {
+                                <button type="button" class="btn btn-outline-danger btn-sm me-1" disabled="@ocupado" @onclick="() => BloquearAsync(usuario.IdUsuario)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosBloquear)]</button>
+                            }
+                            @if (Datos.UsuariosLocales && usuario.TienePassword && !usuario.DebeCambiarPassword)
+                            {
+                                <button type="button" class="btn btn-outline-secondary btn-sm me-1" disabled="@ocupado" @onclick="() => ExigirCambioPasswordAsync(usuario.IdUsuario)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosExigirCambioPassword)]</button>
+                            }
+                            @if (Datos.EnvioCorreoDisponible)
+                            {
+                                @* Restablecer invalida la contraseña actual: se pide confirmación en la propia fila. *@
+                                @if (idConfirmarRestablecimiento == usuario.IdUsuario)
+                                {
+                                    <span class="me-1">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosConfirmarRestablecimiento)]</span>
+                                    <button type="button" class="btn btn-danger btn-sm me-1" disabled="@ocupado" @onclick="() => RestablecerPasswordAsync(usuario.IdUsuario)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosConfirmar)]</button>
+                                    <button type="button" class="btn btn-outline-secondary btn-sm" disabled="@ocupado" @onclick="() => idConfirmarRestablecimiento = null">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonCancelar)]</button>
+                                }
+                                else
+                                {
+                                    <button type="button" class="btn btn-outline-secondary btn-sm me-1" disabled="@ocupado" @onclick="() => idConfirmarRestablecimiento = usuario.IdUsuario">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosRestablecerPassword)]</button>
+                                }
+                            }
+                            @if (!usuario.EsCuentaPropia)
+                            {
+                                @* Eliminar es irreversible: se pide confirmación en la propia fila. *@
+                                @if (idConfirmarEliminar == usuario.IdUsuario)
+                                {
+                                    <span class="me-1">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosConfirmarEliminar)]</span>
+                                    <button type="button" class="btn btn-danger btn-sm me-1" disabled="@ocupado" @onclick="() => EliminarAsync(usuario.IdUsuario)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonConfirmarEliminar)]</button>
+                                    <button type="button" class="btn btn-outline-secondary btn-sm" disabled="@ocupado" @onclick="() => idConfirmarEliminar = null">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonCancelar)]</button>
+                                }
+                                else
+                                {
+                                    <button type="button" class="btn btn-outline-danger btn-sm" disabled="@ocupado" @onclick="() => idConfirmarEliminar = usuario.IdUsuario">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonEliminar)]</button>
+                                }
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<RolesUsuarioModal Usuario="usuarioRoles" RolesDisponibles="Datos?.RolesDisponibles ?? new List<string>()" OnCerrar="() => usuarioRoles = null" OnGuardado="RolesGuardados" />
+
+@if (Datos is not null)
+{
+    <ModalBootstrap Visible="modalNuevoAbierto" Titulo="@(L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosNuevo)])" OnCerrar="CerrarModalNuevo">
+        <ChildContent>
+            @if (!string.IsNullOrEmpty(mensajeModal))
+            {
+                <div class="alert alert-danger" role="alert">@mensajeModal</div>
+            }
+
+            <EditForm Model="formulario" OnValidSubmit="CrearAsync" id="formularioNuevoUsuario">
+                <DataAnnotationsValidator />
+                <div class="row g-3">
+                    <div class="col-12">
+                        <div class="form-floating">
+                            <InputText @bind-Value="formulario.Email" id="nuevoEmail" type="email" class="form-control" autocomplete="off" placeholder="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEmailEtiqueta)]" />
+                            <label for="nuevoEmail">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEmailEtiqueta)]</label>
+                            <ValidationMessage For="() => formulario.Email" class="text-danger" />
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-floating">
+                            <InputText @bind-Value="formulario.Nombre" id="nuevoNombre" class="form-control" autocomplete="off" placeholder="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosNombreEtiqueta)]" />
+                            <label for="nuevoNombre">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosNombreEtiqueta)]</label>
+                            <ValidationMessage For="() => formulario.Nombre" class="text-danger" />
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-floating">
+                            <InputText @bind-Value="formulario.Apellidos" id="nuevoApellidos" class="form-control" autocomplete="off" placeholder="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosApellidosEtiqueta)]" />
+                            <label for="nuevoApellidos">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosApellidosEtiqueta)]</label>
+                            <ValidationMessage For="() => formulario.Apellidos" class="text-danger" />
+                        </div>
+                    </div>
+
+                    @if (Datos.UsuariosLocales && Datos.EnvioCorreoDisponible)
+                    {
+                        <div class="col-12">
+                            <div class="form-check">
+                                <InputCheckbox @bind-Value="formulario.EnviarCredencialesPorCorreo" @bind-Value:after="AlCambiarEnvioPorCorreo" id="nuevoEnviarPorCorreo" class="form-check-input" />
+                                <label class="form-check-label" for="nuevoEnviarPorCorreo">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEnviarPorCorreoEtiqueta)]</label>
+                            </div>
+                            @if (formulario.EnviarCredencialesPorCorreo)
+                            {
+                                <div class="form-text">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEnviarPorCorreoAyuda)]</div>
+                            }
+                        </div>
+                    }
+
+                    @if (Datos.UsuariosLocales && !formulario.EnviarCredencialesPorCorreo)
+                    {
+                        <div class="col-12">
+                            <div class="form-floating">
+                                <InputText @bind-Value="formulario.Password" id="nuevoPassword" type="password" class="form-control" autocomplete="new-password" placeholder="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosPasswordEtiqueta)]" />
+                                <label for="nuevoPassword">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosPasswordEtiqueta)]</label>
+                            <ValidationMessage For="() => formulario.Password" class="text-danger" />
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-floating">
+                                <InputText @bind-Value="formulario.ConfirmarPassword" id="nuevoConfirmarPassword" type="password" class="form-control" autocomplete="new-password" placeholder="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosConfirmarPasswordEtiqueta)]" />
+                                <label for="nuevoConfirmarPassword">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosConfirmarPasswordEtiqueta)]</label>
+                            <ValidationMessage For="() => formulario.ConfirmarPassword" class="text-danger" />
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check">
+                                <InputCheckbox @bind-Value="formulario.ExigirCambioPassword" id="nuevoExigirCambio" class="form-check-input" />
+                                <label class="form-check-label" for="nuevoExigirCambio">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosExigirCambioEtiqueta)]</label>
+                            </div>
+                        </div>
+                    }
+                    else if (!Datos.UsuariosLocales)
+                    {
+                        <div class="col-12">
+                            <div class="alert alert-info mb-0">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosSinPasswordAviso)]</div>
+                        </div>
+                    }
+                </div>
+            </EditForm>
+        </ChildContent>
+        <Pie>
+            <button type="button" class="btn btn-secondary" disabled="@ocupado" @onclick="CerrarModalNuevo">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonCancelar)]</button>
+            <button type="submit" form="formularioNuevoUsuario" class="btn btn-primary" disabled="@ocupado">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosCrear)]</button>
+        </Pie>
+    </ModalBootstrap>
+}
+
+<ModalBootstrap Visible="usuarioEditando is not null" Titulo="@(L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEditarTitulo)])" OnCerrar="CerrarModalEdicion">
+    <ChildContent>
+        @if (!string.IsNullOrEmpty(mensajeModalEdicion))
+        {
+            <div class="alert alert-danger" role="alert">@mensajeModalEdicion</div>
+        }
+
+        @if (usuarioEditando is not null)
+        {
+            <p class="text-body-secondary">@usuarioEditando.Email</p>
+        }
+
+        <EditForm Model="formularioEdicion" OnValidSubmit="EditarAsync" id="formularioEditarUsuario">
+            <DataAnnotationsValidator />
+            <div class="row g-3">
+                <div class="col-12">
+                    <div class="form-floating">
+                        <InputText @bind-Value="formularioEdicion.Nombre" id="editarNombre" class="form-control" autocomplete="off" placeholder="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosNombreEtiqueta)]" />
+                        <label for="editarNombre">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosNombreEtiqueta)]</label>
+                        <ValidationMessage For="() => formularioEdicion.Nombre" class="text-danger" />
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="form-floating">
+                        <InputText @bind-Value="formularioEdicion.Apellidos" id="editarApellidos" class="form-control" autocomplete="off" placeholder="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosApellidosEtiqueta)]" />
+                        <label for="editarApellidos">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosApellidosEtiqueta)]</label>
+                        <ValidationMessage For="() => formularioEdicion.Apellidos" class="text-danger" />
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="form-floating">
+                        <InputText @bind-Value="formularioEdicion.Telefono" id="editarTelefono" type="tel" class="form-control" autocomplete="off" placeholder="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosTelefonoEtiqueta)]" />
+                        <label for="editarTelefono">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosTelefonoEtiqueta)]</label>
+                        <ValidationMessage For="() => formularioEdicion.Telefono" class="text-danger" />
+                    </div>
+                </div>
+            </div>
+        </EditForm>
+    </ChildContent>
+    <Pie>
+        <button type="button" class="btn btn-secondary" disabled="@ocupado" @onclick="CerrarModalEdicion">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonCancelar)]</button>
+        <button type="submit" form="formularioEditarUsuario" class="btn btn-primary" disabled="@ocupado">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonGuardar)]</button>
+    </Pie>
+</ModalBootstrap>
+
+<HeaderRenderInfo Texto="Usuarios" />
+
+@code {
+    /// <summary>Valor del filtro por rol que muestra solo las cuentas sin ningún rol.</summary>
+    private const string FiltroSinRol = "__sin-rol__";
+
+    /// <summary>Valores del filtro por estado. Activas: no bloqueadas ahora mismo (ni por el Administrador ni por intentos fallidos).</summary>
+    private const string FiltroActivos = "activos";
+    private const string FiltroBloqueados = "bloqueados";
+    private const string FiltroTodos = "todos";
+
+    private CrearUsuarioRequest formulario = new();
+    /// <summary>
+    /// Se persiste del prerender al render interactivo. Motivo: con InteractiveAuto la página se inicializa dos veces (prerender
+    /// en el servidor y render interactivo) y, sin persistirlo, la llamada a la API se repetiría en la segunda.
+    /// </summary>
+    [PersistentState]
+    public AdministracionUsuariosDTO? Datos { get; set; }
+
+    private bool cargaFallida;
+    private string filtro = string.Empty;
+    private string filtroRol = string.Empty;
+    private string filtroEstado = FiltroActivos;
+    private UsuarioAdministracionDTO? usuarioRoles;
+    private string? mensajeExito;
+    private string? mensajeError;
+    private bool ocupado;
+    private string? mensajeModal;
+    private bool modalNuevoAbierto;
+    private int? idConfirmarRestablecimiento;
+    private int? idConfirmarEliminar;
+    /// <summary>Cuenta que se edita en el modal, o null si el modal está cerrado.</summary>
+    private UsuarioAdministracionDTO? usuarioEditando;
+    private EditarUsuarioRequest formularioEdicion = new();
+    private string? mensajeModalEdicion;
+
+    private IEnumerable<UsuarioAdministracionDTO> UsuariosFiltrados => (Datos?.Usuarios ?? new List<UsuarioAdministracionDTO>())
+        .Where(u => string.IsNullOrWhiteSpace(filtro)
+            || u.Email.Contains(filtro.Trim(), StringComparison.OrdinalIgnoreCase)
+            || u.NombreCompleto.Contains(filtro.Trim(), StringComparison.OrdinalIgnoreCase))
+        .Where(u => filtroEstado switch
+        {
+            FiltroActivos => !u.Bloqueado,
+            FiltroBloqueados => u.Bloqueado,
+            _ => true,
+        })
+        .Where(u => filtroRol switch
+        {
+            "" => true,
+            FiltroSinRol => u.Roles.Count == 0,
+            _ => u.Roles.Contains(filtroRol),
+        });
+
+    /// <summary>El servidor aceptó el cambio: la fila muestra los roles que devuelve, sin recargar la página.</summary>
+    private void RolesGuardados(RolesUsuarioDTO resultado)
+    {
+        if (usuarioRoles is not null)
+        {
+            usuarioRoles.Roles = resultado.Roles;
+            mensajeExito = L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosRolesGuardados)].Value;
+            mensajeError = null;
+        }
+
+        usuarioRoles = null;
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Guarda: tras el prerender el dato llega ya rellenado (PersistentState), así que solo se carga si es null (primera
+        // carga o prerender fallido). Motivo: sin ella la API se volvería a llamar en el render interactivo.
+        if (Datos is null)
+        {
+            await CargarAsync();
+        }
+    }
+
+    private async Task CargarAsync()
+    {
+        var resultado = await UsuariosService.ListarAsync();
+
+        if (resultado.Success)
+        {
+            Datos = resultado.Data;
+        }
+        else
+        {
+            // Sin asignar Datos: un fallo en el prerender no se persiste y el render interactivo vuelve a intentarlo.
+            cargaFallida = Datos is null;
+            mensajeError = resultado.Mensaje;
+        }
+    }
+
+    private string Acceso(UsuarioAdministracionDTO usuario)
+    {
+        var accesos = new List<string>();
+
+        if (usuario.TienePassword && Datos!.UsuariosLocales)
+        {
+            accesos.Add(L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosAccesoPassword)].Value);
+        }
+
+        accesos.AddRange(usuario.Proveedores);
+
+        return accesos.Count > 0 ? string.Join(", ", accesos) : L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosAccesoNinguno)].Value;
+    }
+
+    private void AbrirModalNuevo()
+    {
+        formulario = new CrearUsuarioRequest();
+        mensajeModal = null;
+        mensajeExito = null;
+        mensajeError = null;
+        modalNuevoAbierto = true;
+    }
+
+    private void CerrarModalNuevo()
+    {
+        modalNuevoAbierto = false;
+        mensajeModal = null;
+    }
+
+    private async Task CrearAsync()
+    {
+        mensajeExito = null;
+        mensajeError = null;
+        mensajeModal = null;
+
+        bool enviarPorCorreo = Datos!.EnvioCorreoDisponible && formulario.EnviarCredencialesPorCorreo;
+        bool escribePassword = Datos.UsuariosLocales && !enviarPorCorreo;
+
+        // Los campos de contraseña solo se envían si se ven en el formulario.
+        if (!escribePassword)
+        {
+            formulario.Password = null;
+            formulario.ExigirCambioPassword = false;
+        }
+
+        formulario.EnviarCredencialesPorCorreo = enviarPorCorreo;
+
+        ocupado = true;
+
+        var resultado = await UsuariosService.CrearAsync(formulario);
+
+        if (resultado.Success)
+        {
+            mensajeExito = enviarPorCorreo ? L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosCreadoYEnviado)].Value : L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosCreado)].Value;
+            CerrarModalNuevo();
+            await CargarAsync();
+        }
+        else
+        {
+            // El modal sigue abierto para corregir los datos sin perder lo escrito.
+            mensajeModal = resultado.Mensaje;
+        }
+
+        ocupado = false;
+    }
+
+    /// <summary>Con el envío por correo los campos de contraseña desaparecen: se vacían para que no bloqueen la validación.</summary>
+    private void AlCambiarEnvioPorCorreo()
+    {
+        if (formulario.EnviarCredencialesPorCorreo)
+        {
+            formulario.Password = null;
+            formulario.ConfirmarPassword = null;
+            formulario.ExigirCambioPassword = false;
+        }
+    }
+
+    private void AbrirModalEdicion(UsuarioAdministracionDTO usuario)
+    {
+        formularioEdicion = new EditarUsuarioRequest { Nombre = usuario.Nombre, Apellidos = usuario.Apellidos, Telefono = usuario.Telefono };
+        mensajeModalEdicion = null;
+        mensajeExito = null;
+        mensajeError = null;
+        idConfirmarEliminar = null;
+        usuarioEditando = usuario;
+    }
+
+    private void CerrarModalEdicion()
+    {
+        usuarioEditando = null;
+        mensajeModalEdicion = null;
+    }
+
+    private async Task EditarAsync()
+    {
+        mensajeExito = null;
+        mensajeError = null;
+        mensajeModalEdicion = null;
+        ocupado = true;
+
+        var resultado = await UsuariosService.EditarAsync(usuarioEditando!.IdUsuario, formularioEdicion);
+
+        if (resultado.Success)
+        {
+            mensajeExito = L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEditado)].Value;
+            CerrarModalEdicion();
+            await CargarAsync();
+        }
+        else
+        {
+            // El modal sigue abierto para corregir los datos sin perder lo escrito.
+            mensajeModalEdicion = resultado.Mensaje;
+        }
+
+        ocupado = false;
+    }
+
+    private Task EliminarAsync(int idUsuario) => EjecutarAsync(() => UsuariosService.EliminarAsync(idUsuario), nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEliminado));
+
+    private Task BloquearAsync(int idUsuario) => EjecutarAsync(() => UsuariosService.BloquearAsync(idUsuario), nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosBloqueado));
+
+    private Task DesbloquearAsync(int idUsuario) => EjecutarAsync(() => UsuariosService.DesbloquearAsync(idUsuario), nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosDesbloqueado));
+
+    private Task ExigirCambioPasswordAsync(int idUsuario)
+        => EjecutarAsync(() => UsuariosService.ExigirCambioPasswordAsync(idUsuario), nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosCambioPasswordExigido));
+
+    private Task RestablecerPasswordAsync(int idUsuario)
+        => EjecutarAsync(() => UsuariosService.RestablecerPasswordAsync(idUsuario), nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosPasswordRestablecida));
+
+    private async Task EjecutarAsync(Func<Task<RespuestaApi>> accion, string claveExito)
+    {
+        ocupado = true;
+        idConfirmarRestablecimiento = null;
+        idConfirmarEliminar = null;
+        mensajeExito = null;
+        mensajeError = null;
+
+        var resultado = await accion();
+
+        if (resultado.Success)
+        {
+            mensajeExito = L[claveExito].Value;
+            await CargarAsync();
+        }
+        else
+        {
+            mensajeError = resultado.Mensaje;
+        }
+
+        ocupado = false;
+    }
+}

@@ -1,0 +1,82 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            // Exporta el certificado de desarrollo de ASP.NET que monta docker-compose.yml en /https (solo desarrollo).
+            // Legible por otros usuarios: lo lee el usuario del contenedor.
+            "label": "docker: certificado HTTPS",
+            "type": "shell",
+            "linux": {
+                "command": "mkdir -p \"$HOME/.aspnet/https\" && dotnet dev-certs https -ep \"$HOME/.aspnet/https/IrregularVerbsWeb.pfx\" -p IrregularVerbsDevCert && chmod a+r \"$HOME/.aspnet/https/IrregularVerbsWeb.pfx\""
+            },
+            "osx": {
+                "command": "mkdir -p \"$HOME/.aspnet/https\" && dotnet dev-certs https -ep \"$HOME/.aspnet/https/IrregularVerbsWeb.pfx\" -p IrregularVerbsDevCert && chmod a+r \"$HOME/.aspnet/https/IrregularVerbsWeb.pfx\""
+            },
+            "windows": {
+                "command": "dotnet dev-certs https -ep \"$env:USERPROFILE\\.aspnet\\https\\IrregularVerbsWeb.pfx\" -p IrregularVerbsDevCert"
+            },
+            "problemMatcher": [],
+            "presentation": { "reveal": "silent" }
+        },
+        {
+            // Compila la imagen con el código actual y recrea el contenedor irregularverbs-postgresql-web (y db si hace falta).
+            // --wait espera a que los healthcheck de db y web estén en verde antes de enganchar el depurador.
+            "label": "docker: levantar",
+            "type": "shell",
+            "command": "docker compose up -d --build --wait",
+            "options": { "cwd": "${workspaceFolder}" },
+            "dependsOn": [ "docker: certificado HTTPS" ],
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "docker: abrir navegador",
+            "type": "shell",
+            "linux": { "command": "setsid -f xdg-open https://localhost:7087 >/dev/null 2>&1" },
+            "osx": { "command": "open https://localhost:7087" },
+            "windows": { "command": "Start-Process https://localhost:7087" },
+            "problemMatcher": [],
+            "presentation": { "reveal": "never" }
+        },
+        {
+            // preLaunchTask de la configuración de depuración "Docker: IrregularVerbs PostgreSQL (web + db)".
+            "label": "docker: iniciar depuración",
+            "dependsOrder": "sequence",
+            "dependsOn": [ "docker: levantar", "docker: abrir navegador" ],
+            "problemMatcher": []
+        },
+        {
+            // Hot reload: el servicio web ejecuta `dotnet watch` con el código de src/ montado (docker-compose.watch.yml).
+            // Recrea irregularverbs-postgresql-web con la imagen de la fase 'watch' (sustituye al modo normal y viceversa).
+            // La primera vez tarda: restore y compilación de toda la solución dentro del contenedor.
+            "label": "docker: levantar (hot reload)",
+            "type": "shell",
+            "command": "docker compose -f docker-compose.yml -f docker-compose.watch.yml up -d --build --wait",
+            "options": { "cwd": "${workspaceFolder}" },
+            "dependsOn": [ "docker: certificado HTTPS" ],
+            "problemMatcher": []
+        },
+        {
+            // preLaunchTask de la configuración "Docker: IrregularVerbs hot reload (dotnet watch)".
+            "label": "docker: iniciar hot reload",
+            "dependsOrder": "sequence",
+            "dependsOn": [ "docker: levantar (hot reload)", "docker: abrir navegador" ],
+            "problemMatcher": []
+        },
+        {
+            // Salida de la app y de dotnet watch (errores de compilación, cambios aplicados, reinicios).
+            "label": "docker: logs web",
+            "type": "shell",
+            "command": "docker logs -f --tail 200 irregularverbs-postgresql-web",
+            "isBackground": true,
+            "problemMatcher": []
+        },
+        {
+            // Conserva la BD (volumen irregularverbs-postgresql-pgdata).
+            "label": "docker: parar",
+            "type": "shell",
+            "command": "docker compose down",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": []
+        }
+    ]
+}

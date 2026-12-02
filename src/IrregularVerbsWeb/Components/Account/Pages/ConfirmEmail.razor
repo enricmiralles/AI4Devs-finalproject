@@ -1,0 +1,66 @@
+@page "/Account/ConfirmEmail"
+
+
+@using IrregularVerbs.Application.Usuario.Auth.Registration
+@using MediatR
+
+@inject IMediator Mediator
+@inject IdentityRedirectManager RedirectManager
+@inject NavigationManager NavigationManager
+@inject IStringLocalizer<RecursosApp> L
+
+<PageTitle>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ConfirmEmail)]</PageTitle>
+
+<h1>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ConfirmEmail)]</h1>
+<StatusMessage Message="@statusMessage" />
+
+@* Registro iniciado desde otra aplicación (ReturnUrl = /connect/authorize?...): tras confirmar, la persona sigue el flujo y
+   vuelve a la aplicación. Solo direcciones del propio sitio (DireccionLocal). *@
+@if (urlContinuar is not null)
+{
+    <p><a class="btn btn-primary" href="@urlContinuar">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ConfirmarCorreoContinuar)]</a></p>
+}
+
+<HeaderRenderInfo Texto="ConfirmEmail" />
+
+@code {
+    private string? statusMessage;
+    private string? urlContinuar;
+
+    [CascadingParameter]
+    private HttpContext HttpContext { get; set; } = default!;
+
+    [SupplyParameterFromQuery]
+    private string? UserId { get; set; }
+
+    [SupplyParameterFromQuery]
+    private string? Code { get; set; }
+
+    [SupplyParameterFromQuery]
+    private string? ReturnUrl { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (UserId is null || Code is null)
+        {
+            RedirectManager.RedirectTo("");
+            return;
+        }
+
+        var result = await Mediator.Send(new ConfirmEmailCommand(UserId, Code));
+        if (!result.UserFound)
+        {
+            HttpContext.Response.StatusCode = StatusCodes.Status404NotFound;
+            statusMessage = LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ErrorLoadingUserWithId), UserId].Value;
+        }
+        else
+        {
+            statusMessage = result.Succeeded ? LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ThankYouForConfirmingEmail)].Value : LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ErrorConfirmingEmail)].Value;
+
+            if (result.Succeeded && !string.IsNullOrWhiteSpace(ReturnUrl))
+            {
+                urlContinuar = DireccionLocal.Resolver(NavigationManager.BaseUri, ReturnUrl).AbsoluteUri;
+            }
+        }
+    }
+}

@@ -1,0 +1,57 @@
+@inject IStringLocalizer<RecursosApp> L
+
+@*
+    Modal de Bootstrap controlado solo por el estado de Blazor (sin JS interop): pinta el marcado "modal show d-block" y
+    su fondo según Visible, de modo que el contenido se recalcula cada vez que se abre. Lo cierra quien lo usa mediante
+    OnCerrar (botón de cierre del encabezado o del pie).
+*@
+@if (Visible)
+{
+    <div class="modal fade show d-block" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="@idTitulo">
+        <div class="modal-dialog @(Grande ? "modal-lg modal-dialog-scrollable" : "modal-dialog-centered")">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-5" id="@idTitulo">@Titulo</h2>
+                    <button type="button" class="btn-close" aria-label="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonCancelar)]" @onclick="OnCerrar"></button>
+                </div>
+                <div class="modal-body">
+                    @ChildContent
+                </div>
+                @if (Pie is not null)
+                {
+                    <div class="modal-footer">
+                        @Pie
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="modal-backdrop fade show"></div>
+}
+
+@code {
+    private readonly string idTitulo = $"modal-titulo-{Guid.NewGuid():N}";
+
+    /// <summary>Si el modal está abierto.</summary>
+    [Parameter]
+    public bool Visible { get; set; }
+
+    /// <summary>Modal ancho y con desplazamiento interno del cuerpo, para formularios largos.</summary>
+    [Parameter]
+    public bool Grande { get; set; }
+
+    [Parameter]
+    public string Titulo { get; set; } = string.Empty;
+
+    /// <summary>Cuerpo del modal.</summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Botones del pie; si no se indica, no se pinta el pie.</summary>
+    [Parameter]
+    public RenderFragment? Pie { get; set; }
+
+    /// <summary>Se invoca al pulsar el botón de cierre del encabezado.</summary>
+    [Parameter]
+    public EventCallback OnCerrar { get; set; }
+}

@@ -1,0 +1,63 @@
+@page "/Account/CorreoSinConfirmar"
+
+@using IrregularVerbs.Application.Usuario.Auth.Registration
+@using MediatR
+
+@inject IMediator Mediator
+@inject IStringLocalizer<RecursosApp> L
+
+@*
+    Se llega aquí al intentar iniciar sesión (con contraseña correcta o con un proveedor externo vinculado) con una cuenta
+    que todavía no ha confirmado su email. Es el único sitio desde el que se puede pedir que se reenvíe el enlace.
+*@
+
+<PageTitle>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CorreoSinConfirmarTitulo)]</PageTitle>
+
+<h1>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CorreoSinConfirmarTitulo)]</h1>
+<hr />
+<StatusMessage Message="@message" />
+
+@if (datos is null || !datos.TokenValido)
+{
+    <p role="alert">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CorreoSinConfirmarEnlaceNoValido)]</p>
+    <p><a href="Account/Login">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.VolverAIniciarSesion)]</a></p>
+}
+else if (datos.YaConfirmado)
+{
+    <p role="alert">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CorreoSinConfirmarYaConfirmado)]</p>
+    <p><a href="Account/Login">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.VolverAIniciarSesion)]</a></p>
+}
+else
+{
+    <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CorreoSinConfirmarExplicacion), datos.Email ?? string.Empty]</p>
+    <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CorreoSinConfirmarAyudaReenvio)]</p>
+    <form method="post" @formname="reenviar-confirmacion" @onsubmit="ReenviarAsync">
+        <AntiforgeryToken />
+        <button type="submit" class="btn btn-primary">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ResendEmailConfirmation)]</button>
+    </form>
+}
+
+<HeaderRenderInfo Texto="CorreoSinConfirmar" />
+
+@code {
+    public const string Ruta = "Account/CorreoSinConfirmar";
+
+    private string? message;
+    private CorreoSinConfirmarDto? datos;
+
+    [SupplyParameterFromQuery(Name = "t")]
+    private string? Token { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        datos = await Mediator.Send(new ObtenerCorreoSinConfirmarQuery(Token));
+    }
+
+    private async Task ReenviarAsync()
+    {
+        if (await Mediator.Send(new ReenviarConfirmacionCorreoCommand(Token)))
+        {
+            message = LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.VerificationEmailSent)].Value;
+        }
+    }
+}

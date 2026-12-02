@@ -1,0 +1,91 @@
+@page "/Account/LoginWith2fa"
+
+
+@using MediatR
+@using IrregularVerbs.Application.Usuario.Auth.Login
+
+@inject IMediator Mediator
+@inject IdentityRedirectManager RedirectManager
+@inject ILogger<LoginWith2fa> Logger
+
+<PageTitle>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.TwoFactorAuthentication)]</PageTitle>
+
+<h1>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.TwoFactorAuthentication)]</h1>
+<hr />
+<StatusMessage Message="@message" />
+<p>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.LoginProtectedByAuthenticator)]</p>
+<div class="d-flex flex-wrap gap-4">
+    <div class="flex-fill">
+        <EditForm Model="Input" FormName="login-with-2fa" OnValidSubmit="OnValidSubmitAsync" method="post">
+            <input type="hidden" name="ReturnUrl" value="@ReturnUrl" />
+            <input type="hidden" name="RememberMe" value="@RememberMe" />
+            <DataAnnotationsValidator />
+            <ValidationSummary class="text-danger" role="alert" />
+            <div class="form-floating mb-3">
+                <InputText @bind-Value="Input.TwoFactorCode" id="Input.TwoFactorCode" class="form-control" autocomplete="off" />
+                <label for="Input.TwoFactorCode" class="form-label">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.AuthenticatorCode)]</label>
+                <ValidationMessage For="() => Input.TwoFactorCode" class="text-danger" />
+            </div>
+            <div class="checkbox mb-3">
+                <label for="remember-machine" class="form-label">
+                    <InputCheckbox @bind-Value="Input.RememberMachine" />
+                    @LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.RememberMachine)]
+                </label>
+            </div>
+            <div>
+                <button type="submit" class="w-100 btn btn-lg btn-primary">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.LogIn)]</button>
+            </div>
+        </EditForm>
+    </div>
+</div>
+<p>
+    @LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.NoAccessToAuthenticator)]
+    <a href="Account/LoginWithRecoveryCode?ReturnUrl=@ReturnUrl">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.LogInWithRecoveryCodeLink)]</a>.
+</p>
+
+<HeaderRenderInfo Texto="LoginWith2fa" />
+
+@code {
+    private string? message;
+
+    [SupplyParameterFromForm]
+    private LoginWith2faInputModel Input { get; set; } = default!;
+
+    [SupplyParameterFromQuery]
+    private string? ReturnUrl { get; set; }
+
+    [SupplyParameterFromQuery]
+    private bool RememberMe { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        Input ??= new();
+
+        // Ensure the user has gone through the username & password screen first
+        if (!await Mediator.Send(new GetTwoFactorAuthenticationUserQuery()))
+        {
+            throw new InvalidOperationException("Unable to load two-factor authentication user.");
+        }
+    }
+
+    private async Task OnValidSubmitAsync()
+    {
+        var result = await Mediator.Send(new LoginWith2faCommand(Input.TwoFactorCode!, RememberMe, Input.RememberMachine));
+
+        if (result.Succeeded)
+        {
+            Logger.LogInformation("User logged in with 2fa.");
+            RedirectManager.RedirectTo(ReturnUrl);
+        }
+        else if (result.IsLockedOut)
+        {
+            Logger.LogWarning("User account locked out.");
+            RedirectManager.RedirectTo("Account/Lockout");
+        }
+        else
+        {
+            Logger.LogWarning("Invalid authenticator code entered.");
+            message = LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ErrorInvalidAuthenticatorCode)].Value;
+        }
+    }
+}

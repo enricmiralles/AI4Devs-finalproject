@@ -1,0 +1,79 @@
+@page "/Account/Manage/GenerateRecoveryCodes"
+
+
+@using IrregularVerbs.Application.Usuario.Auth.ManageTwoFactor
+@using MediatR
+
+@inject IMediator Mediator
+@inject IdentityRedirectManager RedirectManager
+@inject ILogger<GenerateRecoveryCodes> Logger
+
+<PageTitle>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.GenerateRecoveryCodesTitle)]</PageTitle>
+
+@if (recoveryCodes is not null)
+{
+    <ShowRecoveryCodes RecoveryCodes="recoveryCodes.ToArray()" StatusMessage="@message" />
+}
+else
+{
+    <h5>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.GenerateRecoveryCodesTitle)]</h5>
+    <div class="alert alert-warning" role="alert">
+        <p>
+            <span class="glyphicon glyphicon-warning-sign"></span>
+            <strong>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.PutCodesInSafePlace)]</strong>
+        </p>
+        <p>
+            @LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.LoseDeviceWarning)]
+        </p>
+        <p>
+            @LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.GenerateRecoveryCodesKeysNote)] <a href="Account/Manage/ResetAuthenticator">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ResetAuthenticatorKeysLink)]</a>
+        </p>
+    </div>
+    <div>
+        <form @formname="generate-recovery-codes" @onsubmit="OnSubmitAsync" method="post">
+            <AntiforgeryToken />
+            <button class="btn btn-danger" type="submit">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.GenerateRecoveryCodesButton)]</button>
+        </form>
+    </div>
+}
+
+<HeaderRenderInfo Texto="Manage/GenerateRecoveryCodes" />
+
+@code {
+    private string? message;
+    private IEnumerable<string>? recoveryCodes;
+
+    [CascadingParameter]
+    private HttpContext HttpContext { get; set; } = default!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var status = await Mediator.Send(new GetTwoFactorStatusQuery(HttpContext.User));
+        if (status is null)
+        {
+            RedirectManager.RedirectToInvalidUser(HttpContext);
+            return;
+        }
+
+        if (!status.Is2faEnabled)
+        {
+            throw new InvalidOperationException("Cannot generate recovery codes for user because they do not have 2FA enabled.");
+        }
+    }
+
+    private async Task OnSubmitAsync()
+    {
+        var result = await Mediator.Send(new GenerateRecoveryCodesCommand(HttpContext.User));
+
+        if (!result.UserFound)
+        {
+            RedirectManager.RedirectToInvalidUser(HttpContext);
+            return;
+        }
+
+        recoveryCodes = result.RecoveryCodes;
+        message = LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.NewRecoveryCodesGenerated)].Value;
+
+        Logger.LogInformation("User has generated new 2FA recovery codes.");
+    }
+}

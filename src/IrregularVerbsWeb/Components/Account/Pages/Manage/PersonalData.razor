@@ -1,0 +1,45 @@
+@page "/Account/Manage/PersonalData"
+
+
+@using IrregularVerbs.Application.Usuario.Auth.ManagePersonalData
+@using MediatR
+
+@inject IMediator Mediator
+@inject IdentityRedirectManager RedirectManager
+
+<PageTitle>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.PersonalData)]</PageTitle>
+
+<StatusMessage />
+<h5>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.PersonalData)]</h5>
+
+<div class="d-flex flex-wrap gap-4">
+    <div class="flex-fill">
+        <p>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.PersonalDataIntro)]</p>
+        <p>
+            <strong>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.DeletePersonalDataWarning)]</strong>
+        </p>
+        <form action="Account/Manage/DownloadPersonalData" method="post">
+            <AntiforgeryToken />
+            <button class="btn btn-primary" type="submit">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Download)]</button>
+        </form>
+        <p>
+            <a href="Account/Manage/DeletePersonalData" class="btn btn-danger">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Delete)]</a>
+        </p>
+    </div>
+</div>
+
+<HeaderRenderInfo Texto="Manage/PersonalData" />
+
+@code {
+    [CascadingParameter]
+    private HttpContext HttpContext { get; set; } = default!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var requirePasswordForDelete = await Mediator.Send(new GetRequirePasswordForDeleteQuery(HttpContext.User));
+        if (requirePasswordForDelete is null)
+        {
+            RedirectManager.RedirectToInvalidUser(HttpContext);
+        }
+    }
+}

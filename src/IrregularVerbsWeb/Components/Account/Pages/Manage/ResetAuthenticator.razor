@@ -1,0 +1,53 @@
+@page "/Account/Manage/ResetAuthenticator"
+
+
+@using IrregularVerbs.Application.Usuario.Auth.ManageTwoFactor
+@using MediatR
+
+@inject IMediator Mediator
+@inject IdentityRedirectManager RedirectManager
+@inject ILogger<ResetAuthenticator> Logger
+
+<PageTitle>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ResetAuthenticatorKey)]</PageTitle>
+
+<StatusMessage />
+<h5>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ResetAuthenticatorKey)]</h5>
+<div class="alert alert-warning" role="alert">
+    <p>
+        <span class="glyphicon glyphicon-warning-sign"></span>
+        <strong>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ResetAuthenticatorWarning)]</strong>
+    </p>
+    <p>
+        @LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ResetAuthenticatorNote)]
+    </p>
+</div>
+<div>
+    <form @formname="reset-authenticator" @onsubmit="OnSubmitAsync" method="post">
+        <AntiforgeryToken />
+        <button class="btn btn-danger" type="submit">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ResetAuthenticatorKey)]</button>
+    </form>
+</div>
+
+<HeaderRenderInfo Texto="Manage/ResetAuthenticator" />
+
+@code {
+    [CascadingParameter]
+    private HttpContext HttpContext { get; set; } = default!;
+
+    private async Task OnSubmitAsync()
+    {
+        var userFound = await Mediator.Send(new ResetAuthenticatorCommand(HttpContext.User));
+        if (!userFound)
+        {
+            RedirectManager.RedirectToInvalidUser(HttpContext);
+            return;
+        }
+
+        Logger.LogInformation("User has reset their authentication app key.");
+
+        RedirectManager.RedirectToWithStatus(
+            "Account/Manage/EnableAuthenticator",
+            LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.AuthenticatorKeyResetMessage)].Value,
+            HttpContext);
+    }
+}

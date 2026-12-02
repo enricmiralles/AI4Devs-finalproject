@@ -1,0 +1,85 @@
+# Entorno de los tests E2E en Docker: PostgreSQL (con pgvector) + aplicación en el entorno ASP.NET "Test".
+#   docker compose -f docker-compose.tests.yml up -d --build --wait     # levanta db + web con una BD vacía
+#   dotnet test tests/E2E/Tests.IrregularVerbs.E2E
+#   docker compose -f docker-compose.tests.yml down                     # descarta la BD (vive en memoria, tmpfs)
+# Los valores (contraseña de postgres, cadenas de conexión, cuenta administradora...) salen de `.env.tests` (copiar
+# `.env.tests.example`), el mismo fichero que leen los proyectos de test. Ambos servicios lo reciben con `env_file`, así
+# que no hace falta `--env-file`.
+# Es un stack aparte del de desarrollo (docker-compose.yml): otro nombre, otros contenedores y sin volúmenes, así que los
+# tests no tocan la BD de desarrollo. Publica otros puertos (7187 y 5196, en vez de 7087 y 5096), así que puede estar en
+# marcha a la vez que el entorno de desarrollo y que los tests de integración: estos llaman a https://localhost:7087 desde el
+# prerender (Server:BaseURL por defecto) y, si allí respondiera esta app, la cookie de su sesión no valdría.
+
+name: irregularverbs-tests
+
+services:
+  db:
+    # La misma imagen que docker-compose.yml y que los tests de integración.
+    image: pgvector/pgvector:0.8.7-pg19
+    container_name: irregularverbs-tests-db
+    # POSTGRES_PASSWORD (y el resto de variables, que PostgreSQL ignora).
+    env_file:
+      - .env.tests
+    environment:
+      POSTGRES_USER: postgres
+    ports:
+      - "15433:5432" # Para inspeccionar la BD de los tests con psql/pgAdmin (localhost:15433); el de desarrollo es 15432
+    # Datos en memoria: cada `up` tras un `down` empieza con una BD vacía y la cuenta administradora del seed.
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+    networks:
+      - irregularverbs-tests-net
+
+  web:
+    build:
+      context: .
+      dockerfile: src/IrregularVerbsWeb/Dockerfile
+      target: debug # Trae curl para el healthcheck
+      args:
+        BUILD_CONFIGURATION: Debug
+    image: irregularverbs-tests-web:test
+    container_name: irregularverbs-tests-web
+    depends_on:
+      db:
+        condition: service_healthy
+    # Valores sensibles de la configuración (ConnectionStrings__*, Autenticacion__*...): ver .env.tests.example
+    env_file:
+      - .env.tests
+    environment:
+      # appsettings.json + appsettings.Test.json; sin User Secrets.
+      ASPNETCORE_ENVIRONMENT: Test
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ASPNETCORE_HTTPS_PORTS: "8081"
+      ASPNETCORE_HTTPS_PORT: "7187"
+      # Dirección pública (navegador, emisor de los tokens): la del puerto publicado de este stack.
+      Server__BaseURL: "https://localhost:7187"
+      ASPNETCORE_Kestrel__Certificates__Default__Path: /https/IrregularVerbsWeb.pfx
+      ASPNETCORE_Kestrel__Certificates__Default__Password: ${DEV_CERT_PASSWORD:-IrregularVerbsDevCert}
+      # Igual que docker-compose.yml: el servidor se llama a sí mismo por 8081 y no confía en el certificado de desarrollo.
+      Server__InternalURL: "https://localhost:8081"
+      Server__InternalAllowUntrustedCertificate: "true"
+    ports:
+      - "7187:8081" # https://localhost:7187 (coincide con Server__BaseURL y con E2E_BASE_URL por defecto)
+      - "5196:8080"
+    volumes:
+      # Certificado de desarrollo exportado (ver "Entorno Docker" en AGENTS.md). Sin volumen de /home/app: las claves de
+      # DataProtection y los certificados de OpenIddict se regeneran en cada arranque.
+      - ${DEV_CERT_DIR:-${USERPROFILE:-${HOME}}/.aspnet/https}:/https:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -ksS -o /dev/null https://localhost:8081/"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    networks:
+      - irregularverbs-tests-net
+
+networks:
+  irregularverbs-tests-net:
+    name: irregularverbs-tests-net

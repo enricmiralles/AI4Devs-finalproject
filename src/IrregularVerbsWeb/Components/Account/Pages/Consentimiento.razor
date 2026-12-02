@@ -1,0 +1,89 @@
+@page "/Account/Consentimiento"
+
+@using MediatR
+@using IrregularVerbs.Application.Usuario.Auth.Consentimiento
+@using static OpenIddict.Abstractions.OpenIddictConstants
+
+@inject IMediator Mediator
+@inject IStringLocalizer<RecursosApp> L
+
+@*
+    Página de consentimiento de OAuth. AuthorizationController redirige aquí, con un token cifrado (TokenConsentimientoOAuth),
+    cuando un cliente con consentimiento explícito (ConsentType.Explicit o Systematic) pide acceso y la
+    persona todavía no lo ha concedido con esos permisos. El formulario vuelve a enviar a /connect/authorize la misma
+    petición de autorización, más la decisión y el token antifalsificación, y allí se resuelve (ver
+    "Consentimiento OAuth" en docs/dev-standards/autenticacion.md).
+*@
+
+<PageTitle>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ConsentimientoTitulo)]</PageTitle>
+
+<h1>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ConsentimientoTitulo)]</h1>
+<hr />
+
+@if (datos is null)
+{
+    <p role="alert">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ConsentimientoNoValido)]</p>
+}
+else
+{
+    <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ConsentimientoPregunta), datos.NombreCliente, datos.Cuenta]</p>
+    <ul>
+        @foreach (string scope in datos.Scopes)
+        {
+            <li>@DescripcionScope(scope)</li>
+        }
+    </ul>
+    <p class="small text-body-secondary">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ConsentimientoAviso)]</p>
+    <p class="small text-body-secondary">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ConsentimientoRecordar)]</p>
+
+    <form method="post" action="connect/authorize">
+        @foreach (var (nombre, valor) in datos.Campos)
+        {
+            <input type="hidden" name="@nombre" value="@valor" />
+        }
+        <AntiforgeryToken />
+        <div class="d-flex gap-2">
+            <button type="submit" name="@TokenConsentimientoOAuth.CampoDecision" value="@TokenConsentimientoOAuth.ValorDenegar" class="w-50 btn btn-lg btn-outline-secondary">
+                @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ConsentimientoDenegar)]
+            </button>
+            <button type="submit" name="@TokenConsentimientoOAuth.CampoDecision" value="@TokenConsentimientoOAuth.ValorPermitir" class="w-50 btn btn-lg btn-primary">
+                @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ConsentimientoPermitir)]
+            </button>
+        </div>
+    </form>
+}
+
+<HeaderRenderInfo Texto="Consentimiento" />
+
+@code {
+    public const string Ruta = "Account/Consentimiento";
+
+    private DatosConsentimientoOAuth? datos;
+
+    [CascadingParameter]
+    private HttpContext HttpContext { get; set; } = default!;
+
+    [SupplyParameterFromQuery(Name = "t")]
+    private string? Token { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        // No se puede enmarcar en otra web (clickjacking: hacer pulsar "Permitir" sin verlo) ni guardar en caché.
+        HttpContext.Response.Headers.XFrameOptions = "DENY";
+        HttpContext.Response.Headers.ContentSecurityPolicy = "frame-ancestors 'none'";
+        HttpContext.Response.Headers.CacheControl = "no-store";
+
+        datos = await Mediator.Send(new ObtenerConsentimientoOAuthQuery(Token));
+    }
+
+    private string DescripcionScope(string scope) => scope switch
+    {
+        Scopes.OpenId => L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ScopeOpenId)],
+        Scopes.Profile => L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ScopeProfile)],
+        Scopes.Email => L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ScopeEmail)],
+        Scopes.Roles => L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ScopeRoles)],
+        Scopes.OfflineAccess => L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ScopeOfflineAccess)],
+        "api" => L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ScopeApi)],
+        _ => scope,
+    };
+}

@@ -1,0 +1,66 @@
+@implements IDisposable
+
+@inject NavigationManager Navigation
+@inject IClientLogsService ClientLogsService
+
+@* Componente del layout (ver MainLayout) con el modo del router, InteractiveAuto, que no pinta nada: guarda como estadística de
+   uso cada navegación entre páginas (la de la carga inicial y las de LocationChanged). Empieza en OnAfterRenderAsync, así que
+   no registra nada en el prerender. Si la llamada falla, la navegación no se registra. *@
+
+@code {
+    // Última ruta registrada. De instancia, no estática: en Server una estática se compartiría entre todos los circuitos. El
+    // layout es interactivo y vive mientras se navega, así que la instancia solo se crea de nuevo en una carga completa.
+    private string? ultimaRuta;
+    private bool suscrito;
+
+    // En OnAfterRenderAsync y no en OnInitialized: no se ejecuta en el prerender, solo en el render interactivo.
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            Navigation.LocationChanged += AlCambiarDireccion;
+            suscrito = true;
+            _ = RegistrarAsync(Navigation.Uri);
+        }
+
+        return Task.CompletedTask;
+    }
+
+    private void AlCambiarDireccion(object? sender, LocationChangedEventArgs e) => _ = RegistrarAsync(e.Location);
+
+    private async Task RegistrarAsync(string direccion)
+    {
+        // Solo la ruta: la consulta puede llevar datos personales y un cambio de fragmento (#) no es otra página.
+        string ruta = "/" + Navigation.ToBaseRelativePath(direccion);
+        int corte = ruta.IndexOfAny(['?', '#']);
+
+        if (corte >= 0)
+        {
+            ruta = ruta[..corte];
+        }
+
+        if (ruta == ultimaRuta)
+        {
+            return;
+        }
+
+        ultimaRuta = ruta;
+
+        try
+        {
+            await ClientLogsService.RegistrarNavegacionAsync(new NavegacionClienteDTO { Direccion = ruta });
+        }
+        catch (Exception)
+        {
+            // La estadística no debe afectar a la navegación.
+        }
+    }
+
+    public void Dispose()
+    {
+        if (suscrito)
+        {
+            Navigation.LocationChanged -= AlCambiarDireccion;
+        }
+    }
+}

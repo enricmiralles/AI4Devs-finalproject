@@ -1,0 +1,129 @@
+@page "/Account/Manage/EnableAuthenticator"
+
+
+@using IrregularVerbs.Application.Usuario.Auth.ManageTwoFactor
+@using MediatR
+@using Net.Codecrete.QrCodeGenerator
+
+@inject IMediator Mediator
+@inject IdentityRedirectManager RedirectManager
+@inject ILogger<EnableAuthenticator> Logger
+
+<PageTitle>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ConfigureAuthenticatorApp)]</PageTitle>
+
+@if (recoveryCodes is not null)
+{
+    <ShowRecoveryCodes RecoveryCodes="recoveryCodes.ToArray()" StatusMessage="@message" />
+}
+else
+{
+    <StatusMessage Message="@message" />
+    <h5>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ConfigureAuthenticatorApp)]</h5>
+    <div>
+        <p>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.AuthenticatorSteps)]</p>
+        <ol class="list">
+            <li>
+                <p>
+                    @LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.DownloadAuthenticatorMicrosoft)]
+                    <a href="https://go.microsoft.com/fwlink/?Linkid=825072">Android</a> @LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.And)] <a href="https://go.microsoft.com/fwlink/?Linkid=825073">iOS</a> @LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Or)] @LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.DownloadAuthenticatorGoogle)]
+                    <a href="https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2&amp;hl=en">Android</a> @LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.And)] <a href="https://itunes.apple.com/us/app/google-authenticator/id388497605?mt=8">iOS</a>.
+                </p>
+            </li>
+            <li>
+                <p>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ScanQrOrEnterKey)] <kbd>@sharedKey</kbd> @LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.IntoAuthenticatorSpacesNote)]</p>
+                <div>
+                    <svg xmlns="http://www.w3.org/2000/svg" height="300" width="300" stroke="none"
+                         version="1.1" viewBox="0 0 @qrViewBox @qrViewBox">
+                        <rect width="100%" height="100%" fill="#ffffff" />
+                        <path d="@svgGraphicsPath" fill="#000000" />
+                    </svg>
+                </div>
+            </li>
+            <li>
+                <p>
+                    @LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.EnterCodeInstructions)]
+                </p>
+                <div class="d-flex flex-wrap gap-4">
+                    <div class="flex-fill">
+                        <EditForm Model="Input" FormName="send-code" OnValidSubmit="OnValidSubmitAsync" method="post">
+                            <DataAnnotationsValidator />
+                            <div class="form-floating mb-3">
+                                <InputText @bind-Value="Input.Code" id="Input.Code" class="form-control" autocomplete="off" placeholder="@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.EnterTheCode)]" />
+                                <label for="Input.Code" class="control-label form-label">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.VerificationCode)]</label>
+                                <ValidationMessage For="() => Input.Code" class="text-danger" />
+                            </div>
+                            <button type="submit" class="w-100 btn btn-lg btn-primary">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Verify)]</button>
+                            <ValidationSummary class="text-danger" role="alert" />
+                        </EditForm>
+                    </div>
+                </div>
+            </li>
+        </ol>
+    </div>
+}
+
+<HeaderRenderInfo Texto="Manage/EnableAuthenticator" />
+
+@code {
+    private string? message;
+    private string? sharedKey;
+    private string? svgGraphicsPath;
+    private int qrViewBox;
+    private IEnumerable<string>? recoveryCodes;
+
+    [CascadingParameter]
+    private HttpContext HttpContext { get; set; } = default!;
+
+    [SupplyParameterFromForm]
+    private EnableAuthenticatorInputModel Input { get; set; } = default!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Input ??= new();
+
+        var setupInfo = await Mediator.Send(new GetAuthenticatorSetupInfoQuery(HttpContext.User));
+        if (setupInfo is null)
+        {
+            RedirectManager.RedirectToInvalidUser(HttpContext);
+            return;
+        }
+
+        sharedKey = setupInfo.SharedKey;
+        // QR del URI otpauth:// para que la app de autenticación lo escanee (se genera en el servidor, sin JS).
+        var qr = QrCode.EncodeText(setupInfo.AuthenticatorUri, QrCode.Ecc.Medium);
+        // Margen de 4 módulos (zona de silencio del estándar QR); el viewBox se ajusta al tamaño del código, que
+        // crece con la longitud del email.
+        svgGraphicsPath = qr.ToGraphicsPath(4);
+        qrViewBox = qr.Size + 8;
+    }
+
+    private async Task OnValidSubmitAsync()
+    {
+        var result = await Mediator.Send(new VerifyAuthenticatorCommand(HttpContext.User, Input.Code));
+
+        if (!result.UserFound)
+        {
+            RedirectManager.RedirectToInvalidUser(HttpContext);
+            return;
+        }
+
+        if (!result.Succeeded)
+        {
+            message = LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ErrorVerificationCodeInvalid)].Value;
+            return;
+        }
+
+        Logger.LogInformation("User has enabled 2FA with an authenticator app.");
+
+        message = LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.AuthenticatorAppVerified)].Value;
+
+        if (result.RecoveryCodes is not null)
+        {
+            recoveryCodes = result.RecoveryCodes;
+        }
+        else
+        {
+            RedirectManager.RedirectToWithStatus("Account/Manage/TwoFactorAuthentication", message, HttpContext);
+        }
+    }
+}

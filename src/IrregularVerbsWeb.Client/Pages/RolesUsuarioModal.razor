@@ -1,0 +1,117 @@
+@inject IUsuariosService UsuariosService
+@inject IStringLocalizer<RecursosApp> L
+
+@*
+    Modal de gestión de los roles de una cuenta (solo Administrador): un switch por rol disponible, con los roles que ya
+    tiene la cuenta marcados. Al guardar envía el conjunto final; si el servidor rechaza algún cambio, muestra el error
+    traducido y el modal sigue abierto. En la cuenta propia el rol Administrador se muestra marcado y desactivado.
+*@
+<ModalBootstrap Visible="Usuario is not null" Titulo="@(Usuario is null ? string.Empty : L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RolesModalTitulo), Usuario.NombreCompleto].Value)" OnCerrar="CerrarAsync">
+    <ChildContent>
+        @if (!string.IsNullOrEmpty(mensajeError))
+        {
+            <div class="alert alert-danger" role="alert">@mensajeError</div>
+        }
+
+        <p class="text-body-secondary small">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RolesModalAviso)]</p>
+
+        @foreach (var rol in RolesDisponibles)
+        {
+            bool bloqueado = EsAdministradorPropio(rol);
+
+            <div class="form-check form-switch mb-2">
+                <input class="form-check-input" type="checkbox" role="switch" id="@IdSwitch(rol)"
+                       checked="@seleccionados.Contains(rol)" disabled="@(ocupado || bloqueado)"
+                       @onchange="e => Cambiar(rol, (bool)(e.Value ?? false))" />
+                <label class="form-check-label" for="@IdSwitch(rol)">@L.Texto(rol)</label>
+                @if (bloqueado)
+                {
+                    <div class="form-text">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RolesAdministradorPropioAyuda)]</div>
+                }
+            </div>
+        }
+    </ChildContent>
+    <Pie>
+        <button type="button" class="btn btn-secondary" disabled="@ocupado" @onclick="CerrarAsync">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonCancelar)]</button>
+        <button type="button" class="btn btn-primary" disabled="@ocupado" @onclick="GuardarAsync">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonGuardar)]</button>
+    </Pie>
+</ModalBootstrap>
+
+@code {
+    private readonly HashSet<string> seleccionados = new();
+    private int? idCargado;
+    private string? mensajeError;
+    private bool ocupado;
+
+    /// <summary>Cuenta cuyos roles se editan; null con el modal cerrado.</summary>
+    [Parameter]
+    public UsuarioAdministracionDTO? Usuario { get; set; }
+
+    [Parameter]
+    public IReadOnlyList<string> RolesDisponibles { get; set; } = new List<string>();
+
+    [Parameter]
+    public EventCallback OnCerrar { get; set; }
+
+    /// <summary>Se invoca con los roles resultantes cuando el servidor acepta el cambio.</summary>
+    [Parameter]
+    public EventCallback<RolesUsuarioDTO> OnGuardado { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        // Al abrir el modal (o cambiar de cuenta) se parte de los roles actuales de la cuenta.
+        if (Usuario?.IdUsuario != idCargado)
+        {
+            idCargado = Usuario?.IdUsuario;
+            mensajeError = null;
+            seleccionados.Clear();
+
+            if (Usuario is not null)
+            {
+                seleccionados.UnionWith(Usuario.Roles);
+            }
+        }
+    }
+
+    private static string IdSwitch(string rol) => $"rol-{rol}";
+
+    private bool EsAdministradorPropio(string rol) => Usuario is { EsCuentaPropia: true } && rol == nameof(Rol.Administrador);
+
+    private void Cambiar(string rol, bool marcado)
+    {
+        if (marcado)
+        {
+            seleccionados.Add(rol);
+        }
+        else
+        {
+            seleccionados.Remove(rol);
+        }
+    }
+
+    private Task CerrarAsync() => OnCerrar.InvokeAsync();
+
+    private async Task GuardarAsync()
+    {
+        if (Usuario is null)
+        {
+            return;
+        }
+
+        ocupado = true;
+        mensajeError = null;
+
+        var resultado = await UsuariosService.ActualizarRolesAsync(Usuario.IdUsuario, seleccionados.ToList());
+
+        if (resultado.Success)
+        {
+            await OnGuardado.InvokeAsync(resultado.Data!);
+        }
+        else
+        {
+            mensajeError = resultado.Mensaje;
+        }
+
+        ocupado = false;
+    }
+}

@@ -1,0 +1,18 @@
+.navbar-brand {
+    font-size: 1.1rem;
+}
+
+.navbar-nav ::deep .nav-link.active,
+.navbar-nav ::deep .dropdown-item.active {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.25);
+    border-radius: 4px;
+}
+
+/* El botón de Logout debe verse como el resto de enlaces del navbar. */
+.navbar-nav button.nav-link {
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+}

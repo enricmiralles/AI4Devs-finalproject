@@ -1,0 +1,151 @@
+@page "/Account/Manage/Email"
+
+
+@using IrregularVerbs.Application.Usuario.Auth.ManageEmail
+@using MediatR
+
+@inject IMediator Mediator
+@inject IdentityRedirectManager RedirectManager
+@inject IStringLocalizer<RecursosApp> LocIV
+@inject Microsoft.AspNetCore.Identity.IEmailSender<IrregularVerbs.Domain.Usuario.Usuario> EmailSender
+@inject Microsoft.Extensions.Options.IOptions<IrregularVerbs.Application.Configuration.AutenticacionSettings> Autenticacion
+
+<PageTitle>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ManageEmail)]</PageTitle>
+
+<h5>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ManageEmail)]</h5>
+
+<StatusMessage Message="@message"/>
+<div class="d-flex flex-wrap gap-4">
+    <div class="flex-fill">
+        <form @onsubmit="OnSendEmailVerificationAsync" @formname="send-verification" id="send-verification-form" method="post">
+            <AntiforgeryToken />
+        </form>
+        <EditForm Model="Input" FormName="change-email" OnValidSubmit="OnValidSubmitAsync" method="post">
+            <DataAnnotationsValidator />
+            <ValidationSummary class="text-danger" role="alert" />
+            @if (isEmailConfirmed)
+            {
+                <div class="form-floating mb-3 input-group">
+                    <input type="text" value="@email" id="email" class="form-control" placeholder="@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.EnterYourEmailPlaceholder)]" disabled />
+                    <div class="input-group-append">
+                        <span class="h-100 input-group-text text-success font-weight-bold">✓</span>
+                    </div>
+                    <label for="email" class="form-label">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Email)]</label>
+                </div>
+            }
+            else
+            {
+                <div class="form-floating mb-3">
+                    <input type="text" value="@email" id="email" class="form-control" placeholder="@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.EnterYourEmailPlaceholder)]" disabled />
+                    <label for="email" class="form-label">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Email)]</label>
+                    @if (PuedeVerificar)
+                    {
+                        <button type="submit" class="btn btn-link" form="send-verification-form">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.SendVerificationEmail)]</button>
+                    }
+                </div>
+            }
+            @if (HayProveedorCorreo)
+            {
+                <div class="form-floating mb-3">
+                    <InputText @bind-Value="Input.NewEmail" id="Input.NewEmail" class="form-control" autocomplete="email" aria-required="true" placeholder="@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.EnterANewEmail)]" />
+                    <label for="Input.NewEmail" class="form-label">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.NewEmail)]</label>
+                    <ValidationMessage For="() => Input.NewEmail" class="text-danger" />
+                </div>
+                <button type="submit" class="w-100 btn btn-lg btn-primary">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ChangeEmail)]</button>
+            }
+        </EditForm>
+    </div>
+</div>
+
+<HeaderRenderInfo Texto="Manage/Email" />
+
+@code {
+    private string? message;
+    private string? email;
+    private bool isEmailConfirmed;
+
+    /// <summary>
+    /// Hay un proveedor de correo real (EmailProvider:Provider distinto de None). Cambiar el correo envía un enlace a la
+    /// dirección nueva: sin proveedor no llegaría, así que no se ofrece.
+    /// </summary>
+    private bool HayProveedorCorreo => EmailSender is not IrregularVerbs.Application.Interfaces.INoOpEmailSender;
+
+    /// <summary>Enviar el correo de verificación solo tiene sentido con proveedor real y si se exige confirmar el correo.</summary>
+    private bool PuedeVerificar => HayProveedorCorreo && Autenticacion.Value.ExigeConfirmarEmail;
+
+    [CascadingParameter]
+    private HttpContext HttpContext { get; set; } = default!;
+
+    [SupplyParameterFromForm(FormName = "change-email")]
+    private ChangeEmailInputModel Input { get; set; } = default!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Input ??= new();
+
+        var result = await Mediator.Send(new GetUserEmailQuery(HttpContext.User));
+        if (result is null)
+        {
+            RedirectManager.RedirectToInvalidUser(HttpContext);
+            return;
+        }
+
+        email = result.Email;
+        isEmailConfirmed = result.IsEmailConfirmed;
+
+        Input.NewEmail ??= email;
+    }
+
+    private async Task OnValidSubmitAsync()
+    {
+        // El formulario no se muestra sin proveedor de correo, pero se puede enviar directamente.
+        if (!HayProveedorCorreo)
+        {
+            return;
+        }
+
+        if (Input.NewEmail is null || Input.NewEmail == email)
+        {
+            message = LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.EmailUnchanged)].Value;
+            return;
+        }
+
+        var result = await Mediator.Send(new ChangeEmailRequestCommand(HttpContext.User, Input.NewEmail));
+        if (!result.UserFound)
+        {
+            RedirectManager.RedirectToInvalidUser(HttpContext);
+            return;
+        }
+
+        if (result.Unchanged)
+        {
+            message = LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.EmailUnchanged)].Value;
+            return;
+        }
+
+        if (result.EmailInUse)
+        {
+            message = LocIV[nameof(IrregularVerbs.Idioma.Recursos.Textos.CuentaEmailEnUso)].Value;
+            return;
+        }
+
+        message = LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ConfirmationLinkSent)].Value;
+    }
+
+    private async Task OnSendEmailVerificationAsync()
+    {
+        if (email is null || !PuedeVerificar)
+        {
+            return;
+        }
+
+        var succeeded = await Mediator.Send(new SendEmailVerificationCommand(HttpContext.User));
+        if (!succeeded)
+        {
+            RedirectManager.RedirectToInvalidUser(HttpContext);
+            return;
+        }
+
+        message = LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.VerificationEmailSent)].Value;
+    }
+}

@@ -1,0 +1,264 @@
+@page "/clientes"
+@attribute [Authorize]
+@* StreamRendering: el listado de clientes es una tabla que viene de la API. Motivo: sin él el prerender bloquea la respuesta HTML hasta
+   que termina la llamada; con él el servidor envía enseguida la página con "Cargando…" y completa la tabla cuando llega el dato.
+   El listado es un dato maestro: sale de la caché de IClientesService, que se persiste del prerender al render interactivo
+   (RegisterPersistentService), así que no se repite la llamada. *@
+@attribute [StreamRendering]
+@inject IClientesService ClientesService
+@inject IStringLocalizer<RecursosApp> L
+
+<PageTitle>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ClientesTitulo)]</PageTitle>
+
+<h1>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ClientesTitulo)]</h1>
+
+<p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ClientesIntro)]</p>
+
+@if (!string.IsNullOrEmpty(mensajeExito))
+{
+    <div class="alert alert-success" role="status">@mensajeExito</div>
+}
+
+@if (!string.IsNullOrEmpty(mensajeError))
+{
+    <div class="alert alert-danger" role="alert">@mensajeError</div>
+}
+
+@if (listaClientes is not null)
+{
+    <AuthorizeView Policy="@nameof(Rol.Administrador)">
+        <button type="button" class="btn btn-primary mb-3" disabled="@ocupado" @onclick="AbrirModalNuevo">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ClientesNuevo)]</button>
+    </AuthorizeView>
+}
+
+@if (listaClientes is null)
+{
+    @if (!cargaFallida)
+    {
+        <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.Cargando)]</p>
+    }
+}
+else if (listaClientes.Count == 0)
+{
+    <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ClientesVacio)]</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ClientesColumnaId)]</th>
+                    <th>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ColumnaNombre)]</th>
+                    <th>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ClientesColumnaEstado)]</th>
+                    @* Alta, edición y baja son solo del Administrador: para el resto no hay columna de acciones. *@
+                    <AuthorizeView Policy="@nameof(Rol.Administrador)">
+                        <th>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ColumnaAcciones)]</th>
+                    </AuthorizeView>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var cliente in listaClientes)
+                {
+                    <tr>
+                        <td>@cliente.Id</td>
+                        <td>@cliente.Nombre</td>
+                        <td><span class="badge @ClaseEstado(cliente.Estado)">@TextoEstado(cliente.Estado)</span></td>
+                        <AuthorizeView Policy="@nameof(Rol.Administrador)">
+                            <td class="text-nowrap">
+                                <button type="button" class="btn btn-outline-primary btn-sm me-1" disabled="@ocupado" @onclick="() => AbrirModalEdicion(cliente)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ClientesEditar)]</button>
+                                @* Eliminar es irreversible: se pide confirmación en la propia fila. *@
+                                @if (idConfirmarEliminar == cliente.Id)
+                                {
+                                    <span class="me-1">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ClientesConfirmarEliminar)]</span>
+                                    <button type="button" class="btn btn-danger btn-sm me-1" disabled="@ocupado" @onclick="() => EliminarAsync(cliente.Id)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonConfirmarEliminar)]</button>
+                                    <button type="button" class="btn btn-outline-secondary btn-sm" disabled="@ocupado" @onclick="() => idConfirmarEliminar = null">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonCancelar)]</button>
+                                }
+                                else
+                                {
+                                    <button type="button" class="btn btn-outline-danger btn-sm" disabled="@ocupado" @onclick="() => idConfirmarEliminar = cliente.Id">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonEliminar)]</button>
+                                }
+                            </td>
+                        </AuthorizeView>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@if (listaClientes is not null)
+{
+    <ModalBootstrap Visible="modalAbierto" Titulo="@(idEditando is null ? L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ClientesNuevo)] : L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ClientesEditarTitulo)])" OnCerrar="CerrarModal">
+        <ChildContent>
+            @if (!string.IsNullOrEmpty(mensajeModal))
+            {
+                <div class="alert alert-danger" role="alert">@mensajeModal</div>
+            }
+
+            <EditForm Model="formulario" OnValidSubmit="GuardarAsync" id="formularioCliente">
+                <DataAnnotationsValidator />
+                <div class="row g-3">
+                    <div class="col-12">
+                        <div class="form-floating">
+                            <InputText @bind-Value="formulario.Nombre" id="clienteNombre" class="form-control" autocomplete="off" placeholder="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ClientesNombreEtiqueta)]" />
+                            <label for="clienteNombre">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ClientesNombreEtiqueta)]</label>
+                            <ValidationMessage For="() => formulario.Nombre" class="text-danger" />
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-floating">
+                            <InputSelect @bind-Value="formulario.Estado" id="clienteEstado" class="form-select">
+                                @foreach (var estado in Enum.GetValues<EstadoCliente>())
+                                {
+                                    <option value="@estado">@TextoEstado(estado)</option>
+                                }
+                            </InputSelect>
+                            <label for="clienteEstado">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ClientesEstadoEtiqueta)]</label>
+                            <ValidationMessage For="() => formulario.Estado" class="text-danger" />
+                        </div>
+                    </div>
+                </div>
+            </EditForm>
+        </ChildContent>
+        <Pie>
+            <button type="button" class="btn btn-secondary" disabled="@ocupado" @onclick="CerrarModal">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonCancelar)]</button>
+            <button type="submit" form="formularioCliente" class="btn btn-primary" disabled="@ocupado">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonGuardar)]</button>
+        </Pie>
+    </ModalBootstrap>
+}
+
+<HeaderRenderInfo Texto="Clientes" />
+
+@code {
+    private GuardarClienteRequest formulario = new();
+
+    // Dato maestro: no lleva [PersistentState] porque lo guarda en caché IClientesService (persistida del prerender al render
+    // interactivo), así que pedirlo de nuevo en el render interactivo no llama a la API.
+    private List<ClienteDTO>? listaClientes;
+
+    private bool cargaFallida;
+    private string? mensajeExito;
+    private string? mensajeError;
+    private string? mensajeModal;
+    private bool ocupado;
+    private bool modalAbierto;
+
+    /// <summary>Cliente que se edita en el modal, o null si el modal da de alta uno nuevo.</summary>
+    private long? idEditando;
+    private long? idConfirmarEliminar;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Sin guarda: el listado sale de la caché del servicio si ya se cargó (en el prerender o en otra página).
+        await CargarAsync();
+    }
+
+    private async Task CargarAsync()
+    {
+        var resultado = await ClientesService.ListarAsync();
+
+        if (resultado.Success)
+        {
+            listaClientes = resultado.Data;
+        }
+        else
+        {
+            // El servicio no guarda los errores en caché: el render interactivo (o la siguiente carga) vuelve a intentarlo.
+            cargaFallida = listaClientes is null;
+            mensajeError = resultado.Mensaje;
+        }
+    }
+
+    private string TextoEstado(EstadoCliente estado) => estado switch
+    {
+        EstadoCliente.Activo => L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ClientesEstadoActivo)].Value,
+        EstadoCliente.Potencial => L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ClientesEstadoPotencial)].Value,
+        EstadoCliente.Obsoleto => L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ClientesEstadoObsoleto)].Value,
+        _ => estado.ToString(),
+    };
+
+    private static string ClaseEstado(EstadoCliente estado) => estado switch
+    {
+        EstadoCliente.Activo => "text-bg-success",
+        EstadoCliente.Potencial => "text-bg-info",
+        _ => "text-bg-secondary",
+    };
+
+    private void AbrirModalNuevo()
+    {
+        formulario = new GuardarClienteRequest();
+        AbrirModal(null);
+    }
+
+    private void AbrirModalEdicion(ClienteDTO cliente)
+    {
+        formulario = new GuardarClienteRequest { Nombre = cliente.Nombre, Estado = cliente.Estado };
+        AbrirModal(cliente.Id);
+    }
+
+    private void AbrirModal(long? id)
+    {
+        idEditando = id;
+        idConfirmarEliminar = null;
+        mensajeModal = null;
+        mensajeExito = null;
+        mensajeError = null;
+        modalAbierto = true;
+    }
+
+    private void CerrarModal()
+    {
+        modalAbierto = false;
+        mensajeModal = null;
+    }
+
+    private async Task GuardarAsync()
+    {
+        mensajeModal = null;
+        ocupado = true;
+
+        bool esAlta = idEditando is null;
+        var resultado = esAlta
+            ? await ClientesService.CrearAsync(formulario)
+            : await ClientesService.ActualizarAsync(idEditando!.Value, formulario);
+
+        if (resultado.Success)
+        {
+            mensajeExito = esAlta
+                ? L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ClientesCreado)].Value
+                : L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ClientesActualizado)].Value;
+            CerrarModal();
+            await CargarAsync();
+        }
+        else
+        {
+            // El modal sigue abierto para corregir los datos sin perder lo escrito.
+            mensajeModal = resultado.Mensaje;
+        }
+
+        ocupado = false;
+    }
+
+    private async Task EliminarAsync(long id)
+    {
+        ocupado = true;
+        idConfirmarEliminar = null;
+        mensajeExito = null;
+        mensajeError = null;
+
+        var resultado = await ClientesService.EliminarAsync(id);
+
+        if (resultado.Success)
+        {
+            mensajeExito = L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ClientesEliminado)].Value;
+            await CargarAsync();
+        }
+        else
+        {
+            mensajeError = resultado.Mensaje;
+        }
+
+        ocupado = false;
+    }
+}

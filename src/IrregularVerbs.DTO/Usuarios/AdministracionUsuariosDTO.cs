@@ -1,0 +1,145 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
+using Err = IrregularVerbs.Idioma.Recursos.Errores;
+using Res = IrregularVerbs.Idioma.Recursos.Textos;
+
+namespace IrregularVerbs.DTO.Usuarios
+{
+    /// <summary>Respuesta de <c>GET /api/usuarios</c>: la configuración que condiciona la pantalla y todas las cuentas.</summary>
+    public class AdministracionUsuariosDTO
+    {
+        /// <summary>Hay usuarios locales (Autenticacion:LocalUsers): el alta pide contraseña y se puede exigir cambiarla.</summary>
+        public bool UsuariosLocales { get; set; }
+
+        /// <summary>
+        /// Hay un proveedor de correo real: se puede generar la contraseña y enviarla por correo (alta y restablecimiento).
+        /// </summary>
+        public bool EnvioCorreoDisponible { get; set; }
+
+        /// <summary>Todos los roles de la plataforma (ver <c>Rol</c>), para el modal de gestión de roles.</summary>
+        public List<string> RolesDisponibles { get; set; } = new();
+
+        public List<UsuarioAdministracionDTO> Usuarios { get; set; } = new();
+    }
+
+    /// <summary>Una cuenta en la pantalla de administración de usuarios, en cualquier estado.</summary>
+    public class UsuarioAdministracionDTO
+    {
+        public int IdUsuario { get; set; }
+
+        public string Email { get; set; } = string.Empty;
+
+        /// <summary>Nombre y apellidos, o el email si el nombre está vacío (para mostrar).</summary>
+        public string NombreCompleto { get; set; } = string.Empty;
+
+        /// <summary>Nombre, tal como está guardado (para el formulario de edición).</summary>
+        public string Nombre { get; set; } = string.Empty;
+
+        public string? Apellidos { get; set; }
+
+        public string? Telefono { get; set; }
+
+        public DateTime FechaAlta { get; set; }
+
+        public bool EmailConfirmado { get; set; }
+
+        /// <summary>Bloqueada ahora mismo, ya sea por el Administrador o por intentos fallidos.</summary>
+        public bool Bloqueado { get; set; }
+
+        /// <summary>Fin del bloqueo, o null si no está bloqueada o si el bloqueo es indefinido (lo puso el Administrador).</summary>
+        public DateTimeOffset? BloqueadoHasta { get; set; }
+
+        public bool TienePassword { get; set; }
+
+        public bool DebeCambiarPassword { get; set; }
+
+        /// <summary>Proveedores externos vinculados (Microsoft, Google).</summary>
+        public List<string> Proveedores { get; set; } = new();
+
+        public List<string> Roles { get; set; } = new();
+
+        /// <summary>Es la cuenta de quien consulta: no puede bloquearse ni eliminarse a sí misma.</summary>
+        public bool EsCuentaPropia { get; set; }
+    }
+
+    /// <summary>Petición de <c>POST /api/usuarios</c>: alta de una cuenta por el Administrador.</summary>
+    public class CrearUsuarioRequest
+    {
+        [Display(Name = nameof(Res.UsuariosEmailEtiqueta), ResourceType = typeof(Res))]
+        [Required(ErrorMessageResourceName = nameof(Err.Error_Required), ErrorMessageResourceType = typeof(Err))]
+        [EmailAddress(ErrorMessageResourceName = nameof(Err.Error_Email), ErrorMessageResourceType = typeof(Err))]
+        // El correo es el nombre de usuario: sin acentos ni otros caracteres que Identity no admite (NombreUsuario).
+        [RegularExpression(IrregularVerbs.Shared.NombreUsuario.Patron, ErrorMessageResourceName = nameof(Err.Error_SinAcentos), ErrorMessageResourceType = typeof(Err))]
+        public string Email { get; set; } = string.Empty;
+
+        [Display(Name = nameof(Res.UsuariosNombreEtiqueta), ResourceType = typeof(Res))]
+        [MaxLength(200, ErrorMessageResourceName = nameof(Err.Error_MaxLength), ErrorMessageResourceType = typeof(Err))]
+        public string Nombre { get; set; } = string.Empty;
+
+        [Display(Name = nameof(Res.UsuariosApellidosEtiqueta), ResourceType = typeof(Res))]
+        [MaxLength(500, ErrorMessageResourceName = nameof(Err.Error_MaxLength), ErrorMessageResourceType = typeof(Err))]
+        public string? Apellidos { get; set; }
+
+        /// <summary>
+        /// Contraseña inicial escrita por el Administrador. Obligatoria con usuarios locales, salvo que se envíe por correo
+        /// (<see cref="EnviarCredencialesPorCorreo"/>); sin usuarios locales no se admite.
+        /// </summary>
+        [Display(Name = nameof(Res.UsuariosPasswordEtiqueta), ResourceType = typeof(Res))]
+        [StringLength(100, MinimumLength = 6, ErrorMessageResourceName = nameof(Err.MinMaxValidation), ErrorMessageResourceType = typeof(Err))]
+        [DataType(DataType.Password)]
+        public string? Password { get; set; }
+
+        /// <summary>
+        /// Repetición de la contraseña: solo existe para validar el formulario. No viaja al servidor.
+        /// </summary>
+        [Display(Name = nameof(Res.UsuariosConfirmarPasswordEtiqueta), ResourceType = typeof(Res))]
+        [DataType(DataType.Password)]
+        [Compare(nameof(Password), ErrorMessageResourceName = nameof(Err.CompararPassword), ErrorMessageResourceType = typeof(Err))]
+        [JsonIgnore]
+        public string? ConfirmarPassword { get; set; }
+
+        /// <summary>Exigir que la persona cambie la contraseña inicial en su primer inicio de sesión.</summary>
+        public bool ExigirCambioPassword { get; set; }
+
+        /// <summary>
+        /// En lugar de escribir la contraseña, generar una aleatoria y enviarla por correo a la persona, que tendrá que
+        /// cambiarla en su primer inicio de sesión. Requiere usuarios locales y un proveedor de correo real.
+        /// </summary>
+        public bool EnviarCredencialesPorCorreo { get; set; }
+    }
+
+    /// <summary>Petición de <c>PUT /api/usuarios/{idUsuario}</c>: datos personales de la cuenta que edita el Administrador.</summary>
+    public class EditarUsuarioRequest
+    {
+        [Display(Name = nameof(Res.UsuariosNombreEtiqueta), ResourceType = typeof(Res))]
+        [MaxLength(200, ErrorMessageResourceName = nameof(Err.Error_MaxLength), ErrorMessageResourceType = typeof(Err))]
+        public string Nombre { get; set; } = string.Empty;
+
+        [Display(Name = nameof(Res.UsuariosApellidosEtiqueta), ResourceType = typeof(Res))]
+        [MaxLength(500, ErrorMessageResourceName = nameof(Err.Error_MaxLength), ErrorMessageResourceType = typeof(Err))]
+        public string? Apellidos { get; set; }
+
+        [Display(Name = nameof(Res.UsuariosTelefonoEtiqueta), ResourceType = typeof(Res))]
+        [Phone(ErrorMessageResourceName = nameof(Err.Error_Phone), ErrorMessageResourceType = typeof(Err))]
+        public string? Telefono { get; set; }
+    }
+
+    public class CrearUsuarioResultadoDTO
+    {
+        public int IdUsuario { get; set; }
+    }
+
+    /// <summary>Petición de <c>PUT /api/usuarios/{idUsuario}/roles</c>: el conjunto final de roles de la cuenta.</summary>
+    public class ActualizarRolesUsuarioRequest
+    {
+        public List<string> Roles { get; set; } = new();
+    }
+
+    /// <summary>Roles que tiene una cuenta tras actualizarlos.</summary>
+    public class RolesUsuarioDTO
+    {
+        public List<string> Roles { get; set; } = new();
+    }
+}

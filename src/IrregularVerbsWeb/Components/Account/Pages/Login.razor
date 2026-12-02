@@ -1,0 +1,156 @@
+@page "/Account/Login"
+
+@using System.ComponentModel.DataAnnotations
+@using Microsoft.AspNetCore.Authentication
+@using Microsoft.AspNetCore.Identity
+@using MediatR
+@using IrregularVerbs.Application.Usuario.Auth.Login
+@using IrregularVerbs.DTO.Auth
+
+
+@inject IMediator Mediator
+@inject ILogger<Login> Logger
+@inject NavigationManager NavigationManager
+@inject IdentityRedirectManager RedirectManager
+@inject Microsoft.Extensions.Options.IOptions<IrregularVerbs.Application.Configuration.AutenticacionSettings> Autenticacion
+@inject Microsoft.AspNetCore.Identity.IEmailSender<IrregularVerbs.Domain.Usuario.Usuario> EmailSender
+
+
+<PageTitle>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.LogIn)]</PageTitle>
+
+<h1>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.LogIn)]</h1>
+<StatusMessage Message="@errorMessage" />
+<div class="d-flex flex-wrap gap-4">
+    @* Sin usuarios locales (Autenticacion:LocalUsers = false) solo se ofrecen los proveedores externos. *@
+    @if (Autenticacion.Value.LocalUsers)
+    {
+    <div class="flex-fill">
+        <section>
+            <EditForm EditContext="editContext" method="post" OnSubmit="LoginUser" FormName="login">
+                <DataAnnotationsValidator />
+                <h5>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.UseLocalAccountToLogIn)]</h5>
+                <hr />
+                <ValidationSummary class="text-danger" role="alert" />
+                <div class="form-floating mb-3">
+                    <InputText @bind-Value="Input.Email" id="Input.Email" class="form-control" autocomplete="username webauthn" aria-required="true" placeholder="name@example.com" />
+                    <label for="Input.Email" class="form-label">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Usuario)]</label>
+                    <ValidationMessage For="() => Input.Email" class="text-danger" />
+                </div>
+                <div class="form-floating mb-3">
+                    <InputText type="password" @bind-Value="Input.Password" id="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Password)]" />
+                    <label for="Input.Password" class="form-label">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Password)]</label>
+                    <ValidationMessage For="() => Input.Password" class="text-danger" />
+                </div>
+                <div class="checkbox mb-3">
+                    <label class="form-label">
+                        <InputCheckbox @bind-Value="Input.RememberMe" class="darker-border-checkbox form-check-input" />
+                        @LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.RememberMe)]
+                    </label>
+                </div>
+                <div>
+                    <button type="submit" class="w-100 btn btn-lg btn-primary">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.LogIn)]</button>
+                </div>
+                <hr />
+                <div>
+                    @* Recuperar la contraseña envía un enlace por correo: sin proveedor de correo real no se ofrece. *@
+                    @if (EmailSender is not IrregularVerbs.Application.Interfaces.INoOpEmailSender)
+                    {
+                    <p>
+                        <a href="Account/ForgotPassword">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ForgotYourPassword)]</a>
+                    </p>
+                    }
+                    @if (Autenticacion.Value.UserRegistration)
+                    {
+                    <p>
+                        <a href="@(NavigationManager.GetUriWithQueryParameters("Account/Register", new Dictionary<string, object?> { ["ReturnUrl"] = ReturnUrl }))">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.RegisterAsNewUser)]</a>
+                    </p>
+                    }
+                </div>
+            </EditForm>
+        </section>
+    </div>
+    }
+    <div class="flex-fill">
+        <section>
+            <h5>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.UseAnotherServiceToLogIn)]</h5>
+            <hr />
+            <ExternalLoginPicker />
+        </section>
+    </div>
+    
+</div>
+<HeaderRenderInfo Texto="Login" />
+
+@code {
+    private string? errorMessage;
+    private EditContext editContext = default!;
+
+    [CascadingParameter]
+    private HttpContext HttpContext { get; set; } = default!;
+
+    [SupplyParameterFromForm]
+    private LoginInputModel Input { get; set; } = default!;
+
+    [SupplyParameterFromQuery]
+    private string? ReturnUrl { get; set; }
+
+    
+
+    protected override async Task OnInitializedAsync()
+    {
+        Input ??= new();
+
+        editContext = new EditContext(Input);
+
+        if (HttpMethods.IsGet(HttpContext?.Request.Method))
+        {
+            // Clear the existing external cookie to ensure a clean login process
+            await HttpContext.SignOutAsync(IdentityConstants.ExternalScheme);
+        }
+    }
+
+    public async Task LoginUser()
+    {
+        // If doing a password sign-in, validate the form.
+        if (!editContext.Validate())
+        {
+            return;
+        }
+
+        // Los intentos fallidos cuentan para el bloqueo temporal de la cuenta.
+        var result = await Mediator.Send(new LoginCommand(Input.Email, Input.Password, Input.RememberMe));
+
+        if (result.Succeeded)
+        {
+            Logger.LogInformation("User logged in.");
+            RedirectManager.RedirectTo(ReturnUrl);
+        }
+        else if (result.RequiresTwoFactor)
+        {
+            RedirectManager.RedirectTo(
+                "Account/LoginWith2fa",
+                new() { ["returnUrl"] = ReturnUrl, ["rememberMe"] = Input.RememberMe });
+        }
+        else if (result.IsLockedOut)
+        {
+            Logger.LogWarning("User account locked out.");
+            RedirectManager.RedirectTo("Account/Lockout");
+        }
+        else if (result.TokenCambioPassword is not null)
+        {
+            RedirectManager.RedirectTo(
+                CambioPasswordObligatorio.Ruta,
+                new() { ["t"] = result.TokenCambioPassword, ["returnUrl"] = ReturnUrl, ["rememberMe"] = Input.RememberMe });
+        }
+        else if (result.TokenCorreoSinConfirmar is not null)
+        {
+            RedirectManager.RedirectTo(CorreoSinConfirmar.Ruta, new() { ["t"] = result.TokenCorreoSinConfirmar });
+        }
+        else
+        {
+            errorMessage = LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ErrorInvalidLoginAttempt)].Value;
+        }
+    }
+
+    
+}

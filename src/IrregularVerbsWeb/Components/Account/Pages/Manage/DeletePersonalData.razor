@@ -1,0 +1,86 @@
+@page "/Account/Manage/DeletePersonalData"
+
+
+@using IrregularVerbs.Application.Usuario.Auth.ManagePersonalData
+@using MediatR
+
+@inject IMediator Mediator
+@inject IdentityRedirectManager RedirectManager
+@inject ILogger<DeletePersonalData> Logger
+
+<PageTitle>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.DeletePersonalData)]</PageTitle>
+
+<StatusMessage Message="@message" />
+
+<h5>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.DeletePersonalData)]</h5>
+
+<div class="alert alert-warning" role="alert">
+    <p>
+        <strong>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.DeletePersonalDataWarning)]</strong>
+    </p>
+</div>
+
+<div>
+    <EditForm Model="Input" FormName="delete-user" OnValidSubmit="OnValidSubmitAsync" method="post">
+        <DataAnnotationsValidator />
+        <ValidationSummary class="text-danger" role="alert" />
+        @if (requirePassword)
+        {
+            <div class="form-floating mb-3">
+                <InputText type="password" @bind-Value="Input.Password" id="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.PleaseEnterYourPassword)]" />
+                <label for="Input.Password" class="form-label">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Password)]</label>
+                <ValidationMessage For="() => Input.Password" class="text-danger" />
+            </div>
+        }
+        <button class="w-100 btn btn-lg btn-danger" type="submit">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.DeleteDataAndCloseAccount)]</button>
+    </EditForm>
+</div>
+
+<HeaderRenderInfo Texto="Manage/DeletePersonalData" />
+
+@code {
+    private string? message;
+    private bool requirePassword;
+
+    [CascadingParameter]
+    private HttpContext HttpContext { get; set; } = default!;
+
+    [SupplyParameterFromForm]
+    private DeletePersonalDataInputModel Input { get; set; } = default!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Input ??= new();
+
+        var requirePasswordForDelete = await Mediator.Send(new GetRequirePasswordForDeleteQuery(HttpContext.User));
+        if (requirePasswordForDelete is null)
+        {
+            RedirectManager.RedirectToInvalidUser(HttpContext);
+            return;
+        }
+        requirePassword = requirePasswordForDelete.Value;
+    }
+
+    private async Task OnValidSubmitAsync()
+    {
+        var result = await Mediator.Send(new DeletePersonalDataCommand(HttpContext.User, Input.Password));
+        if (!result.UserFound)
+        {
+            RedirectManager.RedirectToInvalidUser(HttpContext);
+            return;
+        }
+
+        if (!result.PasswordValid)
+        {
+            message = LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ErrorIncorrectPassword)].Value;
+            return;
+        }
+
+        if (!result.Succeeded)
+        {
+            throw new InvalidOperationException("Unexpected error occurred deleting user.");
+        }
+
+        RedirectManager.RedirectToCurrentPage();
+    }
+}

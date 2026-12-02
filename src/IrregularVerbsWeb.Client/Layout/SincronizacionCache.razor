@@ -1,0 +1,28 @@
+@using IrregularVerbsWeb.Client.Services.Sincronizacion
+
+@inject IReceptorCambiosEntidades Receptor
+
+@* Componente del layout (ver MainLayout) con el modo del router, InteractiveAuto, que no pinta nada: arranca el receptor de avisos
+   de cambio con el que el servidor invalida la caché de los servicios (ADR-T-0002). En WebAssembly se conecta al hub de SignalR y
+   en Server se suscribe al canal en memoria del servidor. Solo con sesión: el hub la exige y las páginas con datos en caché
+   también. Empieza en OnAfterRenderAsync, así que no hace nada en el prerender. *@
+
+@code {
+    [CascadingParameter]
+    private Task<AuthenticationState>? EstadoAutenticacion { get; set; }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender || EstadoAutenticacion is null)
+        {
+            return;
+        }
+
+        var estado = await EstadoAutenticacion;
+
+        if (estado.User.Identity?.IsAuthenticated == true)
+        {
+            await Receptor.IniciarAsync();
+        }
+    }
+}

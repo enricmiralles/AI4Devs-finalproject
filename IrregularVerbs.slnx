@@ -1,0 +1,41 @@
+<Solution>
+  <Folder Name="/docs/">
+    <File Path="AGENTS.md" />
+    <File Path="CLAUDE.md" />
+    <File Path="docker-compose.yml" />
+    <File Path="docs/dev-standards/backend.md" />
+    <File Path="docs/dev-standards/autenticacion.md" />
+    <File Path="docs/dev-standards/api-cliente.md" />
+    <File Path="docs/dev-standards/localizacion.md" />
+    <File Path="docs/dev-standards/frontend.md" />
+    <File Path="docs/dev-standards/tests.md" />
+    <File Path="docs/documentacion.md" />
+    <File Path="docs/funcional/prd.md" />
+    <File Path="docs/funcional/adr-negocio.md" />
+    <File Path="docs/dev-standards/adr-tecnico.md" />
+    <File Path="readme-legacy.md" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/IrregularVerbs.DTO/IrregularVerbs.DTO.csproj" />
+    <Project Path="src/IrregularVerbs.Idioma/IrregularVerbs.Idioma.csproj" />
+    <Project Path="src/IrregularVerbs.Shared/IrregularVerbs.Shared.csproj" />
+    <Project Path="src/IrregularVerbsWeb.Client/IrregularVerbsWeb.Client.csproj" />
+    <Project Path="src/IrregularVerbsWeb/IrregularVerbsWeb.csproj" />
+  </Folder>
+  <Folder Name="/src/BL/">
+    <Project Path="src/IrregularVerbs.Application/IrregularVerbs.Application.csproj" />
+    <Project Path="src/IrregularVerbs.Domain/IrregularVerbs.Domain.csproj" />
+    <Project Path="src/IrregularVerbs.Infrastructure/IrregularVerbs.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/E2E/">
+    <Project Path="tests/E2E/Tests.IrregularVerbs.E2E/Tests.IrregularVerbs.E2E.csproj" />
+  </Folder>
+  <Folder Name="/tests/IntegrationTests/">
+    <Project Path="tests/IntegrationTests/Tests.IrregularVerbs.IntegrationTests/Tests.IrregularVerbs.IntegrationTests.csproj" />
+  </Folder>
+  <Folder Name="/tests/UnitTests/">
+    <Project Path="tests/UnitTests/Application/Tests.IrregularVerbs.UnitTests.Application/Tests.IrregularVerbs.UnitTests.Application.csproj" />
+    <Project Path="tests/UnitTests/Domain/Tests.IrregularVerbs.UnitTests.Domain/Tests.IrregularVerbs.UnitTests.Domain.csproj" Id="fb0b64fc-d6f8-46f3-848a-54f8336f2f3b" />
+  </Folder>
+</Solution>

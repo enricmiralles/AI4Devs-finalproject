@@ -1,0 +1,80 @@
+@page "/Account/Manage"
+
+
+@using IrregularVerbs.Application.Usuario.Auth.ManagePersonalData
+@using MediatR
+
+@inject IMediator Mediator
+@inject IdentityRedirectManager RedirectManager
+
+<PageTitle>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Profile)]</PageTitle>
+
+<h5>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Profile)]</h5>
+<StatusMessage />
+
+<div class="d-flex flex-wrap gap-4">
+    <div class="flex-fill">
+        <EditForm Model="Input" FormName="profile" OnValidSubmit="OnValidSubmitAsync" method="post">
+            <DataAnnotationsValidator />
+            <ValidationSummary class="text-danger" role="alert" />
+            <div class="form-floating mb-3">
+                <input type="text" value="@username" id="username" class="form-control" placeholder="@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ChooseYourUsername)]" disabled />
+                <label for="username" class="form-label">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Usuario)]</label>
+            </div>
+            <div class="form-floating mb-3">
+                <InputText @bind-Value="Input.PhoneNumber" id="Input.PhoneNumber" class="form-control" placeholder="@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.EnterYourPhoneNumber)]" />
+                <label for="Input.PhoneNumber" class="form-label">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.PhoneNumber)]</label>
+                <ValidationMessage For="() => Input.PhoneNumber" class="text-danger" />
+            </div>
+            <button type="submit" class="w-100 btn btn-lg btn-primary">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Save)]</button>
+        </EditForm>
+    </div>
+</div>
+
+<HeaderRenderInfo Texto="Manage/Index" />
+
+@code {
+    private string? username;
+    private string? phoneNumber;
+
+    [CascadingParameter]
+    private HttpContext HttpContext { get; set; } = default!;
+
+    [SupplyParameterFromForm]
+    private ProfileInputModel Input { get; set; } = default!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Input ??= new();
+
+        var result = await Mediator.Send(new GetUserProfileQuery(HttpContext.User));
+        if (result is null)
+        {
+            RedirectManager.RedirectToInvalidUser(HttpContext);
+            return;
+        }
+
+        username = result.UserName;
+        phoneNumber = result.PhoneNumber;
+
+        Input.PhoneNumber ??= phoneNumber;
+    }
+
+    private async Task OnValidSubmitAsync()
+    {
+        var result = await Mediator.Send(new UpdateProfileCommand(HttpContext.User, Input.PhoneNumber));
+        if (!result.UserFound)
+        {
+            RedirectManager.RedirectToInvalidUser(HttpContext);
+            return;
+        }
+
+        if (!result.Succeeded)
+        {
+            RedirectManager.RedirectToCurrentPageWithStatus(LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ErrorFailedToSetPhone)].Value, HttpContext);
+            return;
+        }
+
+        RedirectManager.RedirectToCurrentPageWithStatus(LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ProfileUpdated)].Value, HttpContext);
+    }
+}

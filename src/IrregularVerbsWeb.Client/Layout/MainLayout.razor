@@ -1,0 +1,34 @@
+﻿@inherits LayoutComponentBase
+
+@inject IStringLocalizer<RecursosApp> L
+
+<div class="page d-flex flex-column justify-content-start align-items-stretch  overflow-auto">
+    @* Heredan el modo del router (InteractiveAuto): no pintan nada en el prerender y empiezan a trabajar en OnAfterRenderAsync. *@
+    <AvisoNuevaVersion />
+    <RegistroNavegacion />
+    <SincronizacionCache />
+
+    <header>
+        <NavMenu />
+    </header>
+    
+    <main class="d-flex flex-column justify-content-start align-items-stretch overflow-auto px-2 pt-2 flex-fill">
+        @* El layout es interactivo (router global), así que un único ErrorBoundaryPlataforma captura los errores de todas las
+           páginas. Se recupera al navegar (OnParametersSet) para que un error no se quede en la página siguiente. *@
+        <ErrorBoundaryPlataforma @ref="errorBoundary">
+            @Body
+        </ErrorBoundaryPlataforma>
+    </main>
+</div>
+
+<div id="blazor-error-ui" data-nosnippet>
+    @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ErrorNoControlado)]
+    <a href="." class="reload">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.Recargar)]</a>
+    <span class="dismiss">🗙</span>
+</div>
+
+@code {
+    private ErrorBoundaryPlataforma? errorBoundary;
+
+    protected override void OnParametersSet() => errorBoundary?.Recover();
+}

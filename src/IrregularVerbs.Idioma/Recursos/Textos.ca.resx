@@ -1,0 +1,889 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  
+  <data name="SQL_Error_Timeout" xml:space="preserve">
+    <value>L&apos;operació ha trigat massa o ha entrat en conflicte amb una altra. Torna-ho a provar.</value>
+  </data>
+  <data name="ErrorSinPermiso" xml:space="preserve">
+    <value>No tens permís per fer aquesta operació.</value>
+  </data>
+  <data name="ErrorInesperado" xml:space="preserve">
+    <value>S&apos;ha produït un error inesperat. Identificador de l&apos;error: {0}</value>
+  </data>
+  <data name="ErrorPeticionInvalida" xml:space="preserve">
+    <value>No s&apos;ha pogut completar l&apos;operació.</value>
+  </data>
+  <data name="Cargando" xml:space="preserve">
+    <value>Carregant...</value>
+  </data>
+  <data name="ColumnaNombre" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="ColumnaEmail" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="ColumnaAcciones" xml:space="preserve">
+    <value>Accions</value>
+  </data>
+  <data name="BotonGuardar" xml:space="preserve">
+    <value>Desa</value>
+  </data>
+  <data name="BotonCancelar" xml:space="preserve">
+    <value>Cancel·la</value>
+  </data>
+  <data name="BotonEliminar" xml:space="preserve">
+    <value>Elimina</value>
+  </data>
+  <data name="BotonConfirmarEliminar" xml:space="preserve">
+    <value>Confirma l&apos;eliminació</value>
+  </data>
+  <data name="CuentaEmailEnUso" xml:space="preserve">
+    <value>Ja existeix un altre compte amb aquest email.</value>
+  </data>
+  <data name="MenuAdministracion" xml:space="preserve">
+    <value>Administració</value>
+  </data>
+  <data name="CorreoSinConfirmarTitulo" xml:space="preserve">
+    <value>Confirma el teu correu electrònic</value>
+  </data>
+  <data name="CorreoSinConfirmarExplicacion" xml:space="preserve">
+    <value>El teu compte {0} encara no ha confirmat el correu electrònic. Per poder iniciar sessió, obre l&apos;enllaç que et vam enviar per correu electrònic quan et vas registrar.</value>
+  </data>
+  <data name="CorreoSinConfirmarAyudaReenvio" xml:space="preserve">
+    <value>Si no trobes el correu, revisa la carpeta de correu brossa o demana que te&apos;l tornem a enviar.</value>
+  </data>
+  <data name="CorreoSinConfirmarEnlaceNoValido" xml:space="preserve">
+    <value>Aquesta pàgina ha caducat. Torna a iniciar sessió per continuar.</value>
+  </data>
+  <data name="CorreoSinConfirmarYaConfirmado" xml:space="preserve">
+    <value>El teu correu electrònic ja està confirmat. Ja pots iniciar sessió.</value>
+  </data>
+  <data name="VolverAIniciarSesion" xml:space="preserve">
+    <value>Anar a iniciar sessió</value>
+  </data>
+  <data name="AltaExternaExplicacion" xml:space="preserve">
+    <value>T&apos;has identificat amb {0}. Es crearà el teu compte a la plataforma amb aquest correu electrònic. Vols continuar?</value>
+  </data>
+  <data name="AltaExternaSinCorreo" xml:space="preserve">
+    <value>{0} no ha facilitat cap adreça de correu electrònic, així que no es pot crear el compte.</value>
+  </data>
+  <data name="AltaExternaNoDisponible" xml:space="preserve">
+    <value>No hi ha cap compte a la plataforma amb el correu electrònic {0} i el registre de nous usuaris està desactivat. Demana a l&apos;administrador que et doni d&apos;alta.</value>
+  </data>
+  <data name="BotonAceptar" xml:space="preserve">
+    <value>Acceptar</value>
+  </data>
+  <data name="MenuUsuarios" xml:space="preserve">
+    <value>Usuaris</value>
+  </data>
+  <data name="UsuariosTitulo" xml:space="preserve">
+    <value>Usuaris</value>
+  </data>
+  <data name="UsuariosIntro" xml:space="preserve">
+    <value>Tots els comptes de la plataforma, en qualsevol estat. Des d'aquí pots donar d'alta comptes nous, bloquejar-los, desbloquejar-los o exigir que canviïn la contrasenya.</value>
+  </data>
+  <data name="UsuariosNuevo" xml:space="preserve">
+    <value>Nou usuari</value>
+  </data>
+  <data name="UsuariosEmailEtiqueta" xml:space="preserve">
+    <value>Correu electrònic</value>
+  </data>
+  <data name="UsuariosNombreEtiqueta" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="UsuariosApellidosEtiqueta" xml:space="preserve">
+    <value>Cognoms</value>
+  </data>
+  <data name="UsuariosPasswordEtiqueta" xml:space="preserve">
+    <value>Contrasenya inicial</value>
+  </data>
+  <data name="UsuariosConfirmarPasswordEtiqueta" xml:space="preserve">
+    <value>Confirmar la contrasenya</value>
+  </data>
+  <data name="UsuariosExigirCambioEtiqueta" xml:space="preserve">
+    <value>Exigir que canviï la contrasenya en el primer inici de sessió</value>
+  </data>
+  <data name="UsuariosSinPasswordAviso" xml:space="preserve">
+    <value>La plataforma no admet usuari i contrasenya: el compte es crea sense contrasenya. La persona entrarà amb Microsoft o Google amb aquest correu electrònic, i el compte es vincularà automàticament.</value>
+  </data>
+  <data name="UsuariosCrear" xml:space="preserve">
+    <value>Crear usuari</value>
+  </data>
+  <data name="UsuariosCreado" xml:space="preserve">
+    <value>Usuari creat.</value>
+  </data>
+  <data name="UsuariosBuscar" xml:space="preserve">
+    <value>Cercar per nom o correu electrònic</value>
+  </data>
+  <data name="UsuariosVacio" xml:space="preserve">
+    <value>No hi ha cap usuari que coincideixi.</value>
+  </data>
+  <data name="UsuariosColumnaEstado" xml:space="preserve">
+    <value>Estat</value>
+  </data>
+  <data name="UsuariosColumnaAcceso" xml:space="preserve">
+    <value>Accés</value>
+  </data>
+  <data name="UsuariosColumnaRoles" xml:space="preserve">
+    <value>Rols</value>
+  </data>
+  <data name="UsuariosColumnaAlta" xml:space="preserve">
+    <value>Alta</value>
+  </data>
+  <data name="UsuariosCuentaPropia" xml:space="preserve">
+    <value>(tu)</value>
+  </data>
+  <data name="UsuariosEstadoActivo" xml:space="preserve">
+    <value>Actiu</value>
+  </data>
+  <data name="UsuariosEstadoBloqueado" xml:space="preserve">
+    <value>Bloquejat</value>
+  </data>
+  <data name="UsuariosEstadoBloqueadoHasta" xml:space="preserve">
+    <value>Bloquejat fins a {0}</value>
+  </data>
+  <data name="UsuariosEstadoCorreoSinConfirmar" xml:space="preserve">
+    <value>Correu sense confirmar</value>
+  </data>
+  <data name="UsuariosEstadoDebeCambiarPassword" xml:space="preserve">
+    <value>Ha de canviar la contrasenya</value>
+  </data>
+  <data name="UsuariosAccesoPassword" xml:space="preserve">
+    <value>Contrasenya</value>
+  </data>
+  <data name="UsuariosAccesoNinguno" xml:space="preserve">
+    <value>Encara sense accés</value>
+  </data>
+  <data name="UsuariosBloquear" xml:space="preserve">
+    <value>Bloquejar</value>
+  </data>
+  <data name="UsuariosDesbloquear" xml:space="preserve">
+    <value>Desbloquejar</value>
+  </data>
+  <data name="UsuariosExigirCambioPassword" xml:space="preserve">
+    <value>Exigir canvi de contrasenya</value>
+  </data>
+  <data name="UsuariosBloqueado" xml:space="preserve">
+    <value>Usuari bloquejat.</value>
+  </data>
+  <data name="UsuariosDesbloqueado" xml:space="preserve">
+    <value>Usuari desbloquejat.</value>
+  </data>
+  <data name="UsuariosCambioPasswordExigido" xml:space="preserve">
+    <value>Se li demanarà que canviï la contrasenya en el proper inici de sessió.</value>
+  </data>
+  <data name="UsuarioEmailInvalido" xml:space="preserve">
+    <value>El correu electrònic no és vàlid.</value>
+  </data>
+  <data name="UsuarioEmailEnUso" xml:space="preserve">
+    <value>Ja existeix un compte amb aquest correu electrònic.</value>
+  </data>
+  <data name="UsuarioPasswordObligatoria" xml:space="preserve">
+    <value>La contrasenya inicial és obligatòria.</value>
+  </data>
+  <data name="UsuarioPasswordLongitud" xml:space="preserve">
+    <value>La contrasenya inicial ha de tenir entre 6 i 100 caràcters.</value>
+  </data>
+  <data name="UsuarioPasswordNoAdmitida" xml:space="preserve">
+    <value>La plataforma no admet usuari i contrasenya: el compte es crea sense contrasenya.</value>
+  </data>
+  <data name="UsuarioNoCreado" xml:space="preserve">
+    <value>No s'ha pogut crear el compte.</value>
+  </data>
+  <data name="UsuarioNoEncontrado" xml:space="preserve">
+    <value>L'usuari no existeix.</value>
+  </data>
+  <data name="UsuarioNoPuedeBloquearseASiMismo" xml:space="preserve">
+    <value>No pots bloquejar el teu propi compte.</value>
+  </data>
+  <data name="RolDesconocido" xml:space="preserve">
+    <value>El rol indicat no existeix.</value>
+  </data>
+  <data name="RolAdministradorPropio" xml:space="preserve">
+    <value>No et pots retirar a tu mateix el rol d&apos;administrador.</value>
+  </data>
+  <data name="RolAdministrador" xml:space="preserve">
+    <value>Administrador</value>
+  </data>
+  <data name="UsuariosRoles" xml:space="preserve">
+    <value>Rols</value>
+  </data>
+  <data name="UsuariosSinRoles" xml:space="preserve">
+    <value>Sense rol</value>
+  </data>
+  <data name="UsuariosFiltroRol" xml:space="preserve">
+    <value>Filtra per rol</value>
+  </data>
+  <data name="UsuariosFiltroTodosLosRoles" xml:space="preserve">
+    <value>Tots els rols</value>
+  </data>
+  <data name="UsuariosFiltroSinRol" xml:space="preserve">
+    <value>Sense rol</value>
+  </data>
+  <data name="RolesModalTitulo" xml:space="preserve">
+    <value>Rols de {0}</value>
+  </data>
+  <data name="RolesModalAviso" xml:space="preserve">
+    <value>Els canvis s&apos;apliquen la propera vegada que la persona iniciï sessió o renovi la sessió.</value>
+  </data>
+  <data name="RolesAdministradorPropioAyuda" xml:space="preserve">
+    <value>No et pots retirar a tu mateix el rol d&apos;administrador.</value>
+  </data>
+  <data name="UsuariosRolesGuardados" xml:space="preserve">
+    <value>Rols actualitzats.</value>
+  </data>
+  <data name="UsuarioSinPasswordLocal" xml:space="preserve">
+    <value>Aquest compte no té una contrasenya que es pugui canviar.</value>
+  </data>
+  <data name="UsuarioNoActualizado" xml:space="preserve">
+    <value>No s'ha pogut actualitzar el compte.</value>
+  </data>
+  <data name="CambioPasswordTitulo" xml:space="preserve">
+    <value>Canvia la contrasenya</value>
+  </data>
+  <data name="CambioPasswordExplicacion" xml:space="preserve">
+    <value>Abans de continuar has de canviar la contrasenya. Si l'has rebuda per correu electrònic o te l'ha donada l'administrador, tria'n ara una de pròpia.</value>
+  </data>
+  <data name="UsuariosEnviarPorCorreoEtiqueta" xml:space="preserve">
+    <value>Generar una contrasenya aleatòria i enviar-la per correu electrònic</value>
+  </data>
+  <data name="UsuariosEnviarPorCorreoAyuda" xml:space="preserve">
+    <value>La persona rebrà un correu amb el seu usuari i una contrasenya generada automàticament, i l'haurà de canviar en el primer inici de sessió.</value>
+  </data>
+  <data name="UsuariosCreadoYEnviado" xml:space="preserve">
+    <value>Usuari creat. Se li ha enviat un correu amb la contrasenya.</value>
+  </data>
+  <data name="UsuariosRestablecerPassword" xml:space="preserve">
+    <value>Restablir i enviar contrasenya</value>
+  </data>
+  <data name="UsuariosConfirmarRestablecimiento" xml:space="preserve">
+    <value>Es generarà una contrasenya nova i s'enviarà per correu. L'actual deixarà de servir.</value>
+  </data>
+  <data name="UsuariosConfirmar" xml:space="preserve">
+    <value>Confirmar</value>
+  </data>
+  <data name="UsuariosPasswordRestablecida" xml:space="preserve">
+    <value>S'ha enviat una contrasenya nova per correu. L'haurà de canviar en el proper inici de sessió.</value>
+  </data>
+  <data name="UsuarioPasswordConEnvioPorCorreo" xml:space="preserve">
+    <value>Si la contrasenya s'envia per correu, la genera la plataforma: no cal escriure-la.</value>
+  </data>
+  <data name="UsuarioEnvioCorreoNoDisponible" xml:space="preserve">
+    <value>No hi ha cap servei de correu configurat per enviar contrasenyes.</value>
+  </data>
+  <data name="CorreoCuentaCreadaAsunto" xml:space="preserve">
+    <value>S'ha creat el teu compte a la plataforma</value>
+  </data>
+  <data name="CorreoCuentaCreadaCuerpo" xml:space="preserve">
+    <value>&lt;p&gt;Hola, {0}:&lt;/p&gt;&lt;p&gt;L'administrador t'ha creat un compte a la plataforma.&lt;/p&gt;&lt;p&gt;Usuari: &lt;strong&gt;{1}&lt;/strong&gt;&lt;br /&gt;Contrasenya: &lt;strong&gt;{2}&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Per seguretat, la primera vegada que iniciïs sessió hauràs de canviar aquesta contrasenya per una de pròpia.&lt;/p&gt;&lt;p&gt;&lt;a href="{3}"&gt;Iniciar sessió&lt;/a&gt;&lt;/p&gt;</value>
+  </data>
+  <data name="CorreoPasswordRestablecidaAsunto" xml:space="preserve">
+    <value>S'ha restablert la teva contrasenya</value>
+  </data>
+  <data name="CorreoPasswordRestablecidaCuerpo" xml:space="preserve">
+    <value>&lt;p&gt;Hola, {0}:&lt;/p&gt;&lt;p&gt;L'administrador ha restablert la contrasenya del teu compte a la plataforma. La contrasenya anterior ja no serveix.&lt;/p&gt;&lt;p&gt;Usuari: &lt;strong&gt;{1}&lt;/strong&gt;&lt;br /&gt;Contrasenya nova: &lt;strong&gt;{2}&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Per seguretat, la propera vegada que iniciïs sessió hauràs de canviar aquesta contrasenya per una de pròpia.&lt;/p&gt;&lt;p&gt;&lt;a href="{3}"&gt;Iniciar sessió&lt;/a&gt;&lt;/p&gt;</value>
+  </data>
+  <data name="CambioPasswordIgualALaActual" xml:space="preserve">
+    <value>La contrasenya nova ha de ser diferent de l'actual.</value>
+  </data>
+  <data name="SelectorIdiomaEtiqueta" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="IdiomaEs" xml:space="preserve">
+    <value>Español</value>
+  </data>
+  <data name="IdiomaCa" xml:space="preserve">
+    <value>Català</value>
+  </data>
+  <data name="ErrorNoControlado" xml:space="preserve">
+    <value>S'ha produït un error no controlat.</value>
+  </data>
+  <data name="Recargar" xml:space="preserve">
+    <value>Recarrega</value>
+  </data>
+  <data name="MenuLogin" xml:space="preserve">
+    <value>Inicia la sessió</value>
+  </data>
+  <data name="MenuLogout" xml:space="preserve">
+    <value>Tanca la sessió</value>
+  </data>
+  <data name="MenuAlternarNavegacion" xml:space="preserve">
+    <value>Mostra o amaga el menú</value>
+  </data>
+  <data name="ReconexionPrimerIntento" xml:space="preserve">
+    <value>Reconnectant amb el servidor...</value>
+  </data>
+  <data name="ReconexionReintentoAntes" xml:space="preserve">
+    <value>No s'ha pogut reconnectar... nou intent en </value>
+  </data>
+  <data name="ReconexionReintentoDespues" xml:space="preserve">
+    <value> segons.</value>
+  </data>
+  <data name="ReconexionFallida" xml:space="preserve">
+    <value>No s'ha pogut reconnectar.</value>
+  </data>
+  <data name="ReconexionReintentarORecargar" xml:space="preserve">
+    <value>Torna-ho a provar o recarrega la pàgina.</value>
+  </data>
+  <data name="ReconexionReintentar" xml:space="preserve">
+    <value>Torna-ho a provar</value>
+  </data>
+  <data name="SesionPausada" xml:space="preserve">
+    <value>El servidor ha posat la sessió en pausa.</value>
+  </data>
+  <data name="SesionReanudacionFallida" xml:space="preserve">
+    <value>No s'ha pogut reprendre la sessió.</value>
+  </data>
+  <data name="SesionReanudar" xml:space="preserve">
+    <value>Reprèn</value>
+  </data>
+  <data name="NoEncontradaTitulo" xml:space="preserve">
+    <value>Pàgina no trobada</value>
+  </data>
+  <data name="NoEncontradaMensaje" xml:space="preserve">
+    <value>Ho sentim, el contingut que cerques no existeix.</value>
+  </data>
+  <data name="GestionCuentaTitulo" xml:space="preserve">
+    <value>Gestiona el teu compte</value>
+  </data>
+  <data name="GestionCuentaSubtitulo" xml:space="preserve">
+    <value>Canvia la configuració del teu compte</value>
+  </data>
+  <data name="ManagePerfil" xml:space="preserve">
+    <value>Perfil</value>
+  </data>
+  <data name="ManageCorreo" xml:space="preserve">
+    <value>Correu electrònic</value>
+  </data>
+  <data name="ManagePassword" xml:space="preserve">
+    <value>Contrasenya</value>
+  </data>
+  <data name="ManageLoginsExternos" xml:space="preserve">
+    <value>Inicis de sessió externs</value>
+  </data>
+  <data name="ManageDosFactores" xml:space="preserve">
+    <value>Verificació en dos passos</value>
+  </data>
+  <data name="ManageDatosPersonales" xml:space="preserve">
+    <value>Dades personals</value>
+  </data>
+  <data name="CodigosRecuperacionTitulo" xml:space="preserve">
+    <value>Codis de recuperació</value>
+  </data>
+  <data name="CodigosRecuperacionGuardar" xml:space="preserve">
+    <value>Desa aquests codis en un lloc segur.</value>
+  </data>
+  <data name="CodigosRecuperacionAviso" xml:space="preserve">
+    <value>Si perds el dispositiu i no tens els codis de recuperació, perdràs l'accés al teu compte.</value>
+  </data>
+  <data name="LoginExternoSinProveedores" xml:space="preserve">
+    <value>No hi ha serveis d'autenticació externs configurats.</value>
+  </data>
+  <data name="LoginExternoSinProveedoresEnlace" xml:space="preserve">
+    <value>Més informació sobre com configurar aquesta aplicació ASP.NET per iniciar la sessió amb serveis externs</value>
+  </data>
+  <data name="LoginExternoTitulo" xml:space="preserve">
+    <value>Inicia la sessió amb el teu compte de {0}</value>
+  </data>
+  <data name="ErrorUsuarioNoCargado" xml:space="preserve">
+    <value>Error: no s'ha pogut carregar l'usuari amb l'identificador '{0}'.</value>
+  </data>
+  <data name="ErrorConMensaje" xml:space="preserve">
+    <value>Error: {0}</value>
+  </data>
+  <data name="ErrorTituloPagina" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="ErrorProcesandoPeticion" xml:space="preserve">
+    <value>S'ha produït un error en processar la teva sol·licitud.</value>
+  </data>
+  <data name="ErrorIdSolicitud" xml:space="preserve">
+    <value>Identificador de la sol·licitud:</value>
+  </data>
+  <data name="ErrorModoDesarrollo" xml:space="preserve">
+    <value>Mode de desenvolupament</value>
+  </data>
+  <data name="ErrorModoDesarrolloDetalle" xml:space="preserve">
+    <value>Canviar a l'entorn Development mostrarà informació més detallada sobre l'error produït.</value>
+  </data>
+  <data name="ErrorModoDesarrolloAviso" xml:space="preserve">
+    <value>L'entorn Development no s'ha d'activar en les aplicacions desplegades.</value>
+  </data>
+  <data name="ErrorModoDesarrolloSensible" xml:space="preserve">
+    <value>Pot mostrar als usuaris informació sensible de les excepcions. Per depurar en local, activa l'entorn Development definint la variable d'entorn ASPNETCORE_ENVIRONMENT amb el valor Development i reiniciant l'aplicació.</value>
+  </data>
+  <data name="CorreoConfirmarEmailAsunto" xml:space="preserve">
+    <value>Confirma el teu correu electrònic</value>
+  </data>
+  <data name="CorreoConfirmarEmailCuerpo" xml:space="preserve">
+    <value>Confirma el teu compte &lt;a href='{0}'&gt;fent clic aquí&lt;/a&gt;.</value>
+  </data>
+  <data name="CorreoRestablecerEnlaceAsunto" xml:space="preserve">
+    <value>Restableix la teva contrasenya</value>
+  </data>
+  <data name="CorreoRestablecerEnlaceCuerpo" xml:space="preserve">
+    <value>Restableix la teva contrasenya &lt;a href='{0}'&gt;fent clic aquí&lt;/a&gt;.</value>
+  </data>
+  <data name="CorreoRestablecerCodigoAsunto" xml:space="preserve">
+    <value>Restableix la teva contrasenya</value>
+  </data>
+  <data name="CorreoRestablecerCodigoCuerpo" xml:space="preserve">
+    <value>Restableix la teva contrasenya amb el codi següent: {0}</value>
+  </data>
+  <data name="InicioTitulo" xml:space="preserve">
+    <value>Inici</value>
+  </data>
+  <data name="InicioBienvenida" xml:space="preserve">
+    <value>IrregularVerbs d'aplicació Blazor amb autenticació, OpenID Connect i administració d'usuaris.</value>
+  </data>
+  <data name="InicioIniciarSesion" xml:space="preserve">
+    <value>Inicia la sessió per continuar.</value>
+  </data>
+  <data name="InicioTuCuenta" xml:space="preserve">
+    <value>El teu compte</value>
+  </data>
+  <data name="NuevaVersionDisponible" xml:space="preserve">
+    <value>Hi ha una nova versió disponible.</value>
+  </data>
+  <data name="Actualizar" xml:space="preserve">
+    <value>Actualitza</value>
+  </data>
+  <data name="VersionClienteObsoleta" xml:space="preserve">
+    <value>Hi ha una nova versió de l'aplicació. Es tornarà a carregar la pàgina per actualitzar-la.</value>
+  </data>
+  <data name="MenuClientes" xml:space="preserve">
+    <value>Clients</value>
+  </data>
+  <data name="ClientesTitulo" xml:space="preserve">
+    <value>Clients</value>
+  </data>
+  <data name="ClientesIntro" xml:space="preserve">
+    <value>Alta, edició i baixa de clients.</value>
+  </data>
+  <data name="ClientesNuevo" xml:space="preserve">
+    <value>Nou client</value>
+  </data>
+  <data name="ClientesEditarTitulo" xml:space="preserve">
+    <value>Editar client</value>
+  </data>
+  <data name="ClientesEditar" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="ClientesVacio" xml:space="preserve">
+    <value>No hi ha clients.</value>
+  </data>
+  <data name="ClientesColumnaId" xml:space="preserve">
+    <value>Id</value>
+  </data>
+  <data name="ClientesColumnaEstado" xml:space="preserve">
+    <value>Estat</value>
+  </data>
+  <data name="ClientesNombreEtiqueta" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="ClientesEstadoEtiqueta" xml:space="preserve">
+    <value>Estat</value>
+  </data>
+  <data name="ClientesEstadoActivo" xml:space="preserve">
+    <value>Actiu</value>
+  </data>
+  <data name="ClientesEstadoPotencial" xml:space="preserve">
+    <value>Potencial</value>
+  </data>
+  <data name="ClientesEstadoObsoleto" xml:space="preserve">
+    <value>Obsolet</value>
+  </data>
+  <data name="ClientesCreado" xml:space="preserve">
+    <value>Client creat.</value>
+  </data>
+  <data name="ClientesActualizado" xml:space="preserve">
+    <value>Client actualitzat.</value>
+  </data>
+  <data name="ClientesEliminado" xml:space="preserve">
+    <value>Client eliminat.</value>
+  </data>
+  <data name="ClientesConfirmarEliminar" xml:space="preserve">
+    <value>Eliminar aquest client?</value>
+  </data>
+  <data name="ClienteNoEncontrado" xml:space="preserve">
+    <value>El client no existeix.</value>
+  </data>
+  <data name="ClienteNombreObligatorio" xml:space="preserve">
+    <value>El nom del client és obligatori.</value>
+  </data>
+  <data name="ClienteNombreLongitud" xml:space="preserve">
+    <value>El nom del client no pot superar els 200 caràcters.</value>
+  </data>
+  <data name="ClienteEstadoNoValido" xml:space="preserve">
+    <value>L'estat del client no és vàlid.</value>
+  </data>
+  <data name="MenuTareas" xml:space="preserve">
+    <value>Tasques</value>
+  </data>
+  <data name="TareasTitulo" xml:space="preserve">
+    <value>Tasques</value>
+  </data>
+  <data name="TareasIntro" xml:space="preserve">
+    <value>Alta, edició i baixa de tasques. Cada tasca s'assigna a un client; en crear una tasca, un client potencial passa a actiu.</value>
+  </data>
+  <data name="TareasNueva" xml:space="preserve">
+    <value>Nova tasca</value>
+  </data>
+  <data name="TareasEditarTitulo" xml:space="preserve">
+    <value>Editar tasca</value>
+  </data>
+  <data name="TareasVacio" xml:space="preserve">
+    <value>No hi ha tasques.</value>
+  </data>
+  <data name="TareasSinClientes" xml:space="preserve">
+    <value>Per crear tasques cal almenys un client.</value>
+  </data>
+  <data name="TareasColumnaEstado" xml:space="preserve">
+    <value>Estat</value>
+  </data>
+  <data name="TareasColumnaCliente" xml:space="preserve">
+    <value>Client</value>
+  </data>
+  <data name="TareasNombreEtiqueta" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="TareasEstadoEtiqueta" xml:space="preserve">
+    <value>Estat</value>
+  </data>
+  <data name="TareasClienteEtiqueta" xml:space="preserve">
+    <value>Client</value>
+  </data>
+  <data name="TareasEstadoPendiente" xml:space="preserve">
+    <value>Pendent</value>
+  </data>
+  <data name="TareasEstadoEnCurso" xml:space="preserve">
+    <value>En curs</value>
+  </data>
+  <data name="TareasEstadoCompletado" xml:space="preserve">
+    <value>Completat</value>
+  </data>
+  <data name="TareasCreada" xml:space="preserve">
+    <value>Tasca creada.</value>
+  </data>
+  <data name="TareasActualizada" xml:space="preserve">
+    <value>Tasca actualitzada.</value>
+  </data>
+  <data name="TareasEliminada" xml:space="preserve">
+    <value>Tasca eliminada.</value>
+  </data>
+  <data name="TareasConfirmarEliminar" xml:space="preserve">
+    <value>Eliminar aquesta tasca?</value>
+  </data>
+  <data name="TareaNoEncontrada" xml:space="preserve">
+    <value>La tasca no existeix.</value>
+  </data>
+  <data name="TareaNombreObligatorio" xml:space="preserve">
+    <value>El nom de la tasca és obligatori.</value>
+  </data>
+  <data name="TareaNombreLongitud" xml:space="preserve">
+    <value>El nom de la tasca no pot superar els 200 caràcters.</value>
+  </data>
+  <data name="TareaEstadoNoValido" xml:space="preserve">
+    <value>L'estat de la tasca no és vàlid.</value>
+  </data>
+  <data name="ClienteConTareas" xml:space="preserve">
+    <value>El client té tasques assignades: elimina o reassigna les seves tasques abans d'esborrar-lo.</value>
+  </data>
+  <data name="ConsentimientoTitulo" xml:space="preserve">
+    <value>Autoritzar l'accés</value>
+  </data>
+  <data name="ConsentimientoPregunta" xml:space="preserve">
+    <value>{0} vol accedir al teu compte ({1}) amb aquests permisos:</value>
+  </data>
+  <data name="ConsentimientoAviso" xml:space="preserve">
+    <value>Permet l'accés només si has iniciat tu aquesta connexió des d'aquesta aplicació.</value>
+  </data>
+  <data name="ConsentimientoRecordar" xml:space="preserve">
+    <value>No se't tornarà a preguntar mentre aquesta aplicació no demani permisos nous.</value>
+  </data>
+  <data name="ConsentimientoPermitir" xml:space="preserve">
+    <value>Permetre</value>
+  </data>
+  <data name="ConsentimientoDenegar" xml:space="preserve">
+    <value>Denegar</value>
+  </data>
+  <data name="ScopeOpenId" xml:space="preserve">
+    <value>Identificar-te</value>
+  </data>
+  <data name="ScopeProfile" xml:space="preserve">
+    <value>Veure el teu nom d'usuari</value>
+  </data>
+  <data name="ScopeEmail" xml:space="preserve">
+    <value>Veure el teu correu electrònic</value>
+  </data>
+  <data name="ScopeRoles" xml:space="preserve">
+    <value>Veure els teus rols</value>
+  </data>
+  <data name="ScopeOfflineAccess" xml:space="preserve">
+    <value>Mantenir l'accés sense que tornis a iniciar sessió</value>
+  </data>
+  <data name="ScopeApi" xml:space="preserve">
+    <value>Accedir a l'API de l'aplicació</value>
+  </data>
+  <data name="ConsentimientoNoValido" xml:space="preserve">
+    <value>La sol·licitud d'autorització ha caducat o no és vàlida. Torna a iniciar la connexió des de l'aplicació.</value>
+  </data>
+  <data name="Reintentar" xml:space="preserve">
+    <value>Torna-ho a provar</value>
+  </data>
+  <data name="LogClienteMensajeObligatorio" xml:space="preserve">
+    <value>El missatge de l'error és obligatori.</value>
+  </data>
+  <data name="LogClienteDireccionObligatoria" xml:space="preserve">
+    <value>La direcció de la pàgina és obligatòria.</value>
+  </data>
+  <data name="UsuariosTelefonoEtiqueta" xml:space="preserve">
+    <value>Telèfon</value>
+  </data>
+  <data name="UsuariosEditar" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="UsuariosEditarTitulo" xml:space="preserve">
+    <value>Editar usuari</value>
+  </data>
+  <data name="UsuariosEditado" xml:space="preserve">
+    <value>Usuari modificat.</value>
+  </data>
+  <data name="UsuariosEliminado" xml:space="preserve">
+    <value>Usuari eliminat.</value>
+  </data>
+  <data name="UsuariosConfirmarEliminar" xml:space="preserve">
+    <value>Eliminar definitivament aquest compte?</value>
+  </data>
+  <data name="UsuarioNoPuedeEliminarseASiMismo" xml:space="preserve">
+    <value>No pots eliminar el teu propi compte.</value>
+  </data>
+  <data name="UsuarioTelefonoInvalido" xml:space="preserve">
+    <value>El telèfon no és vàlid.</value>
+  </data>
+  <data name="UsuarioDatosLongitud" xml:space="preserve">
+    <value>El nom o els cognoms són massa llargs.</value>
+  </data>
+  <data name="UsuariosFiltroEstado" xml:space="preserve">
+    <value>Estat</value>
+  </data>
+  <data name="UsuariosFiltroActivos" xml:space="preserve">
+    <value>Actius</value>
+  </data>
+  <data name="UsuariosFiltroBloqueados" xml:space="preserve">
+    <value>Bloquejats</value>
+  </data>
+  <data name="UsuariosFiltroTodos" xml:space="preserve">
+    <value>Tots</value>
+  </data>
+  <data name="AltaExternaCorreoNoVerificado" xml:space="preserve">
+    <value>{0} no ha verificat l'adreça de correu electrònic {1}, així que no es pot crear el compte.</value>
+  </data>
+  <data name="LoginExternoCorreoNoVerificado" xml:space="preserve">
+    <value>Error: {0} no ha verificat l'adreça de correu electrònic {1}, així que no es pot vincular al compte que la fa servir. Inicia la sessió d'una altra manera i vincula {0} des de "Gestiona el teu compte".</value>
+  </data>
+  <data name="LoginExternoSinIdentidad" xml:space="preserve">
+    <value>el proveïdor no ha confirmat la teva identitat.</value>
+  </data>
+  <data name="IdentityDefaultError" xml:space="preserve">
+    <value>S'ha produït un error desconegut.</value>
+  </data>
+  <data name="IdentityConcurrencyFailure" xml:space="preserve">
+    <value>Error de concurrència optimista: el registre s'ha modificat.</value>
+  </data>
+  <data name="IdentityPasswordMismatch" xml:space="preserve">
+    <value>Contrasenya incorrecta.</value>
+  </data>
+  <data name="IdentityInvalidToken" xml:space="preserve">
+    <value>El testimoni no és vàlid.</value>
+  </data>
+  <data name="IdentityRecoveryCodeRedemptionFailed" xml:space="preserve">
+    <value>No s'ha pogut fer servir el codi de recuperació.</value>
+  </data>
+  <data name="IdentityLoginAlreadyAssociated" xml:space="preserve">
+    <value>Ja hi ha un compte amb aquest inici de sessió extern.</value>
+  </data>
+  <data name="IdentityInvalidUserName" xml:space="preserve">
+    <value>El nom d'usuari '{0}' no és vàlid: només pot contenir lletres o dígits.</value>
+  </data>
+  <data name="IdentityInvalidEmail" xml:space="preserve">
+    <value>El correu electrònic '{0}' no és vàlid.</value>
+  </data>
+  <data name="IdentityDuplicateUserName" xml:space="preserve">
+    <value>El nom d'usuari '{0}' ja està en ús.</value>
+  </data>
+  <data name="IdentityDuplicateEmail" xml:space="preserve">
+    <value>El correu electrònic '{0}' ja està en ús.</value>
+  </data>
+  <data name="IdentityInvalidRoleName" xml:space="preserve">
+    <value>El nom de rol '{0}' no és vàlid.</value>
+  </data>
+  <data name="IdentityDuplicateRoleName" xml:space="preserve">
+    <value>El nom de rol '{0}' ja està en ús.</value>
+  </data>
+  <data name="IdentityUserAlreadyHasPassword" xml:space="preserve">
+    <value>El compte ja té una contrasenya.</value>
+  </data>
+  <data name="IdentityUserLockoutNotEnabled" xml:space="preserve">
+    <value>El bloqueig no està activat per a aquest compte.</value>
+  </data>
+  <data name="IdentityUserAlreadyInRole" xml:space="preserve">
+    <value>El compte ja té el rol '{0}'.</value>
+  </data>
+  <data name="IdentityUserNotInRole" xml:space="preserve">
+    <value>El compte no té el rol '{0}'.</value>
+  </data>
+  <data name="IdentityPasswordTooShort" xml:space="preserve">
+    <value>La contrasenya ha de tenir almenys {0} caràcters.</value>
+  </data>
+  <data name="IdentityPasswordRequiresUniqueChars" xml:space="preserve">
+    <value>La contrasenya ha de tenir almenys {0} caràcters diferents.</value>
+  </data>
+  <data name="IdentityPasswordRequiresNonAlphanumeric" xml:space="preserve">
+    <value>La contrasenya ha de tenir almenys un caràcter que no sigui una lletra ni un dígit.</value>
+  </data>
+  <data name="IdentityPasswordRequiresDigit" xml:space="preserve">
+    <value>La contrasenya ha de tenir almenys un dígit ('0'-'9').</value>
+  </data>
+  <data name="IdentityPasswordRequiresLower" xml:space="preserve">
+    <value>La contrasenya ha de tenir almenys una minúscula ('a'-'z').</value>
+  </data>
+  <data name="IdentityPasswordRequiresUpper" xml:space="preserve">
+    <value>La contrasenya ha de tenir almenys una majúscula ('A'-'Z').</value>
+  </data>
+  <data name="RegistroNoDisponible" xml:space="preserve">
+    <value>El registre de nous usuaris no està disponible.</value>
+  </data>
+  <data name="LoginExternoInfoNoDisponible" xml:space="preserve">
+    <value>No s'ha pogut carregar la informació de l'inici de sessió extern.</value>
+  </data>
+  <data name="LoginExternoSinCorreo" xml:space="preserve">
+    <value>El proveïdor extern no ha facilitat cap adreça de correu electrònic.</value>
+  </data>
+  <data name="LoginExternoCorreoSinVerificar" xml:space="preserve">
+    <value>El proveïdor extern no ha verificat l'adreça de correu electrònic.</value>
+  </data>
+  <data name="UsuarioEmailConAcentos" xml:space="preserve">
+    <value>El correu electrònic no pot tenir accents ni altres caràcters especials: només lletres sense accents, dígits i els caràcters - . _ @ +.</value>
+  </data>
+  <data name="ConfirmarCorreoContinuar" xml:space="preserve">
+    <value>Continua</value>
+  </data>
+</root>
