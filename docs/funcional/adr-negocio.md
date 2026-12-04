@@ -178,8 +178,9 @@ de escritura o una respuesta válida que no está en el catálogo, y cuándo int
 
 ### Resultado de la decisión
 
-Opción elegida: «comprobar por pasos», porque la IA solo interviene cuando la respuesta no es correcta y no se ha
-determinado antes que sea un error de escritura.
+Opción elegida: «comprobar por pasos», por motivos económicos: la IA se reserva para el final del proceso (solo cuando
+la respuesta no es correcta y no se ha determinado antes que sea un error de escritura) para ahorrar tokens, es decir,
+el consumo que se paga al servicio de IA.
 
 #### Consecuencias
 
