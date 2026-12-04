@@ -25,18 +25,18 @@ Irregular Verbs
 
 Plataforma web que permite a los estudiantes de la asignatura de inglés, practicar y autoevaluarse en la memorización de los verbos irregulares.
 
-No pretende ser una herramienta de evaluación con resultados utilizables a nivel académico. Se trata únicamente de un sistema pensado para facilitar el aprendizaje incremental y que el propio alumno pueda evaluar su evolución y grado de asolimiento. Inicialmente se contempla solo para alumnos cuya lengua habitual sea el español o catalan.
+No pretende ser una herramienta de evaluación con resultados utilizables a nivel académico. Se trata únicamente de un sistema pensado para facilitar el aprendizaje incremental y que el propio alumno pueda evaluar su evolución y grado de asimilación. Inicialmente se contempla solo para alumnos cuya lengua habitual sea el español o el catalán.
 
 #### Proyecto montado sobre una base de código ya existente:
 
-Se parte de un proyecto base que ya incluye la arquitectua inicial, y las funcionalidades de autenticación. 
+Se parte de un proyecto base que ya incluye la arquitectura inicial, y las funcionalidades de autenticación. 
 
-**Se usa el proyecto base como punto de partida para simular un proyecto brownflield no documentado**, de forma que el código se importa sin documentación funcional,  (si contiene instrucciones y reglas de implementación).
+**Se usa el proyecto base como punto de partida para simular un proyecto brownfield no documentado**, de forma que el código se importa sin documentación funcional,  (sí contiene instrucciones y reglas de implementación).
 
 Este proyecto base del cual se parte se ha ido generando de forma paralela a la realización de las primeras sesiones del curso AI4Devs de LIDR. Se realizó en paralelo como proyecto de pruebas. Su finalidad era servir como  plantilla reutilizable para otros proyectos basados en la misma arquitectura, stack tecnológico.
 
-El proyecto base del cual se parte implementa un sistema de autenticación completo (basado en cookies de sesión). Además reaprovecha la autenticación ya existentee como mecanismo para autenticación en un servidor OpenID Connect (implementado mediante Openiddict). Esto permite que las apis definidas en el proyecto actual puedan ser expuestas y reaprovechadas por sistemas externos que precisen autenticarse con otros sistemas.
-Dado que se pensó la plantilla o carga incial como proyecto reaprovechable para varios proyectos, ofrece opciones de configuración según necesidades del proyecto (como permitir cuentas locales o no, poder integrarse contra proveedores de identidad externos, requerir validación de email o no, posibilidad de usar 2FA...)
+El proyecto base del cual se parte implementa un sistema de autenticación completo (basado en cookies de sesión). Además reaprovecha la autenticación ya existente como mecanismo para autenticación en un servidor OpenID Connect (implementado mediante OpenIddict). Esto permite que las apis definidas en el proyecto actual puedan ser expuestas y reaprovechadas por sistemas externos que precisen autenticarse con otros sistemas.
+Dado que se pensó la plantilla o carga inicial como proyecto reaprovechable para varios proyectos, ofrece opciones de configuración según necesidades del proyecto (como permitir cuentas locales o no, poder integrarse contra proveedores de identidad externos, requerir validación de email o no, posibilidad de usar 2FA...)
 
 
 
@@ -58,32 +58,32 @@ Dado que se pensó la plantilla o carga incial como proyecto reaprovechable para
 
 ### **1.1. Objetivo:**
 
-El proposito del proyecto es facilitar a los alumnos el aperendizaje y memorización incremental de verbos irregulares.
+El propósito del proyecto es facilitar a los alumnos el aprendizaje y memorización incremental de verbos irregulares.
 
-Aprota a los alumnos la capacidad de realizar una autoevaluación (no acadmémica), previa a la realización de las pruebas reales en el aula.
+Aporta a los alumnos la capacidad de realizar una autoevaluación (no académica), previa a la realización de las pruebas reales en el aula.
 
-Sigue la metodologia de aprendizaje incremental: Hay un conjunto de verbos sobre los que se les evaluara. En este conjunto de verbos cada semana se introducen nuevos verbos en el conjunto a memorizar. 
+Sigue la metodología de aprendizaje incremental: Hay un conjunto de verbos sobre los que se les evaluará. En este conjunto de verbos cada semana se introducen nuevos verbos en el conjunto a memorizar. 
 
-En clase se les evalua de forma que se les da alguna forma verbal de cada verbo (Infinitivo, Past Simple, Past Pariciple, o la traducción), y los alumons deben completar el resto de fromas y/o traducción. 
+En clase se les evalúa de forma que se les da alguna forma verbal de cada verbo (Infinitivo, Past Simple, Past Participle, o la traducción), y los alumnos deben completar el resto de formas y/o traducción. 
 
-> A los alumnos les aporta una herramienta para facilitar la autoevaluzación y conocer su nivel de apredizaje.
+> A los alumnos les aporta una herramienta para facilitar la autoevaluación y conocer su nivel de aprendizaje.
 
 > A los profesores les aporta la posibilidad de ver la dedicación que cada alumno ha dedicado en casa (más allá del resultado de las pruebas que realicen en clase).
 
-Como punto diferencial respecto otras herramientas de aprendizaje en línea, se quiere estudiar los fallos antes de marcar una opción como incorrecta en caso de que la respuesta del alumno no coincida al 100% con la esperada. A tal efecto se prevee la posibilidad de dejar varios resultados posibles como válidos ya configurados. En caso contrario, se platea el análisis de la distancia de tecleo, la omisión, adición o transposición de carácteres. En última instancia, en caso de error y solo para las traducciones, se plantea el uso de herramientas de IA para determinar si la palabra introducida es un sinónimo de la esperada o bien si está escrita en otro idioma distinto al previsto (confusión de alumnos bilingues, por ejemplo español-catalan).
+Como punto diferencial respecto otras herramientas de aprendizaje en línea, se quiere estudiar los fallos antes de marcar una opción como incorrecta en caso de que la respuesta del alumno no coincida al 100% con la esperada. A tal efecto se prevé la posibilidad de dejar varios resultados posibles como válidos ya configurados. En caso contrario, se plantea el análisis de la distancia de tecleo, la omisión, adición o transposición de caracteres. En última instancia, en caso de error y solo para las traducciones, se plantea el uso de herramientas de IA para determinar si la palabra introducida es un sinónimo de la esperada o bien si está escrita en otro idioma distinto al previsto (confusión de alumnos bilingües, por ejemplo español-catalán).
 
 
 ### **1.2. Características y funcionalidades principales:**
 
-El producto permite registrar usuarios, que poderán ser profefores o alumnos. 
+El producto permite registrar usuarios, que podrán ser profesores o alumnos. 
 
-Los profedores serán responsables de crear y gestionar sus grupos o aulas.
+Los profesores serán responsables de crear y gestionar sus grupos o aulas.
 
 En cada grupo su profesor podrá:
 
-    - Definir los alumonos que forman parte de ese grupo. 
+    - Definir los alumnos que forman parte de ese grupo. 
 
-    - Crear rondas semanales (normalmente serán semanales, auque no tiene porque ser así). En cada ronda incluirá un conjunto de verbos (podrán ser verbos nuevos, o ya usados en rondas anteriores).
+    - Crear rondas semanales (normalmente serán semanales, aunque no tiene por qué ser así). En cada ronda incluirá un conjunto de verbos (podrán ser verbos nuevos, o ya usados en rondas anteriores).
 
     - Ver el número de intentos y resultado máximo de cada alumno / ronda.
 
@@ -93,15 +93,15 @@ Los alumnos podrán:
 
         - Practicar de forma libre con los verbos de esa ronda (ellos eligen la forma verbal que se les da como ejemplo, y rellenan el resto).
 
-        - Realizar una autoevaluación o prueba, simulando el sistema de evaluación que reptien en el aula (El sistema escogerá al hazar un número máximo de verbos de cada ronda, y para cada verbo una forma verbal que se usará como pregunta o pista. Con esta forma verbal ya dada, los alumnos deberán completar el resto de formas verbales). Al finalizar la ronda obtendrán una puntuación.
+        - Realizar una autoevaluación o prueba, simulando el sistema de evaluación que repiten en el aula (El sistema escogerá al azar un número máximo de verbos de cada ronda, y para cada verbo una forma verbal que se usará como pregunta o pista. Con esta forma verbal ya dada, los alumnos deberán completar el resto de formas verbales). Al finalizar la ronda obtendrán una puntuación.
 
-    - Acceder al historial de rondas pasadas, y consultar el contenido, número de practicas, nº de pruebas realizadas y puntuación máxima obtenida.
+    - Acceder al historial de rondas pasadas, y consultar el contenido, número de prácticas, nº de pruebas realizadas y puntuación máxima obtenida.
 
 
 
 ### **1.3. Diseño y experiencia de usuario:**
 
-Inicialmente únicamente se plantea que cada verbo aparezca como una tarjeta, donde constarán las 3 formas verbales la taducción, y una imagen asociado a cada verbo para facilitar la memorización.
+Inicialmente únicamente se plantea que cada verbo aparezca como una tarjeta, donde constarán las 3 formas verbales, la traducción y una imagen asociada a cada verbo para facilitar la memorización.
 
 ### **1.4. Instrucciones de instalación:**
 
@@ -121,9 +121,9 @@ Stack tecnológico:
     
     Backend API y Frontend basado en Blazor (usando render mode Auto: SSR interactivo, Static Server, Webassembly). 
 
-    Autenticaicón compatible con OpenID connect (mediante openIddict). Páginas / componentes de autenticación con ejecución privada en modo servidor html estático.
+    Autenticación compatible con OpenID connect (mediante OpenIddict). Páginas / componentes de autenticación con ejecución privada en modo servidor html estático.
 
-    Base de datos postgreSQL.
+    Base de datos PostgreSQL.
 
     Canal de comunicación servidor / clientes via push a tiempo real con  websockets / SignalR.
     
@@ -132,7 +132,7 @@ Stack tecnológico:
     Backend y Frontend desplegados como un único servicio conjunto (bajo un mismo hostname, configuración y proceso)    
 
 
-*Esta arquitectura responde a la necesidad de desplegar aplicaciones de la forma más rápida y facil posible. Indicada para proyectos de baja carga / prototipaje. En proyectos donde la escalabilidad sea un requisito esta arquitectura no es la indicada. En su lugar se separaria el frontend del backend (Separado por responsabilidades o controladores. El servidor de autenticación openID conservaria los componentes UI de autenticación*
+*Esta arquitectura responde a la necesidad de desplegar aplicaciones de la forma más rápida y fácil posible. Indicada para proyectos de baja carga / prototipaje. En proyectos donde la escalabilidad sea un requisito esta arquitectura no es la indicada. En su lugar se separaría el frontend del backend (Separado por responsabilidades o controladores. El servidor de autenticación openID conservaría los componentes UI de autenticación*
 
 
 ### **2.3. Descripción de alto nivel del proyecto y estructura de ficheros**
