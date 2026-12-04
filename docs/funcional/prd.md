@@ -4,7 +4,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.1 |
+| Versión | 0.2 |
 | Estado | Borrador |
 | Responsable de producto | Enric Miralles |
 | Última actualización | 2026-12-04 |
@@ -180,8 +180,28 @@ informes.
 - Cuánto se descuenta por un error leve de escritura.
 - El porcentaje de alumnos que practican cada semana que se considerará un éxito al ampliar a una clase.
 
-## 7. Historial de cambios
+## 7. Épicas
+
+Las épicas se agrupan por capacidades del producto. El detalle y sus historias están en el
+[índice de épicas](epicas/README.md).
+
+| Épica | Capacidad | Prioridad del plazo |
+|---|---|---|
+| [E01 — Acceso y cuentas](epicas/E01-acceso-y-cuentas/epica.md) | Quién entra y cómo | 1 |
+| [E02 — Catálogo de verbos](epicas/E02-catalogo-de-verbos/epica.md) | El contenido común | 1 |
+| [E03 — Clases](epicas/E03-clases/epica.md) | Organizar a los alumnos | 1 |
+| [E04 — Rondas](epicas/E04-rondas/epica.md) | Planificar el estudio | 1 |
+| [E05 — Corrección y puntuación](epicas/E05-correccion-y-puntuacion/epica.md) | Decidir si una respuesta es correcta y cuánto vale | 1; errores de escritura, 2; IA, 3 |
+| [E06 — Práctica](epicas/E06-practica/epica.md) | Estudiar sin nota | 1 |
+| [E07 — Prueba](epicas/E07-prueba/epica.md) | Autoevaluarse | 1 |
+| [E08 — Seguimiento e historial](epicas/E08-seguimiento-e-historial/epica.md) | Ver el progreso | 1 |
+
+El idioma (castellano y catalán) y el uso en el móvil, la tableta y el ordenador no son una épica: los cumple cada
+historia.
+
+## 8. Historial de cambios
 
 | Versión | Fecha | Cambio | Decisión relacionada |
 |---|---|---|---|
 | 0.1 | 2026-12-04 | Versión inicial, a partir de la definición del producto con su responsable | [ADR-N-0001](adr-negocio.md#adr-n-0001-traducción-válida-en-cualquier-idioma-de-la-plataforma), [ADR-N-0002](adr-negocio.md#adr-n-0002-puntuación-parcial-de-los-errores-leves-de-escritura), [ADR-N-0003](adr-negocio.md#adr-n-0003-alta-de-cuentas-sin-autorregistro), [ADR-N-0004](adr-negocio.md#adr-n-0004-selección-de-los-verbos-de-la-prueba), [ADR-N-0005](adr-negocio.md#adr-n-0005-corrección-por-pasos-con-la-ia-como-último-recurso) |
+| 0.2 | 2026-12-04 | Distribución en épicas por capacidades (sección 7) | — |

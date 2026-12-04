@@ -3,6 +3,17 @@
 <!-- Índice de las épicas del producto. Cada épica tiene su carpeta E<nn>-<nombre> creada a partir de
 docs/funcional/plantillas/epica.md. Reglas en docs/documentacion.md. -->
 
+Las épicas se agrupan por capacidades del producto. Orden de dependencia: E01 → E02 → E03 → E04 → E05 → E06 y E07 →
+E08. El idioma (castellano y catalán) y el uso en el móvil, la tableta y el ordenador no son una épica: los cumple
+cada historia.
+
 | Épica | Objetivo | Historias | Estado |
 |---|---|---|---|
-| [E01 — <nombre>](E01-<nombre>/epica.md) | | <n> | Borrador / En curso / Completada |
+| [E01 — Acceso y cuentas](E01-acceso-y-cuentas/epica.md) | Que solo entren las personas dadas de alta por el administrador o un profesor | 0 | Borrador |
+| [E02 — Catálogo de verbos](E02-catalogo-de-verbos/epica.md) | Un catálogo común con formas, traducciones e imágenes | 0 | Borrador |
+| [E03 — Clases](E03-clases/epica.md) | Que el profesor organice a sus alumnos en clases | 0 | Borrador |
+| [E04 — Rondas](E04-rondas/epica.md) | Que el profesor planifique el estudio en rondas | 0 | Borrador |
+| [E05 — Corrección y puntuación](E05-correccion-y-puntuacion/epica.md) | Decidir si una respuesta es correcta y cuánto vale | 0 | Borrador |
+| [E06 — Práctica](E06-practica/epica.md) | Que el alumno estudie con corrección inmediata | 0 | Borrador |
+| [E07 — Prueba](E07-prueba/epica.md) | Que el alumno se autoevalúe como en el aula | 0 | Borrador |
+| [E08 — Seguimiento e historial](E08-seguimiento-e-historial/epica.md) | Que el alumno vea su progreso y el profesor el uso | 0 | Borrador |
