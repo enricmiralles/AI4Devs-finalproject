@@ -21,6 +21,17 @@
           }
         ]
       }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "dotnet run \"$CLAUDE_PROJECT_DIR/.claude/hooks/registrar-prompt.cs\"",
+            "timeout": 60
+          }
+        ]
+      }
     ]
   },
   "permissions": {

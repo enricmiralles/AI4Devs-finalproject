@@ -272,8 +272,14 @@ el dominio): una capa interior MUST NOT referenciar a una exterior, ni directa n
 - La rama es por unidad de trabajo, no por petición. Antes de tocar código, mira en qué rama estás: si ya es una rama de trabajo —cualquiera que no sea `main`—, sigue en ella en vez de crear otra. Solo desde main crea una nueva (`git checkout -b feat/<slug>`). Nunca commitear directo en main.
 - El commit sí es por petición: al cerrar cada una, usar la skill /commit.
 - No des una unidad de trabajo por cerrada sin confirmación. Pregunta antes si la termina y lanza PR.
-- Al cerrar la unidad de trabajo, solicita permiso para lanzar un PR y créalo (`gh pr create` con una descripción completa de los cambios). Después lanza el agente `adversarial-reviewer` con el número del PR y publica su resultado como comentario del PR (`gh pr comment <n> --body-file <fichero>`). Si hay hallazgos críticos o altos, indícalo en el chat junto a la URL.
+- Al cerrar la unidad de trabajo, solicita permiso para lanzar un PR y créalo (`gh pr create` con una descripción completa de los cambios). Después lanza el agente `adversarial-reviewer` con el número del PR y publica su resultado como comentario del PR (`gh pr comment <n> --body-file <fichero>`). Si hay hallazgos críticos o altos, indícalo en el chat junto a la URL. La revisión se repite cada vez que se suben commits nuevos a un PR ya abierto: se lanza de nuevo el agente sobre el estado actual del PR y se publica su resultado como un comentario nuevo (sin editar los anteriores).
 - No repitas ese resumen en el chat: la sesión se va a perder, el PR no. Responde solo con la URL del PR y los hallazgos críticos.
 - Los ADR (`docs/dev-standards/adr-tecnico.md` y `docs/funcional/adr-negocio.md`) solo se escriben con la confirmación del usuario. Cuando una decisión merezca un ADR, el agente propone registrarlo (identificador, título y resumen de la decisión) y espera: registrarlo o no lo decide el usuario. Esto incluye cambiar el **Estado** de un ADR existente.
+- Un hook (`.claude/hooks/registrar-prompt.cs`) registra todos los prompts de cada sesión en `docs/registro-prompts`. Los
+  usuarios MUST NOT incluir información confidencial en los prompts (contraseñas, tokens, claves, cadenas de conexión,
+  datos personales...). Cada petición lleva el modelo, el effort y el modo de permisos. El modelo y el effort son los
+  últimos conocidos en el transcript de la sesión, con su fuente: `/model` (la selección actual), `petición anterior`
+  (los de la última petición a la API: un cambio hecho sin `/model` se ve a partir del prompt siguiente) o `sin datos`
+  (primer prompt de la sesión o tras `/clear`, en que el modelo y el effort salen `desconocido`).
 - Lo mismo se aplica a la documentación: el agente MUST pedir confirmación antes de reescribir `AGENTS.md`, `CLAUDE.md` o cualquier documento de `docs/` (instrucciones de `dev-standards/`, `documentacion.md`, PRD, épicas e historias). Propone el cambio y lo aplica solo si el usuario lo aprueba, salvo que el usuario lo haya pedido de forma explícita.
 
