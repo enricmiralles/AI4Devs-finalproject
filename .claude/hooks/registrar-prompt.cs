@@ -33,8 +33,9 @@ try
     sb.Append($"## {ahora:yyyy-MM-dd HH:mm:ss} UTC\n\n");
     var modo = entrada.TryGetProperty("permission_mode", out var m) && m.ValueKind == JsonValueKind.String ? m.GetString() : null;
     var transcript = entrada.TryGetProperty("transcript_path", out var t) && t.ValueKind == JsonValueKind.String ? t.GetString() : null;
-    var (modelo, effort) = LeerTranscript(transcript);
-    sb.Append($"_Modelo: {modelo ?? "desconocido"} · Effort: {effort ?? "desconocido"} · Modo: {modo ?? "desconocido"}_\n\n");
+    // Modelo y effort son los últimos conocidos; la fuente indica de dónde salen (ver LeerTranscript).
+    var (modelo, effort, fuente) = LeerTranscript(transcript);
+    sb.Append($"_Modelo: {modelo ?? "desconocido"} · Effort: {effort ?? "desconocido"} · Fuente: {fuente} · Modo: {modo ?? "desconocido"}_\n\n");
     // Cita en bloque para conservar saltos de línea sin romper el Markdown.
     foreach (var linea in prompt.Replace("\r\n", "\n").Replace('\r', '\n').TrimEnd().Split('\n'))
         sb.Append(linea.Length == 0 ? ">\n" : $"> {linea}\n");
@@ -56,12 +57,18 @@ catch
 // El texto de /model no es una API documentada: si cambia de formato deja de casar y se usa la última petición
 // (con un prompt de retraso). Al ser por sesión, un /model en otra sesión no afecta. En el primer prompt de la
 // sesión todavía no hay eventos y ambos salen null.
-static (string? Modelo, string? Effort) LeerTranscript(string? transcript)
+// La fuente se registra junto a los valores, porque son los últimos conocidos y no siempre los del prompt actual:
+// - "/model": salen de la salida de /model, así que reflejan la selección actual;
+// - "petición anterior": salen de la última petición a la API; un cambio hecho sin /model (p. ej. /effort o un
+//   atajo) solo se verá a partir del prompt siguiente;
+// - "sin datos": aún no hay ningún evento (primer prompt de la sesión o tras /clear); modelo y effort, "desconocido".
+static (string? Modelo, string? Effort, string Fuente) LeerTranscript(string? transcript)
 {
     string? modelo = null, effort = null;
+    var fuente = "sin datos";
     try
     {
-        if (string.IsNullOrEmpty(transcript) || !File.Exists(transcript)) return (null, null);
+        if (string.IsNullOrEmpty(transcript) || !File.Exists(transcript)) return (null, null, fuente);
         using var fs = new FileStream(transcript, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
         const int cola = 512 * 1024;
         fs.Seek(Math.Max(0, fs.Length - cola), SeekOrigin.Begin);
@@ -80,6 +87,7 @@ static (string? Modelo, string? Effort) LeerTranscript(string? transcript)
                     var origen = Texto(e, "querySource");
                     if (origen != "repl_main_thread" || !e.TryGetProperty("params", out var par)) continue;
                     modelo = Texto(par, "model");
+                    fuente = "petición anterior";
                     effort = par.TryGetProperty("output_config", out var cfg) ? Texto(cfg, "effort") : null;
                 }
                 else if (tipo == "user" && Texto(e, "rowSource") == "local"
@@ -87,6 +95,7 @@ static (string? Modelo, string? Effort) LeerTranscript(string? transcript)
                          && patronModel.Match(contenido) is { Success: true } coincidencia)
                 {
                     modelo = IdModelo(coincidencia.Groups["modelo"].Value);
+                    fuente = "/model";
                     effort = coincidencia.Groups["effort"].Success ? coincidencia.Groups["effort"].Value : null;
                 }
             }
@@ -94,7 +103,7 @@ static (string? Modelo, string? Effort) LeerTranscript(string? transcript)
         }
     }
     catch { /* se devuelve lo que se haya leído */ }
-    return (Limpiar(modelo), Limpiar(effort));
+    return (Limpiar(modelo), Limpiar(effort), fuente);
 }
 
 // "Opus 5.5" -> "claude-opus-5-5"; cualquier otra forma se devuelve tal cual.

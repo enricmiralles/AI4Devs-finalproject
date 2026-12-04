@@ -277,6 +277,9 @@ el dominio): una capa interior MUST NOT referenciar a una exterior, ni directa n
 - Los ADR (`docs/dev-standards/adr-tecnico.md` y `docs/funcional/adr-negocio.md`) solo se escriben con la confirmación del usuario. Cuando una decisión merezca un ADR, el agente propone registrarlo (identificador, título y resumen de la decisión) y espera: registrarlo o no lo decide el usuario. Esto incluye cambiar el **Estado** de un ADR existente.
 - Un hook (`.claude/hooks/registrar-prompt.cs`) registra todos los prompts de cada sesión en `docs/registro-prompts`. Los
   usuarios MUST NOT incluir información confidencial en los prompts (contraseñas, tokens, claves, cadenas de conexión,
-  datos personales...).
+  datos personales...). Cada petición lleva el modelo, el effort y el modo de permisos. El modelo y el effort son los
+  últimos conocidos en el transcript de la sesión, con su fuente: `/model` (la selección actual), `petición anterior`
+  (los de la última petición a la API: un cambio hecho sin `/model` se ve a partir del prompt siguiente) o `sin datos`
+  (primer prompt de la sesión o tras `/clear`, en que el modelo y el effort salen `desconocido`).
 - Lo mismo se aplica a la documentación: el agente MUST pedir confirmación antes de reescribir `AGENTS.md`, `CLAUDE.md` o cualquier documento de `docs/` (instrucciones de `dev-standards/`, `documentacion.md`, PRD, épicas e historias). Propone el cambio y lo aplica solo si el usuario lo aprueba, salvo que el usuario lo haya pedido de forma explícita.
 
