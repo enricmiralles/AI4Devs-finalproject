@@ -11,6 +11,7 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 |---|---|---|---|
 | [ADR-T-0001](#adr-t-0001-router-interactivo-global-y-caché-persistida-de-datos-maestros) | Router interactivo global y caché persistida de datos maestros | 2026-12-02 | Aceptada |
 | [ADR-T-0002](#adr-t-0002-invalidación-de-la-caché-del-cliente-coordinada-por-el-servidor-con-eventos-de-dominio-y-signalr) | Invalidación de la caché del cliente coordinada por el servidor con eventos de dominio y SignalR | 2026-12-02 | Aceptada |
+| [ADR-T-0003](#adr-t-0003-alta-de-cuentas-sin-autorregistro-con-la-autenticación-existente) | Alta de cuentas sin autorregistro con la autenticación existente | 2026-12-04 | Aceptada |
 
 ## Decisiones
 
@@ -229,6 +230,55 @@ WebAssembly y en Server que un alta hecha desde otra sesión se ve al navegar si
 - Documentado en: "Sincronización de la caché entre clientes" de `docs/dev-standards/frontend.md`; "Eventos de dominio entre
   agregados" y "Feature toggles" de `docs/dev-standards/backend.md`; "Servicios del cliente" de
   `docs/dev-standards/api-cliente.md`.
+
+## ADR-T-0003: Alta de cuentas sin autorregistro con la autenticación existente
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-04
+- **Decisores:** Responsable técnico del proyecto
+
+### Contexto y planteamiento del problema
+
+[ADR-N-0003](../funcional/adr-negocio.md#adr-n-0003-alta-de-cuentas-sin-autorregistro) decide que no hay
+autorregistro: el administrador da de alta a los profesores y el profesor a sus alumnos, con una contraseña provisional
+y sin validar el correo, y el acceso con Google solo vale para cuentas existentes. ¿Cómo se implementa con lo que ya
+trae la base?
+
+### Opciones consideradas
+
+1. Configurar la autenticación existente. No se plantearon alternativas.
+
+### Resultado de la decisión
+
+Opción elegida: «configurar la autenticación existente»:
+
+- `Autenticacion:UserRegistration = false` (sin registro, tampoco con un proveedor externo),
+  `Autenticacion:RequiereConfirmarEmail = false` y `Autenticacion:LocalUsers = true` (contraseña provisional).
+- Login externo con Google: sección `Google:Authentication` (`ClientId`, `ClientSecret`) en User Secrets o en las
+  variables de entorno.
+- Las altas se hacen con `CrearUsuarioCommand` con envío de credenciales por correo, que genera la contraseña y marca
+  `DebeCambiarPassword`.
+
+#### Consecuencias
+
+- Bueno, porque el registro, el login con Google, la contraseña provisional y el cambio obligatorio ya existen.
+- Neutral, porque enviar las credenciales exige un proveedor de correo real (`EmailProvider:Provider` distinto de
+  `None`).
+- Neutral, porque quien entra con Google sin cuenta ve `AltaExternaNoDisponible`, que hoy remite al administrador; hay
+  que cambiar el texto para que remita al profesor.
+- Neutral, porque `CrearUsuarioCommand` exige `Rol.Administrador`: el alta de alumnos por parte del profesor necesita
+  una autorización nueva.
+- Neutral, porque Google solo entra en la cuenta creada por el profesor si da el correo como verificado
+  (`ProveedoresLoginExterno.CorreoVerificado`).
+
+### Más información
+
+- Sustituye a: —
+- Componentes afectados: configuración (`Autenticacion`, `Google:Authentication`, `EmailProvider`),
+  `CrearUsuarioCommand`, `ExternalLogin.razor`, `Textos.resx`/`Textos.ca.resx` (`AltaExternaNoDisponible`).
+- Relacionadas: [ADR-N-0003](../funcional/adr-negocio.md#adr-n-0003-alta-de-cuentas-sin-autorregistro).
+- Documentado en: "Configuración de la autenticación" y "Correo verificado del proveedor externo" de
+  `docs/dev-standards/autenticacion.md`.
 
 ## Plantilla de una decisión
 

@@ -13,6 +13,7 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-N-0002](#adr-n-0002-puntuación-parcial-de-los-errores-leves-de-escritura) | Puntuación parcial de los errores leves de escritura | 2026-12-04 | Aceptada |
 | [ADR-N-0003](#adr-n-0003-alta-de-cuentas-sin-autorregistro) | Alta de cuentas sin autorregistro | 2026-12-04 | Aceptada |
 | [ADR-N-0004](#adr-n-0004-selección-de-los-verbos-de-la-prueba) | Selección de los verbos de la prueba | 2026-12-04 | Aceptada |
+| [ADR-N-0005](#adr-n-0005-corrección-por-pasos-con-la-ia-como-último-recurso) | Corrección por pasos con la IA como último recurso | 2026-12-04 | Aceptada |
 
 ## Decisiones
 
@@ -157,6 +158,40 @@ completa al azar.
 - Sustituye a: —
 - Ámbito: PRD, 4.1 (prueba)
 - Relacionadas: —
+
+## ADR-N-0005: Corrección por pasos con la IA como último recurso
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-04
+- **Decisores:** Responsable de producto (Enric Miralles)
+
+### Contexto y planteamiento del problema
+
+Cuando una respuesta no coincide con ninguna de las del catálogo, hay que decidir cómo se comprueba si es un error leve
+de escritura o una respuesta válida que no está en el catálogo, y cuándo interviene la IA, con un plazo de 6 semanas.
+
+### Opciones consideradas
+
+1. Comprobar por pasos: primero las respuestas del catálogo, después los errores leves de escritura y, solo para la
+   traducción y si no se ha resuelto antes, la IA (sinónimo o traducción a otro idioma).
+2. Sin IA: solo las respuestas del catálogo y los errores leves de escritura.
+
+### Resultado de la decisión
+
+Opción elegida: «comprobar por pasos», porque la IA solo interviene cuando la respuesta no es correcta y no se ha
+determinado antes que sea un error de escritura.
+
+#### Consecuencias
+
+- Bueno, porque se reconocen sinónimos y traducciones al otro idioma que no están en el catálogo.
+- Malo, porque la IA tiene coste, depende de un servicio externo y no siempre responde igual.
+- Neutral, porque depende del plazo: si no cabe, se aplica la opción 2.
+
+### Más información
+
+- Sustituye a: —
+- Ámbito: PRD, 4.1 (corrección y puntuación) y 6 (restricciones)
+- Relacionadas: ADR-N-0001, ADR-N-0002
 
 ## Plantilla de una decisión
 

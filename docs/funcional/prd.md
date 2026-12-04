@@ -184,4 +184,4 @@ informes.
 
 | Versión | Fecha | Cambio | Decisión relacionada |
 |---|---|---|---|
-| 0.1 | 2026-12-04 | Versión inicial, a partir de la definición del producto con su responsable | [ADR-N-0001](adr-negocio.md#adr-n-0001-traducción-válida-en-cualquier-idioma-de-la-plataforma), [ADR-N-0002](adr-negocio.md#adr-n-0002-puntuación-parcial-de-los-errores-leves-de-escritura), [ADR-N-0003](adr-negocio.md#adr-n-0003-alta-de-cuentas-sin-autorregistro), [ADR-N-0004](adr-negocio.md#adr-n-0004-selección-de-los-verbos-de-la-prueba) |
+| 0.1 | 2026-12-04 | Versión inicial, a partir de la definición del producto con su responsable | [ADR-N-0001](adr-negocio.md#adr-n-0001-traducción-válida-en-cualquier-idioma-de-la-plataforma), [ADR-N-0002](adr-negocio.md#adr-n-0002-puntuación-parcial-de-los-errores-leves-de-escritura), [ADR-N-0003](adr-negocio.md#adr-n-0003-alta-de-cuentas-sin-autorregistro), [ADR-N-0004](adr-negocio.md#adr-n-0004-selección-de-los-verbos-de-la-prueba), [ADR-N-0005](adr-negocio.md#adr-n-0005-corrección-por-pasos-con-la-ia-como-último-recurso) |
