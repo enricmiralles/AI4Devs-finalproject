@@ -1,75 +1,187 @@
-# PRD — <Nombre del producto>
+# PRD — Irregular Verbs
 
 <!-- Documento de producto en lenguaje no técnico. Reglas en docs/documentacion.md. -->
 
 | Campo | Valor |
 |---|---|
 | Versión | 0.1 |
-| Estado | Borrador / Aprobado |
-| Responsable de producto | <nombre> |
-| Última actualización | <aaaa-mm-dd> |
+| Estado | Borrador |
+| Responsable de producto | Enric Miralles |
+| Última actualización | 2026-12-04 |
 
-## 1. Visión
+## 1. Encuadre del problema
 
-<!-- En pocas frases: qué es el producto y qué cambia para sus usuarios. -->
+En la asignatura de inglés de ESO, los alumnos memorizan los verbos irregulares de forma incremental. Tienen el
+listado completo de verbos y cada semana el profesor indica cuáles se añaden a lo que hay que saber; algunas semanas
+no se añade ninguno, para consolidar lo aprendido, y en algún momento se puede empezar de cero sin los verbos
+anteriores. En el aula se les evalúa así: de cada verbo se da una forma (infinitivo, pasado simple, participio o la
+traducción) y el alumno completa las demás.
 
-## 2. Problema y oportunidad
+Hoy no hay ninguna herramienta de estudio para esto: cada alumno estudia con el listado en papel y algunos se hacen
+sus propias tarjetas. Esto tiene tres consecuencias:
 
-<!-- Qué problema de negocio resuelve, a quién afecta y qué ocurre hoy sin el producto. -->
+- El alumno no sabe si domina los verbos hasta que hace la prueba en el aula.
+- Repasar los verbos de las semanas anteriores depende de la constancia de cada uno.
+- El profesor no sabe cuánto se practica en casa.
 
-## 3. Objetivos y métricas de éxito
+El caso es real. Se empieza con un piloto (un profesor y un alumno) y, si funciona, se podría ampliar a una clase,
+después a un centro y, más adelante, ofrecerlo a otros centros.
+
+## 2. Usuarios y estado actual
+
+| Perfil | Quién es | Cómo lo resuelve hoy | Qué necesita |
+|---|---|---|---|
+| Alumno | Estudiante de ESO (menor de edad) con la cuenta de correo de su centro | Listado en papel; algunos hacen tarjetas a mano | Practicar los verbos que le tocan, desde cualquier dispositivo, y saber cómo va antes de la prueba en el aula |
+| Profesor | Docente de inglés que organiza el estudio semanal de su clase | Indica en clase los verbos de la semana; no sabe quién estudia en casa | Preparar las rondas de su clase y ver si los alumnos usan la herramienta |
+| Administrador | Quien mantiene la plataforma (en el piloto, el mismo profesor) | — | Mantener el catálogo de verbos y dar de alta a los profesores |
+
+Una misma persona puede ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
+
+## 3. Propuesta de valor
+
+- **Para el alumno.** Practica los verbos que le tocan, cuando quiere y desde cualquier dispositivo, en las mismas
+  condiciones que la prueba del aula. Recibe la corrección al momento, con el motivo del error, y una nota orientativa.
+  Cada verbo se presenta como una tarjeta con sus tres formas, la traducción y una imagen que ayuda a recordarlo.
+- **Una corrección que distingue el despiste de no saberse el verbo.** Este es el elemento diferencial:
+  - Se aceptan las respuestas alternativas válidas.
+  - Un error leve de escritura (*b* por *v*, una *o* en lugar de *oo*, dos letras cambiadas de orden) cuenta en parte
+    y se avisa del error, en vez de dar toda la respuesta por mala. La herramienta aplica su propio criterio de
+    puntuación, independiente del que use cada profesor en el aula.
+  - Si es posible, se reconocen sinónimos y traducciones al otro idioma.
+- **Pensada para un entorno bilingüe.** La traducción vale en castellano o en catalán, indistintamente, sea cual sea
+  el idioma en que se usa la plataforma.
+- **Para el profesor.** Organiza el estudio semanal de su clase en rondas y ve cuánto practica cada alumno y su mejor
+  nota, para decidir si vale la pena mantener la herramienta.
+- **No es evaluativa.** Las notas son orientativas, para el alumno, y no tienen valor académico.
+
+## 4. Alcance
+
+### 4.1 Incluido
+
+**Acceso y cuentas**
+- Nadie se registra por su cuenta:
+  - el administrador da de alta a los profesores, o da el rol de profesor a alguien que ya tiene cuenta;
+  - el profesor da de alta a sus alumnos, o añade a su clase a alguien que ya tiene cuenta.
+- Al darle de alta, la persona recibe por correo una contraseña provisional y la cambia en su primer acceso.
+- Si está activado el acceso con la cuenta de Google del centro, se entra con ella, sin contraseña. Si alguien entra con
+  Google y no tiene cuenta en la plataforma, ve un mensaje que le dice que hable con su profesor, y no se le crea ninguna
+  cuenta.
+- No se pide confirmar el correo.
+- La plataforma está en castellano y catalán, y se puede usar en el móvil, la tableta y el ordenador.
+
+**Catálogo de verbos (administrador)**
+- Hay un único catálogo para toda la plataforma. Cada verbo tiene su infinitivo, su pasado simple, su participio, una
+  o varias traducciones válidas y una imagen de uso libre.
+- La primera traducción es la que se muestra como respuesta correcta, pero se acepta cualquiera de ellas. No se indica
+  a qué idioma pertenece cada una.
+- Una forma puede tener dos palabras que hay que dar las dos (p. ej. *was / were*), o dos alternativas de las que vale
+  cualquiera (p. ej. *learnt / learned*), marcadas como opcionales. Esto ya viene indicado en el catálogo.
+- Los profesores usan el catálogo, pero no lo modifican.
+
+**Clases (profesor)**
+- El profesor crea sus clases y decide qué alumnos tiene cada una.
+- Un alumno solo está en una clase activa a la vez, pero conserva las clases de cursos anteriores.
+- Al terminar el curso, el profesor da la clase por finalizada.
+
+**Rondas (profesor)**
+- En cada clase, el profesor crea y edita rondas. Para cada ronda decide:
+  - las fechas entre las que está activa;
+  - la lista completa de verbos, que normalmente acumula los de las rondas anteriores pero no tiene por qué;
+  - el número máximo de verbos de la prueba.
+- Puede haber varias rondas activas a la vez.
+
+**Práctica (alumno)**
+- Se puede practicar con los verbos de cualquier ronda: las activas y las ya pasadas, tanto de la clase actual como de
+  las anteriores.
+- El alumno elige el verbo y la forma que se le da como pista, y completa las demás.
+- La corrección es inmediata, con las mismas reglas que la prueba: se muestra la respuesta correcta y, si hay error,
+  de qué tipo es.
+
+**Prueba (alumno)**
+- Solo se puede hacer en las rondas activas, sin límite de tiempo y tantas veces como se quiera.
+- Verbos que entran:
+  - si la ronda tiene tantos verbos como el máximo o menos, entran todos;
+  - si tiene más, entran todos los verbos nuevos de la ronda (los que no salían en ninguna ronda anterior de la clase)
+    y el resto se completa con una selección aleatoria, distinta en cada prueba.
+- De cada verbo se da una forma al azar como pista y el alumno completa las demás.
+- Al terminar, el alumno ve su nota en porcentaje (de 0 a 100). Se guarda el resultado de cada prueba, para poder ver
+  la evolución.
+
+**Corrección y puntuación**
+- Cada forma que hay que completar vale un punto. La nota final es el porcentaje sobre el total.
+- Si una forma tiene dos palabras obligatorias y el alumno solo da una, puntúa en proporción a las que faltan (0,5 si
+  da 1 de 2). Si la forma tiene una sola palabra y el alumno da más de una, se descuenta en la misma proporción.
+- La traducción es correcta si coincide con cualquiera de las del catálogo, en castellano o en catalán.
+- Un error leve de escritura cuenta como parcialmente correcto, con un aviso que explica el error, y se descuenta una
+  parte de la nota. Son errores leves: una tecla de al lado, una letra que falta, una que sobra o dos letras cambiadas
+  de orden.
+- **Condicional según el plazo:** solo para la traducción y solo cuando la respuesta no es correcta ni es un error leve
+  de escritura, un servicio de IA comprueba si es un sinónimo o una traducción a otro idioma que no está en el catálogo.
+  En ese caso, se da por correcta.
+
+**Seguimiento e historial**
+- Al entrar, el alumno va directamente a su clase activa. Desde ahí puede consultar las rondas pasadas y las clases
+  finalizadas. De cada ronda ve los verbos, el número de prácticas y de pruebas y su nota máxima.
+- El profesor ve, para cada alumno y ronda, el número de prácticas, el número de pruebas y la nota máxima.
+
+### 4.2 Fuera de alcance
+
+- Que los alumnos o los profesores se registren por su cuenta.
+- Varios centros.
+- Que cada profesor tenga su propio catálogo de verbos.
+- Distinguir las traducciones por idioma.
+- Hacer pruebas en las rondas que ya no están activas.
+- Ver el detalle de las pruebas ya hechas (respuesta a respuesta) y gráficas de evolución. Es una mejora futura.
+- El tiempo dedicado y los verbos que más falla cada alumno o la clase. Son deseables para una versión posterior.
+- Gamificación, rankings, notificaciones y recordatorios, exportación de notas, repetición espaciada, vocabulario que
+  no sean verbos irregulares, otros idiomas y una aplicación nativa.
+- Cualquier uso de las notas con valor académico.
+
+## 5. Métricas de éxito
 
 | Objetivo | Cómo se mide | Valor esperado |
 |---|---|---|
-| | | |
+| Puesta en marcha a tiempo | Plataforma en producción con el alcance mínimo (clases, rondas, práctica y prueba) | En 6 semanas como máximo |
+| Uso durante el piloto | Rondas que tienen alguna práctica | Todas las rondas |
+| Aprendizaje durante el piloto | Evolución de la nota de las pruebas dentro de cada ronda (semana) | Tendencia ascendente |
+| Uso al ampliar a una clase | Porcentaje de alumnos que practican cada semana | Pendiente de fijar al ampliar |
+| Utilidad para el profesor | El profesor decide mantener la herramienta a partir de los datos de uso | Se mantiene después del piloto |
 
-## 4. Usuarios y perfiles
+En el piloto, estos datos se consultan directamente de los resultados guardados; no se necesita ninguna pantalla de
+informes.
 
-| Perfil | Quién es | Qué necesita del producto |
-|---|---|---|
-| | | |
+## 6. Supuestos y restricciones
 
-## 5. Alcance
+**Supuestos**
+- Los alumnos tienen la cuenta de correo del centro y la usan para acceder.
+- El administrador carga el catálogo de verbos y sus imágenes antes de la primera ronda. Las imágenes son de uso libre.
+- Un verbo es nuevo en una ronda si no aparecía en ninguna ronda anterior de la misma clase.
+- Si los verbos nuevos de una ronda superan el máximo de la prueba, se elige al azar entre ellos.
+- Cuenta como una práctica cada verbo que el alumno completa y se le corrige en el modo práctica.
+- Cuando la pista es la traducción, se muestra la primera traducción del catálogo.
+- En una forma con dos alternativas opcionales, vale cualquiera de las dos, y dar las dos no resta.
 
-### 5.1 Incluido
+**Restricciones**
+- Plazo máximo de 6 semanas hasta la puesta en producción. Orden de prioridad: (1) cuentas, clases, rondas, práctica,
+  prueba y seguimiento; (2) tolerancia a los errores de escritura; (3) corrección con IA.
+- Los alumnos son menores de edad. Solo se guarda lo necesario y el profesor solo ve los datos de uso y las notas.
+  Para ampliar más allá del piloto hace falta la autorización del centro para tratar los datos de sus alumnos.
 
--
-
-### 5.2 Fuera de alcance
-
--
-
-## 6. Épicas
-
-| Épica | Objetivo | Prioridad | Estado |
-|---|---|---|---|
-| [E01 — <nombre>](epicas/E01-<nombre>/epica.md) | | | |
-
-## 7. Requisitos generales
-
-<!-- Necesidades transversales expresadas en lenguaje de negocio: idiomas, horario de uso, volumen de usuarios,
-accesibilidad, privacidad y protección de datos, normativa aplicable... -->
-
--
-
-## 8. Supuestos y restricciones
-
--
-
-## 9. Riesgos
+**Riesgos**
 
 | Riesgo | Impacto | Cómo se mitiga |
 |---|---|---|
-| | | |
+| El alcance no cabe en las 6 semanas | No se llega a producción a tiempo | Prioridad fijada; la corrección con IA es lo primero que sale del alcance |
+| **Riesgo asumido:** la tolerancia a errores da por buena en parte una confusión real | El alumno puede creer que domina el verbo cuando no es así | Se asume a propósito: la herramienta tiene su propio criterio de puntuación, que no depende del que se use en el aula (donde un profesor también puede dar por medio bien un error ortográfico o tipográfico). Siempre se muestra el error y se descuenta una parte de la nota |
+| La corrección con IA tiene coste, depende de un servicio externo y no siempre responde igual | Notas que no se pueden reproducir, o un coste inesperado | Solo como último paso y solo para la traducción |
+| Un piloto con un solo alumno | No permite concluir que la herramienta mejore el aprendizaje | El piloto valida que funciona; el efecto en el aprendizaje se mide al ampliar a una clase |
 
-## 10. Glosario
+**Pendiente de decidir**
+- Cuánto se descuenta por un error leve de escritura.
+- El porcentaje de alumnos que practican cada semana que se considerará un éxito al ampliar a una clase.
 
-| Término | Significado |
-|---|---|
-| | |
-
-## 11. Historial de cambios
+## 7. Historial de cambios
 
 | Versión | Fecha | Cambio | Decisión relacionada |
 |---|---|---|---|
-| 0.1 | <aaaa-mm-dd> | Versión inicial | — |
+| 0.1 | 2026-12-04 | Versión inicial, a partir de la definición del producto con su responsable | — |
