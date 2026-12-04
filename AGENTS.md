@@ -269,7 +269,7 @@ el dominio): una capa interior MUST NOT referenciar a una exterior, ni directa n
 
 ## Reglas de proceso
 
-- La rama es por unidad de trabajo, no por petición. Antes de tocar código, mira en qué rama estás: si ya es una rama de trabajo —cualquiera que no sea `main`—, sigue en ella en vez de crear otra. Solo desde main crea una nueva (`git checkout -b feat/<slug>`). Nunca commitear directo en main.
+- La rama es por unidad de trabajo, no por petición. Antes de tocar código, mira en qué rama estás: si ya es una rama de trabajo —cualquiera que no sea `main`—, sigue en ella en vez de crear otra. Solo desde main crea una nueva: `docs/<slug>` si la unidad de trabajo es solo de documentación (PRD, épicas, historias, ADR, `docs/`) y `feat/<slug>` en el resto de casos (`git checkout -b <prefijo>/<slug>`). Nunca commitear directo en main.
 - El commit sí es por petición: al cerrar cada una, usar la skill /commit.
 - No des una unidad de trabajo por cerrada sin confirmación. Pregunta antes si la termina y lanza PR.
 - Al cerrar la unidad de trabajo, solicita permiso para lanzar un PR y créalo (`gh pr create` con una descripción completa de los cambios). Después lanza el agente `adversarial-reviewer` con el número del PR y publica su resultado como comentario del PR (`gh pr comment <n> --body-file <fichero>`). Si hay hallazgos críticos o altos, indícalo en el chat junto a la URL. La revisión se repite cada vez que se suben commits nuevos a un PR ya abierto: se lanza de nuevo el agente sobre el estado actual del PR y se publica su resultado como un comentario nuevo (sin editar los anteriores).
