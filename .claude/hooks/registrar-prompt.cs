@@ -1,6 +1,6 @@
 // Hook UserPromptSubmit de Claude Code: registra cada prompt del usuario en docs/registro-prompts.
 // Un fichero .md por sesión, nombrado yyyyMMdd-<session_id> (fecha UTC de inicio de la sesión),
-// con la lista de peticiones, su fecha y hora UTC, el modelo y el modo de permisos. Multiplataforma (.NET 10, file-based app).
+// con la lista de peticiones, su fecha y hora UTC, el modelo, el effort y el modo de permisos. Multiplataforma (.NET 10, file-based app).
 // Nunca falla: cualquier error termina con código 0 y sin salida, para no bloquear ni ensuciar el prompt.
 using System.Text;
 using System.Text.Json;
@@ -32,7 +32,13 @@ try
     sb.Append($"## {ahora:yyyy-MM-dd HH:mm:ss} UTC\n\n");
     var modo = entrada.TryGetProperty("permission_mode", out var m) ? m.GetString() : null;
     var transcript = entrada.TryGetProperty("transcript_path", out var t) ? t.GetString() : null;
-    sb.Append($"_Modelo: {ObtenerModelo(transcript) ?? "desconocido"} · Modo: {modo ?? "desconocido"}_\n\n");
+    // El effort se toma de la entrada si la trae (cadena u objeto con "level") y, si no, de la variable CLAUDE_EFFORT.
+    string? effort = null;
+    if (entrada.TryGetProperty("effort", out var ef))
+        effort = ef.ValueKind == JsonValueKind.Object && ef.TryGetProperty("level", out var nivel) ? nivel.GetString() : ef.GetString();
+    effort ??= Environment.GetEnvironmentVariable("CLAUDE_EFFORT");
+    if (string.IsNullOrWhiteSpace(effort)) effort = null;
+    sb.Append($"_Modelo: {ObtenerModelo(transcript) ?? "desconocido"} · Effort: {effort ?? "desconocido"} · Modo: {modo ?? "desconocido"}_\n\n");
     // Cita en bloque para conservar saltos de línea sin romper el Markdown.
     foreach (var linea in prompt.Replace("\r\n", "\n").Replace('\r', '\n').TrimEnd().Split('\n'))
         sb.Append(linea.Length == 0 ? ">\n" : $"> {linea}\n");

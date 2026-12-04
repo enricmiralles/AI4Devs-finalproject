@@ -449,3 +449,6 @@ FodyWeavers.xsd
 
 # Permisos personales de Claude Code
 .claude/settings.local.json
+
+# Registro de prompts de Claude Code (repositorio público: puede contener información sensible)
+docs/registro-prompts/*.md
