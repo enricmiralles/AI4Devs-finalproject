@@ -25,19 +25,18 @@ Irregular Verbs
 
 Plataforma web que permite a los estudiantes de la asignatura de inglés, practicar y autoevaluarse en la memorización de los verbos irregulares.
 
-No tiene, ni pretende llegar a abarcar, fines evaluativos válidos a nivel académicos. Se trata únicamente de un sistema pensado para facilitar el aprendizaje incremental y que el propio alumno pueda evaluar su evolución y grado de asolimiento. Inicialmente se contempla solo para alumnos cuya lengua habitual sea el español o catalan.
+No pretende ser una herramienta de evaluación con resultados utilizables a nivel académico. Se trata únicamente de un sistema pensado para facilitar el aprendizaje incremental y que el propio alumno pueda evaluar su evolución y grado de asolimiento. Inicialmente se contempla solo para alumnos cuya lengua habitual sea el español o catalan.
 
 #### Proyecto montado sobre una base de código ya existente:
 
-Se parte de un proyecto base que ya incluye la arquitectua inicial, y las opciones de autenticación. 
+Se parte de un proyecto base que ya incluye la arquitectua inicial, y las funcionalidades de autenticación. 
 
 **Se usa el proyecto base como punto de partida para simular un proyecto brownflield no documentado**, de forma que el código se importa sin documentación funcional,  (si contiene instrucciones y reglas de implementación).
 
-Este proyecto base del cual se parte se ha ido generando de forma paralela a la realización de las primeras sesiones del curso AI4Devs de LIDR. Se realizó en paralelo como proyecto de pruebas, además de servir como  plantilla reutilizable para otros proyectos basados en la misma arquitectura, stack tecnológico.
+Este proyecto base del cual se parte se ha ido generando de forma paralela a la realización de las primeras sesiones del curso AI4Devs de LIDR. Se realizó en paralelo como proyecto de pruebas. Su finalidad era servir como  plantilla reutilizable para otros proyectos basados en la misma arquitectura, stack tecnológico.
 
-
-El proyecto base del cual se parte implementa un sistema de autenticación completo (basado en cookies de sesión). Además reaprovecha la autenticación ya existentee como mecanismo para autenticación en un servidor OpenID Connect (implementado mediante Openiddict). Esto permite que las apis definidas en el proyecto puedan ser expuestas y reaprovechadas por sistemas externos que precisen autenticarse con otros sistemas.
-Dado que se pensó la plantilla o carga incial como proyecto reaprovechable para varios proyectos, ofrece opciones de configuración según necesidades del proyecto (como permitir cuentas locales o solo integracion openID, validación de email, 2FA...)
+El proyecto base del cual se parte implementa un sistema de autenticación completo (basado en cookies de sesión). Además reaprovecha la autenticación ya existentee como mecanismo para autenticación en un servidor OpenID Connect (implementado mediante Openiddict). Esto permite que las apis definidas en el proyecto actual puedan ser expuestas y reaprovechadas por sistemas externos que precisen autenticarse con otros sistemas.
+Dado que se pensó la plantilla o carga incial como proyecto reaprovechable para varios proyectos, ofrece opciones de configuración según necesidades del proyecto (como permitir cuentas locales o no, poder integrarse contra proveedores de identidad externos, requerir validación de email o no, posibilidad de usar 2FA...)
 
 
 
@@ -71,6 +70,9 @@ En clase se les evalua de forma que se les da alguna forma verbal de cada verbo 
 
 > A los profesores les aporta la posibilidad de ver la dedicación que cada alumno ha dedicado en casa (más allá del resultado de las pruebas que realicen en clase).
 
+Como punto diferencial respecto otras herramientas de aprendizaje en línea, se quiere estudiar los fallos antes de marcar una opción como incorrecta en caso de que la respuesta del alumno no coincida al 100% con la esperada. A tal efecto se prevee la posibilidad de dejar varios resultados posibles como válidos ya configurados. En caso contrario, se platea el análisis de la distancia de tecleo, la omisión, adición o transposición de carácteres. En última instancia, en caso de error y solo para las traducciones, se plantea el uso de herramientas de IA para determinar si la palabra introducida es un sinónimo de la esperada o bien si está escrita en otro idioma distinto al previsto (confusión de alumnos bilingues, por ejemplo español-catalan).
+
+
 ### **1.2. Características y funcionalidades principales:**
 
 El producto permite registrar usuarios, que poderán ser profefores o alumnos. 
@@ -89,7 +91,7 @@ Los alumnos podrán:
 
     - Acceder a las rondas activas de las clases en las que estén registrados. En cada ronda podrán:
 
-        -Practicar de forma libre con los verbos de esa ronda (ellos eligen la forma verbal que se les da como ejemplo, y rellenan el resto).
+        - Practicar de forma libre con los verbos de esa ronda (ellos eligen la forma verbal que se les da como ejemplo, y rellenan el resto).
 
         - Realizar una autoevaluación o prueba, simulando el sistema de evaluación que reptien en el aula (El sistema escogerá al hazar un número máximo de verbos de cada ronda, y para cada verbo una forma verbal que se usará como pregunta o pista. Con esta forma verbal ya dada, los alumnos deberán completar el resto de formas verbales). Al finalizar la ronda obtendrán una puntuación.
 
