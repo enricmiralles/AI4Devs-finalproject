@@ -1,7 +1,7 @@
 // Hook UserPromptSubmit de Claude Code: registra cada prompt del usuario en docs/registro-prompts.
 // Un fichero .md por sesión, nombrado yyyyMMdd-<session_id> (fecha UTC de inicio de la sesión),
 // con la lista de peticiones, su fecha y hora UTC, el modelo, el effort y el modo de permisos. Multiplataforma (.NET 10, file-based app).
-// Modelo y effort: de los ajustes de Claude Code y, si no se resuelven, del transcript (ver LeerAjustes).
+// Modelo y effort: del transcript de la sesión (ver LeerTranscript).
 // Nunca falla: cualquier error termina con código 0 y sin salida, para no bloquear ni ensuciar el prompt.
 using System.Text;
 using System.Text.Json;
@@ -33,11 +33,7 @@ try
     sb.Append($"## {ahora:yyyy-MM-dd HH:mm:ss} UTC\n\n");
     var modo = entrada.TryGetProperty("permission_mode", out var m) && m.ValueKind == JsonValueKind.String ? m.GetString() : null;
     var transcript = entrada.TryGetProperty("transcript_path", out var t) && t.ValueKind == JsonValueKind.String ? t.GetString() : null;
-    // Primero los ajustes (reflejan la elección actual de /model); si no se resuelven, el transcript (última petición).
-    var (modeloAjustes, effortAjustes) = LeerAjustes(raiz);
-    var (modeloTranscript, effortTranscript) = LeerTranscript(transcript);
-    var modelo = modeloAjustes ?? modeloTranscript;
-    var effort = effortAjustes ?? effortTranscript;
+    var (modelo, effort) = LeerTranscript(transcript);
     sb.Append($"_Modelo: {modelo ?? "desconocido"} · Effort: {effort ?? "desconocido"} · Modo: {modo ?? "desconocido"}_\n\n");
     // Cita en bloque para conservar saltos de línea sin romper el Markdown.
     foreach (var linea in prompt.Replace("\r\n", "\n").Replace('\r', '\n').TrimEnd().Split('\n'))
@@ -51,11 +47,15 @@ catch
     // Silencioso a propósito.
 }
 
-// El JSON de UserPromptSubmit no trae ni el modelo ni el effort: se toman del transcript (solo se lee su final).
-// - modelo: `message.model` del último mensaje `assistant`.
-// - effort: `params.output_config.effort` de la última línea `api-request` del hilo principal.
-// Ambos son los de la última petición a la API, así que en el primer prompt de la sesión salen null y, tras un
-// cambio con /model o /effort, el primer prompt aún muestra el valor anterior.
+// El JSON de UserPromptSubmit no trae ni el modelo ni el effort: se toman del transcript de la sesión (solo se lee
+// su final), recorriéndolo en orden y quedándose con el último de estos eventos:
+// - petición a la API (`api-request` del hilo principal): `params.model` y `params.output_config.effort`;
+// - salida de /model (línea `user` con `rowSource = local`): "Set model to `Opus 5.5` ... with `high` effort".
+//   Se escribe al ejecutar /model, antes del prompt siguiente, así que refleja el cambio sin esperar a otra petición.
+//   El nombre visible se pasa a ID ("Opus 5.5" -> "claude-opus-5-5"); si no tiene esa forma, se registra tal cual.
+// El texto de /model no es una API documentada: si cambia de formato deja de casar y se usa la última petición
+// (con un prompt de retraso). Al ser por sesión, un /model en otra sesión no afecta. En el primer prompt de la
+// sesión todavía no hay eventos y ambos salen null.
 static (string? Modelo, string? Effort) LeerTranscript(string? transcript)
 {
     string? modelo = null, effort = null;
@@ -66,90 +66,52 @@ static (string? Modelo, string? Effort) LeerTranscript(string? transcript)
         const int cola = 512 * 1024;
         fs.Seek(Math.Max(0, fs.Length - cola), SeekOrigin.Begin);
         using var lector = new StreamReader(fs, Encoding.UTF8);
+        var patronModel = new Regex(@"^<local-command-stdout>Set model to `(?<modelo>[^`]+)`(?:.*?with `(?<effort>[^`]+)` effort)?");
         string? linea;
         while ((linea = lector.ReadLine()) != null)
         {
             try
             {
-                var e = JsonDocument.Parse(linea).RootElement;
-                var tipo = e.TryGetProperty("type", out var t) && t.ValueKind == JsonValueKind.String ? t.GetString() : null;
-                if (tipo == "assistant"
-                    && e.TryGetProperty("message", out var msg) && msg.TryGetProperty("model", out var mod)
-                    && mod.ValueKind == JsonValueKind.String && mod.GetString() is { Length: > 0 } valor && valor != "<synthetic>")
-                    modelo = valor;
-                else if (tipo == "api-request"
-                    && (!e.TryGetProperty("querySource", out var origen) || origen.GetString() == "repl_main_thread")
-                    && e.TryGetProperty("params", out var par) && par.TryGetProperty("output_config", out var cfg)
-                    && cfg.TryGetProperty("effort", out var ef)
-                    && ef.ValueKind == JsonValueKind.String && ef.GetString() is { Length: > 0 } nivel)
-                    effort = nivel;
+                using var doc = JsonDocument.Parse(linea);
+                var e = doc.RootElement;
+                var tipo = Texto(e, "type");
+                if (tipo == "api-request")
+                {
+                    var origen = Texto(e, "querySource");
+                    if (origen != "repl_main_thread" || !e.TryGetProperty("params", out var par)) continue;
+                    modelo = Texto(par, "model");
+                    effort = par.TryGetProperty("output_config", out var cfg) ? Texto(cfg, "effort") : null;
+                }
+                else if (tipo == "user" && Texto(e, "rowSource") == "local"
+                         && e.TryGetProperty("message", out var msg) && Texto(msg, "content") is { } contenido
+                         && patronModel.Match(contenido) is { Success: true } coincidencia)
+                {
+                    modelo = IdModelo(coincidencia.Groups["modelo"].Value);
+                    effort = coincidencia.Groups["effort"].Success ? coincidencia.Groups["effort"].Value : null;
+                }
             }
             catch { /* primera línea cortada o línea no JSON */ }
         }
     }
     catch { /* se devuelve lo que se haya leído */ }
-    return (modelo, effort);
+    return (Limpiar(modelo), Limpiar(effort));
 }
 
-// Modelo y effort actuales según los ajustes de Claude Code, que /model guarda en settings.json. No es una API
-// documentada: ante cualquier formato inesperado devuelve null y se usa el transcript.
-// - modelo: ANTHROPIC_MODEL o la clave "model" del primer fichero que la tenga (local del proyecto, proyecto, usuario).
-//   Un alias ("opus", "sonnet[1m]") se traduce al ID completo buscando la única clave de "modelSettings" que lo contiene.
-// - effort: "modelSettings.<id>.effortLevel" o, si no existe, "effortLevel" de primer nivel.
-// No refleja un modelo forzado con `claude --model` ni un cambio que no se haya guardado en los ajustes.
-static (string? Modelo, string? Effort) LeerAjustes(string raiz)
+// "Opus 5.5" -> "claude-opus-5-5"; cualquier otra forma se devuelve tal cual.
+static string IdModelo(string nombre)
 {
-    try
-    {
-        var dirUsuario = Environment.GetEnvironmentVariable("CLAUDE_CONFIG_DIR");
-        if (string.IsNullOrEmpty(dirUsuario))
-            dirUsuario = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".claude");
-        var ficheros = new[]
-        {
-            Path.Combine(raiz, ".claude", "settings.local.json"),
-            Path.Combine(raiz, ".claude", "settings.json"),
-            Path.Combine(dirUsuario, "settings.json"),
-        };
-        var ajustes = new List<JsonElement>();
-        foreach (var f in ficheros)
-        {
-            try
-            {
-                if (!File.Exists(f)) continue;
-                var opciones = new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true };
-                var raizJson = JsonDocument.Parse(File.ReadAllText(f), opciones).RootElement;
-                if (raizJson.ValueKind == JsonValueKind.Object) ajustes.Add(raizJson);
-            }
-            catch { /* fichero ilegible: se ignora */ }
-        }
+    var m = Regex.Match(nombre.Trim(), @"^(?<familia>[A-Za-z]+) (?<version>\d+(?:\.\d+)*)$");
+    return m.Success ? $"claude-{m.Groups["familia"].Value.ToLowerInvariant()}-{m.Groups["version"].Value.Replace('.', '-')}" : nombre;
+}
 
-        static string? Texto(JsonElement e, string nombre) =>
-            e.TryGetProperty(nombre, out var v) && v.ValueKind == JsonValueKind.String && v.GetString() is { Length: > 0 } s ? s : null;
+static string? Texto(JsonElement e, string nombre) =>
+    e.ValueKind == JsonValueKind.Object && e.TryGetProperty(nombre, out var v) && v.ValueKind == JsonValueKind.String
+    && v.GetString() is { Length: > 0 } s ? s : null;
 
-        var alias = Environment.GetEnvironmentVariable("ANTHROPIC_MODEL");
-        if (string.IsNullOrWhiteSpace(alias)) alias = ajustes.Select(a => Texto(a, "model")).FirstOrDefault(v => v != null);
-        if (string.IsNullOrWhiteSpace(alias)) return (null, null);
-        alias = Regex.Replace(alias.Trim(), @"\[.*\]$", "");   // "sonnet[1m]" -> "sonnet"
-
-        // Claves de modelSettings de todos los ficheros, para resolver el alias y leer el effort.
-        var modelos = new Dictionary<string, JsonElement>(StringComparer.OrdinalIgnoreCase);
-        foreach (var a in ajustes)
-            if (a.TryGetProperty("modelSettings", out var ms) && ms.ValueKind == JsonValueKind.Object)
-                foreach (var p in ms.EnumerateObject())
-                    if (p.Value.ValueKind == JsonValueKind.Object) modelos.TryAdd(p.Name, p.Value);
-
-        string? id;
-        if (alias.StartsWith("claude-", StringComparison.OrdinalIgnoreCase)) id = alias;
-        else
-        {
-            var candidatos = modelos.Keys.Where(k => k.Contains($"-{alias}-", StringComparison.OrdinalIgnoreCase)).ToList();
-            id = candidatos.Count == 1 ? candidatos[0] : null;   // alias desconocido o ambiguo: no se adivina
-        }
-        if (id == null) return (null, null);
-
-        var effort = modelos.TryGetValue(id, out var cfg) ? Texto(cfg, "effortLevel") : null;
-        effort ??= ajustes.Select(a => Texto(a, "effortLevel")).FirstOrDefault(v => v != null);
-        return (id, effort);
-    }
-    catch { return (null, null); }
+// Solo caracteres seguros para la línea del registro (evita inyectar Markdown o saltos de línea).
+static string? Limpiar(string? valor)
+{
+    if (string.IsNullOrWhiteSpace(valor)) return null;
+    var limpio = Regex.Replace(valor, @"[^A-Za-z0-9._:\- \[\]]", "").Trim();
+    return limpio.Length == 0 ? null : limpio;
 }
