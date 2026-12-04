@@ -275,5 +275,9 @@ el dominio): una capa interior MUST NOT referenciar a una exterior, ni directa n
 - Al cerrar la unidad de trabajo, solicita permiso para lanzar un PR y créalo (`gh pr create` con una descripción completa de los cambios). Después lanza el agente `adversarial-reviewer` con el número del PR y publica su resultado como comentario del PR (`gh pr comment <n> --body-file <fichero>`). Si hay hallazgos críticos o altos, indícalo en el chat junto a la URL.
 - No repitas ese resumen en el chat: la sesión se va a perder, el PR no. Responde solo con la URL del PR y los hallazgos críticos.
 - Los ADR (`docs/dev-standards/adr-tecnico.md` y `docs/funcional/adr-negocio.md`) solo se escriben con la confirmación del usuario. Cuando una decisión merezca un ADR, el agente propone registrarlo (identificador, título y resumen de la decisión) y espera: registrarlo o no lo decide el usuario. Esto incluye cambiar el **Estado** de un ADR existente.
+- Un hook (`.claude/hooks/registrar-prompt.cs`) registra todos los prompts de cada sesión en `docs/registro-prompts`. Los
+  usuarios MUST NOT incluir información confidencial en los prompts (contraseñas, tokens, claves, cadenas de conexión,
+  datos personales...). Si el agente detecta información confidencial en una petición, MUST indicarlo en su salida,
+  recordando que esa petición ha quedado registrada en `docs/registro-prompts`.
 - Lo mismo se aplica a la documentación: el agente MUST pedir confirmación antes de reescribir `AGENTS.md`, `CLAUDE.md` o cualquier documento de `docs/` (instrucciones de `dev-standards/`, `documentacion.md`, PRD, épicas e historias). Propone el cambio y lo aplica solo si el usuario lo aprueba, salvo que el usuario lo haya pedido de forma explícita.
 
