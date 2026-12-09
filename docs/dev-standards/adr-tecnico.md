@@ -43,6 +43,7 @@ la decisión de partida: las demás decisiones técnicas se toman sobre ella. ¿
 
 1. .NET 10 con Blazor Web App (C# en servidor y cliente).
 2. SPA en JavaScript (React, Angular o Vue) con una API ASP.NET Core.
+3. Frontend Blazor solo WebAssembly, desplegado por separado de la API y del servidor OpenID Connect.
 
 ### Resultado de la decisión
 
@@ -51,6 +52,11 @@ conjunto pesan a su favor: el equipo de la empresa ya domina .NET y C#; servidor
 reglas de validación; los componentes Razor se pueden reaprovechar en apps nativas con .NET MAUI (Blazor Hybrid), y
 frontend, backend y servidor OpenID Connect se despliegan juntos, que es lo que pedía producto frente a la experiencia de
 los despliegues por separado.
+
+La opción 3 se descarta por el rendimiento de la carga con OpenID Connect, que es el factor determinante: un frontend solo
+WebAssembly separado del servidor de autorización obliga a varias redirecciones para iniciar sesión (cargar la app,
+redirigir al servidor OpenID Connect, iniciar sesión, volver al *callback* y volver a arrancar la app). Con el frontend en
+el mismo despliegue, la sesión es la cookie del propio sitio y la primera carga llega ya prerenderizada.
 
 #### Consecuencias
 
