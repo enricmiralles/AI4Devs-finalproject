@@ -27,11 +27,12 @@ contraseña ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-
 |---|---|
 | R1 | Al entrar con contraseña con una cuenta que tiene la marca, antes de usar la plataforma se pide una contraseña nueva, escrita dos veces. |
 | R2 | Hasta que no la cambie, la persona no puede usar ninguna otra pantalla; si sale y vuelve a entrar con contraseña, se le vuelve a pedir. |
-| R3 | La contraseña nueva tiene que cumplir los requisitos de seguridad de la plataforma. |
+| R3 | La contraseña nueva tiene que tener al menos 6 caracteres. No se exige nada más (mayúsculas, números, símbolos...). |
 | R4 | Al cambiarla, se quita la marca y la persona sigue a la plataforma. |
 | R5 | Si la cuenta no tiene la marca, no se pide nada. |
 | R6 | Al entrar con Google no se pide el cambio aunque la cuenta tenga la marca, y la marca se conserva. |
 | R7 | Si es una cuenta de Google (con una cuenta de Google vinculada o, si la instalación tiene dominios de Google habilitados, con un correo de uno de ellos), en la pantalla del cambio se indica que se cambia la contraseña de acceso a la plataforma, no la de Google. |
+| R8 | Al cambiar la contraseña se cierran al momento las demás sesiones que la cuenta tuviera abiertas. |
 
 ## Reglas de negocio
 
@@ -57,7 +58,7 @@ contraseña ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-
 ### CA3: Contraseña que no cumple los requisitos
 
 - **Dado** que se me está pidiendo una contraseña nueva
-- **Cuando** escribo una que no cumple los requisitos, o las dos veces no coinciden
+- **Cuando** escribo una de menos de 6 caracteres, o las dos veces no coinciden
 - **Entonces** veo un mensaje que explica el problema y mi cuenta conserva la marca
 
 ### CA4: Cambio correcto
@@ -84,10 +85,17 @@ contraseña ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-
 - **Cuando** entro con contraseña y se me pide una contraseña nueva
 - **Entonces** veo un aviso que indica que cambio la contraseña de acceso a la plataforma, no la de Google
 
+### CA8: Otras sesiones abiertas
+
+- **Dado** que mi cuenta tiene la marca de cambio obligatorio y tengo una sesión abierta en otro dispositivo (porque entré con Google)
+- **Cuando** cambio la contraseña al entrar con contraseña
+- **Entonces** la sesión del otro dispositivo se cierra al momento
+
 ## Fuera de alcance
 
 - Cambiar la contraseña de forma voluntaria (E01-HU05).
 - Caducidad periódica de las contraseñas.
+- Otras exigencias sobre la contraseña (que sea distinta de la anterior o de la temporal, mayúsculas, números...).
 
 ## Decisiones relacionadas
 
@@ -98,6 +106,7 @@ contraseña ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-
 | Duda | Responde | Respuesta |
 |---|---|---|
 | Si una cuenta con la marca entra con Google, ¿se le pide igualmente que cambie la contraseña? | Responsable de producto | No: solo se pide al entrar con contraseña (R6, ADR-N-0009). |
+| ¿Qué requisitos tiene la contraseña nueva? | Responsable de producto | Al menos 6 caracteres y nada más (R3). |
 
 ## Historial
 
@@ -107,3 +116,4 @@ contraseña ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-
 | 2026-12-09 | Dudas resueltas: el cambio obligatorio solo se pide al entrar con contraseña; aviso en las cuentas de Google | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | La marca también se quita al cambiar la contraseña desde «Mi cuenta» | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Perfil con los perfiles del PRD, según la plantilla | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Revisión de casos límite: la contraseña exige 6 caracteres y nada más; al cambiarla se cierran las demás sesiones (R8, CA8) | Enric Miralles (redacción asistida por IA) |

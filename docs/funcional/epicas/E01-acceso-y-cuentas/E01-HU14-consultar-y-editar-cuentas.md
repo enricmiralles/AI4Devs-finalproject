@@ -17,7 +17,7 @@ cualquiera **para** mantener al día los datos de las personas, que ellas no pue
 
 La plataforma ya tiene la gestión de usuarios. Como «Mi cuenta» ya no permite editar los datos (E01-HU05), el
 administrador es quien los corrige. De cada cuenta solo se guardan los datos imprescindibles: correo, nombre y
-apellidos.
+apellidos. El administrador no puede editar su propia cuenta (RN6).
 
 ## Requerimientos
 
@@ -25,12 +25,16 @@ apellidos.
 |---|---|
 | R1 | El listado de usuarios muestra de cada cuenta el correo, el nombre, los apellidos, sus perfiles y su situación (activa, inactiva, bloqueada temporalmente o pendiente de confirmar el correo). |
 | R2 | El listado se puede filtrar por situación, por perfil y por un texto que se busca en el correo, el nombre y los apellidos. |
-| R3 | El administrador puede corregir el nombre y los apellidos (al menos uno) de una cuenta. |
+| R3 | El administrador puede corregir el nombre y los apellidos de una cuenta. Los dos son obligatorios y admiten hasta 200 caracteres cada uno. |
 | R4 | No se pide ni se guarda el teléfono. |
 | R5 | El administrador puede cambiar el correo de una cuenta, salvo si tiene una cuenta de Google vinculada. |
 | R6 | Si la instalación no exige confirmar el correo, el cambio se aplica enseguida y la persona entra con el correo nuevo. |
 | R7 | Si la instalación exige confirmar el correo, la cuenta queda pendiente de confirmar, recibe en el correo nuevo el mismo correo de confirmación que una cuenta nueva y no puede entrar hasta confirmarlo. |
 | R8 | El administrador puede reenviar el correo de confirmación a cualquier cuenta pendiente de confirmar el correo, sea nueva o por un cambio de correo. |
+| R9 | Cambiar el correo cierra al momento las sesiones que la cuenta tuviera abiertas, haya o no que confirmarlo. |
+| R10 | Solo se pide confirmar el correo y se envía el correo de confirmación si el correo ha cambiado de verdad: guardar la cuenta con otro cambio (por ejemplo, el nombre) no vuelve a pedir la confirmación ni envía ningún correo. |
+| R11 | Si el correo de confirmación no se puede enviar, el correo no se cambia y el administrador ve un mensaje de error. Lo mismo al reenviar el correo de confirmación (R8): no se envía nada y se ve el error. |
+| R12 | Los enlaces de confirmación y de restablecimiento de la contraseña enviados antes de cambiar el correo dejan de ser válidos. Al reenviar el correo de confirmación, el enlace anterior también deja de serlo. |
 
 ## Reglas de negocio
 
@@ -39,8 +43,9 @@ apellidos.
 | RN1 | Solo el administrador ve el listado de todas las cuentas. El profesor solo verá a los alumnos de sus clases (E03). |
 | RN2 | De cada cuenta solo se guardan el correo, el nombre y los apellidos ([ADR-N-0011](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)). |
 | RN3 | La búsqueda por texto no distingue mayúsculas de minúsculas. |
-| RN4 | El correo de una cuenta con Google vinculado no se puede cambiar ([ADR-N-0011](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)). |
-| RN5 | El correo nuevo tiene que tener un formato válido, con las mismas reglas que al crear la cuenta (E01-HU06), y no puede ser el de otra cuenta. |
+| RN4 | El correo de una cuenta con Google vinculado no se puede cambiar ([ADR-N-0011](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)). Una cuenta pendiente de confirmar el correo que ha entrado con Google queda vinculada (E01-HU11 R8) y tampoco puede cambiarlo. Desactivar una cuenta elimina su vinculación (E01-HU13), así que el correo de una cuenta inactiva sí se puede cambiar. |
+| RN5 | El correo nuevo tiene que tener un formato válido, con las mismas reglas que al crear la cuenta (E01-HU06), y no puede ser el de otra cuenta, aunque difiera en mayúsculas o en espacios (E01-HU06 RN7). |
+| RN6 | El administrador no puede aplicar a su propia cuenta ninguna acción de gestión: editar sus datos, cambiar su correo, desactivarla, restablecer o fijar su contraseña, exigir su cambio ni reenviar la confirmación del correo. Solo puede cambiar su contraseña, desde «Mi cuenta» (E01-HU05). Excepción: puede darse y quitarse el perfil de profesor (E01-HU08, E01-HU09), porque en el piloto es la misma persona. |
 
 ## Criterios de aceptación
 
@@ -95,14 +100,50 @@ apellidos.
 ### CA9: Correo de otra cuenta
 
 - **Dado** que estoy cambiando el correo de una cuenta
-- **Cuando** escribo el correo de otra cuenta
+- **Cuando** escribo el correo de otra cuenta, aunque con otras mayúsculas
 - **Entonces** veo un mensaje que lo indica y el correo no cambia
 
 ### CA10: Reenviar el correo de confirmación
 
 - **Dado** una cuenta pendiente de confirmar el correo
 - **Cuando** reenvío su correo de confirmación
-- **Entonces** la persona recibe un correo nuevo de confirmación y, al confirmarlo, puede entrar
+- **Entonces** la persona recibe un correo nuevo de confirmación, el enlace del correo anterior deja de ser válido y, al confirmarlo, puede entrar
+
+### CA11: Mi propia cuenta
+
+- **Dado** que soy administrador y estoy en el listado de usuarios
+- **Cuando** busco las acciones de mi propia cuenta
+- **Entonces** no puedo editar mis datos ni cambiar mi correo, ni desactivarla, restablecer o fijar mi contraseña, exigir su cambio ni reenviar la confirmación
+
+### CA12: Guardar sin cambiar el correo
+
+- **Dado** que la instalación exige confirmar el correo y una cuenta con el correo ya confirmado
+- **Cuando** corrijo solo el nombre y guardo
+- **Entonces** la cuenta sigue con el correo confirmado y no se envía ningún correo
+
+### CA13: Sesión abierta al cambiar el correo
+
+- **Dado** que la persona tiene la sesión abierta
+- **Cuando** le cambio el correo
+- **Entonces** su sesión se cierra al momento
+
+### CA14: Enlace anterior al cambio de correo
+
+- **Dado** una cuenta a la que se ha enviado un enlace de confirmación o de restablecimiento de la contraseña
+- **Cuando** le cambio el correo y alguien abre el enlace anterior
+- **Entonces** veo un mensaje que indica que el enlace no es válido y no se confirma ni se cambia nada
+
+### CA15: Fallo al enviar la confirmación
+
+- **Dado** que la instalación exige confirmar el correo y el correo de confirmación no se puede enviar
+- **Cuando** cambio el correo de una cuenta
+- **Entonces** veo un mensaje de error y el correo de la cuenta no cambia
+
+### CA16: Nombre o apellidos no válidos
+
+- **Dado** que estoy corrigiendo una cuenta
+- **Cuando** dejo el nombre o los apellidos sin rellenar o escribo uno de más de 200 caracteres
+- **Entonces** veo un mensaje junto al dato que falla y no se guarda
 
 ## Fuera de alcance
 
@@ -120,7 +161,11 @@ apellidos.
 |---|---|---|
 | Si una persona cambia de correo, ¿el administrador puede cambiárselo, o se le crea una cuenta nueva? | Responsable de producto | Puede cambiarlo, salvo con Google vinculado; si la instalación exige confirmar el correo, hay que confirmarlo de nuevo (R5 a R7). |
 | ¿Se separa el cambio de correo en otra historia? ¿El correo nuevo puede ser el de otra cuenta? | Responsable de producto | Se mantiene una única historia. El correo nuevo no puede ser el de otra cuenta y sigue las reglas de formato del alta (RN5). |
-| Como ya no se puede desvincular Google, el correo de una cuenta con Google vinculado no se podrá cambiar nunca. ¿Se acepta, o el administrador puede quitar la vinculación con Google? | Responsable de producto | Se acepta: el correo de una cuenta vinculada no lo cambia nadie, tampoco el administrador (RN4). |
+| Como ya no se puede desvincular Google, el correo de una cuenta con Google vinculado no se podrá cambiar nunca. ¿Se acepta, o el administrador puede quitar la vinculación con Google? | Responsable de producto | Se acepta: el correo de una cuenta vinculada no lo cambia nadie, tampoco el administrador (RN4). Solo desactivar la cuenta quita la vinculación. |
+| ¿Puede el administrador gestionar su propia cuenta (cambiar su correo, restablecer su contraseña...)? | Responsable de producto | No: solo cambia su contraseña desde «Mi cuenta» y puede darse el perfil de profesor (RN6). |
+| ¿Guardar una cuenta sin cambiar el correo vuelve a pedir la confirmación? | Responsable de producto | No: solo si el correo ha cambiado de verdad (R10). |
+| ¿Se avisa a la persona, o al correo anterior, de que se le ha cambiado el correo? | Responsable de producto | |
+| ¿La búsqueda por texto ignora los acentos (buscar «nuria» y encontrar «Núria»)? | Responsable de producto | |
 
 ## Historial
 
@@ -131,3 +176,4 @@ apellidos.
 | 2026-12-09 | Confirmadas las reglas del cambio de correo; se mantiene como una única historia | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Situación «pendiente de confirmar el correo» y reenvío del correo de confirmación por el administrador | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Dudas resueltas: el correo de una cuenta vinculada no se cambia; lo que puede hacer el profesor se decide en E03 | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Revisión de casos límite: el administrador no gestiona su propia cuenta (RN6, CA11); nombre y apellidos obligatorios de hasta 200 caracteres (R3, CA16); cambiar el correo cierra las sesiones (R9, CA13), solo confirma si cambia de verdad (R10, CA12), falla de forma atómica (R11, CA15) e invalida los enlaces anteriores (R12, CA14); correo comparado sin mayúsculas (RN5) y vinculación de las cuentas pendientes (RN4) | Enric Miralles (redacción asistida por IA) |

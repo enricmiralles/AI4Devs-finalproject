@@ -36,8 +36,9 @@ el piloto), no se crea otra: se le añade el perfil a la que ya tiene.
 |---|---|
 | RN1 | No se avisa a la persona de que se le ha añadido el perfil ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)). |
 | RN2 | Un profesor puede ser también alumno: el perfil no cambia sus clases como alumno ([ADR-N-0007](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)). |
-| RN3 | El nuevo perfil se aplica la próxima vez que la persona inicia sesión. |
+| RN3 | El nuevo perfil se aplica la próxima vez que la persona inicia sesión; volver a abrir la plataforma con «recordarme» también es una sesión nueva (E01-HU01 R10). No se cierran las sesiones abiertas. |
 | RN4 | Solo el administrador da el perfil de profesor. |
+| RN5 | El administrador puede darse a sí mismo el perfil de profesor, porque en el piloto es la misma persona: es la excepción a que no pueda gestionar su propia cuenta (E01-HU14 RN6). |
 
 ## Criterios de aceptación
 
@@ -65,6 +66,12 @@ el piloto), no se crea otra: se le añade el perfil a la que ya tiene.
 - **Cuando** vuelvo a iniciar sesión
 - **Entonces** tengo las opciones de profesor y conservo mis clases como alumno
 
+### CA5: El administrador se da el perfil de profesor
+
+- **Dado** que soy administrador y no tengo el perfil de profesor
+- **Cuando** creo una cuenta con mi propio correo indicando que es de un profesor
+- **Entonces** veo que se ha añadido el perfil a mi cuenta y la próxima vez que inicie sesión tengo las opciones de profesor
+
 ## Fuera de alcance
 
 - Quitar el perfil de profesor (E01-HU09).
@@ -87,3 +94,4 @@ el piloto), no se crea otra: se le añade el perfil a la que ya tiene.
 |---|---|---|
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Enlace a la decisión vigente (ADR-N-0009 sustituye a ADR-N-0006) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Revisión de casos límite: el administrador puede darse a sí mismo el perfil de profesor (RN5, CA5) y «recordarme» es una sesión nueva (RN3) | Enric Miralles (redacción asistida por IA) |

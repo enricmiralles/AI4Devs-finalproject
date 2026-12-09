@@ -18,27 +18,31 @@ temporalmente **para** controlar quién puede entrar en la plataforma.
 Hay dos situaciones que impiden entrar ([ADR-N-0011](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)):
 el bloqueo temporal por intentos fallidos (E01-HU02), que solo impide entrar con contraseña y se levanta solo, y la cuenta inactiva, que no puede entrar
 hasta que se reactiva. La plataforma ya permite bloquear y desbloquear cuentas; esta historia separa las dos
-situaciones. El profesor podrá desactivar y reactivar a sus alumnos desde su clase (E03).
+situaciones. El profesor podrá desactivar y reactivar a sus alumnos desde su clase (E03). Las cuentas no se eliminan:
+desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 
 ## Requerimientos
 
 | ID | Requerimiento |
 |---|---|
-| R1 | El administrador puede desactivar una cuenta. Desde ese momento no se puede entrar con ella, ni con contraseña ni con Google, y se ve el mensaje de cuenta inactiva. |
-| R2 | Si la persona tenía la sesión abierta, se cierra en un plazo breve. |
-| R3 | El administrador puede reactivar una cuenta inactiva. La persona vuelve a entrar como antes y conserva sus datos, sus clases y sus resultados. |
+| R1 | El administrador puede desactivar una cuenta. Desde ese momento no se puede entrar con ella, ni con contraseña (sea cual sea la que se escriba) ni con Google, y se ve el mensaje de cuenta inactiva. |
+| R2 | Si la persona tenía la sesión abierta, se cierra al momento. |
+| R3 | El administrador puede reactivar una cuenta inactiva. La persona vuelve a entrar con su contraseña, o con Google (la cuenta se vincula de nuevo al entrar, E01-HU11), y conserva sus datos, sus clases y sus resultados. Reactivar levanta también el bloqueo temporal que hubiera. |
 | R4 | El administrador puede desbloquear una cuenta bloqueada temporalmente, sin esperar a que pase el tiempo. |
 | R5 | El listado de usuarios indica si cada cuenta está activa, inactiva, bloqueada temporalmente o pendiente de confirmar el correo, y se puede filtrar por esa situación. Por defecto muestra todas las cuentas. |
 | R6 | Desactivar una cuenta no borra ningún dato. |
 | R7 | Si una cuenta inactiva está además bloqueada temporalmente o pendiente de confirmar el correo, el listado la muestra como inactiva. |
+| R8 | Desactivar una cuenta elimina su vinculación con la cuenta de Google, si la tenía. |
+| R9 | Las cuentas no se pueden eliminar: la gestión de usuarios no ofrece esa opción. |
 
 ## Reglas de negocio
 
 | ID | Regla |
 |---|---|
-| RN1 | El administrador no puede desactivar su propia cuenta. |
+| RN1 | El administrador no puede desactivar su propia cuenta (E01-HU14 RN6). |
 | RN2 | El bloqueo temporal y la cuenta inactiva son situaciones distintas: reactivar no es lo mismo que desbloquear. |
 | RN3 | No se avisa a la persona. |
+| RN4 | Reactiva una cuenta el administrador o, para sus alumnos, el profesor actual de su clase (E03), aunque la desactivación la hubiera hecho el administrador. |
 
 ## Criterios de aceptación
 
@@ -52,7 +56,7 @@ situaciones. El profesor podrá desactivar y reactivar a sus alumnos desde su cl
 
 - **Dado** que la persona tiene la sesión abierta
 - **Cuando** desactivo su cuenta
-- **Entonces** su sesión se cierra en un plazo breve y ya no puede volver a entrar
+- **Entonces** su sesión se cierra al momento y ya no puede volver a entrar
 
 ### CA3: Reactivar una cuenta
 
@@ -90,10 +94,28 @@ situaciones. El profesor podrá desactivar y reactivar a sus alumnos desde su cl
 - **Cuando** abro el listado de usuarios
 - **Entonces** la cuenta aparece como inactiva
 
+### CA9: Reactivar levanta el bloqueo temporal
+
+- **Dado** una cuenta inactiva que además está bloqueada temporalmente
+- **Cuando** la reactivo
+- **Entonces** la persona puede entrar enseguida con su contraseña correcta
+
+### CA10: Desactivar elimina la vinculación con Google
+
+- **Dado** una cuenta vinculada con la cuenta de Google de la persona
+- **Cuando** la desactivo y, más tarde, la reactivo
+- **Entonces** la cuenta ya no está vinculada y se vincula de nuevo cuando la persona entra con Google con el mismo correo
+
+### CA11: No se pueden eliminar cuentas
+
+- **Dado** que estoy en la gestión de usuarios
+- **Cuando** busco la opción de eliminar una cuenta
+- **Entonces** no existe; solo puedo desactivarla
+
 ## Fuera de alcance
 
 - Que el profesor desactive y reactive a sus alumnos (E03).
-- Eliminar una cuenta (E01-HU16).
+- Eliminar cuentas: no se permite (R9).
 
 ## Decisiones relacionadas
 
@@ -104,6 +126,9 @@ situaciones. El profesor podrá desactivar y reactivar a sus alumnos desde su cl
 | Duda | Responde | Respuesta |
 |---|---|---|
 | ¿Qué filtro muestra el listado por defecto (hoy, las cuentas activas)? | Responsable de producto | Todas las cuentas (R5). |
+| ¿Se pueden eliminar cuentas? ¿Qué pasa con las de quien ya no usa la plataforma? | Responsable de producto | No se eliminan: se desactivan, y se elimina su vinculación con Google (R8, R9). |
+| ¿Reactivar una cuenta con el bloqueo temporal vigente lo conserva? | Responsable de producto | No: reactivar lo levanta (R3). |
+| ¿Quién puede reactivar una cuenta que desactivó el administrador? | Responsable de producto | El administrador y el profesor actual de la clase del alumno (RN4). |
 
 ## Historial
 
@@ -112,3 +137,4 @@ situaciones. El profesor podrá desactivar y reactivar a sus alumnos desde su cl
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Duda resuelta: el listado muestra por defecto todas las cuentas | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Nueva situación «pendiente de confirmar el correo» y prioridad de «inactiva» | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Revisión de casos límite: la sesión se cierra al momento (R2); reactivar levanta el bloqueo (R3, CA9); desactivar elimina la vinculación con Google (R8, CA10); las cuentas no se eliminan (R9, CA11, sustituye a E01-HU16); quién reactiva (RN4); el administrador no gestiona su propia cuenta (RN1) | Enric Miralles (redacción asistida por IA) |

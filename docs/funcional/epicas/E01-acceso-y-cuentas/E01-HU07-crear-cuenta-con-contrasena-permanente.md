@@ -24,20 +24,21 @@ cualquier dominio, también de los dominios de Google del centro ([ADR-N-0009](.
 | ID | Requerimiento |
 |---|---|
 | R1 | Al crear una cuenta, el administrador puede elegir fijar una contraseña permanente, que escribe dos veces. |
-| R2 | No se envía ningún correo con la contraseña. Si la instalación exige confirmar el correo, se envía el correo de confirmación y la persona no puede entrar hasta confirmarlo. |
+| R2 | No se envía ningún correo con la contraseña. Si la instalación exige confirmar el correo, se envía el correo de confirmación y la persona no puede entrar hasta confirmarlo; si ese correo no se puede enviar, la cuenta no se crea y el administrador ve un mensaje de error. |
 | R3 | La cuenta no lleva la marca de cambio obligatorio: la persona entra con esa contraseña sin que se le pida cambiarla. |
 | R4 | La cuenta nueva aparece en el listado de usuarios. |
-| R5 | Se piden el correo, el nombre y los apellidos (al menos uno), como en la invitación (E01-HU06). |
+| R5 | Se piden el correo, el nombre y los apellidos, todos obligatorios y de 200 caracteres como máximo, como en la invitación (E01-HU06). |
 
 ## Reglas de negocio
 
 | ID | Regla |
 |---|---|
 | RN1 | El administrador comunica la contraseña a la persona por su cuenta. |
-| RN2 | La contraseña tiene que cumplir los requisitos de seguridad de la plataforma. |
+| RN2 | La contraseña tiene que tener al menos 6 caracteres. No se exige nada más. |
 | RN3 | Si el correo ya tiene cuenta, se aplica lo mismo que en la invitación: advertencia y no cambia nada, salvo que se haya elegido el perfil de profesor (E01-HU08). |
 | RN4 | La cuenta creada no tiene ningún perfil, salvo que se elija el de profesor ([ADR-N-0007](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)). |
-| RN5 | Esta forma de alta no depende de que la plataforma tenga el envío de correo activado. |
+| RN5 | Esta forma de alta no depende de que la plataforma tenga el envío de correo activado. La instalación solo puede exigir confirmar el correo si tiene el envío activado (E01-HU17). |
+| RN6 | El correo se trata como en la invitación: sin espacios ni mayúsculas, y un correo con «+» no podrá entrar con Google (E01-HU06 RN7, RN8). |
 
 ## Criterios de aceptación
 
@@ -56,7 +57,7 @@ cualquier dominio, también de los dominios de Google del centro ([ADR-N-0009](.
 ### CA3: Contraseñas distintas o débiles
 
 - **Dado** que estoy creando una cuenta con contraseña permanente
-- **Cuando** las dos contraseñas no coinciden o no cumplen los requisitos de seguridad
+- **Cuando** las dos contraseñas no coinciden o tienen menos de 6 caracteres
 - **Entonces** veo un mensaje que explica el problema y no se crea la cuenta
 
 ### CA4: Correo que ya tiene cuenta
@@ -70,6 +71,12 @@ cualquier dominio, también de los dominios de Google del centro ([ADR-N-0009](.
 - **Dado** que la instalación tiene habilitado el dominio de Google del centro
 - **Cuando** creo una cuenta con contraseña permanente con un correo de ese dominio
 - **Entonces** la cuenta se crea con esa contraseña y la persona puede entrar con ella o con su cuenta de Google
+
+### CA6: Fallo al enviar el correo de confirmación
+
+- **Dado** que la instalación exige confirmar el correo y el correo de confirmación no se puede enviar
+- **Cuando** creo una cuenta con contraseña permanente
+- **Entonces** veo un mensaje de error y la cuenta no se crea
 
 ## Fuera de alcance
 
@@ -85,6 +92,7 @@ cualquier dominio, también de los dominios de Google del centro ([ADR-N-0009](.
 |---|---|---|
 | ¿Se ofrece la contraseña permanente para un correo de un dominio de Google del centro, o esas cuentas se crean siempre sin contraseña (E01-HU10, eliminada)? | Responsable de producto | Sí: todas las cuentas tienen contraseña (ADR-N-0009). |
 | Si la instalación exige confirmar el correo, ¿se envía el correo de confirmación a una cuenta con contraseña permanente? | Responsable de producto | Sí (R2). |
+| ¿Qué requisitos tiene la contraseña? | Responsable de producto | Al menos 6 caracteres y nada más (RN2). |
 
 ## Historial
 
@@ -94,3 +102,4 @@ cualquier dominio, también de los dominios de Google del centro ([ADR-N-0009](.
 | 2026-12-09 | Dudas resueltas: vale para cualquier dominio; apellidos obligatorios; confirmación del correo según la instalación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Confirmada la regla del correo sin confirmar | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Se indica que E01-HU10 está eliminada | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Revisión de casos límite: contraseña de 6 caracteres (RN2), nombre y apellidos obligatorios (R5), fallo al enviar la confirmación (R2, CA6) y tratamiento del correo (RN6) | Enric Miralles (redacción asistida por IA) |

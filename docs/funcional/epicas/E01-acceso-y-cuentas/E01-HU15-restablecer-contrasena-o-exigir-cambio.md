@@ -19,7 +19,7 @@ persona.
 La plataforma ya permite restablecer la contraseña y exigir su cambio. Fijar una contraseña nueva a mano sirve
 cuando la persona no puede recibir correos. Restablecer sirve, por ejemplo, cuando la invitación no ha llegado o la
 persona no consigue recuperar la contraseña por sí misma (E01-HU04). Exigir el cambio sirve cuando la contraseña puede
-conocerla otra persona.
+conocerla otra persona. El administrador no puede hacer nada de esto en su propia cuenta (E01-HU14 RN6).
 
 ## Requerimientos
 
@@ -27,11 +27,14 @@ conocerla otra persona.
 |---|---|
 | R1 | Restablecer: la plataforma genera al azar una contraseña temporal, la envía al correo de la cuenta y pone la marca de cambio obligatorio. La contraseña anterior deja de servir. |
 | R2 | Exigir el cambio: la cuenta queda con la marca de cambio obligatorio, sin cambiar la contraseña. |
-| R3 | Con cualquiera de las tres acciones se cierran las sesiones abiertas de la cuenta. |
+| R3 | Con cualquiera de las tres acciones se cierran al momento las sesiones abiertas de la cuenta. |
 | R4 | El correo se envía en el idioma configurado en la instalación. |
 | R5 | Si es una cuenta de Google (con una cuenta de Google vinculada o, si la instalación tiene dominios de Google habilitados, con un correo de uno de ellos), en el correo de restablecimiento se indica que se cambia la contraseña de acceso a la plataforma, no la de Google. |
 | R6 | Las tres acciones solo afectan al acceso con contraseña: quien entra con Google no tiene que cambiarla (E01-HU03). |
 | R7 | Fijar una contraseña nueva: el administrador la escribe dos veces y elige si la persona tiene que cambiarla en su siguiente acceso con contraseña. No se envía ningún correo y la contraseña anterior deja de servir. |
+| R8 | Restablecer y fijar una contraseña nueva levantan el bloqueo temporal de la cuenta, si lo tuviera (E01-HU02 R8). |
+| R9 | Si el correo de restablecimiento no se puede enviar, la contraseña no cambia y el administrador ve un mensaje de error. |
+| R10 | Los enlaces de restablecimiento que se hubieran enviado antes dejan de ser válidos (E01-HU04 R10). |
 
 ## Reglas de negocio
 
@@ -41,7 +44,9 @@ conocerla otra persona.
 | RN2 | El administrador no ve la contraseña temporal. |
 | RN3 | No cambian la situación de la cuenta: una cuenta inactiva sigue inactiva. |
 | RN4 | Fijar una contraseña nueva no depende del envío de correo: el administrador la comunica a la persona por su cuenta. |
-| RN5 | La contraseña fijada tiene que cumplir los requisitos de seguridad de la plataforma. |
+| RN5 | La contraseña fijada tiene que tener al menos 6 caracteres. No se exige nada más. |
+| RN6 | El administrador no puede restablecer, fijar ni exigir el cambio de su propia contraseña (E01-HU14 RN6): la cambia desde «Mi cuenta» (E01-HU05). |
+| RN7 | Riesgo aceptado: la contraseña temporal no caduca y, si el correo es erróneo, llega a otro buzón; se acepta porque la cuenta no contiene datos sensibles (E01-HU06 RN9). |
 
 ## Criterios de aceptación
 
@@ -60,8 +65,8 @@ conocerla otra persona.
 ### CA3: Sesiones abiertas
 
 - **Dado** que la persona tiene la sesión abierta
-- **Cuando** restablezco su contraseña o exijo que la cambie
-- **Entonces** su sesión se cierra en un plazo breve y tiene que volver a entrar
+- **Cuando** restablezco su contraseña, le fijo una nueva o exijo que la cambie
+- **Entonces** su sesión se cierra al momento y tiene que volver a entrar
 
 ### CA4: Sin envío de correo
 
@@ -84,8 +89,26 @@ conocerla otra persona.
 ### CA7: Contraseña fijada no válida
 
 - **Dado** que estoy fijando una contraseña nueva
-- **Cuando** las dos no coinciden o no cumplen los requisitos de seguridad
+- **Cuando** las dos no coinciden o tienen menos de 6 caracteres
 - **Entonces** veo un mensaje que explica el problema y la contraseña no cambia
+
+### CA8: Mi propia cuenta
+
+- **Dado** que soy administrador y estoy en el listado de usuarios
+- **Cuando** busco las acciones de mi propia cuenta
+- **Entonces** no puedo restablecer ni fijar mi contraseña ni exigir su cambio
+
+### CA9: Cuenta bloqueada temporalmente
+
+- **Dado** una cuenta bloqueada temporalmente por intentos fallidos
+- **Cuando** restablezco su contraseña o le fijo una nueva
+- **Entonces** la persona puede entrar enseguida con la contraseña nueva
+
+### CA10: Fallo al enviar el correo
+
+- **Dado** que el correo de restablecimiento no se puede enviar
+- **Cuando** restablezco la contraseña de una cuenta
+- **Entonces** veo un mensaje de error y la contraseña de la cuenta no cambia
 
 ## Fuera de alcance
 
@@ -101,6 +124,9 @@ conocerla otra persona.
 | Duda | Responde | Respuesta |
 |---|---|---|
 | En una cuenta sin contraseña (de un dominio de Google del centro), ¿se ofrecen estas acciones? | Responsable de producto | Ya no hay cuentas sin contraseña: se ofrecen en todas (ADR-N-0009). |
+| ¿Restablecer o fijar la contraseña levanta el bloqueo temporal? | Responsable de producto | Sí (R8). |
+| Si el correo de restablecimiento no se puede enviar, ¿cambia la contraseña? | Responsable de producto | No: la acción es atómica (R9). |
+| ¿Exigir el cambio (sin cambiar la contraseña) levanta también el bloqueo temporal? | Responsable de producto | |
 
 ## Historial
 
@@ -109,3 +135,4 @@ conocerla otra persona.
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Duda resuelta: todas las cuentas tienen contraseña; aviso en las cuentas de Google | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | El administrador puede fijar a mano una contraseña nueva, con o sin cambio obligatorio | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Revisión de casos límite: las sesiones se cierran al momento (R3); restablecer y fijar levantan el bloqueo (R8, CA9); fallo al enviar el correo (R9, CA10); enlaces anteriores invalidados (R10); contraseña de 6 caracteres (RN5); el administrador no la aplica a su propia cuenta (RN6, CA8); riesgo aceptado de la contraseña temporal (RN7) | Enric Miralles (redacción asistida por IA) |

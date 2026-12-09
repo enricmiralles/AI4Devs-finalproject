@@ -26,12 +26,14 @@ persona después de entrar lo definen las demás épicas (por ejemplo, el alumno
 |---|---|
 | R1 | La página de inicio de sesión pide el correo y la contraseña. |
 | R2 | Con un correo y una contraseña correctos, la persona entra en la plataforma. |
-| R3 | Si el correo o la contraseña no son correctos, la persona no entra y ve un mensaje que no indica cuál de los dos falla ni si el correo tiene cuenta. |
+| R3 | Si el correo o la contraseña no son correctos, la persona no entra y ve un mensaje que no indica cuál de los dos falla ni si el correo tiene cuenta (con las excepciones de RN5). |
 | R4 | La página de inicio de sesión no ofrece ninguna opción para registrarse. |
-| R5 | Una cuenta inactiva no puede entrar y ve un mensaje que se lo indica (ver E01-HU13). |
+| R5 | Una cuenta inactiva no puede entrar, sea cual sea la contraseña que se escriba, y ve un mensaje que se lo indica (ver E01-HU13). |
 | R6 | Desde cualquier pantalla de la plataforma se puede cerrar la sesión. |
 | R7 | Después de cerrar la sesión, para volver a usar la plataforma hay que iniciar sesión de nuevo. |
 | R8 | Si la instalación exige confirmar el correo, una cuenta que todavía no lo ha confirmado no puede entrar y va a la página de cuenta pendiente de activación (E01-HU17). |
+| R9 | El correo se compara sin espacios al principio ni al final y sin distinguir mayúsculas de minúsculas: `Laura@Centro.org ` y `laura@centro.org` son el mismo correo. |
+| R10 | Si la persona marca «recordarme», al volver a abrir la plataforma entra sin escribir la contraseña, pero se considera una sesión nueva: se vuelve a comprobar si la cuenta puede entrar y se leen de nuevo sus perfiles. |
 
 ## Reglas de negocio
 
@@ -41,7 +43,8 @@ persona después de entrar lo definen las demás épicas (por ejemplo, el alumno
 | RN2 | Tras varios intentos con una contraseña incorrecta, no se puede entrar con contraseña durante un tiempo (E01-HU02). |
 | RN3 | Si la cuenta tiene la marca de cambio obligatorio de contraseña, antes de seguir tiene que cambiarla (E01-HU03). |
 | RN4 | Las pantallas se ven en castellano o en catalán, según el idioma elegido, y se pueden usar en el móvil, la tableta y el ordenador. |
-| RN5 | Excepción aceptada: el mensaje de bloqueo temporal (E01-HU02) solo lo ven las cuentas que existen, así que revela que el correo tiene cuenta ([ADR-N-0011](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)). |
+| RN5 | Excepciones aceptadas: el mensaje de bloqueo temporal (E01-HU02) ([ADR-N-0011](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)) y el de cuenta inactiva (R5) solo los ven las cuentas que existen, así que revelan que el correo tiene cuenta. |
+| RN6 | Cuando varias situaciones impiden entrar con contraseña, se muestra solo el mensaje de la primera de esta lista: 1) cuenta inactiva, sea cual sea la contraseña; 2) cuenta pendiente de confirmar el correo, solo si la contraseña es correcta (E01-HU17); 3) bloqueo temporal (E01-HU02); 4) acceso no válido. |
 
 ## Criterios de aceptación
 
@@ -72,7 +75,7 @@ persona después de entrar lo definen las demás épicas (por ejemplo, el alumno
 ### CA5: Cuenta inactiva
 
 - **Dado** que mi cuenta está inactiva
-- **Cuando** inicio sesión con mi correo y mi contraseña correctos
+- **Cuando** inicio sesión con mi correo y cualquier contraseña, sea correcta o no
 - **Entonces** no entro y veo un mensaje que indica que mi cuenta está inactiva
 
 ### CA6: Correo sin confirmar
@@ -85,13 +88,37 @@ persona después de entrar lo definen las demás épicas (por ejemplo, el alumno
 
 - **Dado** que he iniciado sesión
 - **Cuando** cierro la sesión
-- **Entonces** salgo de la plataforma y, si intento abrir una de sus pantallas, se me pide iniciar sesión
+- **Entonces** salgo de la plataforma y, si intento abrir una de sus pantallas (que se cargue o se visualice, por ejemplo con el botón Atrás del navegador o desde otra pestaña), se me pide iniciar sesión
 
 ### CA8: Idioma
 
 - **Dado** que he elegido el catalán
 - **Cuando** abro la página de inicio de sesión o veo uno de sus mensajes
 - **Entonces** lo veo en catalán
+
+### CA9: Correo con mayúsculas o espacios
+
+- **Dado** que tengo una cuenta activa con el correo laura@centro.org
+- **Cuando** inicio sesión escribiendo « Laura@Centro.org » con mi contraseña correcta
+- **Entonces** entro en la plataforma
+
+### CA10: Volver a entrar con «recordarme»
+
+- **Dado** que inicié sesión con «recordarme» y que, mientras tanto, a mi cuenta se le ha quitado un perfil
+- **Cuando** vuelvo a abrir la plataforma
+- **Entonces** entro sin escribir la contraseña, pero como una sesión nueva: solo tengo los perfiles que tiene ahora mi cuenta
+
+### CA11: Cuenta inactiva y bloqueada temporalmente
+
+- **Dado** que mi cuenta está inactiva y además bloqueada temporalmente
+- **Cuando** inicio sesión con mi contraseña correcta
+- **Entonces** veo el mensaje de cuenta inactiva, no el de bloqueo temporal
+
+### CA12: Cuenta pendiente y bloqueada temporalmente
+
+- **Dado** que la instalación exige confirmar el correo y mi cuenta está pendiente de confirmarlo y además bloqueada temporalmente
+- **Cuando** inicio sesión con mi contraseña correcta
+- **Entonces** llego a la página de cuenta pendiente de activación, no al mensaje de bloqueo temporal
 
 ## Fuera de alcance
 
@@ -110,6 +137,8 @@ persona después de entrar lo definen las demás épicas (por ejemplo, el alumno
 |---|---|---|
 | Texto exacto del mensaje de cuenta inactiva (p. ej. «Tu cuenta está inactiva. Habla con tu profesor.»). | Responsable de producto | |
 | Una cuenta con el correo sin confirmar, ¿puede entrar? | Responsable de producto | No, si la instalación exige confirmar el correo (R8). |
+| Si una cuenta está inactiva, bloqueada o pendiente a la vez, ¿qué mensaje ve? | Responsable de producto | El de la primera situación de la lista de RN6. |
+| ¿La cuenta inactiva ve su mensaje aunque la contraseña sea incorrecta? | Responsable de producto | Sí (R5): se acepta que revele que el correo tiene cuenta (RN5). |
 
 ## Historial
 
@@ -121,3 +150,4 @@ persona después de entrar lo definen las demás épicas (por ejemplo, el alumno
 | 2026-12-09 | La cuenta con el correo sin confirmar va a la página de cuenta pendiente de activación (E01-HU17) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Excepción aceptada: el mensaje de bloqueo temporal revela que el correo tiene cuenta | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Perfil con los perfiles del PRD, según la plantilla | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Revisión de casos límite: orden de los mensajes (RN6), cuenta inactiva con cualquier contraseña, correo sin espacios ni mayúsculas, «recordarme» como sesión nueva y cierre de sesión sin pantallas cargadas | Enric Miralles (redacción asistida por IA) |

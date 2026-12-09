@@ -24,7 +24,7 @@ cuenta se conserva y la persona puede seguir siendo alumno.
 |---|---|
 | R1 | Desde la gestión de usuarios, el administrador puede quitar el perfil de profesor a una cuenta. |
 | R2 | La cuenta se conserva con sus datos, su contraseña y sus clases como alumno. |
-| R3 | La persona deja de tener las opciones de profesor a partir de su siguiente inicio de sesión. |
+| R3 | Al quitarle el perfil se cierran al momento las sesiones que la cuenta tuviera abiertas, así que la persona deja de tener las opciones de profesor en cuanto vuelve a iniciar sesión. |
 | R4 | No se avisa a la persona. |
 
 ## Reglas de negocio
@@ -34,6 +34,7 @@ cuenta se conserva y la persona puede seguir siendo alumno.
 | RN1 | En esta épica el perfil se puede quitar siempre. E03 añadirá la comprobación de que el profesor no tenga clases activas. |
 | RN2 | Qué pasa con las clases de las que era profesor lo decide E03. |
 | RN3 | Quitar el perfil de profesor no afecta al perfil de administrador. |
+| RN4 | El administrador puede quitarse a sí mismo el perfil de profesor: es la excepción a que no pueda gestionar su propia cuenta (E01-HU14 RN6). |
 
 ## Criterios de aceptación
 
@@ -53,7 +54,13 @@ cuenta se conserva y la persona puede seguir siendo alumno.
 
 - **Dado** que soy administrador y tengo el perfil de profesor
 - **Cuando** me quito el perfil de profesor
-- **Entonces** sigo siendo administrador
+- **Entonces** sigo siendo administrador, aunque mi sesión se cierra y tengo que volver a iniciarla
+
+### CA4: Sesión abierta
+
+- **Dado** que tengo la sesión abierta con el perfil de profesor
+- **Cuando** el administrador me quita el perfil
+- **Entonces** mi sesión se cierra al momento y, al volver a entrar, ya no tengo las opciones de profesor
 
 ## Fuera de alcance
 
@@ -75,3 +82,4 @@ cuenta se conserva y la persona puede seguir siendo alumno.
 |---|---|---|
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Enlace a la decisión vigente (ADR-N-0009 sustituye a ADR-N-0006) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Revisión de casos límite: al quitar el perfil se cierran las sesiones abiertas (R3, CA4) y el administrador puede quitárselo a sí mismo (RN4) | Enric Miralles (redacción asistida por IA) |

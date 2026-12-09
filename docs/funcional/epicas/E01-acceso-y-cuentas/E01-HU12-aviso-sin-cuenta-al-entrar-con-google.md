@@ -34,6 +34,7 @@ cuenta y no guarda ninguna solicitud. Es la propia persona quien habla con su pr
 | RN1 | No se crea ninguna cuenta. |
 | RN2 | No se avisa a nadie: ni al profesor ni al administrador. |
 | RN3 | No se guarda ninguna solicitud de acceso. |
+| RN4 | Si la cuenta de Google es de un dominio no habilitado, se ve el mensaje de dominio no habilitado (E01-HU11 R4), no este. |
 
 ## Criterios de aceptación
 
@@ -89,3 +90,4 @@ cuenta y no guarda ninguna solicitud. Es la propia persona quien habla con su pr
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Enlace a la decisión vigente (ADR-N-0009 sustituye a ADR-N-0006) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Perfil con los perfiles del PRD, según la plantilla | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Con un dominio no habilitado se ve el mensaje de dominio no habilitado (RN4) | Enric Miralles (redacción asistida por IA) |

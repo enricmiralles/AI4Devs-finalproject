@@ -26,11 +26,12 @@ actuales: 5 intentos y 15 minutos.
 |---|---|
 | R1 | Tras un número de intentos seguidos con una contraseña incorrecta, no se puede entrar con contraseña durante un tiempo. |
 | R2 | El número de intentos y la duración del bloqueo son ajustes de cada instalación; en el piloto, 5 intentos y 15 minutos. |
-| R3 | Mientras dura el bloqueo, la persona no entra con contraseña aunque escriba la correcta, y ve un mensaje que indica que la cuenta está bloqueada temporalmente y que lo intente más tarde. |
+| R3 | Mientras dura el bloqueo, la persona no entra con contraseña aunque escriba la correcta, y ve un mensaje que indica que la cuenta está bloqueada temporalmente y que lo intente más tarde. Si además la cuenta está inactiva o pendiente de confirmar el correo, ve el mensaje de esa situación (E01-HU01 RN6). |
 | R4 | Pasado el tiempo del bloqueo, la persona puede volver a entrar sin que nadie intervenga. |
 | R5 | Un acceso correcto antes de llegar al límite vuelve a contar los intentos desde cero. |
 | R6 | El administrador puede levantar el bloqueo antes de tiempo (E01-HU13). |
 | R7 | Mientras dura el bloqueo, la persona puede entrar con Google (E01-HU11). |
+| R8 | También levantan el bloqueo: fijar una contraseña nueva con el enlace de recuperación (E01-HU04), que el administrador restablezca o fije la contraseña de la cuenta (E01-HU15) y que se reactive la cuenta (E01-HU13). |
 
 ## Reglas de negocio
 
@@ -39,6 +40,8 @@ actuales: 5 intentos y 15 minutos.
 | RN1 | El bloqueo temporal y la cuenta inactiva son situaciones distintas: el primero se levanta solo; la segunda, solo cuando se reactiva la cuenta ([ADR-N-0011](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)). |
 | RN2 | Solo cuentan los intentos con contraseña. |
 | RN3 | El mensaje de bloqueo temporal revela que el correo tiene cuenta; se acepta como excepción a E01-HU01 R3 ([ADR-N-0011](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)). |
+| RN4 | El recuento de los intentos fallidos y del bloqueo funciona como hasta ahora en la plataforma: no se define ninguna regla nueva (ventana de tiempo, prórroga del bloqueo...). |
+| RN5 | Riesgo aceptado: quien conozca el correo de otra persona puede mantener bloqueado su acceso con contraseña repitiendo intentos fallidos. Mientras tanto, la persona puede entrar con Google y el administrador puede desbloquearla. |
 
 ## Criterios de aceptación
 
@@ -78,6 +81,18 @@ actuales: 5 intentos y 15 minutos.
 - **Cuando** entro con Google
 - **Entonces** entro en la plataforma
 
+### CA7: Recuperar la contraseña levanta el bloqueo
+
+- **Dado** que mi cuenta está bloqueada temporalmente y he pedido restablecer la contraseña (E01-HU04)
+- **Cuando** fijo una contraseña nueva con el enlace del correo
+- **Entonces** puedo entrar enseguida con la contraseña nueva
+
+### CA8: Restablecer o fijar la contraseña levanta el bloqueo
+
+- **Dado** que mi cuenta está bloqueada temporalmente
+- **Cuando** el administrador restablece mi contraseña o me fija una nueva (E01-HU15)
+- **Entonces** puedo entrar enseguida con la contraseña nueva
+
 ## Fuera de alcance
 
 - Avisar a la persona o al administrador del bloqueo.
@@ -92,6 +107,8 @@ actuales: 5 intentos y 15 minutos.
 |---|---|---|
 | ¿Se puede entrar con Google mientras la cuenta está bloqueada temporalmente? | Responsable de producto | Sí: el bloqueo solo afecta a la contraseña (R7, ADR-N-0010). |
 | ¿Se mantienen 5 intentos y 15 minutos en el piloto? | Responsable de producto | Sí (R2). |
+| ¿Cómo se cuentan los intentos (ventana de tiempo, si el bloqueo se prorroga, qué pasa al caducar)? | Responsable de producto | Se mantiene el funcionamiento actual (RN4). |
+| ¿Recuperar, restablecer o fijar la contraseña levanta el bloqueo? | Responsable de producto | Sí (R8). |
 
 ## Historial
 
@@ -102,3 +119,4 @@ actuales: 5 intentos y 15 minutos.
 | 2026-12-09 | El desbloqueo por el administrador deja de estar fuera de alcance (R6, CA5) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Excepción aceptada: el mensaje de bloqueo revela que el correo tiene cuenta | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Perfil con los perfiles del PRD, según la plantilla | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Revisión de casos límite: recuperar, restablecer, fijar y reactivar levantan el bloqueo (R8); el recuento no cambia (RN4); riesgo aceptado de bloqueo por terceros (RN5); precedencia con cuenta inactiva o pendiente (R3) | Enric Miralles (redacción asistida por IA) |

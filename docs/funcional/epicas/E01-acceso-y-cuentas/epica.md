@@ -34,12 +34,22 @@ sencillo para alumnos menores de edad que usan la cuenta de correo de su centro.
   cuentas tienen contraseña propia de la plataforma, también las de los dominios de Google del centro. Al crearla elige
   si es de un profesor; si el correo ya tiene cuenta, se le añade el perfil de profesor o, si no se ha elegido, se
   muestra una advertencia.
-- El administrador quita el perfil de profesor, desactiva, reactiva, desbloquea, edita (también el correo, salvo con
-  Google vinculado), elimina, restablece o fija la contraseña, exige su cambio y reenvía el correo de confirmación.
+- El administrador quita el perfil de profesor, desactiva (las cuentas no se eliminan: desactivar es darlas de baja y
+  quita su vinculación con Google), reactiva, desbloquea, edita (también el correo, salvo con Google vinculado),
+  restablece o fija la contraseña, exige su cambio y reenvía el correo de confirmación. No puede hacer nada de esto
+  sobre su propia cuenta: solo cambiar su contraseña desde «Mi cuenta» y darse o quitarse el perfil de profesor.
+- Las acciones que cambian cómo se entra (desactivar, restablecer o fijar la contraseña, exigir su cambio, cambiar el
+  correo y quitar el perfil de profesor) cierran al momento las sesiones abiertas de la cuenta; cambiar la contraseña
+  cierra las demás sesiones. Recuperar, restablecer o fijar la contraseña y reactivar la cuenta levantan el bloqueo
+  temporal. Los enlaces con código que quedan obsoletos dejan de ser válidos. Si una acción envía un correo y el
+  correo no se puede enviar, la acción no se hace.
+- Reglas comunes: el correo se compara sin espacios ni mayúsculas; la contraseña exige al menos 6 caracteres y nada más;
+  el correo, el nombre y los apellidos son obligatorios y admiten 200 caracteres como máximo.
 - Acceso con la cuenta de Google del centro, solo para quien ya tiene cuenta y con el mismo correo, con los dominios
   de correo habilitados como ajuste de la instalación. Entrar con Google no pide la contraseña ni su cambio
   obligatorio. El correo de invitación de una cuenta de un dominio de Google habilitado indica que puede entrar con
-  Google.
+  Google. Una entrada rechazada (cuenta inactiva o dominio no habilitado) no vincula la cuenta, y un correo con «+»
+  no puede entrar con Google.
 - Una **cuenta de Google** es la que tiene vinculada una cuenta de Google o, si la instalación tiene dominios de Google
   habilitados, la que tiene un correo de uno de ellos. Cuando cambia, recupera o restablece su contraseña, se le
   indica que es la contraseña de acceso a la plataforma, no la de Google.
@@ -47,7 +57,10 @@ sencillo para alumnos menores de edad que usan la cuenta de correo de su centro.
   tenerla, habla con tu profesor.». No se crea ninguna cuenta, no se avisa a nadie y no se guarda ninguna solicitud.
 - Confirmar el correo es un ajuste de la instalación: si está activado, las cuentas nuevas y las que cambian de correo
   no pueden entrar hasta confirmarlo: al intentarlo, llegan a una página de cuenta pendiente de activación desde la que
-  pueden reenviar el correo cuando el anterior haya caducado. El idioma de los correos también es un ajuste de la instalación.
+  pueden reenviar el correo cuando el anterior haya caducado. Si se activa cuando ya hay cuentas en uso, las que no lo
+  habían confirmado quedan pendientes. La verificación de Google no cuenta como confirmación (la cuenta pendiente que
+  entra con Google queda vinculada, pero sigue pendiente) y el administrador inicial se crea con el correo confirmado.
+  El idioma de los correos también es un ajuste de la instalación.
 - Deja preparadas para E03 la invitación y la desactivación de cuentas, que el profesor usará con sus alumnos.
 
 ### Fuera de alcance
@@ -59,6 +72,7 @@ sencillo para alumnos menores de edad que usan la cuenta de correo de su centro.
 - Avisar al profesor o al administrador de un intento de acceso sin cuenta, o pedir acceso desde la plataforma.
 - Notificar a una persona cuando se le añade el perfil de profesor o una clase.
 - Que cada persona edite sus datos, cambie su correo, use la verificación en dos pasos o elimine su cuenta.
+- Eliminar cuentas: nadie puede hacerlo, se desactivan (E01-HU13).
 - Importar alumnos desde el centro o unirse a una clase con un código.
 
 ## Historias de usuario
@@ -79,12 +93,14 @@ sencillo para alumnos menores de edad que usan la cuenta de correo de su centro.
 | [E01-HU13](E01-HU13-desactivar-reactivar-y-desbloquear-cuentas.md) | Desactivar, reactivar y desbloquear cuentas | Alta | Pendiente de validar |
 | [E01-HU14](E01-HU14-consultar-y-editar-cuentas.md) | Consultar y editar las cuentas | Alta | Pendiente de validar |
 | [E01-HU15](E01-HU15-restablecer-contrasena-o-exigir-cambio.md) | Restablecer o fijar la contraseña, o exigir su cambio | Media | Pendiente de validar |
-| [E01-HU16](E01-HU16-eliminar-cuenta.md) | Eliminar una cuenta | Media | Pendiente de validar |
 | [E01-HU17](E01-HU17-cuenta-pendiente-de-confirmar-el-correo.md) | Cuenta pendiente de confirmar el correo | Media | Pendiente de validar |
 
 E01-HU10 («Cuentas de los dominios de Google del centro») se eliminó al decidir que todas las cuentas tienen contraseña
 ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)): su único punto vigente, el mensaje del correo de invitación,
 pasó a E01-HU06. Su identificador no se reutiliza.
+
+E01-HU16 («Eliminar una cuenta») se eliminó al decidir que las cuentas no se eliminan: se desactivan y pierden su
+vinculación con Google (E01-HU13). Su identificador no se reutiliza.
 
 Parte de lo necesario ya existe en la plataforma (acceso, bloqueo temporal, cambio obligatorio, recuperación de la
 contraseña, acceso con Google y gestión de usuarios): sus historias sirven para validarlo. Lo nuevo es el perfil de
@@ -95,7 +111,7 @@ entra con Google sin cuenta, quitar la opción de registrarse y reducir «Mi cue
 
 - [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella) (sustituye a [ADR-N-0006](../../adr-negocio.md#adr-n-0006-alta-de-cuentas-por-invitación-o-con-contraseña-permanente))
 - [ADR-N-0007: El alumno no es un perfil](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)
-- [ADR-N-0011: Cuenta mínima sin desvincular Google y gestión de cuentas por el administrador y el profesor](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor) (sustituye a [ADR-N-0011](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor))
+- [ADR-N-0011: Cuenta mínima sin desvincular Google y gestión de cuentas por el administrador y el profesor](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor) (sustituye a [ADR-N-0010](../../adr-negocio.md#adr-n-0010-cuenta-mínima-bloqueo-temporal-de-la-contraseña-y-desactivación-de-cuentas))
 
 ## Dudas abiertas
 
