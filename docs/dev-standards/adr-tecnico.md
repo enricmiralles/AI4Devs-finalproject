@@ -9,8 +9,8 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 
 | ID | Título | Fecha | Estado |
 |---|---|---|---|
-| [ADR-T-0000](#adr-t-0000-plataforma-net-10-con-blazor-web-app-en-servidor-y-cliente) | Plataforma .NET 10 con Blazor Web App en servidor y cliente | 2026-12-09 | Aceptada |
-| [ADR-T-0001](#adr-t-0001-despliegue-único-en-contenedor-de-frontend-backend-y-servidor-openid-connect) | Despliegue único en contenedor de frontend, backend y servidor OpenID Connect | 2026-12-09 | Aceptada |
+| [ADR-T-0000](#adr-t-0000-plataforma-net-10-con-blazor-web-app-en-servidor-y-cliente) | Plataforma .NET 10 con Blazor Web App en servidor y cliente | 2026-10-01 | Aceptada |
+| [ADR-T-0001](#adr-t-0001-despliegue-único-en-contenedor-de-frontend-backend-y-servidor-openid-connect) | Despliegue único en contenedor de frontend, backend y servidor OpenID Connect | 2026-10-01 | Aceptada |
 | [ADR-T-0002](#adr-t-0002-router-interactivo-global-y-caché-persistida-de-datos-maestros) | Router interactivo global y caché persistida de datos maestros | 2026-12-02 | Aceptada |
 | [ADR-T-0003](#adr-t-0003-invalidación-de-la-caché-del-cliente-coordinada-por-el-servidor-con-eventos-de-dominio-y-signalr) | Invalidación de la caché del cliente coordinada por el servidor con eventos de dominio y SignalR | 2026-12-02 | Aceptada |
 | [ADR-T-0004](#adr-t-0004-alta-de-cuentas-sin-autorregistro-con-la-autenticación-existente) | Alta de cuentas sin autorregistro con la autenticación existente | 2026-12-04 | Aceptada |
@@ -22,7 +22,7 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 ## ADR-T-0000: Plataforma .NET 10 con Blazor Web App en servidor y cliente
 
 - **Estado:** Aceptada
-- **Fecha:** 2026-12-09
+- **Fecha:** 2026-10-01
 - **Decisores:** Responsable técnico del proyecto
 
 ### Contexto y planteamiento del problema
@@ -79,7 +79,7 @@ el mismo despliegue, la sesión es la cookie del propio sitio y la primera carga
 ## ADR-T-0001: Despliegue único en contenedor de frontend, backend y servidor OpenID Connect
 
 - **Estado:** Aceptada
-- **Fecha:** 2026-12-09
+- **Fecha:** 2026-10-01
 - **Decisores:** Responsable técnico del proyecto
 
 ### Contexto y planteamiento del problema
