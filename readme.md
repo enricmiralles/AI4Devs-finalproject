@@ -111,7 +111,43 @@ Inicialmente únicamente se plantea que cada verbo aparezca como una tarjeta, do
 
 ### **2.1. Diagrama de arquitectura:**
 
+Diagrama de contenedores (modelo C4) de la plataforma. Backend y frontend se despliegan juntos en una única aplicación web ASP.NET Core. Esa aplicación sirve las páginas de cuenta, la API, el servidor OpenID Connect y el hub de SignalR, y entrega al navegador el cliente Blazor WebAssembly (modo de render Auto: la primera visita es interactiva en el servidor mientras se descarga WebAssembly). Los datos se guardan en PostgreSQL. Los sistemas externos son el inicio de sesión con Google, el correo con el que se envían las credenciales y, como último recurso para corregir traducciones, un servicio de IA (previsto).
 
+```mermaid
+C4Container
+    title Diagrama de contenedores - Irregular Verbs
+
+    Person(alumno, "Alumno", "Practica los verbos de las rondas activas, hace pruebas y consulta su historial")
+    Person(profesor, "Profesor", "Gestiona sus clases y alumnos, publica rondas y sigue la actividad")
+    Person(admin, "Administrador", "Mantiene el catálogo de verbos y da de alta a los profesores")
+    System_Ext(sistemaExterno, "Sistema externo", "Aplicación de terceros que consume la API")
+
+    System_Boundary(plataforma, "Irregular Verbs") {
+        Container(wasm, "Cliente Blazor WebAssembly", "C#, Blazor WebAssembly, .NET 10", "Páginas interactivas que se ejecutan en el navegador. Accede a los datos solo a través de la API")
+        Container(web, "Aplicación web", "ASP.NET Core, .NET 10, MediatR, EF Core", "Prerender e interactividad en el servidor, páginas de cuenta (Identity), API REST /api/*, servidor OpenID Connect (OpenIddict) y hub SignalR")
+        ContainerDb(db, "Base de datos principal", "PostgreSQL 19 + pgvector", "Cuentas y roles, clientes y tokens de OpenIddict y datos del dominio")
+        ContainerDb(logs, "Base de datos de logs", "PostgreSQL 19", "Errores, estadísticas de uso y rendimiento de las peticiones. Puede ser la misma instancia que la principal")
+    }
+
+    System_Ext(google, "Google", "Inicio de sesión con la cuenta del centro (OpenID Connect)")
+    System_Ext(correo, "Servidor de correo", "SMTP o Microsoft Graph")
+    System_Ext(ia, "Servicio de IA", "Comprueba sinónimos y traducciones a otro idioma (previsto)")
+
+    Rel(alumno, wasm, "Practica y hace pruebas", "HTTPS")
+    Rel(profesor, wasm, "Gestiona clases y rondas", "HTTPS")
+    Rel(admin, wasm, "Administra catálogo y cuentas", "HTTPS")
+    Rel(web, wasm, "Entrega y prerenderiza las páginas", "HTTPS")
+    Rel(wasm, web, "Llama a la API", "HTTPS, JSON, cookie de sesión")
+    Rel(web, wasm, "Avisa de cambios para invalidar la caché", "SignalR, WebSocket")
+    Rel(sistemaExterno, web, "Llama a la API", "HTTPS, token Bearer OAuth2")
+    Rel(web, db, "Lee y escribe", "EF Core, Npgsql")
+    Rel(web, logs, "Escribe", "EF Core, Npgsql")
+    Rel(web, google, "Autentica a la persona", "OpenID Connect")
+    Rel(web, correo, "Envía las credenciales de las cuentas nuevas", "SMTP o HTTPS")
+    Rel(web, ia, "Corrige traducciones dudosas", "HTTPS")
+
+    UpdateLayoutConfig($c4ShapeInRow="4", $c4BoundaryInRow="1")
+```
 
 ### **2.2. Descripción de componentes principales:**
 
