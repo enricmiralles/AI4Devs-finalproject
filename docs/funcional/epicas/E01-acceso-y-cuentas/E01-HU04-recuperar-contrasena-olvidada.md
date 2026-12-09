@@ -5,7 +5,7 @@
 | Épica | [E01 — Acceso y cuentas](epica.md) |
 | Estado | Pendiente de validar |
 | Prioridad | Alta |
-| Perfil | Cualquier usuario (administrador, profesor, alumno) |
+| Perfil | Administrador, Profesor, Alumno |
 | Validada por | — |
 
 ## Historia
@@ -110,3 +110,4 @@ correo activado.
 | 2026-12-09 | Duda resuelta: todas las cuentas tienen contraseña; aviso en las cuentas de Google | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | No se reenvía el enlace mientras el anterior siga vigente (R9, CA7) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Se indica que E01-HU10 está eliminada | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Perfil con los perfiles del PRD, según la plantilla | Enric Miralles (redacción asistida por IA) |

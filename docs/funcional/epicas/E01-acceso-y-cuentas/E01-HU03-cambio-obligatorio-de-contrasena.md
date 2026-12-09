@@ -5,7 +5,7 @@
 | Épica | [E01 — Acceso y cuentas](epica.md) |
 | Estado | Pendiente de validar |
 | Prioridad | Alta |
-| Perfil | Cualquier usuario (administrador, profesor, alumno) |
+| Perfil | Administrador, Profesor, Alumno |
 | Validada por | — |
 
 ## Historia
@@ -106,3 +106,4 @@ contraseña ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Dudas resueltas: el cambio obligatorio solo se pide al entrar con contraseña; aviso en las cuentas de Google | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | La marca también se quita al cambiar la contraseña desde «Mi cuenta» | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Perfil con los perfiles del PRD, según la plantilla | Enric Miralles (redacción asistida por IA) |

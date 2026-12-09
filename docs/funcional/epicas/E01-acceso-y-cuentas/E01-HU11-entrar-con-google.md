@@ -5,7 +5,7 @@
 | Épica | [E01 — Acceso y cuentas](epica.md) |
 | Estado | Pendiente de validar |
 | Prioridad | Alta |
-| Perfil | Cualquier usuario (administrador, profesor, alumno) |
+| Perfil | Administrador, Profesor, Alumno |
 | Validada por | — |
 
 ## Historia
@@ -109,3 +109,4 @@ acceso con Google estará activado en el piloto. Cada instalación puede limitar
 | 2026-12-09 | El acceso con Google no depende de la contraseña, de su cambio obligatorio ni del bloqueo temporal (ADR-N-0009, ADR-N-0010) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Confirmada la regla del correo sin confirmar | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Cuenta pendiente de confirmar (E01-HU17); orden de los mensajes, a definir en la implementación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Perfil con los perfiles del PRD, según la plantilla | Enric Miralles (redacción asistida por IA) |

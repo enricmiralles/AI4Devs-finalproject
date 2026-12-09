@@ -5,7 +5,7 @@
 | Épica | [E01 — Acceso y cuentas](epica.md) |
 | Estado | Pendiente de validar |
 | Prioridad | Media |
-| Perfil | Cualquier usuario (administrador, profesor, alumno) |
+| Perfil | Administrador, Profesor, Alumno |
 | Validada por | — |
 
 ## Historia
@@ -92,3 +92,4 @@ la persona abre el enlace del correo de confirmación.
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Perfil con los perfiles del PRD, según la plantilla | Enric Miralles (redacción asistida por IA) |

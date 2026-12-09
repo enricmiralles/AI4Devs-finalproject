@@ -5,7 +5,7 @@
 | Épica | [E01 — Acceso y cuentas](epica.md) |
 | Estado | Pendiente de validar |
 | Prioridad | Alta |
-| Perfil | Cualquier usuario (administrador, profesor, alumno) |
+| Perfil | Administrador, Profesor, Alumno |
 | Validada por | — |
 
 ## Historia
@@ -101,3 +101,4 @@ actuales: 5 intentos y 15 minutos.
 | 2026-12-09 | Dudas resueltas: el bloqueo solo afecta al acceso con contraseña; se mantienen 5 intentos y 15 minutos | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | El desbloqueo por el administrador deja de estar fuera de alcance (R6, CA5) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Excepción aceptada: el mensaje de bloqueo revela que el correo tiene cuenta | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Perfil con los perfiles del PRD, según la plantilla | Enric Miralles (redacción asistida por IA) |

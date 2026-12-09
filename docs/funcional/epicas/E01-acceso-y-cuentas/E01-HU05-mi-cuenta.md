@@ -5,7 +5,7 @@
 | Épica | [E01 — Acceso y cuentas](epica.md) |
 | Estado | Pendiente de validar |
 | Prioridad | Alta |
-| Perfil | Cualquier usuario (administrador, profesor, alumno) |
+| Perfil | Administrador, Profesor, Alumno |
 | Validada por | — |
 
 ## Historia
@@ -123,3 +123,4 @@ Google.
 | 2026-12-09 | Dudas resueltas: solo se vincula Google con el mismo correo; todas las cuentas tienen contraseña; aviso en las cuentas de Google | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Se quita desvincular la cuenta de Google de «Mi cuenta» | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Cambiar la contraseña quita la marca de cambio obligatorio (RN5, CA9) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Perfil con los perfiles del PRD, según la plantilla | Enric Miralles (redacción asistida por IA) |

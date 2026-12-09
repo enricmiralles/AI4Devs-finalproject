@@ -5,7 +5,7 @@
 | Épica | [E01 — Acceso y cuentas](epica.md) |
 | Estado | Pendiente de validar |
 | Prioridad | Alta |
-| Perfil | Persona sin cuenta en la plataforma |
+| Perfil | Alumno, Profesor (todavía sin cuenta en la plataforma) |
 | Validada por | — |
 
 ## Historia
@@ -88,3 +88,4 @@ cuenta y no guarda ninguna solicitud. Es la propia persona quien habla con su pr
 |---|---|---|
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Enlace a la decisión vigente (ADR-N-0009 sustituye a ADR-N-0006) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Perfil con los perfiles del PRD, según la plantilla | Enric Miralles (redacción asistida por IA) |

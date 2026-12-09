@@ -5,7 +5,7 @@
 | Épica | [E01 — Acceso y cuentas](epica.md) |
 | Estado | Pendiente de validar |
 | Prioridad | Alta |
-| Perfil | Cualquier usuario (administrador, profesor, alumno) |
+| Perfil | Administrador, Profesor, Alumno |
 | Validada por | — |
 
 ## Historia
@@ -120,3 +120,4 @@ persona después de entrar lo definen las demás épicas (por ejemplo, el alumno
 | 2026-12-09 | Confirmada la regla del correo sin confirmar | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | La cuenta con el correo sin confirmar va a la página de cuenta pendiente de activación (E01-HU17) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Excepción aceptada: el mensaje de bloqueo temporal revela que el correo tiene cuenta | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Perfil con los perfiles del PRD, según la plantilla | Enric Miralles (redacción asistida por IA) |

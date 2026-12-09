@@ -63,24 +63,24 @@ sencillo para alumnos menores de edad que usan la cuenta de correo de su centro.
 
 ## Historias de usuario
 
-| Historia | Perfil | Prioridad | Estado |
+| Historia | Título | Prioridad | Estado |
 |---|---|---|---|
-| [E01-HU01 — Iniciar y cerrar sesión con correo y contraseña](E01-HU01-iniciar-y-cerrar-sesion.md) | Cualquier usuario | Alta | Pendiente de validar |
-| [E01-HU02 — Bloqueo temporal por intentos fallidos](E01-HU02-bloqueo-temporal-por-intentos-fallidos.md) | Cualquier usuario | Alta | Pendiente de validar |
-| [E01-HU03 — Cambio obligatorio de contraseña](E01-HU03-cambio-obligatorio-de-contrasena.md) | Cualquier usuario | Alta | Pendiente de validar |
-| [E01-HU04 — Recuperar la contraseña olvidada](E01-HU04-recuperar-contrasena-olvidada.md) | Cualquier usuario | Alta | Pendiente de validar |
-| [E01-HU05 — Mi cuenta: cambiar la contraseña y vincular Google](E01-HU05-mi-cuenta.md) | Cualquier usuario | Alta | Pendiente de validar |
-| [E01-HU06 — Crear una cuenta por invitación](E01-HU06-crear-cuenta-por-invitacion.md) | Administrador | Alta | Pendiente de validar |
-| [E01-HU07 — Crear una cuenta con contraseña permanente](E01-HU07-crear-cuenta-con-contrasena-permanente.md) | Administrador | Media | Pendiente de validar |
-| [E01-HU08 — Dar el perfil de profesor al crear una cuenta](E01-HU08-perfil-de-profesor-al-crear-cuenta.md) | Administrador | Alta | Pendiente de validar |
-| [E01-HU09 — Quitar el perfil de profesor](E01-HU09-quitar-perfil-de-profesor.md) | Administrador | Media | Pendiente de validar |
-| [E01-HU11 — Entrar con la cuenta de Google del centro](E01-HU11-entrar-con-google.md) | Cualquier usuario | Alta | Pendiente de validar |
-| [E01-HU12 — Aviso de cuenta inexistente al entrar con Google](E01-HU12-aviso-sin-cuenta-al-entrar-con-google.md) | Persona sin cuenta | Alta | Pendiente de validar |
-| [E01-HU13 — Desactivar, reactivar y desbloquear cuentas](E01-HU13-desactivar-reactivar-y-desbloquear-cuentas.md) | Administrador | Alta | Pendiente de validar |
-| [E01-HU14 — Consultar y editar las cuentas](E01-HU14-consultar-y-editar-cuentas.md) | Administrador | Alta | Pendiente de validar |
-| [E01-HU15 — Restablecer o fijar la contraseña, o exigir su cambio](E01-HU15-restablecer-contrasena-o-exigir-cambio.md) | Administrador | Media | Pendiente de validar |
-| [E01-HU16 — Eliminar una cuenta](E01-HU16-eliminar-cuenta.md) | Administrador | Media | Pendiente de validar |
-| [E01-HU17 — Cuenta pendiente de confirmar el correo](E01-HU17-cuenta-pendiente-de-confirmar-el-correo.md) | Cualquier usuario | Media | Pendiente de validar |
+| [E01-HU01](E01-HU01-iniciar-y-cerrar-sesion.md) | Iniciar y cerrar sesión con correo y contraseña | Alta | Pendiente de validar |
+| [E01-HU02](E01-HU02-bloqueo-temporal-por-intentos-fallidos.md) | Bloqueo temporal por intentos fallidos | Alta | Pendiente de validar |
+| [E01-HU03](E01-HU03-cambio-obligatorio-de-contrasena.md) | Cambio obligatorio de contraseña | Alta | Pendiente de validar |
+| [E01-HU04](E01-HU04-recuperar-contrasena-olvidada.md) | Recuperar la contraseña olvidada | Alta | Pendiente de validar |
+| [E01-HU05](E01-HU05-mi-cuenta.md) | Mi cuenta: cambiar la contraseña y vincular Google | Alta | Pendiente de validar |
+| [E01-HU06](E01-HU06-crear-cuenta-por-invitacion.md) | Crear una cuenta por invitación | Alta | Pendiente de validar |
+| [E01-HU07](E01-HU07-crear-cuenta-con-contrasena-permanente.md) | Crear una cuenta con contraseña permanente | Media | Pendiente de validar |
+| [E01-HU08](E01-HU08-perfil-de-profesor-al-crear-cuenta.md) | Dar el perfil de profesor al crear una cuenta | Alta | Pendiente de validar |
+| [E01-HU09](E01-HU09-quitar-perfil-de-profesor.md) | Quitar el perfil de profesor | Media | Pendiente de validar |
+| [E01-HU11](E01-HU11-entrar-con-google.md) | Entrar con la cuenta de Google del centro | Alta | Pendiente de validar |
+| [E01-HU12](E01-HU12-aviso-sin-cuenta-al-entrar-con-google.md) | Aviso de cuenta inexistente al entrar con Google | Alta | Pendiente de validar |
+| [E01-HU13](E01-HU13-desactivar-reactivar-y-desbloquear-cuentas.md) | Desactivar, reactivar y desbloquear cuentas | Alta | Pendiente de validar |
+| [E01-HU14](E01-HU14-consultar-y-editar-cuentas.md) | Consultar y editar las cuentas | Alta | Pendiente de validar |
+| [E01-HU15](E01-HU15-restablecer-contrasena-o-exigir-cambio.md) | Restablecer o fijar la contraseña, o exigir su cambio | Media | Pendiente de validar |
+| [E01-HU16](E01-HU16-eliminar-cuenta.md) | Eliminar una cuenta | Media | Pendiente de validar |
+| [E01-HU17](E01-HU17-cuenta-pendiente-de-confirmar-el-correo.md) | Cuenta pendiente de confirmar el correo | Media | Pendiente de validar |
 
 E01-HU10 («Cuentas de los dominios de Google del centro») se eliminó al decidir que todas las cuentas tienen contraseña
 ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)): su único punto vigente, el mensaje del correo de invitación,
