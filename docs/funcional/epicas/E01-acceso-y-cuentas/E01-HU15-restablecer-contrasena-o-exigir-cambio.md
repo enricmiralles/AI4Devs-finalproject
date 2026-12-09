@@ -27,6 +27,8 @@ conocerla otra persona.
 | R2 | Exigir el cambio: la cuenta queda con la marca de cambio obligatorio, sin cambiar la contraseña. |
 | R3 | Con cualquiera de las dos acciones se cierran las sesiones abiertas de la cuenta. |
 | R4 | El correo se envía en el idioma configurado en la instalación. |
+| R5 | Si es una cuenta de Google (con una cuenta de Google vinculada o, si la instalación tiene dominios de Google habilitados, con un correo de uno de ellos), en el correo de restablecimiento se indica que se cambia la contraseña de acceso a la plataforma, no la de Google. |
+| R6 | Las dos acciones solo afectan al acceso con contraseña: quien entra con Google no tiene que cambiarla (E01-HU03). |
 
 ## Reglas de negocio
 
@@ -40,13 +42,13 @@ conocerla otra persona.
 
 ### CA1: Restablecer la contraseña
 
-- **Dado** una cuenta con contraseña
+- **Dado** una cuenta
 - **Cuando** restablezco su contraseña
 - **Entonces** la persona recibe por correo una contraseña temporal, la anterior ya no sirve y, al entrar, se le pide cambiarla
 
 ### CA2: Exigir el cambio
 
-- **Dado** una cuenta con contraseña
+- **Dado** una cuenta
 - **Cuando** exijo que cambie la contraseña
 - **Entonces** la persona entra con su contraseña de siempre y se le pide una nueva antes de seguir
 
@@ -62,6 +64,12 @@ conocerla otra persona.
 - **Cuando** abro las acciones de una cuenta
 - **Entonces** no se ofrece restablecer la contraseña
 
+### CA5: Cuenta de Google
+
+- **Dado** una cuenta de Google
+- **Cuando** restablezco su contraseña
+- **Entonces** el correo indica que la contraseña nueva es la de acceso a la plataforma, no la de Google, y la persona puede seguir entrando con Google sin cambiarla
+
 ## Fuera de alcance
 
 - Que el profesor restablezca la contraseña de sus alumnos.
@@ -69,17 +77,18 @@ conocerla otra persona.
 
 ## Decisiones relacionadas
 
-- [ADR-N-0006: Alta de cuentas por invitación o con contraseña permanente](../../adr-negocio.md#adr-n-0006-alta-de-cuentas-por-invitación-o-con-contraseña-permanente)
-- [ADR-N-0008: Cuenta mínima y desactivación de cuentas](../../adr-negocio.md#adr-n-0008-cuenta-mínima-y-desactivación-de-cuentas)
+- [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
+- [ADR-N-0010: Cuenta mínima, bloqueo temporal de la contraseña y desactivación de cuentas](../../adr-negocio.md#adr-n-0010-cuenta-mínima-bloqueo-temporal-de-la-contraseña-y-desactivación-de-cuentas)
 
 ## Dudas abiertas
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| En una cuenta sin contraseña (de un dominio de Google del centro), ¿se ofrecen estas acciones? | Responsable de producto | |
+| En una cuenta sin contraseña (de un dominio de Google del centro), ¿se ofrecen estas acciones? | Responsable de producto | Ya no hay cuentas sin contraseña: se ofrecen en todas (ADR-N-0009). |
 
 ## Historial
 
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Duda resuelta: todas las cuentas tienen contraseña; aviso en las cuentas de Google | Enric Miralles (redacción asistida por IA) |

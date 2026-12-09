@@ -17,17 +17,21 @@ una contraseña nueva al entrar **para** que solo yo conozca mi contraseña.
 
 La plataforma ya lo permite. Una cuenta puede tener una marca que obliga a cambiar la contraseña en el siguiente
 acceso. La plataforma solo mira si la cuenta tiene la marca, no cómo se creó: hoy la llevan por defecto las cuentas
-creadas por invitación, pero es un criterio que puede cambiar sin afectar a esta historia.
+creadas por invitación, pero es un criterio que puede cambiar sin afectar a esta historia. La marca solo cuenta al
+entrar con contraseña: quien entra con Google entra directamente y la cuenta conserva la marca hasta que cambie la
+contraseña ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)).
 
 ## Requerimientos
 
 | ID | Requerimiento |
 |---|---|
-| R1 | Al entrar con una cuenta que tiene la marca, antes de usar la plataforma se pide una contraseña nueva, escrita dos veces. |
-| R2 | Hasta que no la cambie, la persona no puede usar ninguna otra pantalla; si sale y vuelve a entrar, se le vuelve a pedir. |
+| R1 | Al entrar con contraseña con una cuenta que tiene la marca, antes de usar la plataforma se pide una contraseña nueva, escrita dos veces. |
+| R2 | Hasta que no la cambie, la persona no puede usar ninguna otra pantalla; si sale y vuelve a entrar con contraseña, se le vuelve a pedir. |
 | R3 | La contraseña nueva tiene que cumplir los requisitos de seguridad de la plataforma. |
 | R4 | Al cambiarla, se quita la marca y la persona sigue a la plataforma. |
 | R5 | Si la cuenta no tiene la marca, no se pide nada. |
+| R6 | Al entrar con Google no se pide el cambio aunque la cuenta tenga la marca, y la marca se conserva. |
+| R7 | Si es una cuenta de Google (con una cuenta de Google vinculada o, si la instalación tiene dominios de Google habilitados, con un correo de uno de ellos), en la pantalla del cambio se indica que se cambia la contraseña de acceso a la plataforma, no la de Google. |
 
 ## Reglas de negocio
 
@@ -68,6 +72,18 @@ creadas por invitación, pero es un criterio que puede cambiar sin afectar a est
 - **Cuando** inicio sesión
 - **Entonces** entro directamente, sin que se me pida cambiar la contraseña
 
+### CA6: Entrar con Google con la marca
+
+- **Dado** que mi cuenta tiene la marca de cambio obligatorio y tiene vinculada mi cuenta de Google
+- **Cuando** entro con Google
+- **Entonces** entro directamente, sin que se me pida cambiar la contraseña, y la próxima vez que entre con contraseña se me pedirá
+
+### CA7: Aviso en una cuenta de Google
+
+- **Dado** que mi cuenta es una cuenta de Google y tiene la marca de cambio obligatorio
+- **Cuando** entro con contraseña y se me pide una contraseña nueva
+- **Entonces** veo un aviso que indica que cambio la contraseña de acceso a la plataforma, no la de Google
+
 ## Fuera de alcance
 
 - Cambiar la contraseña de forma voluntaria (E01-HU05).
@@ -75,16 +91,17 @@ creadas por invitación, pero es un criterio que puede cambiar sin afectar a est
 
 ## Decisiones relacionadas
 
-- [ADR-N-0006: Alta de cuentas por invitación o con contraseña permanente](../../adr-negocio.md#adr-n-0006-alta-de-cuentas-por-invitación-o-con-contraseña-permanente)
+- [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
 
 ## Dudas abiertas
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| Si una cuenta con la marca entra con Google, ¿se le pide igualmente que cambie la contraseña? | Responsable de producto | |
+| Si una cuenta con la marca entra con Google, ¿se le pide igualmente que cambie la contraseña? | Responsable de producto | No: solo se pide al entrar con contraseña (R6, ADR-N-0009). |
 
 ## Historial
 
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Dudas resueltas: el cambio obligatorio solo se pide al entrar con contraseña; aviso en las cuentas de Google | Enric Miralles (redacción asistida por IA) |

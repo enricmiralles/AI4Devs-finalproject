@@ -16,16 +16,18 @@ persona cuando no se le puede enviar un correo.
 ## Descripción
 
 Es la alternativa a la invitación (E01-HU06). La plataforma ya permite crear una cuenta escribiendo la contraseña. La
-persona conserva esa contraseña hasta que decida cambiarla desde «Mi cuenta» (E01-HU05).
+persona conserva esa contraseña hasta que decida cambiarla desde «Mi cuenta» (E01-HU05). Vale para un correo de
+cualquier dominio, también de los dominios de Google del centro ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)).
 
 ## Requerimientos
 
 | ID | Requerimiento |
 |---|---|
 | R1 | Al crear una cuenta, el administrador puede elegir fijar una contraseña permanente, que escribe dos veces. |
-| R2 | No se envía ningún correo. |
+| R2 | No se envía ningún correo con la contraseña. Si la instalación exige confirmar el correo, se envía el correo de confirmación y la persona no puede entrar hasta confirmarlo. |
 | R3 | La cuenta no lleva la marca de cambio obligatorio: la persona entra con esa contraseña sin que se le pida cambiarla. |
 | R4 | La cuenta nueva aparece en el listado de usuarios. |
+| R5 | Se piden el correo, el nombre y los apellidos (al menos uno), como en la invitación (E01-HU06). |
 
 ## Reglas de negocio
 
@@ -43,7 +45,7 @@ persona conserva esa contraseña hasta que decida cambiarla desde «Mi cuenta» 
 
 - **Dado** un correo que no tiene cuenta
 - **Cuando** creo una cuenta con ese correo, un nombre, unos apellidos y una contraseña permanente válida escrita dos veces
-- **Entonces** la cuenta aparece en el listado y no se envía ningún correo
+- **Entonces** la cuenta aparece en el listado y no se envía ningún correo con la contraseña
 
 ### CA2: Acceso con la contraseña permanente
 
@@ -63,22 +65,29 @@ persona conserva esa contraseña hasta que decida cambiarla desde «Mi cuenta» 
 - **Cuando** intento crear una cuenta con contraseña permanente con él, sin elegir el perfil de profesor
 - **Entonces** veo una advertencia, no se crea otra cuenta y la existente conserva su contraseña
 
+### CA5: Correo de un dominio de Google habilitado
+
+- **Dado** que la instalación tiene habilitado el dominio de Google del centro
+- **Cuando** creo una cuenta con contraseña permanente con un correo de ese dominio
+- **Entonces** la cuenta se crea con esa contraseña y la persona puede entrar con ella o con su cuenta de Google
+
 ## Fuera de alcance
 
 - Que el profesor cree cuentas con contraseña permanente.
 
 ## Decisiones relacionadas
 
-- [ADR-N-0006: Alta de cuentas por invitación o con contraseña permanente](../../adr-negocio.md#adr-n-0006-alta-de-cuentas-por-invitación-o-con-contraseña-permanente)
+- [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
 
 ## Dudas abiertas
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| ¿Se ofrece la contraseña permanente para un correo de un dominio de Google del centro, o esas cuentas se crean siempre sin contraseña (E01-HU10)? | Responsable de producto | |
+| ¿Se ofrece la contraseña permanente para un correo de un dominio de Google del centro, o esas cuentas se crean siempre sin contraseña (E01-HU10)? | Responsable de producto | Sí: todas las cuentas tienen contraseña (ADR-N-0009). |
 
 ## Historial
 
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Dudas resueltas: vale para cualquier dominio; apellidos obligatorios; confirmación del correo según la instalación | Enric Miralles (redacción asistida por IA) |

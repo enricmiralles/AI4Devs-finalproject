@@ -30,6 +30,7 @@ correo activado.
 | R5 | El enlace del correo solo sirve una vez y caduca pasado un tiempo. |
 | R6 | Después de fijar la contraseña nueva, la persona entra con ella y la anterior deja de servir. |
 | R7 | El correo se envía en el idioma configurado en la instalación. |
+| R8 | Si es una cuenta de Google (con una cuenta de Google vinculada o, si la instalación tiene dominios de Google habilitados, con un correo de uno de ellos), en el correo y en la página para fijar la contraseña nueva se indica que se cambia la contraseña de acceso a la plataforma, no la de Google. |
 
 ## Reglas de negocio
 
@@ -72,6 +73,12 @@ correo activado.
 - **Cuando** lo abro e intento fijar una contraseña nueva
 - **Entonces** veo un mensaje que indica que el enlace no es válido y la contraseña no cambia
 
+### CA6: Cuenta de Google
+
+- **Dado** que mi cuenta es una cuenta de Google
+- **Cuando** pido restablecer la contraseña y abro el enlace del correo
+- **Entonces** el correo y la página indican que cambio la contraseña de acceso a la plataforma, no la de Google
+
 ## Fuera de alcance
 
 - Que el profesor restablezca la contraseña de sus alumnos.
@@ -79,16 +86,18 @@ correo activado.
 
 ## Decisiones relacionadas
 
-- [ADR-N-0008: Cuenta mínima y desactivación de cuentas](../../adr-negocio.md#adr-n-0008-cuenta-mínima-y-desactivación-de-cuentas)
+- [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
+- [ADR-N-0010: Cuenta mínima, bloqueo temporal de la contraseña y desactivación de cuentas](../../adr-negocio.md#adr-n-0010-cuenta-mínima-bloqueo-temporal-de-la-contraseña-y-desactivación-de-cuentas)
 
 ## Dudas abiertas
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| Una cuenta de un dominio de Google del centro no tiene contraseña (E01-HU10). Si pide restablecerla, ¿se le envía un correo que le recuerda entrar con Google, o no se envía nada? | Responsable de producto | |
+| Una cuenta de un dominio de Google del centro no tiene contraseña (E01-HU10). Si pide restablecerla, ¿se le envía un correo que le recuerda entrar con Google, o no se envía nada? | Responsable de producto | Ya no hay cuentas sin contraseña (ADR-N-0009): recibe el correo de siempre, con el aviso de R8. |
 
 ## Historial
 
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Duda resuelta: todas las cuentas tienen contraseña; aviso en las cuentas de Google | Enric Miralles (redacción asistida por IA) |

@@ -17,19 +17,22 @@ contraseña temporal y la cambie al entrar, sin que yo tenga que inventarla ni c
 
 Es la forma habitual de crear una cuenta. La plataforma ya permite crear cuentas con la contraseña enviada por correo;
 esta historia fija cómo funciona la invitación. El profesor usará la misma invitación para dar de alta a sus alumnos
-desde su clase (E03). Que la cuenta sea de un profesor se decide al crearla (E01-HU08).
+desde su clase (E03). Que la cuenta sea de un profesor se decide al crearla (E01-HU08). Vale para un correo de cualquier
+dominio: las cuentas de los dominios de Google del centro también tienen contraseña y solo cambia el mensaje del
+correo ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)).
 
 ## Requerimientos
 
 | ID | Requerimiento |
 |---|---|
-| R1 | Desde la gestión de usuarios, el administrador crea una cuenta indicando el correo, el nombre y los apellidos, y elige crearla por invitación. |
+| R1 | Desde la gestión de usuarios, el administrador crea una cuenta indicando el correo, el nombre y los apellidos (al menos uno), y elige crearla por invitación. |
 | R2 | La plataforma genera al azar una contraseña temporal; nadie, tampoco el administrador, la ve en pantalla. |
 | R3 | La cuenta queda con la marca de cambio obligatorio de contraseña (E01-HU03). |
 | R4 | La plataforma envía al correo de la cuenta un mensaje con la contraseña temporal y cómo entrar. |
 | R5 | El correo se envía en el idioma configurado en la instalación. |
 | R6 | La cuenta nueva aparece en el listado de usuarios. |
-| R7 | No se pide confirmar el correo. |
+| R7 | Si la instalación exige confirmar el correo, la persona recibe también el correo de confirmación y no puede entrar, de ninguna forma, hasta confirmarlo. |
+| R8 | Si el correo es de un dominio de Google habilitado, el correo de invitación indica además que puede entrar con su cuenta de Google del centro. |
 
 ## Reglas de negocio
 
@@ -39,7 +42,8 @@ desde su clase (E03). Que la cuenta sea de un profesor se decide al crearla (E01
 | RN2 | La cuenta creada no tiene ningún perfil: será alumno cuando tenga una clase asignada ([ADR-N-0007](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)). |
 | RN3 | La invitación solo está disponible si la plataforma tiene el envío de correo activado. |
 | RN4 | El correo tiene que tener un formato válido y solo admite letras sin acentos, números y los signos habituales de una dirección de correo. |
-| RN5 | Si el correo es de un dominio de Google del centro, la cuenta se crea sin contraseña (E01-HU10). |
+| RN5 | Se puede crear una cuenta con un correo de cualquier dominio. La de un dominio de Google habilitado también tiene contraseña y marca de cambio obligatorio; lo único que cambia es el mensaje del correo (R8). |
+| RN6 | Quien entra con Google no tiene que usar la contraseña temporal ni cambiarla (E01-HU03, E01-HU11). |
 
 ## Criterios de aceptación
 
@@ -64,7 +68,7 @@ desde su clase (E03). Que la cuenta sea de un profesor se decide al crearla (E01
 ### CA4: Datos incompletos o no válidos
 
 - **Dado** que estoy creando una cuenta
-- **Cuando** dejo el correo o el nombre sin rellenar, o escribo un correo no válido
+- **Cuando** dejo el correo, el nombre o los apellidos sin rellenar, o escribo un correo no válido
 - **Entonces** veo un mensaje junto al dato que falla y no se crea la cuenta
 
 ### CA5: Sin envío de correo
@@ -73,6 +77,24 @@ desde su clase (E03). Que la cuenta sea de un profesor se decide al crearla (E01
 - **Cuando** voy a crear una cuenta
 - **Entonces** no se ofrece la creación por invitación
 
+### CA6: Correo de un dominio de Google habilitado
+
+- **Dado** que la instalación tiene habilitado el dominio de Google del centro
+- **Cuando** creo una cuenta por invitación con un correo de ese dominio
+- **Entonces** la cuenta se crea con una contraseña temporal y la marca de cambio obligatorio, y el correo de invitación indica además que puede entrar con su cuenta de Google del centro
+
+### CA7: Correo de otro dominio
+
+- **Dado** que la instalación tiene habilitado el dominio de Google del centro
+- **Cuando** creo una cuenta por invitación con un correo de otro dominio
+- **Entonces** la cuenta se crea con una contraseña temporal y el correo de invitación no menciona Google
+
+### CA8: Instalación que exige confirmar el correo
+
+- **Dado** que la instalación exige confirmar el correo
+- **Cuando** creo una cuenta por invitación
+- **Entonces** la persona recibe también el correo de confirmación y no puede entrar hasta que lo confirma
+
 ## Fuera de alcance
 
 - La invitación de alumnos por el profesor desde su clase (E03).
@@ -80,17 +102,18 @@ desde su clase (E03). Que la cuenta sea de un profesor se decide al crearla (E01
 
 ## Decisiones relacionadas
 
-- [ADR-N-0006: Alta de cuentas por invitación o con contraseña permanente](../../adr-negocio.md#adr-n-0006-alta-de-cuentas-por-invitación-o-con-contraseña-permanente)
+- [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
 - [ADR-N-0007: El alumno no es un perfil](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)
 
 ## Dudas abiertas
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| ¿Son obligatorios los apellidos? | Responsable de producto | |
+| ¿Son obligatorios los apellidos? | Responsable de producto | Sí, al menos uno (R1). |
 
 ## Historial
 
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Dudas resueltas: apellidos obligatorios; incorpora el mensaje para los dominios de Google de la eliminada E01-HU10; confirmación del correo según la instalación | Enric Miralles (redacción asistida por IA) |

@@ -15,8 +15,8 @@ temporalmente **para** controlar quién puede entrar en la plataforma.
 
 ## Descripción
 
-Hay dos situaciones que impiden entrar ([ADR-N-0008](../../adr-negocio.md#adr-n-0008-cuenta-mínima-y-desactivación-de-cuentas)):
-el bloqueo temporal por intentos fallidos (E01-HU02), que se levanta solo, y la cuenta inactiva, que no puede entrar
+Hay dos situaciones que impiden entrar ([ADR-N-0010](../../adr-negocio.md#adr-n-0010-cuenta-mínima-bloqueo-temporal-de-la-contraseña-y-desactivación-de-cuentas)):
+el bloqueo temporal por intentos fallidos (E01-HU02), que solo impide entrar con contraseña y se levanta solo, y la cuenta inactiva, que no puede entrar
 hasta que se reactiva. La plataforma ya permite bloquear y desbloquear cuentas; esta historia separa las dos
 situaciones. El profesor podrá desactivar y reactivar a sus alumnos desde su clase (E03).
 
@@ -28,7 +28,7 @@ situaciones. El profesor podrá desactivar y reactivar a sus alumnos desde su cl
 | R2 | Si la persona tenía la sesión abierta, se cierra en un plazo breve. |
 | R3 | El administrador puede reactivar una cuenta inactiva. La persona vuelve a entrar como antes y conserva sus datos, sus clases y sus resultados. |
 | R4 | El administrador puede desbloquear una cuenta bloqueada temporalmente, sin esperar a que pase el tiempo. |
-| R5 | El listado de usuarios indica si cada cuenta está activa, inactiva o bloqueada temporalmente, y se puede filtrar por esa situación. |
+| R5 | El listado de usuarios indica si cada cuenta está activa, inactiva o bloqueada temporalmente, y se puede filtrar por esa situación. Por defecto muestra todas las cuentas. |
 | R6 | Desactivar una cuenta no borra ningún dato. |
 
 ## Reglas de negocio
@@ -77,6 +77,12 @@ situaciones. El profesor podrá desactivar y reactivar a sus alumnos desde su cl
 - **Cuando** filtro el listado por una situación
 - **Entonces** solo veo las cuentas que están en esa situación
 
+### CA7: Listado por defecto
+
+- **Dado** que hay cuentas activas, inactivas y bloqueadas temporalmente
+- **Cuando** abro la gestión de usuarios
+- **Entonces** veo todas las cuentas, sin ningún filtro por situación
+
 ## Fuera de alcance
 
 - Que el profesor desactive y reactive a sus alumnos (E03).
@@ -84,16 +90,17 @@ situaciones. El profesor podrá desactivar y reactivar a sus alumnos desde su cl
 
 ## Decisiones relacionadas
 
-- [ADR-N-0008: Cuenta mínima y desactivación de cuentas](../../adr-negocio.md#adr-n-0008-cuenta-mínima-y-desactivación-de-cuentas)
+- [ADR-N-0010: Cuenta mínima, bloqueo temporal de la contraseña y desactivación de cuentas](../../adr-negocio.md#adr-n-0010-cuenta-mínima-bloqueo-temporal-de-la-contraseña-y-desactivación-de-cuentas)
 
 ## Dudas abiertas
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| ¿Qué filtro muestra el listado por defecto (hoy, las cuentas activas)? | Responsable de producto | |
+| ¿Qué filtro muestra el listado por defecto (hoy, las cuentas activas)? | Responsable de producto | Todas las cuentas (R5). |
 
 ## Historial
 
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Duda resuelta: el listado muestra por defecto todas las cuentas | Enric Miralles (redacción asistida por IA) |

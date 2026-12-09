@@ -14,9 +14,11 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-N-0003](#adr-n-0003-alta-de-cuentas-sin-autorregistro) | Alta de cuentas sin autorregistro | 2026-12-04 | Sustituida por ADR-N-0006 |
 | [ADR-N-0004](#adr-n-0004-selección-de-los-verbos-de-la-prueba) | Selección de los verbos de la prueba | 2026-12-04 | Aceptada |
 | [ADR-N-0005](#adr-n-0005-corrección-por-pasos-con-la-ia-como-último-recurso) | Corrección por pasos con la IA como último recurso | 2026-12-04 | Aceptada |
-| [ADR-N-0006](#adr-n-0006-alta-de-cuentas-por-invitación-o-con-contraseña-permanente) | Alta de cuentas por invitación o con contraseña permanente | 2026-12-09 | Aceptada |
+| [ADR-N-0006](#adr-n-0006-alta-de-cuentas-por-invitación-o-con-contraseña-permanente) | Alta de cuentas por invitación o con contraseña permanente | 2026-12-09 | Sustituida por ADR-N-0009 |
 | [ADR-N-0007](#adr-n-0007-el-alumno-no-es-un-perfil) | El alumno no es un perfil | 2026-12-09 | Aceptada |
-| [ADR-N-0008](#adr-n-0008-cuenta-mínima-y-desactivación-de-cuentas) | Cuenta mínima y desactivación de cuentas | 2026-12-09 | Aceptada |
+| [ADR-N-0008](#adr-n-0008-cuenta-mínima-y-desactivación-de-cuentas) | Cuenta mínima y desactivación de cuentas | 2026-12-09 | Sustituida por ADR-N-0010 |
+| [ADR-N-0009](#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella) | Contraseña propia en todas las cuentas y acceso con Google independiente de ella | 2026-12-09 | Aceptada |
+| [ADR-N-0010](#adr-n-0010-cuenta-mínima-bloqueo-temporal-de-la-contraseña-y-desactivación-de-cuentas) | Cuenta mínima, bloqueo temporal de la contraseña y desactivación de cuentas | 2026-12-09 | Aceptada |
 
 ## Decisiones
 
@@ -199,7 +201,7 @@ el consumo que se paga al servicio de IA.
 
 ## ADR-N-0006: Alta de cuentas por invitación o con contraseña permanente
 
-- **Estado:** Aceptada
+- **Estado:** Sustituida por ADR-N-0009
 - **Fecha:** 2026-12-09
 - **Decisores:** Responsable de producto (Enric Miralles)
 
@@ -288,7 +290,7 @@ la práctica y la prueba es estar en una clase, no un perfil.
 
 ## ADR-N-0008: Cuenta mínima y desactivación de cuentas
 
-- **Estado:** Aceptada
+- **Estado:** Sustituida por ADR-N-0010
 - **Fecha:** 2026-12-09
 - **Decisores:** Responsable de producto (Enric Miralles)
 
@@ -332,6 +334,130 @@ cuentas en manos de quien las crea.
 - Sustituye a: —
 - Ámbito: PRD, 4.1 (acceso y cuentas) y 6 (restricciones); E01 (E01-HU02, E01-HU05, E01-HU13 a E01-HU16); E03
 - Relacionadas: ADR-N-0006, ADR-N-0007
+
+## ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-09
+- **Decisores:** Responsable de producto (Enric Miralles)
+
+### Contexto y planteamiento del problema
+
+ADR-N-0006 decidió que las cuentas de un dominio de Google habilitado para el centro se crearan sin contraseña y que no
+se pidiera confirmar el correo. Al resolver las dudas de las historias de E01 aparecen problemas: una cuenta sin
+contraseña no puede entrar si falla Google, ni recuperar o restablecer una contraseña que no tiene, y hay
+instalaciones que pueden querer confirmar el correo. Además hay que aclarar qué pasa con la contraseña cuando se entra
+con Google.
+
+### Opciones consideradas
+
+1. Mantener las cuentas de los dominios de Google sin contraseña.
+2. Dar a todas las cuentas una contraseña propia de la plataforma y que el acceso con Google no dependa de ella.
+
+### Resultado de la decisión
+
+Opción elegida: «todas las cuentas con contraseña propia y acceso con Google independiente», porque nadie se queda sin
+forma de entrar y todas las cuentas se gestionan igual, sea cual sea el dominio de su correo.
+
+- Nadie se registra por su cuenta (se mantiene de ADR-N-0006).
+- El administrador crea las cuentas de una de estas dos formas, sea cual sea el dominio del correo:
+  - **Por invitación:** la plataforma genera una contraseña temporal al azar, la envía por correo y la cuenta queda
+    marcada para que cambie la contraseña en su siguiente acceso con contraseña.
+  - **Con contraseña permanente:** el administrador fija la contraseña y la persona la conserva hasta que decida
+    cambiarla.
+- Al crear la cuenta, el administrador elige si es un usuario normal o si además tiene el perfil de profesor. Si el
+  correo ya tiene cuenta, no se crea otra: si se ha elegido el perfil de profesor, se le añade a la cuenta existente
+  (sin cambiar sus datos ni su contraseña); si no, o si ya era profesor, se muestra una advertencia y no cambia nada (se
+  mantiene de ADR-N-0006).
+- El profesor da de alta a sus alumnos por invitación desde su clase; si el correo ya tiene cuenta, se reutiliza
+  (E03).
+- Todas las cuentas tienen una contraseña propia de la plataforma, también las de los dominios de Google habilitados.
+  El correo de invitación de una cuenta de un dominio de Google habilitado indica además que puede entrar con su
+  cuenta de Google.
+- Entrar con Google no depende de la contraseña: no se pide la contraseña ni su cambio obligatorio, y el bloqueo
+  temporal por intentos fallidos no lo impide. El cambio obligatorio solo se pide al entrar con contraseña.
+- Una **cuenta de Google** es la que tiene vinculada una cuenta de Google o, si la instalación tiene dominios de Google
+  habilitados, la que tiene un correo de uno de esos dominios. Cuando una cuenta de Google cambia, recupera o
+  restablece su contraseña, se le indica que es la contraseña de acceso a la plataforma y no la de Google, que no
+  cambia nunca.
+- Confirmar el correo es un ajuste de cada instalación. Si está activado, cada cuenta nueva recibe un correo de
+  confirmación y no puede entrar, de ninguna forma, hasta que lo confirma.
+- Quien entra con Google sin tener cuenta ve el mensaje «No tienes cuenta en la plataforma. Si crees que deberías
+  tenerla, habla con tu profesor.». No se le crea ninguna cuenta, no se avisa a nadie y no se guarda ninguna solicitud:
+  es la propia persona quien habla con su profesor (se mantiene de ADR-N-0006).
+- No se envía ninguna notificación a quien ya tenía cuenta cuando se le añade el perfil de profesor o una clase (se
+  mantiene de ADR-N-0006).
+
+#### Consecuencias
+
+- Bueno, porque una cuenta de Google puede seguir entrando con su contraseña si Google no está disponible.
+- Bueno, porque recuperar, restablecer y exigir el cambio de la contraseña funcionan igual en todas las cuentas.
+- Malo, porque quien entra siempre con Google tiene una contraseña de la plataforma que no usa; se mitiga indicando
+  que no es la de Google.
+- Neutral, porque el idioma de los correos, los dominios de Google habilitados y la confirmación del correo son ajustes
+  de cada instalación.
+
+### Más información
+
+- Sustituye a: ADR-N-0006
+- Ámbito: PRD, 4.1 (acceso y cuentas); E01 (E01-HU01 a E01-HU07, E01-HU11, E01-HU14, E01-HU15); E03 (invitación de
+  alumnos)
+- Relacionadas: ADR-N-0007, ADR-N-0010, [ADR-T-0004](../dev-standards/adr-tecnico.md#adr-t-0004-alta-de-cuentas-sin-autorregistro-con-la-autenticación-existente)
+
+## ADR-N-0010: Cuenta mínima, bloqueo temporal de la contraseña y desactivación de cuentas
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-09
+- **Decisores:** Responsable de producto (Enric Miralles)
+
+### Contexto y planteamiento del problema
+
+ADR-N-0008 decidió una cuenta mínima y separó el bloqueo temporal de la cuenta inactiva. Al resolver las dudas de las
+historias de E01 hay que precisar tres puntos: si el bloqueo temporal impide también entrar con Google, si el
+administrador puede cambiar el correo de una cuenta y con qué cuentas de Google se puede vincular una cuenta.
+
+### Opciones consideradas
+
+1. Mantener ADR-N-0008 sin precisar estos puntos.
+2. Precisar que el bloqueo temporal solo afecta a la contraseña, que el administrador puede cambiar el correo salvo en
+   las cuentas con Google vinculado y que solo se vincula una cuenta de Google con el mismo correo.
+
+### Resultado de la decisión
+
+Opción elegida: «precisar los tres puntos», porque el bloqueo protege la contraseña y no tiene sentido impedir entrar
+con Google, y porque el correo identifica la cuenta y la vincula con Google.
+
+- En «Mi cuenta» cada persona solo puede cambiar su contraseña y vincular o desvincular su cuenta de Google. No se
+  guarda el teléfono (se mantiene de ADR-N-0008).
+- Solo se puede vincular una cuenta de Google con el mismo correo que la cuenta de la plataforma; con otro, se muestra
+  un error.
+- Hay dos situaciones distintas que impiden el acceso:
+  - **Bloqueo temporal:** tras varios intentos de acceso con una contraseña incorrecta, no se puede entrar con
+    contraseña durante un tiempo; después se puede volver a entrar. Mientras dura, se puede entrar con Google.
+  - **Cuenta inactiva:** el administrador (o el profesor, para sus alumnos, en E03) la desactiva y no se puede entrar
+    de ninguna forma hasta que se reactive.
+- El administrador conserva la gestión completa de las cuentas y además desbloquea las bloqueadas temporalmente y
+  reactiva las inactivas (se mantiene de ADR-N-0008).
+- El administrador puede cambiar el correo de una cuenta, salvo si tiene una cuenta de Google vinculada. Si la
+  instalación exige confirmar el correo (ADR-N-0009), la cuenta recibe en el correo nuevo el mismo correo de
+  confirmación que una cuenta nueva y no puede entrar hasta confirmarlo.
+- El profesor puede dar de baja a un alumno de su clase sin que pierda la cuenta, y desactivarlo (E03) (se mantiene de
+  ADR-N-0008).
+
+#### Consecuencias
+
+- Bueno, porque se guardan menos datos de menores.
+- Bueno, porque el profesor puede actuar sobre sus alumnos sin esperar al administrador.
+- Bueno, porque quien olvida su contraseña puede seguir entrando con Google mientras espera.
+- Malo, porque la persona no puede corregir sus propios datos (nombre, correo) ni eliminar su cuenta: lo pide al
+  administrador.
+- Neutral, porque el correo de una cuenta con Google vinculado no se puede cambiar.
+
+### Más información
+
+- Sustituye a: ADR-N-0008
+- Ámbito: PRD, 4.1 (acceso y cuentas) y 6 (restricciones); E01 (E01-HU02, E01-HU05, E01-HU13 a E01-HU16); E03
+- Relacionadas: ADR-N-0007, ADR-N-0009
 
 ## Plantilla de una decisión
 

@@ -67,7 +67,7 @@ el administrador. Si solo se quiere impedir el acceso, se desactiva la cuenta (E
 
 ## Decisiones relacionadas
 
-- [ADR-N-0008: Cuenta mínima y desactivación de cuentas](../../adr-negocio.md#adr-n-0008-cuenta-mínima-y-desactivación-de-cuentas)
+- [ADR-N-0010: Cuenta mínima, bloqueo temporal de la contraseña y desactivación de cuentas](../../adr-negocio.md#adr-n-0010-cuenta-mínima-bloqueo-temporal-de-la-contraseña-y-desactivación-de-cuentas)
 
 ## Dudas abiertas
 
@@ -80,3 +80,4 @@ el administrador. Si solo se quiere impedir el acceso, se desactiva la cuenta (E
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Enlace a la decisión vigente (ADR-N-0010 sustituye a ADR-N-0008) | Enric Miralles (redacción asistida por IA) |

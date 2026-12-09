@@ -28,12 +28,14 @@ acceso con Google estará activado en el piloto. Cada instalación puede limitar
 | R4 | Si la instalación tiene dominios habilitados, solo se puede entrar con cuentas de Google de esos dominios; con otra, la persona no entra y ve un mensaje que se lo indica. |
 | R5 | Una cuenta inactiva no puede entrar con Google y ve el mensaje de cuenta inactiva. |
 | R6 | Si la cuenta de Google no corresponde a ninguna cuenta de la plataforma, se aplica E01-HU12. |
+| R7 | Entrar con Google no pide la contraseña ni su cambio obligatorio, aunque la cuenta tenga la marca (E01-HU03), y el bloqueo temporal de la contraseña no lo impide (E01-HU02). |
+| R8 | Si la instalación exige confirmar el correo, una cuenta que todavía no lo ha confirmado no puede entrar con Google. |
 
 ## Reglas de negocio
 
 | ID | Regla |
 |---|---|
-| RN1 | Entrar con Google nunca crea una cuenta ([ADR-N-0006](../../adr-negocio.md#adr-n-0006-alta-de-cuentas-por-invitación-o-con-contraseña-permanente)). |
+| RN1 | Entrar con Google nunca crea una cuenta ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)). |
 | RN2 | Una cuenta de Google solo se vincula por el correo si Google confirma que ese correo es de quien entra. |
 | RN3 | Sin acceso con Google activado, la página de inicio de sesión no lo ofrece. |
 
@@ -69,6 +71,18 @@ acceso con Google estará activado en el piloto. Cada instalación puede limitar
 - **Cuando** abro la página de inicio de sesión
 - **Entonces** no veo la opción de entrar con Google
 
+### CA6: Cuenta con la marca de cambio obligatorio
+
+- **Dado** que mi cuenta tiene la marca de cambio obligatorio de contraseña
+- **Cuando** entro con Google
+- **Entonces** entro directamente, sin que se me pida la contraseña ni cambiarla
+
+### CA7: Cuenta bloqueada temporalmente
+
+- **Dado** que no puedo entrar con contraseña por el bloqueo temporal
+- **Cuando** entro con Google
+- **Entonces** entro en la plataforma
+
 ## Fuera de alcance
 
 - Otros proveedores de acceso.
@@ -76,7 +90,8 @@ acceso con Google estará activado en el piloto. Cada instalación puede limitar
 
 ## Decisiones relacionadas
 
-- [ADR-N-0006: Alta de cuentas por invitación o con contraseña permanente](../../adr-negocio.md#adr-n-0006-alta-de-cuentas-por-invitación-o-con-contraseña-permanente)
+- [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
+- [ADR-N-0010: Cuenta mínima, bloqueo temporal de la contraseña y desactivación de cuentas](../../adr-negocio.md#adr-n-0010-cuenta-mínima-bloqueo-temporal-de-la-contraseña-y-desactivación-de-cuentas)
 
 ## Dudas abiertas
 
@@ -89,3 +104,4 @@ acceso con Google estará activado en el piloto. Cada instalación puede limitar
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | El acceso con Google no depende de la contraseña, de su cambio obligatorio ni del bloqueo temporal (ADR-N-0009, ADR-N-0010) | Enric Miralles (redacción asistida por IA) |

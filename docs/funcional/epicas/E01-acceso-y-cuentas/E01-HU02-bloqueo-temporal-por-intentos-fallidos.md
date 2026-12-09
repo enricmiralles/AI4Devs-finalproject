@@ -10,30 +10,33 @@
 
 ## Historia
 
-**Como** usuario con cuenta, **quiero** que mi cuenta se bloquee durante un tiempo después de varios intentos con una
-contraseña incorrecta **para** que nadie pueda entrar en ella probando contraseñas.
+**Como** usuario con cuenta, **quiero** que no se pueda entrar con contraseña en mi cuenta durante un tiempo después
+de varios intentos con una contraseña incorrecta **para** que nadie pueda entrar en ella probando contraseñas.
 
 ## Descripción
 
 La plataforma ya bloquea temporalmente las cuentas tras varios intentos fallidos. El bloqueo temporal es distinto de
-una cuenta inactiva: se levanta solo al pasar el tiempo, sin que nadie intervenga. Hoy son 5 intentos y 15 minutos.
+una cuenta inactiva: se levanta solo al pasar el tiempo, sin que nadie intervenga. Solo afecta al acceso con
+contraseña: mientras dura, se puede entrar con Google ([ADR-N-0010](../../adr-negocio.md#adr-n-0010-cuenta-mínima-bloqueo-temporal-de-la-contraseña-y-desactivación-de-cuentas)). En el piloto se mantienen los valores
+actuales: 5 intentos y 15 minutos.
 
 ## Requerimientos
 
 | ID | Requerimiento |
 |---|---|
-| R1 | Tras un número de intentos seguidos con una contraseña incorrecta, la cuenta queda bloqueada durante un tiempo. |
-| R2 | El número de intentos y la duración del bloqueo son ajustes de cada instalación. |
-| R3 | Mientras dura el bloqueo, la persona no entra aunque escriba la contraseña correcta, y ve un mensaje que indica que la cuenta está bloqueada temporalmente y que lo intente más tarde. |
+| R1 | Tras un número de intentos seguidos con una contraseña incorrecta, no se puede entrar con contraseña durante un tiempo. |
+| R2 | El número de intentos y la duración del bloqueo son ajustes de cada instalación; en el piloto, 5 intentos y 15 minutos. |
+| R3 | Mientras dura el bloqueo, la persona no entra con contraseña aunque escriba la correcta, y ve un mensaje que indica que la cuenta está bloqueada temporalmente y que lo intente más tarde. |
 | R4 | Pasado el tiempo del bloqueo, la persona puede volver a entrar sin que nadie intervenga. |
 | R5 | Un acceso correcto antes de llegar al límite vuelve a contar los intentos desde cero. |
 | R6 | El administrador puede levantar el bloqueo antes de tiempo (E01-HU13). |
+| R7 | Mientras dura el bloqueo, la persona puede entrar con Google (E01-HU11). |
 
 ## Reglas de negocio
 
 | ID | Regla |
 |---|---|
-| RN1 | El bloqueo temporal y la cuenta inactiva son situaciones distintas: el primero se levanta solo; la segunda, solo cuando se reactiva la cuenta ([ADR-N-0008](../../adr-negocio.md#adr-n-0008-cuenta-mínima-y-desactivación-de-cuentas)). |
+| RN1 | El bloqueo temporal y la cuenta inactiva son situaciones distintas: el primero se levanta solo; la segunda, solo cuando se reactiva la cuenta ([ADR-N-0010](../../adr-negocio.md#adr-n-0010-cuenta-mínima-bloqueo-temporal-de-la-contraseña-y-desactivación-de-cuentas)). |
 | RN2 | Solo cuentan los intentos con contraseña. |
 
 ## Criterios de aceptación
@@ -62,6 +65,12 @@ una cuenta inactiva: se levanta solo al pasar el tiempo, sin que nadie interveng
 - **Cuando** inicio sesión con la contraseña correcta
 - **Entonces** entro, y un intento fallido posterior vuelve a contar como el primero
 
+### CA5: Entrar con Google durante el bloqueo
+
+- **Dado** que mi cuenta está bloqueada temporalmente y tiene vinculada mi cuenta de Google
+- **Cuando** entro con Google
+- **Entonces** entro en la plataforma
+
 ## Fuera de alcance
 
 - Avisar a la persona o al administrador del bloqueo.
@@ -69,17 +78,18 @@ una cuenta inactiva: se levanta solo al pasar el tiempo, sin que nadie interveng
 
 ## Decisiones relacionadas
 
-- [ADR-N-0008: Cuenta mínima y desactivación de cuentas](../../adr-negocio.md#adr-n-0008-cuenta-mínima-y-desactivación-de-cuentas)
+- [ADR-N-0010: Cuenta mínima, bloqueo temporal de la contraseña y desactivación de cuentas](../../adr-negocio.md#adr-n-0010-cuenta-mínima-bloqueo-temporal-de-la-contraseña-y-desactivación-de-cuentas)
 
 ## Dudas abiertas
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| ¿Se puede entrar con Google mientras la cuenta está bloqueada temporalmente? | Responsable de producto | |
-| ¿Se mantienen 5 intentos y 15 minutos en el piloto? | Responsable de producto | |
+| ¿Se puede entrar con Google mientras la cuenta está bloqueada temporalmente? | Responsable de producto | Sí: el bloqueo solo afecta a la contraseña (R7, ADR-N-0010). |
+| ¿Se mantienen 5 intentos y 15 minutos en el piloto? | Responsable de producto | Sí (R2). |
 
 ## Historial
 
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Dudas resueltas: el bloqueo solo afecta al acceso con contraseña; se mantienen 5 intentos y 15 minutos | Enric Miralles (redacción asistida por IA) |

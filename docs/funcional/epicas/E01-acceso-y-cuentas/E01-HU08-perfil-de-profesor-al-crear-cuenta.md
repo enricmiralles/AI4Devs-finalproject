@@ -34,7 +34,7 @@ el piloto), no se crea otra: se le añade el perfil a la que ya tiene.
 
 | ID | Regla |
 |---|---|
-| RN1 | No se avisa a la persona de que se le ha añadido el perfil ([ADR-N-0006](../../adr-negocio.md#adr-n-0006-alta-de-cuentas-por-invitación-o-con-contraseña-permanente)). |
+| RN1 | No se avisa a la persona de que se le ha añadido el perfil ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)). |
 | RN2 | Un profesor puede ser también alumno: el perfil no cambia sus clases como alumno ([ADR-N-0007](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)). |
 | RN3 | El nuevo perfil se aplica la próxima vez que la persona inicia sesión. |
 | RN4 | Solo el administrador da el perfil de profesor. |
@@ -72,7 +72,7 @@ el piloto), no se crea otra: se le añade el perfil a la que ya tiene.
 
 ## Decisiones relacionadas
 
-- [ADR-N-0006: Alta de cuentas por invitación o con contraseña permanente](../../adr-negocio.md#adr-n-0006-alta-de-cuentas-por-invitación-o-con-contraseña-permanente)
+- [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
 - [ADR-N-0007: El alumno no es un perfil](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)
 
 ## Dudas abiertas
@@ -86,3 +86,4 @@ el piloto), no se crea otra: se le añade el perfil a la que ya tiene.
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Enlace a la decisión vigente (ADR-N-0009 sustituye a ADR-N-0006) | Enric Miralles (redacción asistida por IA) |

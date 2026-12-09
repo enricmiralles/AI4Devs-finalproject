@@ -31,13 +31,14 @@ persona después de entrar lo definen las demás épicas (por ejemplo, el alumno
 | R5 | Una cuenta inactiva no puede entrar y ve un mensaje que se lo indica (ver E01-HU13). |
 | R6 | Desde cualquier pantalla de la plataforma se puede cerrar la sesión. |
 | R7 | Después de cerrar la sesión, para volver a usar la plataforma hay que iniciar sesión de nuevo. |
+| R8 | Si la instalación exige confirmar el correo, una cuenta que todavía no lo ha confirmado no puede entrar y ve un mensaje que se lo indica. |
 
 ## Reglas de negocio
 
 | ID | Regla |
 |---|---|
-| RN1 | Solo pueden entrar las cuentas creadas por el administrador o por el profesor ([ADR-N-0006](../../adr-negocio.md#adr-n-0006-alta-de-cuentas-por-invitación-o-con-contraseña-permanente)). |
-| RN2 | Tras varios intentos con una contraseña incorrecta, la cuenta se bloquea durante un tiempo (E01-HU02). |
+| RN1 | Solo pueden entrar las cuentas creadas por el administrador o por el profesor ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)). |
+| RN2 | Tras varios intentos con una contraseña incorrecta, no se puede entrar con contraseña durante un tiempo (E01-HU02). |
 | RN3 | Si la cuenta tiene la marca de cambio obligatorio de contraseña, antes de seguir tiene que cambiarla (E01-HU03). |
 | RN4 | Las pantallas se ven en castellano o en catalán, según el idioma elegido, y se pueden usar en el móvil, la tableta y el ordenador. |
 
@@ -73,13 +74,19 @@ persona después de entrar lo definen las demás épicas (por ejemplo, el alumno
 - **Cuando** inicio sesión con mi correo y mi contraseña correctos
 - **Entonces** no entro y veo un mensaje que indica que mi cuenta está inactiva
 
-### CA6: Cerrar la sesión
+### CA6: Correo sin confirmar
+
+- **Dado** que la instalación exige confirmar el correo y mi cuenta todavía no lo ha confirmado
+- **Cuando** inicio sesión con mi correo y mi contraseña correctos
+- **Entonces** no entro y veo un mensaje que indica que tengo que confirmar mi correo
+
+### CA7: Cerrar la sesión
 
 - **Dado** que he iniciado sesión
 - **Cuando** cierro la sesión
 - **Entonces** salgo de la plataforma y, si intento abrir una de sus pantallas, se me pide iniciar sesión
 
-### CA7: Idioma
+### CA8: Idioma
 
 - **Dado** que he elegido el catalán
 - **Cuando** abro la página de inicio de sesión o veo uno de sus mensajes
@@ -93,8 +100,8 @@ persona después de entrar lo definen las demás épicas (por ejemplo, el alumno
 
 ## Decisiones relacionadas
 
-- [ADR-N-0006: Alta de cuentas por invitación o con contraseña permanente](../../adr-negocio.md#adr-n-0006-alta-de-cuentas-por-invitación-o-con-contraseña-permanente)
-- [ADR-N-0008: Cuenta mínima y desactivación de cuentas](../../adr-negocio.md#adr-n-0008-cuenta-mínima-y-desactivación-de-cuentas)
+- [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
+- [ADR-N-0010: Cuenta mínima, bloqueo temporal de la contraseña y desactivación de cuentas](../../adr-negocio.md#adr-n-0010-cuenta-mínima-bloqueo-temporal-de-la-contraseña-y-desactivación-de-cuentas)
 
 ## Dudas abiertas
 
@@ -107,3 +114,4 @@ persona después de entrar lo definen las demás épicas (por ejemplo, el alumno
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Bloqueo temporal solo de la contraseña y cuentas con el correo sin confirmar (ADR-N-0009, ADR-N-0010) | Enric Miralles (redacción asistida por IA) |

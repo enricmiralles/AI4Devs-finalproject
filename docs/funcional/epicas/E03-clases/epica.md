@@ -23,8 +23,8 @@ profesor solo vea los datos de sus alumnos.
 
 - El profesor crea sus clases.
 - El profesor invita a un alumno a una clase por su correo. Si el correo no tiene cuenta, se crea por invitación, con
-  la contraseña temporal por correo y la marca de cambio obligatorio (E01-HU06), o sin contraseña si es de un dominio
-  de Google del centro (E01-HU10). Si ya tiene cuenta, se reutiliza y se vincula a la clase. No se avisa a quien ya
+  la contraseña temporal por correo y la marca de cambio obligatorio (E01-HU06), sea cual sea el dominio de su correo.
+  Si ya tiene cuenta, se reutiliza y se vincula a la clase. No se avisa a quien ya
   tenía cuenta.
 - La cuenta que crea el profesor no tiene ningún perfil: es alumno porque tiene una clase asignada.
 - El profesor puede dar de baja a un alumno de su clase; el alumno conserva su cuenta.
@@ -46,9 +46,9 @@ Pendientes de redactar.
 
 ## Decisiones relacionadas
 
-- [ADR-N-0006: Alta de cuentas por invitación o con contraseña permanente](../../adr-negocio.md#adr-n-0006-alta-de-cuentas-por-invitación-o-con-contraseña-permanente) (sustituye a [ADR-N-0003](../../adr-negocio.md#adr-n-0003-alta-de-cuentas-sin-autorregistro))
+- [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella) (sustituye a [ADR-N-0006](../../adr-negocio.md#adr-n-0006-alta-de-cuentas-por-invitación-o-con-contraseña-permanente))
 - [ADR-N-0007: El alumno no es un perfil](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)
-- [ADR-N-0008: Cuenta mínima y desactivación de cuentas](../../adr-negocio.md#adr-n-0008-cuenta-mínima-y-desactivación-de-cuentas)
+- [ADR-N-0010: Cuenta mínima, bloqueo temporal de la contraseña y desactivación de cuentas](../../adr-negocio.md#adr-n-0010-cuenta-mínima-bloqueo-temporal-de-la-contraseña-y-desactivación-de-cuentas) (sustituye a [ADR-N-0008](../../adr-negocio.md#adr-n-0008-cuenta-mínima-y-desactivación-de-cuentas))
 
 ## Dudas abiertas
 
