@@ -112,6 +112,7 @@ apellidos.
 | Duda | Responde | Respuesta |
 |---|---|---|
 | Si una persona cambia de correo, ¿el administrador puede cambiárselo, o se le crea una cuenta nueva? | Responsable de producto | Puede cambiarlo, salvo con Google vinculado; si la instalación exige confirmar el correo, hay que confirmarlo de nuevo (R5 a R7). |
+| ¿Se separa el cambio de correo en otra historia? ¿El correo nuevo puede ser el de otra cuenta? | Responsable de producto | Se mantiene una única historia. El correo nuevo no puede ser el de otra cuenta y sigue las reglas de formato del alta (RN5). |
 
 ## Historial
 
@@ -119,3 +120,4 @@ apellidos.
 |---|---|---|
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Dudas resueltas: apellidos obligatorios; el administrador cambia el correo, salvo con Google vinculado, con confirmación según la instalación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Confirmadas las reglas del cambio de correo; se mantiene como una única historia | Enric Miralles (redacción asistida por IA) |

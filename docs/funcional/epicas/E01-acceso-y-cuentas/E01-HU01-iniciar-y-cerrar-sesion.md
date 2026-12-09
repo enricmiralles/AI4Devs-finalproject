@@ -108,6 +108,7 @@ persona después de entrar lo definen las demás épicas (por ejemplo, el alumno
 | Duda | Responde | Respuesta |
 |---|---|---|
 | Texto exacto del mensaje de cuenta inactiva (p. ej. «Tu cuenta está inactiva. Habla con tu profesor.»). | Responsable de producto | |
+| Una cuenta con el correo sin confirmar, ¿puede entrar? | Responsable de producto | No, si la instalación exige confirmar el correo (R8). |
 
 ## Historial
 
@@ -115,3 +116,4 @@ persona después de entrar lo definen las demás épicas (por ejemplo, el alumno
 |---|---|---|
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Bloqueo temporal solo de la contraseña y cuentas con el correo sin confirmar (ADR-N-0009, ADR-N-0010) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Confirmada la regla del correo sin confirmar | Enric Miralles (redacción asistida por IA) |

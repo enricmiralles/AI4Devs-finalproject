@@ -84,6 +84,7 @@ cualquier dominio, también de los dominios de Google del centro ([ADR-N-0009](.
 | Duda | Responde | Respuesta |
 |---|---|---|
 | ¿Se ofrece la contraseña permanente para un correo de un dominio de Google del centro, o esas cuentas se crean siempre sin contraseña (E01-HU10)? | Responsable de producto | Sí: todas las cuentas tienen contraseña (ADR-N-0009). |
+| Si la instalación exige confirmar el correo, ¿se envía el correo de confirmación a una cuenta con contraseña permanente? | Responsable de producto | Sí (R2). |
 
 ## Historial
 
@@ -91,3 +92,4 @@ cualquier dominio, también de los dominios de Google del centro ([ADR-N-0009](.
 |---|---|---|
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Dudas resueltas: vale para cualquier dominio; apellidos obligatorios; confirmación del correo según la instalación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Confirmada la regla del correo sin confirmar | Enric Miralles (redacción asistida por IA) |

@@ -98,6 +98,7 @@ acceso con Google estará activado en el piloto. Cada instalación puede limitar
 | Duda | Responde | Respuesta |
 |---|---|---|
 | Texto del mensaje de dominio no habilitado (propuesta: «Solo se puede entrar con la cuenta de Google del centro.»). | Responsable de producto | |
+| Una cuenta con el correo sin confirmar, ¿puede entrar con Google? | Responsable de producto | No, si la instalación exige confirmar el correo (R8). |
 
 ## Historial
 
@@ -105,3 +106,4 @@ acceso con Google estará activado en el piloto. Cada instalación puede limitar
 |---|---|---|
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | El acceso con Google no depende de la contraseña, de su cambio obligatorio ni del bloqueo temporal (ADR-N-0009, ADR-N-0010) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Confirmada la regla del correo sin confirmar | Enric Miralles (redacción asistida por IA) |
