@@ -9,6 +9,7 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 
 | ID | Título | Fecha | Estado |
 |---|---|---|---|
+| [ADR-T-0000](#adr-t-0000-plataforma-net-10-con-blazor-web-app-en-servidor-y-cliente) | Plataforma .NET 10 con Blazor Web App en servidor y cliente | 2026-12-09 | Aceptada |
 | [ADR-T-0001](#adr-t-0001-router-interactivo-global-y-caché-persistida-de-datos-maestros) | Router interactivo global y caché persistida de datos maestros | 2026-12-02 | Aceptada |
 | [ADR-T-0002](#adr-t-0002-invalidación-de-la-caché-del-cliente-coordinada-por-el-servidor-con-eventos-de-dominio-y-signalr) | Invalidación de la caché del cliente coordinada por el servidor con eventos de dominio y SignalR | 2026-12-02 | Aceptada |
 | [ADR-T-0003](#adr-t-0003-alta-de-cuentas-sin-autorregistro-con-la-autenticación-existente) | Alta de cuentas sin autorregistro con la autenticación existente | 2026-12-04 | Aceptada |
@@ -16,6 +17,53 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 ## Decisiones
 
 <!-- Cada decisión nueva se añade aquí, al final de las anteriores, copiando la plantilla del final del documento. -->
+
+## ADR-T-0000: Plataforma .NET 10 con Blazor Web App en servidor y cliente
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-09
+- **Decisores:** Responsable técnico del proyecto
+
+### Contexto y planteamiento del problema
+
+Hay que elegir el lenguaje y el framework de la plataforma (servidor y frontend web) para un piloto con un plazo de 6
+semanas. Es la decisión de partida: las demás decisiones técnicas se toman sobre ella. ¿Con qué plataforma se construye?
+
+### Factores de decisión
+
+- Experiencia del equipo de desarrollo de la empresa.
+- Un único lenguaje en servidor y cliente.
+- Poder reaprovechar el conocimiento y los componentes en apps nativas.
+- Despliegue sencillo para un piloto de baja carga.
+
+### Opciones consideradas
+
+1. .NET 10 con Blazor Web App (C# en servidor y cliente).
+2. SPA en JavaScript (React, Angular o Vue) con una API ASP.NET Core.
+
+### Resultado de la decisión
+
+Opción elegida: «.NET 10 con Blazor Web App», porque, aunque ninguno de los factores es determinante por sí solo, en
+conjunto pesan a su favor: el equipo de la empresa ya domina .NET y C#; servidor y cliente comparten lenguaje, DTO y
+reglas de validación; los componentes Razor se pueden reaprovechar en apps nativas con .NET MAUI (Blazor Hybrid), y
+frontend y backend se despliegan juntos.
+
+#### Consecuencias
+
+- Bueno, porque un solo lenguaje y unas mismas clases para la API y los formularios evitan duplicar modelos y
+  validaciones.
+- Bueno, porque el equipo trabaja con herramientas que ya conoce, y el conocimiento y los componentes se pueden llevar a
+  apps nativas con .NET MAUI.
+- Malo, porque el ecosistema de componentes de Blazor es más pequeño que el de JavaScript, y WebAssembly tiene una
+  primera descarga pesada (se compensa con el modo de render `InteractiveAuto`, ver ADR-T-0001).
+- Neutral, porque la plataforma queda ligada al ecosistema .NET (Microsoft).
+
+### Más información
+
+- Sustituye a: —
+- Componentes afectados: toda la solución (`IrregularVerbs.slnx`).
+- Relacionadas: ADR-T-0001.
+- Documentado en: "Qué es esto" de `AGENTS.md`; "2.2. Descripción de componentes principales" de `readme.md`.
 
 ## ADR-T-0001: Router interactivo global y caché persistida de datos maestros
 
