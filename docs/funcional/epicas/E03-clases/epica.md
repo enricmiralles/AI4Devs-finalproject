@@ -5,7 +5,7 @@
 | Estado | Borrador |
 | Prioridad | Alta |
 | Responsable de negocio | Enric Miralles |
-| Última actualización | 2026-12-04 |
+| Última actualización | 2026-12-09 |
 
 ## Objetivo de negocio
 
@@ -22,8 +22,14 @@ profesor solo vea los datos de sus alumnos.
 ### Incluido
 
 - El profesor crea sus clases.
-- El profesor añade alumnos a una clase: da de alta uno nuevo (con el alta de E01) o añade a alguien que ya tiene
-  cuenta.
+- El profesor invita a un alumno a una clase por su correo. Si el correo no tiene cuenta, se crea por invitación, con
+  la contraseña temporal por correo y la marca de cambio obligatorio (E01-HU06), o sin contraseña si es de un dominio
+  de Google del centro (E01-HU10). Si ya tiene cuenta, se reutiliza y se vincula a la clase. No se avisa a quien ya
+  tenía cuenta.
+- La cuenta que crea el profesor no tiene ningún perfil: es alumno porque tiene una clase asignada.
+- El profesor puede dar de baja a un alumno de su clase; el alumno conserva su cuenta.
+- El profesor puede desactivar y reactivar a sus alumnos (E01-HU13): una cuenta inactiva no puede entrar.
+- No se puede quitar el perfil de profesor a quien tiene clases activas (completa E01-HU09).
 - Un alumno solo está en una clase activa a la vez, pero conserva las clases de cursos anteriores.
 - Al terminar el curso, el profesor da la clase por finalizada.
 
@@ -31,6 +37,8 @@ profesor solo vea los datos de sus alumnos.
 
 - Varios centros.
 - Que el alumno se una a una clase por su cuenta.
+- Que el profesor cree cuentas con contraseña permanente, edite los datos de sus alumnos o restablezca su contraseña
+  (lo hace el administrador, E01).
 
 ## Historias de usuario
 
@@ -38,9 +46,14 @@ Pendientes de redactar.
 
 ## Decisiones relacionadas
 
-- [ADR-N-0003: Alta de cuentas sin autorregistro](../../adr-negocio.md#adr-n-0003-alta-de-cuentas-sin-autorregistro)
+- [ADR-N-0006: Alta de cuentas por invitación o con contraseña permanente](../../adr-negocio.md#adr-n-0006-alta-de-cuentas-por-invitación-o-con-contraseña-permanente) (sustituye a [ADR-N-0003](../../adr-negocio.md#adr-n-0003-alta-de-cuentas-sin-autorregistro))
+- [ADR-N-0007: El alumno no es un perfil](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)
+- [ADR-N-0008: Cuenta mínima y desactivación de cuentas](../../adr-negocio.md#adr-n-0008-cuenta-mínima-y-desactivación-de-cuentas)
 
 ## Dudas abiertas
 
 - Qué pasa si el profesor añade a su clase a un alumno que ya está en otra clase activa.
-- Si el profesor puede quitar a un alumno de una clase antes de finalizarla.
+- A qué alumnos puede desactivar el profesor (por ejemplo, solo los de sus clases activas, y nunca cuentas de profesor
+  o de administrador).
+- Qué pasa con las clases de un profesor al que se le quita el perfil, y con las clases y los resultados de un alumno
+  cuya cuenta se elimina (E01-HU09, E01-HU16).

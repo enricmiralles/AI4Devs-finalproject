@@ -4,10 +4,10 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.2 |
+| Versión | 0.3 |
 | Estado | Borrador |
 | Responsable de producto | Enric Miralles |
-| Última actualización | 2026-12-04 |
+| Última actualización | 2026-12-09 |
 
 ## 1. Encuadre del problema
 
@@ -33,9 +33,10 @@ después a un centro y, más adelante, ofrecerlo a otros centros.
 |---|---|---|---|
 | Alumno | Estudiante de ESO (menor de edad) con la cuenta de correo de su centro | Listado en papel; algunos hacen tarjetas a mano | Practicar los verbos que le tocan, desde cualquier dispositivo, y saber cómo va antes de la prueba en el aula |
 | Profesor | Docente de inglés que organiza el estudio semanal de su clase | Indica en clase los verbos de la semana; no sabe quién estudia en casa | Preparar las rondas de su clase y ver si los alumnos usan la herramienta |
-| Administrador | Quien mantiene la plataforma (en el piloto, el mismo profesor) | — | Mantener el catálogo de verbos y dar de alta a los profesores |
+| Administrador | Quien mantiene la plataforma (en el piloto, el mismo profesor) | — | Mantener el catálogo de verbos y las cuentas, y dar de alta a los profesores |
 
-Una misma persona puede ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
+Ser alumno no es un perfil: es alumno cualquier usuario que tenga una clase asignada. Por eso una misma persona puede
+ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 
 ## 3. Propuesta de valor
 
@@ -59,14 +60,29 @@ Una misma persona puede ser profesor y alumno a la vez; por ejemplo, para compro
 ### 4.1 Incluido
 
 **Acceso y cuentas**
-- Nadie se registra por su cuenta:
-  - el administrador da de alta a los profesores, o da el rol de profesor a alguien que ya tiene cuenta;
-  - el profesor da de alta a sus alumnos, o añade a su clase a alguien que ya tiene cuenta.
-- Al darle de alta, la persona recibe por correo una contraseña provisional y la cambia en su primer acceso.
-- Si está activado el acceso con la cuenta de Google del centro, se entra con ella, sin contraseña. Si alguien entra con
-  Google y no tiene cuenta en la plataforma, ve un mensaje que le dice que hable con su profesor, y no se le crea ninguna
-  cuenta.
-- No se pide confirmar el correo.
+- Nadie se registra por su cuenta. Los únicos perfiles que se asignan son administrador y profesor: ser alumno no es un
+  perfil, es tener una clase asignada.
+- El administrador crea las cuentas de una de estas dos formas:
+  - **por invitación:** la plataforma genera una contraseña temporal al azar, la envía por correo y la persona tiene
+    que cambiarla en su siguiente acceso;
+  - **con contraseña permanente:** el administrador fija la contraseña y no se envía ningún correo.
+- Al crear una cuenta, el administrador elige si es un usuario normal o si además es profesor. Si el correo ya tiene
+  cuenta, no se crea otra: si se ha elegido «profesor», se le añade el perfil a la cuenta existente; si no, o si ya era
+  profesor, se muestra una advertencia y no cambia nada. El administrador también puede quitar el perfil de profesor.
+- El profesor da de alta a sus alumnos por invitación desde su clase, o añade a su clase a alguien que ya tiene cuenta.
+- No se avisa a nadie cuando a una cuenta existente se le añade el perfil de profesor o una clase.
+- Si está activado el acceso con la cuenta de Google del centro, se entra con ella, sin contraseña. Cada instalación
+  puede limitarlo a uno o varios dominios de correo del centro. Las cuentas de esos dominios no reciben contraseña: el
+  correo de alta les indica que entren con su cuenta de Google.
+- Si alguien entra con Google y no tiene cuenta en la plataforma, la plataforma solo le muestra un mensaje que le indica
+  que no tiene cuenta y que, si cree que debería tenerla, hable con su profesor. No se le crea ninguna cuenta, no se avisa
+  a nadie y no se guarda ninguna solicitud: es la propia persona quien habla con su profesor.
+- Quien olvida su contraseña la recupera por correo desde la página de inicio de sesión.
+- Tras varios intentos con una contraseña incorrecta, la cuenta queda bloqueada durante un tiempo. Además, el
+  administrador (y el profesor, para sus alumnos) puede desactivar una cuenta: no se puede entrar hasta que se reactive.
+- En «Mi cuenta», cada persona solo puede cambiar su contraseña y vincular su cuenta de Google. El resto de la gestión
+  de las cuentas la hace el administrador.
+- No se pide confirmar el correo. El idioma de los correos que envía la plataforma es un ajuste de cada instalación.
 - La plataforma está en castellano y catalán, y se puede usar en el móvil, la tableta y el ordenador.
 
 **Catálogo de verbos (administrador)**
@@ -127,6 +143,10 @@ Una misma persona puede ser profesor y alumno a la vez; por ejemplo, para compro
 ### 4.2 Fuera de alcance
 
 - Que los alumnos o los profesores se registren por su cuenta.
+- Avisar al profesor o al administrador de que alguien sin cuenta ha intentado entrar, o pedir acceso desde la
+  plataforma.
+- Notificar a una persona que ya tenía cuenta cuando se le añade el perfil de profesor o una clase.
+- Que cada persona edite sus datos, cambie su correo o elimine su cuenta desde «Mi cuenta».
 - Varios centros.
 - Que cada profesor tenga su propio catálogo de verbos.
 - Distinguir las traducciones por idioma.
@@ -205,3 +225,4 @@ historia.
 |---|---|---|---|
 | 0.1 | 2026-12-04 | Versión inicial, a partir de la definición del producto con su responsable | [ADR-N-0001](adr-negocio.md#adr-n-0001-traducción-válida-en-cualquier-idioma-de-la-plataforma), [ADR-N-0002](adr-negocio.md#adr-n-0002-puntuación-parcial-de-los-errores-leves-de-escritura), [ADR-N-0003](adr-negocio.md#adr-n-0003-alta-de-cuentas-sin-autorregistro), [ADR-N-0004](adr-negocio.md#adr-n-0004-selección-de-los-verbos-de-la-prueba), [ADR-N-0005](adr-negocio.md#adr-n-0005-corrección-por-pasos-con-la-ia-como-último-recurso) |
 | 0.2 | 2026-12-04 | Distribución en épicas por capacidades (sección 7) | — |
+| 0.3 | 2026-12-09 | Acceso y cuentas detallados al redactar las historias de E01: dos formas de alta, el alumno no es un perfil, mensaje a quien entra con Google sin cuenta (solo un mensaje, sin avisar a nadie), dominios de Google, bloqueo temporal y cuentas inactivas, «Mi cuenta» mínima | [ADR-N-0006](adr-negocio.md#adr-n-0006-alta-de-cuentas-por-invitación-o-con-contraseña-permanente), [ADR-N-0007](adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil), [ADR-N-0008](adr-negocio.md#adr-n-0008-cuenta-mínima-y-desactivación-de-cuentas) |

@@ -1,0 +1,84 @@
+# E01-HU07 — Crear una cuenta con contraseña permanente
+
+| Campo | Valor |
+|---|---|
+| Épica | [E01 — Acceso y cuentas](epica.md) |
+| Estado | Pendiente de validar |
+| Prioridad | Media |
+| Perfil | Administrador |
+| Validada por | — |
+
+## Historia
+
+**Como** administrador, **quiero** crear una cuenta fijando yo una contraseña permanente **para** dar acceso a una
+persona cuando no se le puede enviar un correo.
+
+## Descripción
+
+Es la alternativa a la invitación (E01-HU06). La plataforma ya permite crear una cuenta escribiendo la contraseña. La
+persona conserva esa contraseña hasta que decida cambiarla desde «Mi cuenta» (E01-HU05).
+
+## Requerimientos
+
+| ID | Requerimiento |
+|---|---|
+| R1 | Al crear una cuenta, el administrador puede elegir fijar una contraseña permanente, que escribe dos veces. |
+| R2 | No se envía ningún correo. |
+| R3 | La cuenta no lleva la marca de cambio obligatorio: la persona entra con esa contraseña sin que se le pida cambiarla. |
+| R4 | La cuenta nueva aparece en el listado de usuarios. |
+
+## Reglas de negocio
+
+| ID | Regla |
+|---|---|
+| RN1 | El administrador comunica la contraseña a la persona por su cuenta. |
+| RN2 | La contraseña tiene que cumplir los requisitos de seguridad de la plataforma. |
+| RN3 | Si el correo ya tiene cuenta, se aplica lo mismo que en la invitación: advertencia y no cambia nada, salvo que se haya elegido el perfil de profesor (E01-HU08). |
+| RN4 | La cuenta creada no tiene ningún perfil, salvo que se elija el de profesor ([ADR-N-0007](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)). |
+| RN5 | Esta forma de alta no depende de que la plataforma tenga el envío de correo activado. |
+
+## Criterios de aceptación
+
+### CA1: Creación correcta
+
+- **Dado** un correo que no tiene cuenta
+- **Cuando** creo una cuenta con ese correo, un nombre, unos apellidos y una contraseña permanente válida escrita dos veces
+- **Entonces** la cuenta aparece en el listado y no se envía ningún correo
+
+### CA2: Acceso con la contraseña permanente
+
+- **Dado** una cuenta creada con contraseña permanente
+- **Cuando** la persona inicia sesión con esa contraseña
+- **Entonces** entra en la plataforma sin que se le pida cambiarla
+
+### CA3: Contraseñas distintas o débiles
+
+- **Dado** que estoy creando una cuenta con contraseña permanente
+- **Cuando** las dos contraseñas no coinciden o no cumplen los requisitos de seguridad
+- **Entonces** veo un mensaje que explica el problema y no se crea la cuenta
+
+### CA4: Correo que ya tiene cuenta
+
+- **Dado** un correo que ya tiene cuenta
+- **Cuando** intento crear una cuenta con contraseña permanente con él, sin elegir el perfil de profesor
+- **Entonces** veo una advertencia, no se crea otra cuenta y la existente conserva su contraseña
+
+## Fuera de alcance
+
+- Que el profesor cree cuentas con contraseña permanente.
+
+## Decisiones relacionadas
+
+- [ADR-N-0006: Alta de cuentas por invitación o con contraseña permanente](../../adr-negocio.md#adr-n-0006-alta-de-cuentas-por-invitación-o-con-contraseña-permanente)
+
+## Dudas abiertas
+
+| Duda | Responde | Respuesta |
+|---|---|---|
+| ¿Se ofrece la contraseña permanente para un correo de un dominio de Google del centro, o esas cuentas se crean siempre sin contraseña (E01-HU10)? | Responsable de producto | |
+
+## Historial
+
+| Fecha | Cambio | Autor |
+|---|---|---|
+| 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |

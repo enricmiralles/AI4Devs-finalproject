@@ -11,9 +11,12 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 |---|---|---|---|
 | [ADR-N-0001](#adr-n-0001-traducción-válida-en-cualquier-idioma-de-la-plataforma) | Traducción válida en cualquier idioma de la plataforma | 2026-12-04 | Aceptada |
 | [ADR-N-0002](#adr-n-0002-puntuación-parcial-de-los-errores-leves-de-escritura) | Puntuación parcial de los errores leves de escritura | 2026-12-04 | Aceptada |
-| [ADR-N-0003](#adr-n-0003-alta-de-cuentas-sin-autorregistro) | Alta de cuentas sin autorregistro | 2026-12-04 | Aceptada |
+| [ADR-N-0003](#adr-n-0003-alta-de-cuentas-sin-autorregistro) | Alta de cuentas sin autorregistro | 2026-12-04 | Sustituida por ADR-N-0006 |
 | [ADR-N-0004](#adr-n-0004-selección-de-los-verbos-de-la-prueba) | Selección de los verbos de la prueba | 2026-12-04 | Aceptada |
 | [ADR-N-0005](#adr-n-0005-corrección-por-pasos-con-la-ia-como-último-recurso) | Corrección por pasos con la IA como último recurso | 2026-12-04 | Aceptada |
+| [ADR-N-0006](#adr-n-0006-alta-de-cuentas-por-invitación-o-con-contraseña-permanente) | Alta de cuentas por invitación o con contraseña permanente | 2026-12-09 | Aceptada |
+| [ADR-N-0007](#adr-n-0007-el-alumno-no-es-un-perfil) | El alumno no es un perfil | 2026-12-09 | Aceptada |
+| [ADR-N-0008](#adr-n-0008-cuenta-mínima-y-desactivación-de-cuentas) | Cuenta mínima y desactivación de cuentas | 2026-12-09 | Aceptada |
 
 ## Decisiones
 
@@ -92,7 +95,7 @@ caso. El criterio es propio de la herramienta y no depende del que se use en el 
 
 ## ADR-N-0003: Alta de cuentas sin autorregistro
 
-- **Estado:** Aceptada
+- **Estado:** Sustituida por ADR-N-0006
 - **Fecha:** 2026-12-04
 - **Decisores:** Responsable de producto (Enric Miralles)
 
@@ -193,6 +196,142 @@ el consumo que se paga al servicio de IA.
 - Sustituye a: —
 - Ámbito: PRD, 4.1 (corrección y puntuación) y 6 (restricciones)
 - Relacionadas: ADR-N-0001, ADR-N-0002
+
+## ADR-N-0006: Alta de cuentas por invitación o con contraseña permanente
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-09
+- **Decisores:** Responsable de producto (Enric Miralles)
+
+### Contexto y planteamiento del problema
+
+ADR-N-0003 decidió que nadie se registra por su cuenta y que cada alta recibe por correo una contraseña provisional.
+Al detallar las historias de E01 aparecen casos que esa decisión no cubre: dar acceso a alguien sin depender del
+correo, dar el perfil de profesor a quien ya tiene cuenta (por ejemplo, un alumno) y las cuentas de los centros que
+entran con su cuenta de Google, que no necesitan ninguna contraseña de la plataforma.
+
+### Opciones consideradas
+
+1. Mantener una única forma de alta: invitación con contraseña provisional por correo.
+2. Dos formas de alta para el administrador (invitación o contraseña permanente) y la invitación para el profesor.
+
+### Resultado de la decisión
+
+Opción elegida: «dos formas de alta para el administrador y la invitación para el profesor», porque cubre el alta
+habitual sin trabajo manual y deja al administrador una salida cuando el correo no es posible.
+
+- Nadie se registra por su cuenta (se mantiene de ADR-N-0003).
+- El administrador crea las cuentas de una de estas dos formas:
+  - **Por invitación:** la plataforma genera una contraseña temporal al azar, la envía por correo y la cuenta queda
+    marcada para que cambie la contraseña en su siguiente acceso.
+  - **Con contraseña permanente:** el administrador fija la contraseña, no se envía ningún correo y la persona la
+    conserva hasta que decida cambiarla.
+- Al crear la cuenta, el administrador elige si es un usuario normal o si además tiene el perfil de profesor. Si el
+  correo ya tiene cuenta, no se crea otra: si se ha elegido el perfil de profesor, se le añade a la cuenta existente
+  (sin cambiar sus datos ni su contraseña); si no, o si ya era profesor, se muestra una advertencia y no cambia nada.
+- El profesor da de alta a sus alumnos por invitación desde su clase; si el correo ya tiene cuenta, se reutiliza
+  (E03).
+- Las cuentas de un dominio de Google habilitado para el centro (puede haber varios) no reciben contraseña: el correo
+  les indica que entren con su cuenta de Google.
+- No se pide confirmar el correo (se mantiene de ADR-N-0003).
+- Quien entra con Google sin tener cuenta ve el mensaje «No tienes cuenta en la plataforma. Si crees que deberías
+  tenerla, habla con tu profesor.». No se le crea ninguna cuenta, no se avisa a nadie y no se guarda ninguna solicitud:
+  es la propia persona quien habla con su profesor.
+- No se envía ninguna notificación a quien ya tenía cuenta cuando se le añade el perfil de profesor o una clase.
+
+#### Consecuencias
+
+- Bueno, porque el alta habitual no necesita que el administrador invente ni comunique contraseñas.
+- Bueno, porque una misma persona conserva una sola cuenta aunque sea alumno y profesor.
+- Malo, porque una contraseña permanente fijada por el administrador la conocen dos personas; se acepta para los casos
+  en que el correo no es posible.
+- Neutral, porque el idioma de los correos y los dominios de Google habilitados son ajustes de cada instalación.
+
+### Más información
+
+- Sustituye a: ADR-N-0003
+- Ámbito: PRD, 4.1 (acceso y cuentas); E01 (E01-HU06 a E01-HU12); E03 (invitación de alumnos)
+- Relacionadas: ADR-N-0007, ADR-N-0008, [ADR-T-0004](../dev-standards/adr-tecnico.md#adr-t-0004-alta-de-cuentas-sin-autorregistro-con-la-autenticación-existente)
+
+## ADR-N-0007: El alumno no es un perfil
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-09
+- **Decisores:** Responsable de producto (Enric Miralles)
+
+### Contexto y planteamiento del problema
+
+La plataforma distingue administradores, profesores y alumnos, y una misma persona puede ser profesor y alumno a la
+vez (por ejemplo, para comprobar lo que ve un alumno). Hay que decidir si ser alumno es un perfil que se asigna.
+
+### Opciones consideradas
+
+1. Un perfil «alumno» que se asigna al dar de alta la cuenta.
+2. Sin perfil: es alumno quien tiene una clase asignada.
+
+### Resultado de la decisión
+
+Opción elegida: «sin perfil», porque cualquier usuario es un alumno en potencia y lo que le da acceso a las rondas,
+la práctica y la prueba es estar en una clase, no un perfil.
+
+#### Consecuencias
+
+- Bueno, porque un profesor o el administrador pueden ser alumnos sin gestionar otro perfil.
+- Bueno, porque la cuenta que crea el profesor no necesita ningún perfil: pasa a ser alumno al quedar en su clase.
+- Neutral, porque los únicos perfiles que se asignan son administrador y profesor.
+
+### Más información
+
+- Sustituye a: —
+- Ámbito: PRD, 2 (usuarios); E01; E03
+- Relacionadas: ADR-N-0006
+
+## ADR-N-0008: Cuenta mínima y desactivación de cuentas
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-09
+- **Decisores:** Responsable de producto (Enric Miralles)
+
+### Contexto y planteamiento del problema
+
+Los alumnos son menores de edad y solo se debe guardar lo necesario. Las opciones que cada persona tiene sobre su
+propia cuenta y quién puede impedir el acceso a una cuenta tienen que encajar con eso y con que las cuentas las crean
+el administrador y el profesor.
+
+### Opciones consideradas
+
+1. Mantener todas las opciones de cuenta habituales (datos personales, teléfono, cambio de correo, verificación en dos
+   pasos, eliminar la propia cuenta).
+2. Una cuenta mínima, gestionada por el administrador y, para sus alumnos, por el profesor.
+
+### Resultado de la decisión
+
+Opción elegida: «una cuenta mínima», porque reduce los datos de menores que se guardan y deja la gestión de las
+cuentas en manos de quien las crea.
+
+- En «Mi cuenta» cada persona solo puede cambiar su contraseña y vincular o desvincular su cuenta de Google. No se
+  guarda el teléfono.
+- Hay dos situaciones distintas que impiden el acceso:
+  - **Bloqueo temporal:** tras varios intentos de acceso con una contraseña incorrecta, la cuenta queda bloqueada
+    durante un tiempo y después se puede volver a entrar.
+  - **Cuenta inactiva:** el administrador (o el profesor, para sus alumnos, en E03) la desactiva y no se puede entrar
+    hasta que se reactive.
+- El administrador conserva la gestión completa de las cuentas y además desbloquea las bloqueadas temporalmente y
+  reactiva las inactivas.
+- El profesor puede dar de baja a un alumno de su clase sin que pierda la cuenta, y desactivarlo (E03).
+
+#### Consecuencias
+
+- Bueno, porque se guardan menos datos de menores.
+- Bueno, porque el profesor puede actuar sobre sus alumnos sin esperar al administrador.
+- Malo, porque la persona no puede corregir sus propios datos (nombre) ni eliminar su cuenta: lo pide al
+  administrador.
+
+### Más información
+
+- Sustituye a: —
+- Ámbito: PRD, 4.1 (acceso y cuentas) y 6 (restricciones); E01 (E01-HU02, E01-HU05, E01-HU13 a E01-HU16); E03
+- Relacionadas: ADR-N-0006, ADR-N-0007
 
 ## Plantilla de una decisión
 

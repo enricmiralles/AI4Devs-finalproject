@@ -1,0 +1,94 @@
+# E01-HU04 — Recuperar la contraseña olvidada
+
+| Campo | Valor |
+|---|---|
+| Épica | [E01 — Acceso y cuentas](epica.md) |
+| Estado | Pendiente de validar |
+| Prioridad | Alta |
+| Perfil | Cualquier usuario (administrador, profesor, alumno) |
+| Validada por | — |
+
+## Historia
+
+**Como** usuario que ha olvidado su contraseña, **quiero** pedir desde la página de inicio de sesión un correo para
+restablecerla **para** volver a entrar sin depender del profesor ni del administrador.
+
+## Descripción
+
+La plataforma ya lo permite: la página de inicio de sesión tiene el enlace «¿Has olvidado tu contraseña?», que envía al
+correo de la cuenta un mensaje para fijar una contraseña nueva. Solo funciona si la plataforma tiene el envío de
+correo activado.
+
+## Requerimientos
+
+| ID | Requerimiento |
+|---|---|
+| R1 | La página de inicio de sesión ofrece el enlace «¿Has olvidado tu contraseña?». |
+| R2 | El enlace pide el correo de la cuenta. |
+| R3 | Si el correo tiene cuenta, se le envía un mensaje con un enlace para fijar una contraseña nueva. |
+| R4 | La respuesta en pantalla es la misma tanto si el correo tiene cuenta como si no. |
+| R5 | El enlace del correo solo sirve una vez y caduca pasado un tiempo. |
+| R6 | Después de fijar la contraseña nueva, la persona entra con ella y la anterior deja de servir. |
+| R7 | El correo se envía en el idioma configurado en la instalación. |
+
+## Reglas de negocio
+
+| ID | Regla |
+|---|---|
+| RN1 | Sin envío de correo activado, la página de inicio de sesión no ofrece el enlace. |
+| RN2 | La contraseña nueva tiene que cumplir los requisitos de seguridad de la plataforma. |
+| RN3 | Fijar una contraseña nueva quita la marca de cambio obligatorio, porque ya la ha elegido la persona. |
+| RN4 | Restablecer la contraseña no reactiva una cuenta inactiva. |
+
+## Criterios de aceptación
+
+### CA1: Enlace disponible
+
+- **Dado** que la plataforma tiene el envío de correo activado
+- **Cuando** abro la página de inicio de sesión
+- **Entonces** veo el enlace «¿Has olvidado tu contraseña?»
+
+### CA2: Correo con cuenta
+
+- **Dado** que mi correo tiene cuenta
+- **Cuando** pido restablecer la contraseña con él
+- **Entonces** veo un mensaje que indica que, si el correo tiene cuenta, recibiré las instrucciones, y recibo el correo
+
+### CA3: Correo sin cuenta
+
+- **Dado** un correo que no tiene cuenta
+- **Cuando** se pide restablecer la contraseña con él
+- **Entonces** se ve el mismo mensaje que en CA2 y no se envía ningún correo
+
+### CA4: Contraseña nueva
+
+- **Dado** que he recibido el correo para restablecer la contraseña
+- **Cuando** abro su enlace y escribo una contraseña nueva válida
+- **Entonces** puedo entrar con la contraseña nueva y la anterior ya no sirve
+
+### CA5: Enlace ya usado o caducado
+
+- **Dado** un enlace de restablecimiento que ya se ha usado o ha caducado
+- **Cuando** lo abro e intento fijar una contraseña nueva
+- **Entonces** veo un mensaje que indica que el enlace no es válido y la contraseña no cambia
+
+## Fuera de alcance
+
+- Que el profesor restablezca la contraseña de sus alumnos.
+- Recuperar el acceso sin correo (lo resuelve el administrador, E01-HU15).
+
+## Decisiones relacionadas
+
+- [ADR-N-0008: Cuenta mínima y desactivación de cuentas](../../adr-negocio.md#adr-n-0008-cuenta-mínima-y-desactivación-de-cuentas)
+
+## Dudas abiertas
+
+| Duda | Responde | Respuesta |
+|---|---|---|
+| Una cuenta de un dominio de Google del centro no tiene contraseña (E01-HU10). Si pide restablecerla, ¿se le envía un correo que le recuerda entrar con Google, o no se envía nada? | Responsable de producto | |
+
+## Historial
+
+| Fecha | Cambio | Autor |
+|---|---|---|
+| 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
