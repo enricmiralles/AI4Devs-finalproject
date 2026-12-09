@@ -3,7 +3,7 @@
 
 namespace IrregularVerbs.Application.Interfaces
 {
-    public interface ILogAccionesRepositoryEF : IDisposable
+    public interface IRepositoryLogAccionesEF : IDisposable
     {
         Task LogAccionesAñadirAsync(LogPerformanceEntity logEntity, CancellationToken cancellationToken);
 

@@ -103,6 +103,9 @@ builder.Services.AddScoped<ClaimsUsuario>();
 builder.Services.AddLocalization(options => options.ResourcesPath = "Recursos");
 builder.Services.AddSingleton<IStringLocalizer<Auth>, StringLocalizer<Auth>>();
 builder.Services.AddSingleton<IStringLocalizer<RecursosApp>, StringLocalizer<RecursosApp>>();
+// Mensajes de validación de los DTO (DataAnnotations). Los atributos los leen con ErrorMessageResourceType, pero se
+// registra también para poder inyectarlo.
+builder.Services.AddSingleton<IStringLocalizer<Errores>, StringLocalizer<Errores>>();
 
 
 builder.Services.AddHttpContextAccessor();

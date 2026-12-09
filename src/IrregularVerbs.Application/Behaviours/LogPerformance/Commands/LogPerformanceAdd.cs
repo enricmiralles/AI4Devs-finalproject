@@ -26,8 +26,8 @@ namespace IrregularVerbs.Application.Behaviours.LogPerformance.Commands
 
     public class LogPerformanceAddHandler : IRequestHandler<LogPerformanceAdd, Unit>
     {
-        private readonly ILogAccionesRepositoryEF _logAccionesRepository;
-        public LogPerformanceAddHandler(ILogAccionesRepositoryEF logAccionesRepository)
+        private readonly IRepositoryLogAccionesEF _logAccionesRepository;
+        public LogPerformanceAddHandler(IRepositoryLogAccionesEF logAccionesRepository)
         {
             _logAccionesRepository = logAccionesRepository;
         }
