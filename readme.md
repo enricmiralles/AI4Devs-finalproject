@@ -111,11 +111,11 @@ Inicialmente únicamente se plantea que cada verbo aparezca como una tarjeta, do
 
 ### **2.1. Diagrama de arquitectura:**
 
-Diagrama de contenedores (modelo C4) de la plataforma. Backend y frontend se despliegan juntos en una única aplicación web ASP.NET Core. Esa aplicación sirve las páginas de cuenta, la API, el servidor OpenID Connect y el hub de SignalR, y entrega al navegador el cliente Blazor WebAssembly (modo de render Auto: la primera visita es interactiva en el servidor mientras se descarga WebAssembly). Los datos se guardan en PostgreSQL. Los sistemas externos son el inicio de sesión con Google, el correo con el que se envían las credenciales y, como último recurso para corregir traducciones, un servicio de IA (previsto).
+Diagrama de componentes basado en el modelo C4. Por decisión expresa (ver la nota de 2.2), backend y frontend se agrupan en un único contenedor de despliegue, la aplicación web ASP.NET Core: un solo proceso, con un mismo hostname y una misma configuración. Dentro de él están el frontend Blazor (que se entrega al navegador y se ejecuta allí como WebAssembly), la API, la identidad (páginas de cuenta y servidor OpenID Connect) y el hub de SignalR. El otro contenedor es PostgreSQL, con dos bases de datos. Los sistemas externos son el inicio de sesión con Google, el correo con el que se envían las credenciales y, como último recurso para corregir traducciones, un servicio de IA (previsto).
 
 ```mermaid
-C4Container
-    title Diagrama de contenedores - Irregular Verbs
+C4Component
+    title Diagrama de componentes - Irregular Verbs
 
     Person(alumno, "Alumno", "Practica los verbos de las rondas activas, hace pruebas y consulta su historial")
     Person(profesor, "Profesor", "Gestiona sus clases y alumnos, publica rondas y sigue la actividad")
@@ -123,30 +123,39 @@ C4Container
     System_Ext(sistemaExterno, "Sistema externo", "Aplicación de terceros que consume la API")
 
     System_Boundary(plataforma, "Irregular Verbs") {
-        Container(wasm, "Cliente Blazor WebAssembly", "C#, Blazor WebAssembly, .NET 10", "Páginas interactivas que se ejecutan en el navegador. Accede a los datos solo a través de la API")
-        Container(web, "Aplicación web", "ASP.NET Core, .NET 10, MediatR, EF Core", "Prerender e interactividad en el servidor, páginas de cuenta (Identity), API REST /api/*, servidor OpenID Connect (OpenIddict) y hub SignalR")
-        ContainerDb(db, "Base de datos principal", "PostgreSQL 19 + pgvector", "Cuentas y roles, clientes y tokens de OpenIddict y datos del dominio")
-        ContainerDb(logs, "Base de datos de logs", "PostgreSQL 19", "Errores, estadísticas de uso y rendimiento de las peticiones. Puede ser la misma instancia que la principal")
+        Container_Boundary(app, "Aplicación web ASP.NET Core - contenedor único: backend + frontend (decisión expresa)") {
+            Component(frontend, "Frontend Blazor", "Blazor, render InteractiveAuto", "Páginas de la plataforma. Prerender y modo Server en el servidor; WebAssembly en el navegador. Accede a los datos solo por la API")
+            Component(identidad, "Identidad", "ASP.NET Core Identity, OpenIddict", "Páginas de cuenta (HTML estático), cookie de sesión y servidor OAuth2 / OpenID Connect")
+            Component(api, "API REST", "Controllers /api/*, MediatR, EF Core", "Casos de uso (CQRS), reglas de negocio y acceso a datos")
+            Component(hub, "Hub SignalR", "ASP.NET Core SignalR", "Avisos en tiempo real a los clientes conectados")
+        }
+        Container_Boundary(postgres, "PostgreSQL 19 + pgvector - contenedor de base de datos") {
+            ComponentDb(db, "Base de datos principal", "PostgreSQL", "Cuentas y roles, aplicaciones y tokens de OpenIddict y datos del dominio")
+            ComponentDb(logs, "Base de datos de logs", "PostgreSQL", "Errores, estadísticas de uso y tiempos de las peticiones")
+        }
     }
 
     System_Ext(google, "Google", "Inicio de sesión con la cuenta del centro (OpenID Connect)")
     System_Ext(correo, "Servidor de correo", "SMTP o Microsoft Graph")
     System_Ext(ia, "Servicio de IA", "Comprueba sinónimos y traducciones a otro idioma (previsto)")
 
-    Rel(alumno, wasm, "Practica y hace pruebas", "HTTPS")
-    Rel(profesor, wasm, "Gestiona clases y rondas", "HTTPS")
-    Rel(admin, wasm, "Administra catálogo y cuentas", "HTTPS")
-    Rel(web, wasm, "Entrega y prerenderiza las páginas", "HTTPS")
-    Rel(wasm, web, "Llama a la API", "HTTPS, JSON, cookie de sesión")
-    Rel(web, wasm, "Avisa de cambios para invalidar la caché", "SignalR, WebSocket")
-    Rel(sistemaExterno, web, "Llama a la API", "HTTPS, token Bearer OAuth2")
-    Rel(web, db, "Lee y escribe", "EF Core, Npgsql")
-    Rel(web, logs, "Escribe", "EF Core, Npgsql")
-    Rel(web, google, "Autentica a la persona", "OpenID Connect")
-    Rel(web, correo, "Envía las credenciales de las cuentas nuevas", "SMTP o HTTPS")
-    Rel(web, ia, "Corrige traducciones dudosas", "HTTPS")
+    Rel(alumno, frontend, "Practica y hace pruebas", "HTTPS")
+    Rel(profesor, frontend, "Gestiona clases y rondas", "HTTPS")
+    Rel(admin, frontend, "Administra catálogo y cuentas", "HTTPS")
+    Rel(frontend, identidad, "Inicia y cierra sesión", "HTTPS, cookie")
+    Rel(frontend, api, "Llama a la API", "HTTPS, JSON, cookie de sesión")
+    Rel(hub, frontend, "Avisa de cambios para invalidar la caché", "SignalR, WebSocket")
+    Rel(sistemaExterno, identidad, "Obtiene un token", "OAuth2")
+    Rel(sistemaExterno, api, "Llama a la API", "HTTPS, token Bearer")
+    Rel(api, hub, "Publica los cambios tras el commit")
+    Rel(identidad, db, "Cuentas y tokens", "EF Core, Npgsql")
+    Rel(api, db, "Lee y escribe", "EF Core, Npgsql")
+    Rel(api, logs, "Escribe", "EF Core, Npgsql")
+    Rel(identidad, google, "Autentica a la persona", "OpenID Connect")
+    Rel(api, correo, "Envía las credenciales de las cuentas nuevas", "SMTP o HTTPS")
+    Rel(api, ia, "Corrige traducciones dudosas", "HTTPS")
 
-    UpdateLayoutConfig($c4ShapeInRow="4", $c4BoundaryInRow="1")
+    UpdateLayoutConfig($c4ShapeInRow="4", $c4BoundaryInRow="2")
 ```
 
 ### **2.2. Descripción de componentes principales:**
@@ -161,23 +170,20 @@ C4Container
 - Recursos `.resx` para los textos, en español y catalán.
 - xUnit v3, NSubstitute, Testcontainers y Playwright para los tests. Docker Compose para el entorno local y el de los tests E2E.
 
-**Contenedores** (los del diagrama 2.1)
+**Componentes** (los del diagrama 2.1)
 
-| Contenedor | Responsabilidad |
+Frontend, identidad, API y hub de SignalR forman un único contenedor de despliegue, la aplicación web `IrregularVerbsWeb`. Las dos bases de datos viven en el contenedor de PostgreSQL.
+
+| Componente | Responsabilidad |
 |---|---|
-| Aplicación web (`IrregularVerbsWeb`) | Host único: sirve el cliente Blazor y hace su prerender, mantiene el circuito de Blazor Server, muestra las páginas de cuenta (login, alta, 2FA, recuperación de contraseña) en HTML estático, expone la API REST `/api/*`, actúa como servidor OpenID Connect (OpenIddict) y aloja el hub de SignalR. Al arrancar aplica las migraciones y crea los datos iniciales (roles, cuenta administradora, clientes OAuth). |
-| Cliente Blazor WebAssembly (`IrregularVerbsWeb.Client`) | Páginas interactivas (práctica, pruebas, gestión de clases y rondas) que se ejecutan en el navegador. No accede nunca a la base de datos: usa un servicio por controller de la API. Las mismas páginas se ejecutan también en el servidor (prerender y modo Server). |
+| Frontend Blazor (`IrregularVerbsWeb.Client`) | Páginas de la plataforma (práctica, pruebas, gestión de clases y rondas). La aplicación web las prerenderiza y las ejecuta en modo Server en la primera visita; después se ejecutan en el navegador como WebAssembly. No accede nunca a la base de datos: usa un servicio por controller de la API. |
+| Identidad | Páginas de cuenta (login, 2FA, recuperación de contraseña) en HTML estático, cookie de sesión de ASP.NET Core Identity y servidor OAuth2/OpenID Connect de OpenIddict, que emite los tokens para sistemas externos y gestiona el login con Google. |
+| API REST (`/api/*`) | Casos de uso de la plataforma como commands y queries de MediatR, con las reglas de negocio, la autorización y el acceso a datos con EF Core. Todas las respuestas usan el mismo envoltorio. |
+| Hub SignalR | Avisa a los clientes conectados de los cambios de los datos que guardan en caché, para que la invaliden. |
 | Base de datos principal (PostgreSQL) | Cuentas y roles (Identity), aplicaciones y tokens de OpenIddict y datos del dominio. |
-| Base de datos de logs (PostgreSQL) | Errores (también los del navegador), estadísticas de navegación y tiempos de las peticiones. Tiene su propio contexto y su propia conexión: los logs se conservan aunque la operación de negocio haga rollback. Puede apuntar a la misma base de datos que la principal. |
+| Base de datos de logs (PostgreSQL) | Errores (también los del navegador), estadísticas de navegación y tiempos de las peticiones. Tiene su propia conexión: los logs se conservan aunque la operación de negocio haga rollback. Puede apuntar a la misma base de datos que la principal. |
 
-**Organización interna del servidor**
-
-Arquitectura limpia (hexagonal) en capas, con las dependencias siempre hacia el dominio. Un test de arquitectura impide añadir referencias no permitidas entre proyectos.
-
-- **Domain** (`IrregularVerbs.Domain`): entidades, agregados y reglas de negocio, con eventos de dominio para coordinar agregados.
-- **Application** (`IrregularVerbs.Application`): casos de uso como commands y queries de MediatR (CQRS). Cada petición pasa por un `pipeline` común: registro de tiempos, transacción (con acciones que solo se ejecutan tras el commit) y autorización (cada command o query declara quién puede ejecutarlo).
-- **Infrastructure** (`IrregularVerbs.Infrastructure`): EF Core y repositorios, envío de correo (SMTP o Microsoft Graph), SignalR y publicación de los eventos de dominio.
-- **DTO, Idioma y Shared**: contratos compartidos por servidor y cliente (DTO con sus reglas de validación, envoltorio común de las respuestas de la API), textos traducidos y tipos comunes.
+Al arrancar, la aplicación web aplica las migraciones de las dos bases de datos y crea los datos iniciales (roles, cuenta administradora y clientes OAuth).
 
 **Aspectos transversales**
 
@@ -191,11 +197,83 @@ Arquitectura limpia (hexagonal) en capas, con las dependencias siempre hacia el 
 
 ### **2.3. Descripción de alto nivel del proyecto y estructura de ficheros**
 
-> Representa la estructura del proyecto y explica brevemente el propósito de las carpetas principales, así como si obedece a algún patrón o arquitectura específica.
+El servidor sigue una arquitectura limpia (hexagonal) en capas, con CQRS sobre MediatR. Las dependencias apuntan siempre hacia el dominio: las capas interiores no conocen a las exteriores, y lo que una capa interior necesita de fuera (repositorios, correo, hora, usuario actual) lo declara como interfaz y lo implementa una capa exterior. Un test de arquitectura (`ReferenciasProyectosTests`) falla si un proyecto referencia a otro que no tiene permitido.
+
+```
+IrregularVerbs.slnx
+src/
+  IrregularVerbs.Domain/          Entidades, agregados, reglas de negocio y eventos de dominio
+  IrregularVerbs.Application/     Casos de uso: commands y queries de MediatR con sus handlers, pipeline behaviours,
+                                  configuración e interfaces que implementa Infrastructure
+  IrregularVerbs.Infrastructure/  EF Core (contexto principal y de logs, migraciones, repositorios), correo, SignalR
+  IrregularVerbs.DTO/             Contratos compartidos por servidor y cliente: DTO con sus validaciones y envoltorio de la API
+  IrregularVerbs.Idioma/          Textos traducidos (.resx en español y catalán)
+  IrregularVerbs.Shared/          Tipos comunes sin dependencias: roles, políticas, excepciones
+  IrregularVerbsWeb/              Host: Program.cs, controllers /api/*, páginas de cuenta (Identity), OpenIddict, Dockerfile
+  IrregularVerbsWeb.Client/       Frontend Blazor: páginas, layout y servicios que llaman a la API
+tests/
+  UnitTests/                      Unit tests del dominio y de la aplicación (xUnit, NSubstitute)
+  IntegrationTests/               La app completa sobre un PostgreSQL real (Testcontainers)
+  E2E/                            Flujos de usuario en un navegador real (Playwright)
+docs/
+  dev-standards/                  Instrucciones de código y ADR técnicos
+  funcional/                      PRD, ADR de negocio, épicas e historias de usuario
+docker-compose*.yml               Entorno local, hot reload y entorno de los tests E2E
+AGENTS.md, CLAUDE.md              Instrucciones para los agentes de IA
+```
+
+**Capas del servidor**
+
+| Capa | Proyecto | Contenido | Depende de |
+|---|---|---|---|
+| Dominio | `IrregularVerbs.Domain` | Entidades y agregados con sus reglas; los cambios entre agregados se coordinan con eventos de dominio | `Shared` |
+| Aplicación | `IrregularVerbs.Application` | Un command o query por caso de uso. Cada petición pasa por un pipeline común: registro de tiempos, transacción (con acciones que solo se ejecutan tras el commit) y autorización (cada command o query declara quién puede ejecutarlo) | `Domain`, `DTO` |
+| Infraestructura | `IrregularVerbs.Infrastructure` | Persistencia con EF Core sobre PostgreSQL, repositorios, envío de correo (SMTP o Microsoft Graph), SignalR y publicación de los eventos de dominio | `Application` |
+| Presentación (host) | `IrregularVerbsWeb` | Arranque y configuración, controllers de la API (solo envían commands y queries a MediatR), Identity y OpenIddict | `Infrastructure`, `IrregularVerbsWeb.Client` |
+| Frontend | `IrregularVerbsWeb.Client` | Páginas Blazor y servicios de cliente que llaman a la API; nunca accede al dominio ni a la base de datos | `DTO`, `Idioma` |
+
+`DTO`, `Idioma` y `Shared` no dependen de ninguna capa: los comparten el servidor y el cliente, de modo que los formularios y la API usan las mismas clases y reglas de validación.
 
 ### **2.4. Infraestructura y despliegue**
 
-> Detalla la infraestructura del proyecto, incluyendo un diagrama en el formato que creas conveniente, y explica el proceso de despliegue que se sigue
+**Infraestructura**
+
+La aplicación se ejecuta en contenedores Docker y solo necesita dos: la aplicación web y PostgreSQL. `docker-compose.yml` define el entorno local con esa estructura:
+
+```mermaid
+flowchart LR
+    navegador["Navegador"]
+
+    subgraph host["Equipo anfitrión"]
+        cert[("Certificado HTTPS de desarrollo<br/>~/.aspnet/https")]
+        subgraph red["Red Docker irregularverbs-postgresql-net"]
+            web["Contenedor web<br/>ASP.NET Core (.NET 10)<br/>Kestrel 8080 / 8081"]
+            db[("Contenedor db<br/>PostgreSQL 19 + pgvector<br/>5432")]
+        end
+        vweb[("Volumen webhome<br/>claves DataProtection y<br/>certificados de OpenIddict")]
+        vdb[("Volumen pgdata<br/>datos de PostgreSQL")]
+    end
+
+    navegador -- "https://localhost:7087" --> web
+    navegador -. "localhost:15432 (psql, pgAdmin)" .-> db
+    web -- "Npgsql" --> db
+    cert -. "solo lectura" .-> web
+    vweb --- web
+    vdb --- db
+```
+
+- **Contenedor `web`.** Imagen construida con `src/IrregularVerbsWeb/Dockerfile` sobre `mcr.microsoft.com/dotnet/aspnet:10.0`. Kestrel escucha en 8080 (HTTP) y 8081 (HTTPS), publicados en el anfitrión como 5096 y 7087. Arranca cuando PostgreSQL está sano (`healthcheck`) y, al iniciarse, aplica las migraciones y crea los datos iniciales.
+- **Contenedor `db`.** Imagen `pgvector/pgvector:0.8.7-pg19`. Aloja las dos bases de datos (principal y de logs) en el volumen `pgdata`.
+- **Volúmenes.** `pgdata` conserva los datos. `webhome` conserva las claves de DataProtection (cookies y tokens cifrados) y los certificados de firma y cifrado de OpenIddict, para que las sesiones sobrevivan a un reinicio del contenedor.
+- **Configuración y secretos.** `appsettings.json` no contiene ningún valor sensible. En Docker los secretos (cadenas de conexión, cuenta administradora inicial, credenciales de correo y de los proveedores externos) llegan como variables de entorno desde el fichero `.env`, que no se versiona (`.env.example` es la plantilla). Fuera de Docker, en desarrollo, van en User Secrets.
+- **Certificados.** En desarrollo se usan el certificado HTTPS de desarrollo de ASP.NET (montado en solo lectura) y los certificados de desarrollo de OpenIddict. En producción OpenIddict usa sus propios certificados `.pfx` de firma y cifrado, con las contraseñas como secretos.
+- **Direcciones.** La aplicación distingue su dirección pública (`Server:BaseURL`), el emisor de los tokens (`Server:Issuer`) y la dirección con la que se llama a sí misma desde dentro del contenedor (`Server:InternalURL`). Detrás de un proxy o túnel se activa `Server:ForwardedHeaders` para que respete el host y el protocolo públicos.
+- **Otros entornos Docker.** `docker-compose.watch.yml` sustituye el contenedor `web` por uno con `dotnet watch` (hot reload) que monta el código fuente. `docker-compose.tests.yml` levanta un stack aparte para los tests E2E (puertos 7187, 5196 y 15433, entorno `Test`), con la base de datos en memoria (`tmpfs`), de modo que pueden convivir con el entorno de desarrollo.
+- **Limitaciones.** La arquitectura está pensada para una sola instancia: no hay *backplane* de SignalR y las claves de DataProtection se guardan en el disco del contenedor. Escalar a varias instancias exigiría compartir ambas cosas.
+
+**Proceso de despliegue**
+
+***TBD***
 
 ### **2.5. Seguridad**
 
