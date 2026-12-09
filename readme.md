@@ -151,24 +151,42 @@ C4Container
 
 ### **2.2. Descripción de componentes principales:**
 
-Stack tecnológico:
+**Stack tecnológico**
 
-    .Net 10.
-    
-    Backend API y Frontend basado en Blazor (usando render mode Auto: SSR interactivo, Static Server, Webassembly). 
+- .NET 10 y C# en servidor y cliente. Solución `IrregularVerbs.slnx`.
+- Blazor Web App con modo de render `InteractiveAuto`: prerender en el servidor, interactividad en el servidor (circuito SignalR) mientras se descarga WebAssembly y, después, en el navegador.
+- ASP.NET Core Identity (cookie de sesión) y OpenIddict (servidor OAuth2/OpenID Connect y cliente para el login externo).
+- MediatR (CQRS) y EF Core con PostgreSQL 19 y la extensión pgvector (Npgsql).
+- SignalR para los avisos en tiempo real del servidor a los clientes.
+- Recursos `.resx` para los textos, en español y catalán.
+- xUnit v3, NSubstitute, Testcontainers y Playwright para los tests. Docker Compose para el entorno local y el de los tests E2E.
 
-    Autenticación compatible con OpenID connect (mediante OpenIddict). Páginas / componentes de autenticación con ejecución privada en modo servidor html estático.
+**Contenedores** (los del diagrama 2.1)
 
-    Base de datos PostgreSQL.
+| Contenedor | Responsabilidad |
+|---|---|
+| Aplicación web (`IrregularVerbsWeb`) | Host único: sirve el cliente Blazor y hace su prerender, mantiene el circuito de Blazor Server, muestra las páginas de cuenta (login, alta, 2FA, recuperación de contraseña) en HTML estático, expone la API REST `/api/*`, actúa como servidor OpenID Connect (OpenIddict) y aloja el hub de SignalR. Al arrancar aplica las migraciones y crea los datos iniciales (roles, cuenta administradora, clientes OAuth). |
+| Cliente Blazor WebAssembly (`IrregularVerbsWeb.Client`) | Páginas interactivas (práctica, pruebas, gestión de clases y rondas) que se ejecutan en el navegador. No accede nunca a la base de datos: usa un servicio por controller de la API. Las mismas páginas se ejecutan también en el servidor (prerender y modo Server). |
+| Base de datos principal (PostgreSQL) | Cuentas y roles (Identity), aplicaciones y tokens de OpenIddict y datos del dominio. |
+| Base de datos de logs (PostgreSQL) | Errores (también los del navegador), estadísticas de navegación y tiempos de las peticiones. Tiene su propio contexto y su propia conexión: los logs se conservan aunque la operación de negocio haga rollback. Puede apuntar a la misma base de datos que la principal. |
 
-    Canal de comunicación servidor / clientes via push a tiempo real con  websockets / SignalR.
-    
-    Implementación bajo arquitectura hexagonal / clean code. CQRS
+**Organización interna del servidor**
 
-    Backend y Frontend desplegados como un único servicio conjunto (bajo un mismo hostname, configuración y proceso)    
+Arquitectura limpia (hexagonal) en capas, con las dependencias siempre hacia el dominio. Un test de arquitectura impide añadir referencias no permitidas entre proyectos.
 
+- **Domain** (`IrregularVerbs.Domain`): entidades, agregados y reglas de negocio, con eventos de dominio para coordinar agregados.
+- **Application** (`IrregularVerbs.Application`): casos de uso como commands y queries de MediatR (CQRS). Cada petición pasa por un `pipeline` común: registro de tiempos, transacción (con acciones que solo se ejecutan tras el commit) y autorización (cada command o query declara quién puede ejecutarlo).
+- **Infrastructure** (`IrregularVerbs.Infrastructure`): EF Core y repositorios, envío de correo (SMTP o Microsoft Graph), SignalR y publicación de los eventos de dominio.
+- **DTO, Idioma y Shared**: contratos compartidos por servidor y cliente (DTO con sus reglas de validación, envoltorio común de las respuestas de la API), textos traducidos y tipos comunes.
 
-*Esta arquitectura responde a la necesidad de desplegar aplicaciones de la forma más rápida y fácil posible. Indicada para proyectos de baja carga / prototipaje. En proyectos donde la escalabilidad sea un requisito esta arquitectura no es la indicada. En su lugar se separaría el frontend del backend (Separado por responsabilidades o controladores. El servidor de autenticación openID conservaría los componentes UI de autenticación*
+**Aspectos transversales**
+
+- **Autenticación:** cookie de Identity para el navegador y token Bearer (OAuth2, flujo `authorization_code` con PKCE o `client_credentials`) para sistemas externos. El login externo con Google vincula la cuenta existente por correo verificado. No hay autorregistro: las cuentas las crea quien tiene permiso.
+- **Contrato de la API:** toda respuesta usa el mismo envoltorio con `success`, `data` y un error tipado. El cliente traduce los códigos de error al idioma de la persona y se comprueba la versión del cliente WebAssembly tras cada despliegue.
+- **Tiempo real:** el servidor avisa por SignalR a los clientes conectados para que invaliden su caché de datos maestros.
+- **Idioma:** español y catalán, elegidos por la persona o tomados del navegador.
+
+*Esta arquitectura (backend y frontend desplegados como un único servicio conjunto, bajo un mismo hostname, configuración y proceso) responde a la necesidad de desplegar aplicaciones de la forma más rápida y fácil posible. Está indicada para proyectos de baja carga o prototipos. En proyectos donde la escalabilidad sea un requisito esta arquitectura no es la indicada: en su lugar se separaría el frontend del backend (separado por responsabilidades o controladores), y el servidor de autenticación OpenID conservaría los componentes de interfaz de autenticación.*
 
 
 ### **2.3. Descripción de alto nivel del proyecto y estructura de ficheros**
