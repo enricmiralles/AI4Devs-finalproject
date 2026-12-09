@@ -14,22 +14,24 @@ namespace IrregularVerbs.Infrastructure.SignalR
     public class IrregularVerbsHub : Hub
     {
         private UserHubClientsService userHubClientsService;
+        private readonly TimeProvider timeProvider;
 
-        public IrregularVerbsHub(UserHubClientsService users)
+        public IrregularVerbsHub(UserHubClientsService users, TimeProvider timeProvider)
         {
             this.userHubClientsService = users;
+            this.timeProvider = timeProvider;
         }
 
         public override Task OnConnectedAsync()
         {
             if (Context.User?.Identity?.IsAuthenticated == true)
             {
-                this.userHubClientsService.AddUser(new UserConnection(this.Context.ConnectionId, this.Context.User.Identity.Name));
+                this.userHubClientsService.AddUser(new UserConnection(this.Context.ConnectionId, this.Context.User.Identity.Name, this.timeProvider.GetLocalNow().DateTime));
             }
 
             // else
             // {
-            //     this.userHubClientsService.AddUser(new UserConnection(this.Context.ConnectionId, ""));
+            //     this.userHubClientsService.AddUser(new UserConnection(this.Context.ConnectionId, "", this.timeProvider.GetLocalNow().DateTime));
             // }
 
             return base.OnConnectedAsync();

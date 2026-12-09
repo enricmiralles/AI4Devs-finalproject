@@ -44,17 +44,20 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
         private readonly AutenticacionSettings autenticacionSettings;
         private readonly GeneradorPassword generadorPassword;
         private readonly ICorreoCredenciales correoCredenciales;
+        private readonly TimeProvider timeProvider;
 
         public CrearUsuarioCommandHandler(
             UserManager<UsuarioDominio> userManager,
             IOptions<AutenticacionSettings> autenticacionSettings,
             GeneradorPassword generadorPassword,
-            ICorreoCredenciales correoCredenciales)
+            ICorreoCredenciales correoCredenciales,
+            TimeProvider timeProvider)
         {
             this.userManager = userManager;
             this.autenticacionSettings = autenticacionSettings.Value;
             this.generadorPassword = generadorPassword;
             this.correoCredenciales = correoCredenciales;
+            this.timeProvider = timeProvider;
         }
 
         public async Task<CrearUsuarioResultadoDTO> Handle(CrearUsuarioCommand request, CancellationToken cancellationToken)
@@ -80,7 +83,7 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
                 throw new ValidationException("UsuarioEmailEnUso", string.Empty, null);
             }
 
-            var usuario = new UsuarioDominio(email, email, DateTime.Now, (datos.Nombre ?? string.Empty).Trim(),
+            var usuario = new UsuarioDominio(email, email, this.timeProvider.GetLocalNow().DateTime, (datos.Nombre ?? string.Empty).Trim(),
                 string.IsNullOrWhiteSpace(datos.Apellidos) ? null : datos.Apellidos.Trim(), string.Empty);
 
             // Contraseña enviada por correo: aleatoria, con el cambio obligatorio en el primer inicio de sesión. El email se

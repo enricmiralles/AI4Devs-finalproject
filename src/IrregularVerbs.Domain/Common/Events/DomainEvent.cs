@@ -3,11 +3,12 @@ namespace IrregularVerbs.Domain.Common.Events
 {
     public abstract class DomainEvent 
     {
-        protected DomainEvent()
-        {
-            DateOccurred = DateTimeOffset.UtcNow;
-        }
+        /// <summary>
+        /// Momento (UTC) en que se publica el evento. Lo informa quien lo publica (<c>DomainEventService</c>, con
+        /// <c>TimeProvider</c>) mediante <see cref="MarcarFecha"/>: el dominio no lee el reloj.
+        /// </summary>
+        public DateTimeOffset DateOccurred { get; private set; }
 
-        public DateTimeOffset DateOccurred { get; protected set; } = DateTime.UtcNow;
+        public void MarcarFecha(DateTimeOffset fecha) => DateOccurred = fecha;
     }
 }

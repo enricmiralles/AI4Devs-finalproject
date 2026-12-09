@@ -23,7 +23,8 @@ namespace IrregularVerbs.Application.Usuario.Auth.Registration
         IUserStore<IrregularVerbs.Domain.Usuario.Usuario> userStore,
         SignInManager<IrregularVerbs.Domain.Usuario.Usuario> signInManager,
         IOptions<AutenticacionSettings> autenticacionSettings,
-        IStringLocalizer<IrregularVerbs.Idioma.Textos> localizer)
+        IStringLocalizer<IrregularVerbs.Idioma.Textos> localizer,
+        TimeProvider timeProvider)
         : IRequestHandler<CompleteExternalRegistrationCommand, RegisterUserResult>
     {
         public async Task<RegisterUserResult> Handle(CompleteExternalRegistrationCommand request, CancellationToken cancellationToken)
@@ -57,7 +58,7 @@ namespace IrregularVerbs.Application.Usuario.Auth.Registration
                 return new RegisterUserResult(false, [localizer[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuarioEmailConAcentos)].Value], false);
             }
 
-            IrregularVerbs.Domain.Usuario.Usuario user = new IrregularVerbs.Domain.Usuario.Usuario(email, email, DateTime.Now, "", "", "")
+            IrregularVerbs.Domain.Usuario.Usuario user = new IrregularVerbs.Domain.Usuario.Usuario(email, email, timeProvider.GetLocalNow().DateTime, "", "", "")
             {
                 EmailConfirmed = true,
             };

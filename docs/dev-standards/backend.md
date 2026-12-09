@@ -48,8 +48,8 @@ tal cual (EF los entrecomilla: en SQL a mano hay que escribirlos entre comillas 
   Npgsql tiene activado el tipo (`UseVector`, paquete `Pgvector.EntityFrameworkCore`): una propiedad `Pgvector.Vector`
   se mapea a `vector(n)` con `HasColumnType("vector(<dimensiones>)")`.
 - **Fechas.** Npgsql guarda `DateTime` como `timestamp with time zone` y solo admite fechas UTC. Las fechas locales del
-  dominio y de los logs (`Usuario.CreationDate` y todas las de `LogDbContext`, que se toman con `DateTime.Now` o
-  `TimeProvider.GetLocalNow()`) se guardan en `timestamp without time zone` con `ConversorFechaSinZona`, que las guarda tal
+  dominio y de los logs (`Usuario.CreationDate` y todas las de `LogDbContext`, que se toman con
+  `TimeProvider.GetLocalNow().DateTime`) se guardan en `timestamp without time zone` con `ConversorFechaSinZona`, que las guarda tal
   cual (como el `datetime` de SQL Server). Una fecha nueva MUST decidir una de las dos opciones: UTC
   (`timestamp with time zone`, por defecto) o local (`ConfiguracionPostgreSql.TipoFechaSinZona` + `ConversorFechaSinZona`).
 - **Errores de la BD.** Se reconocen por el `SqlState` de `PostgresException` (`PostgresErrorCodes`), nunca por el texto
@@ -307,7 +307,9 @@ circuitos de Server.
 **Fecha y hora.** El código que necesita la hora actual inyecta `TimeProvider` (registrado como `TimeProvider.System` en
 `IrregularVerbs.Infrastructure`), nunca `DateTime.Now`/`UtcNow`. Los tests de integración lo sustituyen por `RelojDePrueba` y
 los unit tests lo simulan con `Substitute.For<TimeProvider>()` (`GetUtcNow` y `LocalTimeZone`). Los registros de log
-(`MensajeLog`, `EstadisticaUso`) guardan la hora local (`GetLocalNow().DateTime`).
+(`MensajeLog`, `EstadisticaUso`) y las altas de cuentas guardan la hora local (`GetLocalNow().DateTime`). El dominio y los
+DTO no leen el reloj: quien los crea o publica informa la fecha (p. ej. `DomainEventService` la marca en el evento con
+`DomainEvent.MarcarFecha`, y `IrregularVerbsHub` pasa la hora a `UserConnection`).
 
 **Logging.** Se usa `ILogger<T>` de `Microsoft.Extensions.Logging`, configurado en la sección `Logging`. No hay otro
 framework de logging.

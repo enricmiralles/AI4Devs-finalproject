@@ -8,7 +8,7 @@ using OpenIddict.Abstractions;
 
 namespace IrregularVerbs.Infrastructure.Persistence.Repositories.LogAcciones
 {
-    internal class RepositoryLogAcciones : ILogAccionesRepositoryEF
+    internal class RepositoryLogAcciones : IRepositoryLogAccionesEF
     {
         private readonly LogDbContext _logDbContext;
         private readonly IServiceProvider _serviceProvider;

@@ -16,9 +16,10 @@ namespace IrregularVerbs.Application.Behaviours.LogPerformance
     {
         private readonly Stopwatch _sw = new();
         protected readonly IHttpRequestInfo _requestInfo;
-        protected readonly ILogAccionesRepositoryEF _logAccionesRepository;
+        protected readonly IRepositoryLogAccionesEF _logAccionesRepository;
         protected readonly ILogPerformanceRequestIdentifier _requestID;
         private readonly IConfiguration _config;
+        private readonly TimeProvider _timeProvider;
 
 
         private bool doLogSuccess = true;
@@ -26,13 +27,15 @@ namespace IrregularVerbs.Application.Behaviours.LogPerformance
         private bool doLogErrors = true;
         private bool logContentErrors = false;
 
-        public LogPerformanceBehaviour(IHttpRequestInfo requestInfo, ILogAccionesRepositoryEF logAccionesRepository,
-                                           ILogPerformanceRequestIdentifier requestID, IConfiguration config)
+        public LogPerformanceBehaviour(IHttpRequestInfo requestInfo, IRepositoryLogAccionesEF logAccionesRepository,
+                                           ILogPerformanceRequestIdentifier requestID, IConfiguration config,
+                                           TimeProvider timeProvider)
         {
             this._requestInfo = requestInfo;
             this._logAccionesRepository = logAccionesRepository;
             this._requestID = requestID;
             this._config = config;
+            this._timeProvider = timeProvider;
 
             try
             {
@@ -63,7 +66,7 @@ namespace IrregularVerbs.Application.Behaviours.LogPerformance
                                             RequestHandlerDelegate<TResponse> next,
                                             CancellationToken cancellationToken)
         {
-            var fecha = DateTime.Now;
+            var fecha = _timeProvider.GetLocalNow().DateTime;
             var user = _requestInfo.GetUserName();
             try
             {

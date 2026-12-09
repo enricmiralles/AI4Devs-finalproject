@@ -241,7 +241,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
             var userManager = scope.ServiceProvider.GetRequiredService<UserManager<UsuarioDominio>>();
             var sinLocales = Options.Create(new AutenticacionSettings { LocalUsers = false });
             var crear = new CrearUsuarioCommandHandler(
-                userManager, sinLocales, scope.ServiceProvider.GetRequiredService<GeneradorPassword>(), factory.Correo);
+                userManager, sinLocales, scope.ServiceProvider.GetRequiredService<GeneradorPassword>(), factory.Correo, factory.Reloj);
             string email = TestApp.EmailUnico("solosexterno");
 
             var conPassword = await Assert.ThrowsAsync<ValidationException>(() => crear.Handle(

@@ -13,6 +13,8 @@ var builder = WebAssemblyHostBuilder.CreateDefault(args);
 // Textos de la plataforma (Idioma/Recursos/Textos.resx y .ca.resx).
 builder.Services.AddLocalization(options => options.ResourcesPath = "Recursos");
 builder.Services.AddSingleton<IStringLocalizer<RecursosApp>, StringLocalizer<RecursosApp>>();
+// Mensajes de validación de los DTO (DataAnnotations), también inyectable.
+builder.Services.AddSingleton<IStringLocalizer<Errores>, StringLocalizer<Errores>>();
 
 builder.Services.AddAuthorizationCore(options => options.AddPoliticasPlataforma());
 builder.Services.AddCascadingAuthenticationState();
