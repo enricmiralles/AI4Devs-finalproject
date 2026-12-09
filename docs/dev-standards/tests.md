@@ -63,7 +63,7 @@ Los tests de integración y los E2E ejecutan la app en el entorno de ASP.NET **`
 - `IrregularVerbsWebFactory` (`WebApplicationFactory<Program>` + `IAsyncLifetime`) arranca un `PostgreSqlContainer` (imagen
   `pgvector/pgvector:0.8.7-pg19`, la misma que el servicio `db` de `docker-compose.yml`), inyecta su
   connection string como `ConnectionStrings:DefaultConnection` mediante `UseSetting` y levanta la app real. Al
-  arrancar, la app aplica las migraciones de EF y hace el seed de datos por sí misma (`DatabaseInitializer`), así que
+  arrancar, la app aplica las migraciones de EF y hace el seed de datos por sí misma (migraciones: `DatabaseInitializer`; seed: `OpenIddctWorker`), así que
   la BD del contenedor queda lista para usar.
 - Sin Docker se puede usar un PostgreSQL ya existente (con la extensión pgvector instalada): definir en `.env.tests` (o
   como variable de entorno) `IRREGULARVERBS_TESTS_POSTGRESQL` con una cadena de conexión sin base de datos concreta (p. ej.
@@ -75,7 +75,8 @@ Los tests de integración y los E2E ejecutan la app en el entorno de ASP.NET **`
   arranca la app en el entorno `Test` (`builder.UseEnvironment(IrregularVerbsWebFactory.EntornoTests)`), sin User Secrets.
   Al no ser `Production`, OpenIddict usa sus certificados de desarrollo: no hacen falta los `.pfx` ni sus contraseñas.
 - La factoría fuerza `EmailProvider:Provider = None` (no se envían correos reales por Graph),
-  `Autenticacion:RequiereConfirmarEmail = true` y `UsuarioAdmin` (administrador inicial). Sustituye el emisor de correos
+  `Autenticacion:RequiereConfirmarEmail = true`, `Autenticacion:UserRegistration = true` (la app lo trae a `false`, pero así se
+  prueba el registro) y `UsuarioAdmin` (administrador inicial). Sustituye el emisor de correos
   de cuenta por `factory.Correo` (`CorreoDePrueba`), que los captura: así la configuración es coherente (la app no arranca
   si se exige confirmar el email con el emisor que no envía nada) y los tests pueden abrir el enlace con
   `factory.Correo.UltimoEnlaceDeConfirmacion(email)`. Los tests crean sus cuentas con `UserManager`, ya confirmadas salvo
@@ -109,11 +110,14 @@ Los tests de integración y los E2E ejecutan la app en el entorno de ASP.NET **`
   docker compose -f docker-compose.tests.yml down                   # la BD está en memoria (tmpfs): se descarta
   ```
   `docker-compose.tests.yml` es un stack aparte del de desarrollo (proyecto `irregularverbs-tests`, contenedores
-  `irregularverbs-tests-db`/`-web`, sin volúmenes; su PostgreSQL se publica en `localhost:15433`), así que los E2E no tocan
+  `irregularverbs-tests-db`/`-web`, sin volúmenes de datos: la BD vive en `tmpfs`; la web monta en solo lectura el
+  certificado HTTPS de desarrollo, `~/.aspnet/https` → `/https`; su PostgreSQL se publica en `localhost:15433`), así que los E2E no tocan
   la BD de desarrollo. Publica la web en otros puertos (`https://localhost:7187` y `5196`, con `Server__BaseURL` a juego) que
   `docker-compose.yml` y `dotnet run` (7087 y 5096), así que pueden estar en marcha a la vez. Tampoco interfiere con los tests
-  de integración: su app se llama a sí misma desde el prerender en `https://localhost:7087` (`Server:BaseURL` por defecto) y,
-  si ahí respondiera la app de los E2E, la cookie de la sesión no valdría y las páginas redirigirían al login. Necesita el certificado HTTPS de desarrollo exportado (ver "Entorno Docker" en
+  de integración: `IrregularVerbsWebFactory` arranca su app con `Server:InternalURL = https://localhost:7287` (la dirección con
+  la que el servidor se llama a sí mismo desde el prerender, ver "Direcciones del servidor" en `AGENTS.md`), distinta de la
+  de la app de los E2E (7187) y de la de desarrollo (7087): si ahí respondiera otra app, la cookie de la sesión no valdría y
+  las páginas redirigirían al login. Necesita el certificado HTTPS de desarrollo exportado (ver "Entorno Docker" en
   `AGENTS.md`). Cada `up` después de un `down` parte de una BD nueva con la cuenta administradora del seed.
 - La URL base se toma de `E2E_BASE_URL` (entorno o `.env.tests`), con `https://localhost:7187` por defecto (la de `docker-compose.tests.yml`).
   `E2ETestBase` ignora los errores de certificado HTTPS (certificado de desarrollo) y establece `BaseURL`, por lo que

@@ -839,7 +839,7 @@ static void ComprobarConfiguracionObligatoria(IConfiguration cfg, IHostEnvironme
     }
 
     var errores = claves
-        .Where(clave => string.IsNullOrWhiteSpace(cfg[clave]) || cfg[clave]!.Equals("<UserSecret>", StringComparison.OrdinalIgnoreCase))
+        .Where(clave => string.IsNullOrWhiteSpace(cfg[clave]))
         .Select(clave => $"falta la clave de configuración '{clave}'")
         .ToList();
 

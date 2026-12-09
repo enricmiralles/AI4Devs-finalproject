@@ -135,7 +135,10 @@ seed lo es: se activa al dar de alta uno así.
   **no arranca**.
 - `LocalUsers`: si existen usuarios locales (usuario y contraseña). Sin ellos solo se entra con proveedores externos y la
   app **no arranca** si no hay ninguno configurado.
-- `UserRegistration`: si las personas pueden darse de alta por sí mismas (con contraseña o con un proveedor externo).
+- `UserRegistration`: si las personas pueden darse de alta por sí mismas (con contraseña o con un proveedor externo). Por
+  defecto es `false` ([ADR-T-0003](adr-tecnico.md#adr-t-0003-alta-de-cuentas-sin-autorregistro-con-la-autenticación-existente)):
+  no hay autorregistro y las cuentas las crea quien tiene permiso para ello (hoy el Administrador). La factoría de los tests
+  de integración lo fuerza a `true` para poder probar el registro (ver "Tests de integración" en [tests.md](tests.md)).
 - `Bloqueo:IntentosMaximos` y `Bloqueo:MinutosBloqueo`: bloqueo temporal por intentos fallidos.
 
 El proveedor de correo (`EmailProvider:Provider`) también condiciona las páginas de cuenta: "hay proveedor de correo

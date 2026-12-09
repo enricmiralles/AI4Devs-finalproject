@@ -63,7 +63,8 @@ dotnet build IrregularVerbs.slnx
 
 ### Configuración sensible (User Secrets)
 
-`appsettings.json` NO contiene ningún valor sensible. Estas claves se definen en **User Secrets** del proyecto
+`appsettings.json` NO contiene ningún valor sensible: las claves sensibles están vacías (`""`), con un comentario que indica
+que se cargan de User Secrets o de variables de entorno. Estas claves se definen en **User Secrets** del proyecto
 `IrregularVerbsWeb` (`UserSecretsId` en el `.csproj`) o, en Docker, tests y despliegues, como variables de entorno (`:` → `__`):
 
 | Clave | Contenido |
@@ -76,6 +77,10 @@ dotnet build IrregularVerbs.slnx
 | `Autenticacion:PasswordUsuarioAdmin` | Contraseña inicial de esa cuenta |
 | `Smtp:Usuario` | Usuario del servidor SMTP (solo con `EmailProvider:Provider = SMTP` y `Smtp:RequiereAutenticacion = true`) |
 | `Smtp:Password` | Contraseña de ese usuario (mismas condiciones) |
+| `Microsoft:Authentication:ClientSecret` | Secreto del login externo con Microsoft (solo si se activa: `Microsoft:Authentication:ClientId`) |
+| `Microsoft:MailSender:ClientSecret` | Secreto de la aplicación de Entra ID que envía el correo (solo con `EmailProvider:Provider = Microsoft`) |
+| `Google:Authentication:ClientId` | Identificador del login externo con Google (solo si se activa; no está en `appsettings.json`) |
+| `Google:Authentication:ClientSecret` | Secreto del login externo con Google (mismas condiciones) |
 
 ```powershell
 cd src/IrregularVerbsWeb
@@ -263,7 +268,9 @@ el dominio): una capa interior MUST NOT referenciar a una exterior, ni directa n
 ## Notas
 
 - MediatR está en la v14 (doble licencia a partir de un umbral de facturación/tamaño de equipo); se usa directamente el
-  patrón `IRequest`/`IRequestHandler` (sin interfaces marcadoras `ICommand`/`IQuery` separadas).
+  patrón `IRequest`/`IRequestHandler`. Los commands y queries pueden declararse con las interfaces marcadoras
+  `ICommand`/`ICommand<T>` e `IQuery<T>` (`IrregularVerbs.Application/Interfaces`), que solo heredan de
+  `IRequest`/`IRequest<T>` y no cambian el comportamiento de MediatR ni de los `pipeline behaviours`.
 - El fichero de solución es `IrregularVerbs.slnx` (nuevo formato de solución basado en XML), no `.sln`.
 
 

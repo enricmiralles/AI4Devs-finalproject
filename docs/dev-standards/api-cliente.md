@@ -26,7 +26,7 @@ cambios (ver "Sincronización de la caché entre clientes" en [frontend.md](fron
 el DTO de `IrregularVerbs.DTO` que el controller recibe como entrada (`[FromBody]` o `[FromQuery]`), de modo que cliente y
 servidor comparten las mismas clases y reglas. En `main` los ejemplos son los formularios de cuentas (`CrearUsuarioRequest`,
 `RegisterInputModel`); el de un CRUD completo con DTO, DataAnnotations con recursos y formulario en `ModalBootstrap`
-(`ClienteDTO`, `TareaDTO` y las páginas `Clientes` y `Tareas`) está en la rama
+(`GuardarClienteRequest`, `GuardarTareaRequest` y las páginas `Clientes` y `Tareas`) está en la rama
 [`Estructura-código-inicial---Carga-brownfield`](https://github.com/enricmiralles/AI4Devs-finalproject/tree/Estructura-c%C3%B3digo-inicial---Carga-brownfield) (ver
 "Rama de referencia con los agregados de demostración" en [backend.md](backend.md#rama-de-referencia-con-los-agregados-de-demostración)).
 - Cada propiedad del DTO declara `[Display(Name = nameof(<Recurso>.<Clave>), ResourceType = typeof(<Recurso>))]` con el

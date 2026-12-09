@@ -10,6 +10,7 @@ Las instrucciones para trabajar con el código están aparte: [AGENTS.md](../AGE
 ```
 docs/
   documentacion.md            Este fichero
+  registro-prompts/           Prompts de cada sesión con la IA, guardados por un hook (no se suben a git, ver más abajo)
   dev-standards/              Instrucciones de código y decisiones técnicas
     backend.md                Servidor: dominio, aplicación (CQRS), persistencia y configuración
     autenticacion.md          Autenticación y cuentas de usuario
@@ -51,6 +52,13 @@ docs/
 | `dev-standards/tests.md` | Proyectos de test (unit, integración, E2E), entorno `Test` y comandos | Equipo técnico, agentes IA | Técnico | Sí; se actualiza con cada cambio de su ámbito |
 | `funcional/epicas/<épica>/epica.md` | Objetivo y alcance de una épica e índice de sus historias | Negocio, producto, equipo | No técnico | Sí |
 | `funcional/epicas/<épica>/<historia>.md` | Una historia de usuario: descripción, requerimientos y criterios de aceptación | Negocio (para validarla), equipo | No técnico | Sí, hasta que se valida (ver "Historias de usuario") |
+
+## Registro de prompts
+
+El hook `.claude/hooks/registrar-prompt.cs` guarda en `docs/registro-prompts/` los prompts de cada sesión con la IA (un
+fichero `.md` por sesión, con el modelo, el effort y el modo de permisos de cada petición). Esos ficheros **no se suben a
+git** (`docs/registro-prompts/*.md` está en `.gitignore`: el repositorio es público) y no son documentación del producto.
+Los prompts MUST NOT incluir información confidencial (ver "Reglas de proceso" en [AGENTS.md](../AGENTS.md)).
 
 ## PRD
 

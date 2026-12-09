@@ -8,28 +8,11 @@
 		<RunAnalyzersDuringLiveAnalysis>true</RunAnalyzersDuringLiveAnalysis>
 	</PropertyGroup>
 	
-  <PropertyGroup Label="Globals">
-    <SccProjectName>SAK</SccProjectName>
-    <SccProvider>SAK</SccProvider>
-    <SccAuxPath>SAK</SccAuxPath>
-    <SccLocalPath>SAK</SccLocalPath>
-  </PropertyGroup>
-
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
-
-  <ItemGroup>
-    <Compile Remove="Persistence\Repositories\Rentabilidad\**" />
-    <EmbeddedResource Remove="Persistence\Repositories\Rentabilidad\**" />
-    <None Remove="Persistence\Repositories\Rentabilidad\**" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Compile Remove="Persistence\EntitiesConfiguration\EventoPendienteEntityConfiguration.cs" />
-  </ItemGroup>
 
 	<ItemGroup>
 		<PackageReference Include="MailKit" Version="5.0.0" />
@@ -57,13 +40,6 @@
 		<PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.14" />
 		<PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.14" />
 	</ItemGroup>
-	
-  <ItemGroup>
-    <Folder Include="NewFolder\" />
-    <Folder Include="Persistence\Entities\" />
-    <Folder Include="Persistence\Views\" />
-    <Folder Include="Services\" />
-  </ItemGroup>
 	
   <ItemGroup>
     <ProjectReference Include="..\IrregularVerbs.Application\IrregularVerbs.Application.csproj" />

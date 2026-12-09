@@ -9,12 +9,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Rentabilidad\**" />
-    <EmbeddedResource Remove="Rentabilidad\**" />
-    <None Remove="Rentabilidad\**" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\IrregularVerbs.Idioma\IrregularVerbs.Idioma.csproj" />
     <ProjectReference Include="..\IrregularVerbs.Shared\IrregularVerbs.Shared.csproj" />
   </ItemGroup>

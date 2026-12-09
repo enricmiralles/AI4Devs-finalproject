@@ -8,36 +8,11 @@
 		<RunAnalyzersDuringLiveAnalysis>true</RunAnalyzersDuringLiveAnalysis>
 	</PropertyGroup>
 	
-  <PropertyGroup Label="Globals">
-    <SccProjectName>SAK</SccProjectName>
-    <SccProvider>SAK</SccProvider>
-    <SccAuxPath>SAK</SccAuxPath>
-    <SccLocalPath>SAK</SccLocalPath>
-  </PropertyGroup>
-
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
-
-  <ItemGroup>
-    <Compile Remove="BiloopApi\**" />
-    <Compile Remove="Contactos\**" />
-    <Compile Remove="UsuarioCargaTrabajoDiaria\**" />
-    <Compile Remove="UsuarioRegistroJornadaLaboral\**" />
-    <Compile Remove="UsuarioVisibilidad\**" />
-    <EmbeddedResource Remove="BiloopApi\**" />
-    <EmbeddedResource Remove="Contactos\**" />
-    <EmbeddedResource Remove="UsuarioCargaTrabajoDiaria\**" />
-    <EmbeddedResource Remove="UsuarioRegistroJornadaLaboral\**" />
-    <EmbeddedResource Remove="UsuarioVisibilidad\**" />
-    <None Remove="BiloopApi\**" />
-    <None Remove="Contactos\**" />
-    <None Remove="UsuarioCargaTrabajoDiaria\**" />
-    <None Remove="UsuarioRegistroJornadaLaboral\**" />
-    <None Remove="UsuarioVisibilidad\**" />
-  </ItemGroup>
 
 	<ItemGroup>
 		<!-- DomainEventNotification implementa INotification de MediatR. -->
