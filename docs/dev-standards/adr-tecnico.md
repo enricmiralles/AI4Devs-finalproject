@@ -10,9 +10,10 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | ID | Título | Fecha | Estado |
 |---|---|---|---|
 | [ADR-T-0000](#adr-t-0000-plataforma-net-10-con-blazor-web-app-en-servidor-y-cliente) | Plataforma .NET 10 con Blazor Web App en servidor y cliente | 2026-12-09 | Aceptada |
-| [ADR-T-0001](#adr-t-0001-router-interactivo-global-y-caché-persistida-de-datos-maestros) | Router interactivo global y caché persistida de datos maestros | 2026-12-02 | Aceptada |
-| [ADR-T-0002](#adr-t-0002-invalidación-de-la-caché-del-cliente-coordinada-por-el-servidor-con-eventos-de-dominio-y-signalr) | Invalidación de la caché del cliente coordinada por el servidor con eventos de dominio y SignalR | 2026-12-02 | Aceptada |
-| [ADR-T-0003](#adr-t-0003-alta-de-cuentas-sin-autorregistro-con-la-autenticación-existente) | Alta de cuentas sin autorregistro con la autenticación existente | 2026-12-04 | Aceptada |
+| [ADR-T-0001](#adr-t-0001-despliegue-único-en-contenedor-de-frontend-backend-y-servidor-openid-connect) | Despliegue único en contenedor de frontend, backend y servidor OpenID Connect | 2026-12-09 | Aceptada |
+| [ADR-T-0002](#adr-t-0002-router-interactivo-global-y-caché-persistida-de-datos-maestros) | Router interactivo global y caché persistida de datos maestros | 2026-12-02 | Aceptada |
+| [ADR-T-0003](#adr-t-0003-invalidación-de-la-caché-del-cliente-coordinada-por-el-servidor-con-eventos-de-dominio-y-signalr) | Invalidación de la caché del cliente coordinada por el servidor con eventos de dominio y SignalR | 2026-12-02 | Aceptada |
+| [ADR-T-0004](#adr-t-0004-alta-de-cuentas-sin-autorregistro-con-la-autenticación-existente) | Alta de cuentas sin autorregistro con la autenticación existente | 2026-12-04 | Aceptada |
 
 ## Decisiones
 
@@ -65,17 +66,72 @@ el mismo despliegue, la sesión es la cookie del propio sitio y la primera carga
 - Bueno, porque el equipo trabaja con herramientas que ya conoce, y el conocimiento y los componentes se pueden llevar a
   apps nativas con .NET MAUI.
 - Malo, porque el ecosistema de componentes de Blazor es más pequeño que el de JavaScript, y WebAssembly tiene una
-  primera descarga pesada (se compensa con el modo de render `InteractiveAuto`, ver ADR-T-0001).
+  primera descarga pesada (se compensa con el modo de render `InteractiveAuto`, ver ADR-T-0002).
 - Neutral, porque la plataforma queda ligada al ecosistema .NET (Microsoft).
 
 ### Más información
 
 - Sustituye a: —
 - Componentes afectados: toda la solución (`IrregularVerbs.slnx`).
-- Relacionadas: ADR-T-0001.
+- Relacionadas: ADR-T-0001, ADR-T-0002.
 - Documentado en: "Qué es esto" de `AGENTS.md`; "2.2. Descripción de componentes principales" de `readme.md`.
 
-## ADR-T-0001: Router interactivo global y caché persistida de datos maestros
+## ADR-T-0001: Despliegue único en contenedor de frontend, backend y servidor OpenID Connect
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-09
+- **Decisores:** Responsable técnico del proyecto
+
+### Contexto y planteamiento del problema
+
+La empresa despliega habitualmente sin contenedores. Se quiere pasar a contenedores y facilitar la renovación de los
+certificados SSL. Sobre la plataforma elegida ([ADR-T-0000](#adr-t-0000-plataforma-net-10-con-blazor-web-app-en-servidor-y-cliente)),
+hay que decidir cuántas unidades de despliegue tiene la aplicación: frontend, backend (API) y servidor OpenID Connect.
+
+### Factores de decisión
+
+- Tiempo de carga inicial (prioritario).
+- Voluntad de producto de un despliegue más rápido y unificado.
+- Piloto de baja carga: no se espera necesitar varias instancias.
+- Una sola configuración y una única versión de cliente y API.
+- Que sirva de arquitectura de transición a contenedores y se pueda separar más adelante con pocos cambios.
+
+### Opciones consideradas
+
+1. Un único contenedor: frontend Blazor, API, servidor OpenID Connect y hub SignalR en el mismo proceso.
+2. Frontend y backend desplegados por separado, con el servidor de identidad integrado en el backend.
+3. Frontend, backend y servidor de identidad, cada uno con su propio despliegue.
+
+### Resultado de la decisión
+
+Opción elegida: «un único contenedor», porque es la que da el mejor tiempo de carga inicial. En el mismo despliegue, las
+páginas de login se sirven como HTML estático desde el servidor y la primera visita es interactiva en modo Server hasta
+que WebAssembly está disponible, sin redirecciones entre aplicaciones. Además, es el paso a contenedores con un solo
+despliegue y una sola configuración, y deja abierta la separación: la API ya acepta tokens Bearer, OpenIddict ya da de
+alta un cliente WebAssembly con tokens (`irregularverbs-wasm`, con `Server:ClientBaseURL`) y el servidor distingue su
+dirección pública, el emisor de los tokens y la dirección interna.
+
+#### Consecuencias
+
+- Bueno, porque la carga inicial es rápida: login estático y modo Server mientras se descarga WebAssembly.
+- Bueno, porque hay un único despliegue, una configuración y una versión de cliente y API.
+- Malo, porque la aplicación queda limitada a una sola instancia: no hay *backplane* de SignalR y las claves de
+  DataProtection se guardan en el volumen del contenedor.
+- Malo, porque tras un despliegue las pestañas abiertas siguen ejecutando el WebAssembly anterior; se resuelve con la
+  comprobación de la versión del cliente.
+- Neutral, porque la decisión se revisa si hay que escalar (se separarían el servidor de identidad y el backend) o si
+  otras aplicaciones de la empresa necesitan una autenticación única (se separaría el servidor de identidad).
+
+### Más información
+
+- Sustituye a: —
+- Componentes afectados: `IrregularVerbsWeb` (host), `src/IrregularVerbsWeb/Dockerfile`, `docker-compose*.yml`,
+  configuración `Server` (`BaseURL`, `Issuer`, `InternalURL`, `ClientBaseURL`).
+- Relacionadas: ADR-T-0000, ADR-T-0002.
+- Documentado en: "Entorno Docker" y "Direcciones del servidor" de `AGENTS.md`; "Versión del cliente" de
+  `docs/dev-standards/api-cliente.md`; secciones 2.1, 2.2 y 2.4 de `readme.md`.
+
+## ADR-T-0002: Router interactivo global y caché persistida de datos maestros
 
 - **Estado:** Aceptada
 - **Fecha:** 2026-12-02
@@ -177,7 +233,7 @@ Tests de integración y E2E (`AvisoNuevaVersionTests` con `PrepararWebAssemblyAs
   `docs/dev-standards/frontend.md`; "Servicios del cliente" y "Versión del cliente" de `docs/dev-standards/api-cliente.md`;
   "Tests E2E" de `docs/dev-standards/tests.md`.
 
-## ADR-T-0002: Invalidación de la caché del cliente coordinada por el servidor con eventos de dominio y SignalR
+## ADR-T-0003: Invalidación de la caché del cliente coordinada por el servidor con eventos de dominio y SignalR
 
 - **Estado:** Aceptada
 - **Fecha:** 2026-12-02
@@ -185,7 +241,7 @@ Tests de integración y E2E (`AvisoNuevaVersionTests` con `PrepararWebAssemblyAs
 
 ### Contexto y planteamiento del problema
 
-Con [ADR-T-0001](#adr-t-0001-router-interactivo-global-y-caché-persistida-de-datos-maestros), los servicios del cliente
+Con [ADR-T-0002](#adr-t-0002-router-interactivo-global-y-caché-persistida-de-datos-maestros), los servicios del cliente
 guardan en caché los datos maestros durante toda la pestaña (WebAssembly) o el circuito (Server), y solo la vacían tras
 sus propias escrituras y al cerrar sesión. Un cambio de otra persona no se ve hasta la siguiente carga completa: la
 pestaña puede mostrar, durante horas, un catálogo que ya cambió. ¿Cómo se entera cada cliente de que un dato que tiene en
@@ -239,7 +295,7 @@ cambios del agregado, también los indirectos, solo cuando se confirman y sin re
   conexiones; el canal en memoria tampoco cruza instancias.
 - Malo, porque se pierden los avisos mientras la conexión está cortada: al reconectar se vacían todas las cachés
   sincronizadas, y si el cliente WebAssembly no consigue conectar (SignalR desactivado, `SignalR:Enabled = false`) la caché
-  vuelve a funcionar como en ADR-T-0001.
+  vuelve a funcionar como en ADR-T-0002.
 - Neutral, porque el aviso solo lleva la entidad, el id y el tipo de cambio, y se envía a todas las conexiones con sesión
   (no se filtra por permisos).
 - Neutral, porque el hub pasa a autenticar con la cookie y el token Bearer (antes, con el esquema de validación de
@@ -284,12 +340,12 @@ WebAssembly y en Server que un alta hecha desde otra sesión se ve al navegar si
   (`CambioEntidadDto`, `ContratoSincronizacionCache`), `Cliente` y `ClienteCambiadoEvent`, `ClienteCambiadoEventHandler`,
   `Application/SincronizacionCache`, `Infrastructure/SincronizacionCache`, `IrregularVerbsHub`, `ApiServiceBase` y los
   servicios del cliente, `Services/Sincronizacion`, `Layout/SincronizacionCache`, `Program.cs` del host y del cliente.
-- Relacionadas: ADR-T-0001 (caché de datos maestros que esta decisión mantiene al día).
+- Relacionadas: ADR-T-0002 (caché de datos maestros que esta decisión mantiene al día).
 - Documentado en: "Sincronización de la caché entre clientes" de `docs/dev-standards/frontend.md`; "Eventos de dominio entre
   agregados" y "Feature toggles" de `docs/dev-standards/backend.md`; "Servicios del cliente" de
   `docs/dev-standards/api-cliente.md`.
 
-## ADR-T-0003: Alta de cuentas sin autorregistro con la autenticación existente
+## ADR-T-0004: Alta de cuentas sin autorregistro con la autenticación existente
 
 - **Estado:** Aceptada
 - **Fecha:** 2026-12-04

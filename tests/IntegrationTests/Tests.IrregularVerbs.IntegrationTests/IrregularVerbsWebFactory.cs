@@ -126,7 +126,7 @@ namespace Tests.IrregularVerbs.IntegrationTests
             builder.UseSetting("Autenticacion:PasswordUsuarioAdmin", PasswordAdministradorInicial);
 
             // Registro abierto de cuentas, del que dependen los tests de registro. La app lo trae cerrado por defecto
-            // (ADR-T-0003, sin autorregistro) y se fuerza aquí para probar esa funcionalidad; los tests que lo prueban
+            // (ADR-T-0004, sin autorregistro) y se fuerza aquí para probar esa funcionalidad; los tests que lo prueban
             // cerrado usan WithWebHostBuilder.
             builder.UseSetting("Autenticacion:UserRegistration", "true");
 

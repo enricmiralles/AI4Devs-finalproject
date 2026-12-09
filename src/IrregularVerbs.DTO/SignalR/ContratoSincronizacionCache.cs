@@ -1,7 +1,7 @@
 namespace IrregularVerbs.DTO.SignalR
 {
     /// <summary>
-    /// Nombres que comparten el servidor y el cliente para la sincronización de la caché por SignalR (ADR-T-0002).
+    /// Nombres que comparten el servidor y el cliente para la sincronización de la caché por SignalR (ADR-T-0003).
     /// </summary>
     public static class ContratoSincronizacionCache
     {

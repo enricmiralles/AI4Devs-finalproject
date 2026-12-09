@@ -20,7 +20,7 @@ public static class RegistroServiciosCliente
     /// </remarks>
     public static IServiceCollection AddServiciosCliente(this IServiceCollection services, bool webAssembly)
     {
-        // Sincronización de la caché (ADR-T-0002): el id de la conexión vive lo mismo que los servicios con caché.
+        // Sincronización de la caché (ADR-T-0003): el id de la conexión vive lo mismo que los servicios con caché.
         if (webAssembly)
         {
             services.AddSingleton<ConexionSincronizacion>();

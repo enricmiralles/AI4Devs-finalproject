@@ -222,7 +222,7 @@ repositorio.
   `Clientes/EventHandlers`, activa el cliente de la tarea si era potencial y guarda su cambio). `ClienteCambiadoEvent` es el
   ejemplo de evento tratado por la propia capa de aplicación del agregado para avisar a los clientes conectados de que
   invaliden su caché, con una acción post-commit (ver "Sincronización de la caché entre clientes" en
-  [frontend.md](frontend.md) y ADR-T-0002).
+  [frontend.md](frontend.md) y ADR-T-0003).
 
 **Autenticación.** La autenticación por cookie y JWT bearer, el login externo, OpenIddict (clientes, scopes, PKCE y
 consentimiento), los claims de la persona, la revocación de sesiones y la configuración de las cuentas están en
@@ -286,7 +286,7 @@ caché por SignalR) y la migración `EliminarAgregadosDemostracion` borra sus ta
 |---|---|---|
 | `Server` | `BaseURL`, `Issuer`, `InternalURL`, `InternalAllowUntrustedCertificate`, `ForwardedHeaders` (ver "Direcciones del servidor" (`AGENTS.md`)) y `ClientBaseURL` (ver "Clientes de OpenIddict" en `autenticacion.md`) | `https://localhost:7087`; `ClientBaseURL` `null` (la misma); `InternalAllowUntrustedCertificate` `false` (`true` en `appsettings.Development.json`) |
 | `EmailProvider:Provider` | Proveedor de correo: `None` (no envía nada), `Microsoft` (Microsoft Graph) o `SMTP` (ver "Integraciones externas") | `None` |
-| `Autenticacion` | Ver "Configuración de la autenticación" en `autenticacion.md` | usuarios locales, sin registro (solo el Administrador crea cuentas, ADR-T-0003) y sin confirmar email |
+| `Autenticacion` | Ver "Configuración de la autenticación" en `autenticacion.md` | usuarios locales, sin registro (solo el Administrador crea cuentas, ADR-T-0004) y sin confirmar email |
 | `Microsoft:Authentication` | Login externo con Microsoft (`TenantID`, `ClientId`, `ClientSecret`, `RedirectURL`). Sin `ClientId` no se registra. Al activarlo hay que informar también `RedirectURL` (`https://<host>/callback/login/microsoft`) | vacío |
 | `Google:Authentication` | Login externo con Google (`ClientId`, `ClientSecret`, `RedirectURL`). No está en `appsettings.json`: se añade (o se define en User Secrets/variables de entorno) para activarlo | sin definir |
 | `Microsoft:MailSender` | Aplicación de Entra ID que envía el correo por Microsoft Graph (`Instance`, `TenantID`, `ClientId`, `ClientSecret`, `EmailFrom`). Al activarlo hay que informar también `Instance` (`https://login.microsoftonline.com/{0}`) y `EmailFrom` | vacío |

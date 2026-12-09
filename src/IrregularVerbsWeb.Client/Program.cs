@@ -34,7 +34,7 @@ builder.Services.AddHttpClient("ApiClient", client => client.BaseAddress = new U
 // Servicios del cliente: el mismo registro que en el host, salvo los servicios con caché, que aquí son singleton (ver
 // RegistroServiciosCliente).
 builder.Services.AddServiciosCliente(webAssembly: true);
-// Avisos de cambio del servidor por SignalR, que invalidan la caché de los servicios (ADR-T-0002). Singleton: uno por pestaña.
+// Avisos de cambio del servidor por SignalR, que invalidan la caché de los servicios (ADR-T-0003). Singleton: uno por pestaña.
 builder.Services.AddSingleton<IReceptorCambiosEntidades, ReceptorCambiosEntidadesSignalR>();
 
 var host = builder.Build();

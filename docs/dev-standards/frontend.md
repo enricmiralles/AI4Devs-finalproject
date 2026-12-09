@@ -9,7 +9,7 @@ cuentas de usuario, en [autenticacion.md](autenticacion.md), y los tests, en [te
 
 ## Renderizado y ciclo de vida
 
-**Modos de render.** El router es interactivo de forma global (ver [ADR-T-0001](adr-tecnico.md#adr-t-0001-router-interactivo-global-y-caché-persistida-de-datos-maestros)):
+**Modos de render.** El router es interactivo de forma global (ver [ADR-T-0002](adr-tecnico.md#adr-t-0002-router-interactivo-global-y-caché-persistida-de-datos-maestros)):
 `Components/App.razor` asigna `InteractiveAuto`, con prerender, a `<Routes>` y `<HeadOutlet>` (`PageRenderMode`). Las páginas,
 el layout (`MainLayout`, `NavMenu`) y sus componentes heredan ese modo: una página nueva MUST NOT declarar `@rendermode`, y
 un componente hijo no puede cambiarlo. Con `InteractiveAuto`:
@@ -130,7 +130,7 @@ Reglas de los datos de la página:
 
 **Sincronización de la caché entre clientes.** El servidor avisa a los clientes conectados de los cambios de las entidades que
 guardan en caché, para que la vacíen y los cambios de otras personas se vean al navegar, sin recargar (ver
-[ADR-T-0002](adr-tecnico.md#adr-t-0002-invalidación-de-la-caché-del-cliente-coordinada-por-el-servidor-con-eventos-de-dominio-y-signalr)).
+[ADR-T-0003](adr-tecnico.md#adr-t-0003-invalidación-de-la-caché-del-cliente-coordinada-por-el-servidor-con-eventos-de-dominio-y-signalr)).
 Es opcional por entidad y hoy no está activada para ninguna: `main` conserva toda la infraestructura (pasos 3 y 4, con
 `EntidadSincronizada` vacío) y el ejemplo completo, con la entidad `Clientes`, está en la rama [`Estructura-código-inicial---Carga-brownfield`](https://github.com/enricmiralles/AI4Devs-finalproject/tree/Estructura-c%C3%B3digo-inicial---Carga-brownfield)
 (ver "Rama de referencia con los agregados de demostración" en [backend.md](backend.md#rama-de-referencia-con-los-agregados-de-demostración); los nombres de los pasos 1 y 2 son los de esa rama). Recorrido del aviso:

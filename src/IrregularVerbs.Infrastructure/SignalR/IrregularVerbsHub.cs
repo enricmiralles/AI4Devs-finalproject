@@ -6,7 +6,7 @@ namespace IrregularVerbs.Infrastructure.SignalR
 {
     /// <summary>
     /// Hub de SignalR de la aplicación (<c>/IrregularVerbsHub</c>, <see cref="ContratoSincronizacionCache.RutaHub"/>). Lo usan los
-    /// clientes WebAssembly para recibir los avisos de cambio de las entidades que guardan en caché (ADR-T-0002,
+    /// clientes WebAssembly para recibir los avisos de cambio de las entidades que guardan en caché (ADR-T-0003,
     /// <c>NotificadorCambiosEntidades</c>) y se conserva para otras notificaciones en tiempo real. Exige sesión: la cookie del
     /// navegador o un token Bearer, igual que la API.
     /// </summary>
