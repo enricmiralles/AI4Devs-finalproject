@@ -277,7 +277,54 @@ flowchart LR
 
 ### **2.5. Seguridad**
 
-> Enumera y describe las prácticas de seguridad principales que se han implementado en el proyecto, añadiendo ejemplos si procede
+**Autenticación y sesiones**
+
+- **Dos mecanismos de autenticación.** El navegador usa la cookie de ASP.NET Core Identity. Los sistemas externos usan un token Bearer emitido por el servidor OAuth2/OpenID Connect propio (OpenIddict), con los flujos `authorization_code` (con PKCE en los clientes del sistema) y `client_credentials`.
+- **Validación estricta del token.** La API solo acepta access tokens (cabecera `typ` = `at+jwt`, RFC 9068) que incluyan el scope `api`. Un ID token del mismo emisor, aunque esté firmado con la misma clave, no autentica:
+
+  ```csharp
+  // Program.cs (ConfigurarJwtBearer)
+  options.MapInboundClaims = false;
+  // Solo access tokens: OpenIddict los emite con la cabecera typ "at+jwt" (RFC 9068), y los ID tokens con "JWT".
+  options.TokenValidationParameters.ValidTypes = [OpenIddictConstants.JsonWebTokenTypes.AccessToken];
+  ```
+- **Revocación de sesiones.** Bloquear una cuenta, cambiar o restablecer la contraseña, o cualquier otra acción que renueve el sello de seguridad, cierra las sesiones de esa cuenta. Los refresh tokens se rechazan al instante y la cookie, en la siguiente revalidación (como mucho, 1 minuto). Los access tokens ya emitidos son válidos hasta que caducan.
+- **Protección de las cuentas.** Hay bloqueo temporal tras 5 intentos fallidos (15 minutos, configurable), doble factor opcional con una app TOTP y códigos de recuperación, y cambio de contraseña obligatorio tras un alta con contraseña provisional o tras un restablecimiento. No hay autorregistro: las cuentas las crea quien tiene permiso, y la contraseña provisional la genera el sistema y se envía por correo.
+- **Login externo seguro.** Una identidad de Google solo se vincula a una cuenta existente si Google indica que el correo está verificado (`email_verified`). Si no, quien registrara en Google el correo de otra persona podría entrar en su cuenta.
+- **Redirecciones solo locales.** Las direcciones de vuelta (`ReturnUrl`) de las páginas de cuenta se resuelven contra la dirección base y se descartan si no son del propio sitio. Esto evita el *open redirect*, también con trucos como `//otro.com` o `/\otro.com`:
+
+  ```csharp
+  // Components/Account/DireccionLocal.cs
+  bool mismoOrigen = Uri.Compare(raiz, destino, UriComponents.SchemeAndServer,
+      UriFormat.SafeUnescaped, StringComparison.OrdinalIgnoreCase) == 0;
+  bool dentroDeLaBase = destino.AbsolutePath.StartsWith(raiz.AbsolutePath, StringComparison.OrdinalIgnoreCase);
+  return mismoOrigen && dentroDeLaBase ? destino : raiz;
+  ```
+
+**Autorización**
+
+- **Cada caso de uso declara quién puede ejecutarlo.** Todo command o query de MediatR lleva una marca: un rol o política (`[AuthorizeActions]`), una sesión de persona (`[RequiereUsuario]`), cualquier sesión (`[RequiereSesion]`) o la exención explícita y con un motivo obligatorio (`[SinReglasAcceso("motivo")]`). Un *pipeline behaviour* la comprueba antes de ejecutar el handler. Un unit test recorre todos los commands y queries por reflexión y falla si alguno no lleva marca, así que olvidarla rompe la batería de tests:
+
+  ```csharp
+  [AuthorizeActions(Rol.Administrador)]
+  public class CrearUsuarioCommand : IRequest<CrearUsuarioResultadoDTO> { ... }
+  ```
+- **Mismas políticas en todas partes.** Las políticas se definen una sola vez y se aplican igual en el servidor, en el prerender y en el navegador. En el cliente se ocultan las opciones sin permiso, pero quien decide siempre es el servidor.
+- **No se revela la existencia de datos ajenos.** Un recurso que no existe y uno que pertenece a otra persona devuelven el mismo error (`<Entidad>NoEncontrada`). La API responde 401 o 403 sin cuerpo y sin redirigir al login.
+
+**Protección de la API y de las páginas**
+
+- **Errores sin detalle técnico.** Cualquier excepción no controlada se registra en el log y la API devuelve un error genérico con el identificador de la petición (`requestId`), sin trazas ni mensajes internos.
+- **Validación en el servidor.** Las reglas de validación se declaran en los DTO compartidos, pero el servidor vuelve a validar siempre, porque la API puede llamarse sin el cliente.
+- **Defensas web.** HTTPS obligatorio con HSTS fuera de desarrollo y antiforgery en los formularios. La página de consentimiento OAuth no se puede enmarcar (`X-Frame-Options: DENY`, `frame-ancestors 'none'`) ni guardar en caché.
+- **Límite de peticiones.** El endpoint anónimo que registra los errores y la navegación del navegador admite como máximo 60 peticiones por minuto por usuario o IP. Además, guarda las rutas sin la consulta ni el fragmento, que podrían contener datos personales o códigos de un solo uso.
+- **Versión del cliente.** El servidor rechaza las llamadas de un cliente WebAssembly de una versión que ya no admite, para que un cliente obsoleto no use una API que ha cambiado.
+
+**Secretos y dependencias**
+
+- **Sin secretos en el repositorio.** `appsettings.json` tiene las claves sensibles vacías. Los valores reales van en User Secrets (desarrollo) o en variables de entorno (Docker, tests y despliegue), y la aplicación no arranca si falta alguno obligatorio. En producción, los certificados de firma y cifrado de OpenIddict son ficheros `.pfx` no versionados.
+- **Dependencias vulnerables fijadas.** Los paquetes transitivos con vulnerabilidades conocidas se fijan a una versión corregida, con el identificador del aviso (GHSA) en un comentario del `.csproj`.
+- **Datos de menores.** Los alumnos son menores de edad: el PRD exige guardar solo lo necesario y que el profesor vea únicamente los datos de uso y las notas. El registro de prompts de desarrollo no se sube al repositorio, que es público.
 
 ### **2.6. Tests**
 
