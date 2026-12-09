@@ -18,10 +18,12 @@ Al añadir o modificar documentación, la IA debe seguir esta misma regla.
 
 Irregular Verbs (solución `IrregularVerbs.slnx`): plataforma web para que los alumnos de inglés practiquen y se
 autoevalúen en la memorización de los verbos irregulares, sin fines evaluativos académicos. Se ofrece en español y
-catalán. Los profesores crean sus grupos, les asignan alumnos y publican rondas (normalmente semanales) con un conjunto
+catalán. No hay autorregistro: el administrador da de alta las cuentas y a los profesores, y los profesores, a sus
+alumnos. Los profesores crean sus clases, les asignan alumnos y publican rondas (normalmente semanales) con un conjunto
 de verbos, y ven los intentos y la puntuación máxima de cada alumno en cada ronda. Los alumnos practican libremente con
-los verbos de las rondas activas, hacen pruebas que simulan la evaluación del aula (se da una forma verbal o la
-traducción y se completan las demás) y consultan el historial de rondas. La visión funcional está en
+los verbos de cualquier ronda de sus clases (activas o pasadas), hacen pruebas en las rondas activas que simulan la
+evaluación del aula (se da una forma verbal o la traducción y se completan las demás) y consultan el historial de
+rondas. La visión funcional está en
 `docs/funcional/prd.md` y la ficha del proyecto, en `readme.md`.
 
 Es un proyecto *brownfield*: parte de una base de código existente sin documentación funcional, que ya trae resuelto lo

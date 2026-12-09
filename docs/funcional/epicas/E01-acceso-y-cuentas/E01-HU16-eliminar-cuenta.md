@@ -67,7 +67,7 @@ el administrador. Si solo se quiere impedir el acceso, se desactiva la cuenta (E
 
 ## Decisiones relacionadas
 
-- [ADR-N-0010: Cuenta mínima, bloqueo temporal de la contraseña y desactivación de cuentas](../../adr-negocio.md#adr-n-0010-cuenta-mínima-bloqueo-temporal-de-la-contraseña-y-desactivación-de-cuentas)
+- [ADR-N-0011: Cuenta mínima sin desvincular Google y gestión de cuentas por el administrador y el profesor](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)
 
 ## Dudas abiertas
 

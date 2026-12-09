@@ -15,7 +15,7 @@ temporalmente **para** controlar quién puede entrar en la plataforma.
 
 ## Descripción
 
-Hay dos situaciones que impiden entrar ([ADR-N-0010](../../adr-negocio.md#adr-n-0010-cuenta-mínima-bloqueo-temporal-de-la-contraseña-y-desactivación-de-cuentas)):
+Hay dos situaciones que impiden entrar ([ADR-N-0011](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)):
 el bloqueo temporal por intentos fallidos (E01-HU02), que solo impide entrar con contraseña y se levanta solo, y la cuenta inactiva, que no puede entrar
 hasta que se reactiva. La plataforma ya permite bloquear y desbloquear cuentas; esta historia separa las dos
 situaciones. El profesor podrá desactivar y reactivar a sus alumnos desde su clase (E03).
@@ -28,8 +28,9 @@ situaciones. El profesor podrá desactivar y reactivar a sus alumnos desde su cl
 | R2 | Si la persona tenía la sesión abierta, se cierra en un plazo breve. |
 | R3 | El administrador puede reactivar una cuenta inactiva. La persona vuelve a entrar como antes y conserva sus datos, sus clases y sus resultados. |
 | R4 | El administrador puede desbloquear una cuenta bloqueada temporalmente, sin esperar a que pase el tiempo. |
-| R5 | El listado de usuarios indica si cada cuenta está activa, inactiva o bloqueada temporalmente, y se puede filtrar por esa situación. Por defecto muestra todas las cuentas. |
+| R5 | El listado de usuarios indica si cada cuenta está activa, inactiva, bloqueada temporalmente o pendiente de confirmar el correo, y se puede filtrar por esa situación. Por defecto muestra todas las cuentas. |
 | R6 | Desactivar una cuenta no borra ningún dato. |
+| R7 | Si una cuenta inactiva está además bloqueada temporalmente o pendiente de confirmar el correo, el listado la muestra como inactiva. |
 
 ## Reglas de negocio
 
@@ -83,6 +84,12 @@ situaciones. El profesor podrá desactivar y reactivar a sus alumnos desde su cl
 - **Cuando** abro la gestión de usuarios
 - **Entonces** veo todas las cuentas, sin ningún filtro por situación
 
+### CA8: Varias situaciones a la vez
+
+- **Dado** una cuenta inactiva que además está bloqueada temporalmente
+- **Cuando** abro el listado de usuarios
+- **Entonces** la cuenta aparece como inactiva
+
 ## Fuera de alcance
 
 - Que el profesor desactive y reactive a sus alumnos (E03).
@@ -90,7 +97,7 @@ situaciones. El profesor podrá desactivar y reactivar a sus alumnos desde su cl
 
 ## Decisiones relacionadas
 
-- [ADR-N-0010: Cuenta mínima, bloqueo temporal de la contraseña y desactivación de cuentas](../../adr-negocio.md#adr-n-0010-cuenta-mínima-bloqueo-temporal-de-la-contraseña-y-desactivación-de-cuentas)
+- [ADR-N-0011: Cuenta mínima sin desvincular Google y gestión de cuentas por el administrador y el profesor](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)
 
 ## Dudas abiertas
 
@@ -104,3 +111,4 @@ situaciones. El profesor podrá desactivar y reactivar a sus alumnos desde su cl
 |---|---|---|
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Duda resuelta: el listado muestra por defecto todas las cuentas | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Nueva situación «pendiente de confirmar el correo» y prioridad de «inactiva» | Enric Miralles (redacción asistida por IA) |

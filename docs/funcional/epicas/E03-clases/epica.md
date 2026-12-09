@@ -37,7 +37,7 @@ profesor solo vea los datos de sus alumnos.
 
 - Varios centros.
 - Que el alumno se una a una clase por su cuenta.
-- Que el profesor cree cuentas con contraseña permanente, edite los datos de sus alumnos o restablezca su contraseña
+- Que el profesor cree cuentas con contraseña permanente o restablezca la contraseña de sus alumnos
   (lo hace el administrador, E01).
 
 ## Historias de usuario
@@ -48,11 +48,12 @@ Pendientes de redactar.
 
 - [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella) (sustituye a [ADR-N-0006](../../adr-negocio.md#adr-n-0006-alta-de-cuentas-por-invitación-o-con-contraseña-permanente))
 - [ADR-N-0007: El alumno no es un perfil](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)
-- [ADR-N-0010: Cuenta mínima, bloqueo temporal de la contraseña y desactivación de cuentas](../../adr-negocio.md#adr-n-0010-cuenta-mínima-bloqueo-temporal-de-la-contraseña-y-desactivación-de-cuentas) (sustituye a [ADR-N-0008](../../adr-negocio.md#adr-n-0008-cuenta-mínima-y-desactivación-de-cuentas))
+- [ADR-N-0011: Cuenta mínima sin desvincular Google y gestión de cuentas por el administrador y el profesor](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor) (sustituye a [ADR-N-0011](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor))
 
 ## Dudas abiertas
 
 - Qué pasa si el profesor añade a su clase a un alumno que ya está en otra clase activa.
+- Qué puede consultar o editar el profesor de las cuentas de sus alumnos (E01-HU14).
 - A qué alumnos puede desactivar el profesor (por ejemplo, solo los de sus clases activas, y nunca cuentas de profesor
   o de administrador).
 - Qué pasa con las clases de un profesor al que se le quita el perfil, y con las clases y los resultados de un alumno

@@ -10,8 +10,8 @@
 
 ## Historia
 
-**Como** usuario, **quiero** que «Mi cuenta» me deje cambiar mi contraseña y vincular o desvincular mi cuenta de
-Google **para** gestionar cómo entro sin tener que dar ni mantener otros datos.
+**Como** usuario, **quiero** que «Mi cuenta» me deje cambiar mi contraseña y vincular mi cuenta de Google **para**
+gestionar cómo entro sin tener que dar ni mantener otros datos.
 
 ## Descripción
 
@@ -24,10 +24,10 @@ Google.
 
 | ID | Requerimiento |
 |---|---|
-| R1 | «Mi cuenta» solo ofrece cambiar la contraseña y, si el acceso con Google está activado, vincular o desvincular la cuenta de Google. |
+| R1 | «Mi cuenta» solo ofrece cambiar la contraseña y, si el acceso con Google está activado y la cuenta todavía no está vinculada, vincular la cuenta de Google. |
 | R2 | Para cambiar la contraseña se pide la actual y la nueva, escrita dos veces. |
 | R3 | Para vincular la cuenta de Google, la persona entra con ella; desde entonces puede iniciar sesión con Google. Solo se puede vincular una cuenta de Google con el mismo correo que la cuenta de la plataforma; con otro, se muestra un error y no se vincula. |
-| R4 | Se puede desvincular la cuenta de Google; desde entonces ya no se puede iniciar sesión con ella. |
+| R4 | «Mi cuenta» no permite desvincular la cuenta de Google: una vez vinculada, se mantiene. |
 | R5 | «Mi cuenta» no ofrece editar el nombre, los apellidos ni el teléfono, cambiar el correo, la verificación en dos pasos ni descargar o eliminar los propios datos o la cuenta. |
 | R6 | La plataforma no guarda el teléfono de nadie. |
 | R7 | Si es una cuenta de Google (con una cuenta de Google vinculada o, si la instalación tiene dominios de Google habilitados, con un correo de uno de ellos), al cambiar la contraseña se indica que se cambia la contraseña de acceso a la plataforma, no la de Google. |
@@ -36,10 +36,11 @@ Google.
 
 | ID | Regla |
 |---|---|
-| RN1 | Todas las cuentas tienen contraseña ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)), así que siempre se puede desvincular Google. |
-| RN2 | El nombre, los apellidos, la eliminación de la cuenta y el resto de la gestión los hace el administrador (E01-HU14, E01-HU16) ([ADR-N-0010](../../adr-negocio.md#adr-n-0010-cuenta-mínima-bloqueo-temporal-de-la-contraseña-y-desactivación-de-cuentas)). |
+| RN1 | Todas las cuentas tienen contraseña ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)): aunque tengan Google vinculado, también pueden entrar con ella. |
+| RN2 | El nombre, los apellidos, la eliminación de la cuenta y el resto de la gestión los hace el administrador (E01-HU14, E01-HU16) ([ADR-N-0011](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)). |
 | RN3 | La contraseña nueva tiene que cumplir los requisitos de seguridad de la plataforma. |
 | RN4 | Si la instalación limita los dominios de Google, solo se pueden vincular cuentas de Google de esos dominios. |
+| RN5 | Cambiar la contraseña quita la marca de cambio obligatorio, si la cuenta la tenía (E01-HU03). |
 
 ## Criterios de aceptación
 
@@ -47,7 +48,7 @@ Google.
 
 - **Dado** que he iniciado sesión y el acceso con Google está activado
 - **Cuando** abro «Mi cuenta»
-- **Entonces** solo veo las opciones de cambiar la contraseña y de vincular o desvincular Google
+- **Entonces** solo veo las opciones de cambiar la contraseña y de vincular Google
 
 ### CA2: Cambio de contraseña correcto
 
@@ -67,11 +68,11 @@ Google.
 - **Cuando** la vinculo entrando con mi cuenta de Google
 - **Entonces** a partir de ese momento puedo iniciar sesión con Google
 
-### CA5: Desvincular Google
+### CA5: Cuenta ya vinculada
 
-- **Dado** que mi cuenta está vinculada con Google
-- **Cuando** desvinculo Google
-- **Entonces** ya no puedo iniciar sesión con Google, pero sí con mi contraseña
+- **Dado** que mi cuenta ya está vinculada con Google
+- **Cuando** abro «Mi cuenta»
+- **Entonces** veo que está vinculada y no se me ofrece desvincularla
 
 ### CA6: Cuenta de Google con otro correo
 
@@ -91,14 +92,21 @@ Google.
 - **Cuando** voy a cambiar la contraseña en «Mi cuenta»
 - **Entonces** veo un aviso que indica que cambio la contraseña de acceso a la plataforma, no la de Google
 
+### CA9: Cambio con la marca de cambio obligatorio
+
+- **Dado** que mi cuenta tiene la marca de cambio obligatorio y he entrado con Google
+- **Cuando** cambio la contraseña en «Mi cuenta»
+- **Entonces** la marca desaparece y, al entrar con la contraseña nueva, no se me pide cambiarla
+
 ## Fuera de alcance
 
 - Editar los propios datos, cambiar el correo, eliminar la propia cuenta y la verificación en dos pasos.
+- Desvincular la cuenta de Google.
 
 ## Decisiones relacionadas
 
 - [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
-- [ADR-N-0010: Cuenta mínima, bloqueo temporal de la contraseña y desactivación de cuentas](../../adr-negocio.md#adr-n-0010-cuenta-mínima-bloqueo-temporal-de-la-contraseña-y-desactivación-de-cuentas)
+- [ADR-N-0011: Cuenta mínima sin desvincular Google y gestión de cuentas por el administrador y el profesor](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)
 
 ## Dudas abiertas
 
@@ -113,3 +121,5 @@ Google.
 |---|---|---|
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Dudas resueltas: solo se vincula Google con el mismo correo; todas las cuentas tienen contraseña; aviso en las cuentas de Google | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Se quita desvincular la cuenta de Google de «Mi cuenta» | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Cambiar la contraseña quita la marca de cambio obligatorio (RN5, CA9) | Enric Miralles (redacción asistida por IA) |

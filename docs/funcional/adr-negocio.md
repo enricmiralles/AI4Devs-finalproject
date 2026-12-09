@@ -18,7 +18,8 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-N-0007](#adr-n-0007-el-alumno-no-es-un-perfil) | El alumno no es un perfil | 2026-12-09 | Aceptada |
 | [ADR-N-0008](#adr-n-0008-cuenta-mínima-y-desactivación-de-cuentas) | Cuenta mínima y desactivación de cuentas | 2026-12-09 | Sustituida por ADR-N-0010 |
 | [ADR-N-0009](#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella) | Contraseña propia en todas las cuentas y acceso con Google independiente de ella | 2026-12-09 | Aceptada |
-| [ADR-N-0010](#adr-n-0010-cuenta-mínima-bloqueo-temporal-de-la-contraseña-y-desactivación-de-cuentas) | Cuenta mínima, bloqueo temporal de la contraseña y desactivación de cuentas | 2026-12-09 | Aceptada |
+| [ADR-N-0010](#adr-n-0010-cuenta-mínima-bloqueo-temporal-de-la-contraseña-y-desactivación-de-cuentas) | Cuenta mínima, bloqueo temporal de la contraseña y desactivación de cuentas | 2026-12-09 | Sustituida por ADR-N-0011 |
+| [ADR-N-0011](#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor) | Cuenta mínima sin desvincular Google y gestión de cuentas por el administrador y el profesor | 2026-12-09 | Aceptada |
 
 ## Decisiones
 
@@ -406,7 +407,7 @@ forma de entrar y todas las cuentas se gestionan igual, sea cual sea el dominio 
 
 ## ADR-N-0010: Cuenta mínima, bloqueo temporal de la contraseña y desactivación de cuentas
 
-- **Estado:** Aceptada
+- **Estado:** Sustituida por ADR-N-0011
 - **Fecha:** 2026-12-09
 - **Decisores:** Responsable de producto (Enric Miralles)
 
@@ -457,6 +458,59 @@ con Google, y porque el correo identifica la cuenta y la vincula con Google.
 
 - Sustituye a: ADR-N-0008
 - Ámbito: PRD, 4.1 (acceso y cuentas) y 6 (restricciones); E01 (E01-HU02, E01-HU05, E01-HU13 a E01-HU16); E03
+- Relacionadas: ADR-N-0007, ADR-N-0009
+
+## ADR-N-0011: Cuenta mínima sin desvincular Google y gestión de cuentas por el administrador y el profesor
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-09
+- **Decisores:** Responsable de producto (Enric Miralles)
+
+### Contexto y planteamiento del problema
+
+Una revisión de coherencia de E01 encontró huecos en ADR-N-0010: desvincular Google desde «Mi cuenta» no tenía efecto,
+porque la cuenta se vuelve a vincular sola al entrar con Google con el mismo correo; quien no puede recibir correos no
+tenía forma de recuperar el acceso; no estaba claro si el profesor puede reactivar a sus alumnos; no se podía reenviar
+el correo de confirmación, y nadie asigna el perfil de administrador.
+
+### Opciones consideradas
+
+1. Mantener ADR-N-0010 y resolver los huecos en cada historia.
+2. Sustituir ADR-N-0010 por una decisión que los resuelva.
+
+### Resultado de la decisión
+
+Opción elegida: «sustituir ADR-N-0010», porque los cambios afectan a lo que puede hacer cada persona con las cuentas.
+
+- En «Mi cuenta» cada persona solo puede cambiar su contraseña y vincular su cuenta de Google, con el mismo correo
+  que la cuenta de la plataforma. No se puede desvincular Google. No se guarda el teléfono.
+- Hay dos situaciones distintas que impiden el acceso (se mantiene de ADR-N-0010):
+  - **Bloqueo temporal:** tras varios intentos de acceso con una contraseña incorrecta, no se puede entrar con
+    contraseña durante un tiempo; después se puede volver a entrar. Mientras dura, se puede entrar con Google.
+  - **Cuenta inactiva:** no se puede entrar de ninguna forma hasta que se reactive.
+- El administrador conserva la gestión completa de las cuentas: desbloquea las bloqueadas temporalmente, desactiva y
+  reactiva, restablece la contraseña o exige su cambio y, además, puede:
+  - fijar a mano una contraseña nueva, sin enviar ningún correo, para quien no puede recibirlos;
+  - reenviar el correo de confirmación a una cuenta pendiente de confirmar el correo;
+  - cambiar el correo de una cuenta, salvo si tiene una cuenta de Google vinculada: el correo de una cuenta vinculada
+    no lo cambia nadie.
+- El profesor puede dar de baja a un alumno de su clase sin que pierda la cuenta, y desactivarlo y reactivarlo (E03).
+- Solo existe el administrador inicial de la instalación: nadie da ni quita el perfil de administrador.
+
+#### Consecuencias
+
+- Bueno, porque se guardan menos datos de menores.
+- Bueno, porque el profesor puede actuar sobre sus alumnos sin esperar al administrador, también para reactivarlos.
+- Bueno, porque nadie se queda sin forma de recuperar el acceso, aunque no pueda recibir correos.
+- Malo, porque la persona no puede corregir sus propios datos (nombre, correo) ni eliminar su cuenta: lo pide al
+  administrador.
+- Malo, porque una cuenta con Google vinculado no puede cambiar de correo; si hace falta, se crea otra cuenta.
+- Neutral, porque el mensaje de bloqueo temporal revela que el correo tiene cuenta; se acepta como excepción.
+
+### Más información
+
+- Sustituye a: ADR-N-0010
+- Ámbito: PRD, 4.1 y 4.2 (acceso y cuentas); E01 (E01-HU01, E01-HU02, E01-HU05, E01-HU13 a E01-HU17); E03
 - Relacionadas: ADR-N-0007, ADR-N-0009
 
 ## Plantilla de una decisión

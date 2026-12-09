@@ -29,7 +29,7 @@ acceso con Google estará activado en el piloto. Cada instalación puede limitar
 | R5 | Una cuenta inactiva no puede entrar con Google y ve el mensaje de cuenta inactiva. |
 | R6 | Si la cuenta de Google no corresponde a ninguna cuenta de la plataforma, se aplica E01-HU12. |
 | R7 | Entrar con Google no pide la contraseña ni su cambio obligatorio, aunque la cuenta tenga la marca (E01-HU03), y el bloqueo temporal de la contraseña no lo impide (E01-HU02). |
-| R8 | Si la instalación exige confirmar el correo, una cuenta que todavía no lo ha confirmado no puede entrar con Google. |
+| R8 | Si la instalación exige confirmar el correo, una cuenta que todavía no lo ha confirmado no puede entrar con Google y va a la página de cuenta pendiente de activación (E01-HU17). |
 
 ## Reglas de negocio
 
@@ -91,7 +91,7 @@ acceso con Google estará activado en el piloto. Cada instalación puede limitar
 ## Decisiones relacionadas
 
 - [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
-- [ADR-N-0010: Cuenta mínima, bloqueo temporal de la contraseña y desactivación de cuentas](../../adr-negocio.md#adr-n-0010-cuenta-mínima-bloqueo-temporal-de-la-contraseña-y-desactivación-de-cuentas)
+- [ADR-N-0011: Cuenta mínima sin desvincular Google y gestión de cuentas por el administrador y el profesor](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)
 
 ## Dudas abiertas
 
@@ -99,6 +99,7 @@ acceso con Google estará activado en el piloto. Cada instalación puede limitar
 |---|---|---|
 | Texto del mensaje de dominio no habilitado (propuesta: «Solo se puede entrar con la cuenta de Google del centro.»). | Responsable de producto | |
 | Una cuenta con el correo sin confirmar, ¿puede entrar con Google? | Responsable de producto | No, si la instalación exige confirmar el correo (R8). |
+| Si alguien entra con una cuenta de Google de un dominio no habilitado y sin cuenta en la plataforma, ¿qué mensaje ve, el de R4 o el de E01-HU12? | Responsable de producto | Se define en la implementación. |
 
 ## Historial
 
@@ -107,3 +108,4 @@ acceso con Google estará activado en el piloto. Cada instalación puede limitar
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | El acceso con Google no depende de la contraseña, de su cambio obligatorio ni del bloqueo temporal (ADR-N-0009, ADR-N-0010) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Confirmada la regla del correo sin confirmar | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Cuenta pendiente de confirmar (E01-HU17); orden de los mensajes, a definir en la implementación | Enric Miralles (redacción asistida por IA) |

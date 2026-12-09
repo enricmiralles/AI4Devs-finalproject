@@ -31,7 +31,7 @@ persona después de entrar lo definen las demás épicas (por ejemplo, el alumno
 | R5 | Una cuenta inactiva no puede entrar y ve un mensaje que se lo indica (ver E01-HU13). |
 | R6 | Desde cualquier pantalla de la plataforma se puede cerrar la sesión. |
 | R7 | Después de cerrar la sesión, para volver a usar la plataforma hay que iniciar sesión de nuevo. |
-| R8 | Si la instalación exige confirmar el correo, una cuenta que todavía no lo ha confirmado no puede entrar y ve un mensaje que se lo indica. |
+| R8 | Si la instalación exige confirmar el correo, una cuenta que todavía no lo ha confirmado no puede entrar y va a la página de cuenta pendiente de activación (E01-HU17). |
 
 ## Reglas de negocio
 
@@ -41,6 +41,7 @@ persona después de entrar lo definen las demás épicas (por ejemplo, el alumno
 | RN2 | Tras varios intentos con una contraseña incorrecta, no se puede entrar con contraseña durante un tiempo (E01-HU02). |
 | RN3 | Si la cuenta tiene la marca de cambio obligatorio de contraseña, antes de seguir tiene que cambiarla (E01-HU03). |
 | RN4 | Las pantallas se ven en castellano o en catalán, según el idioma elegido, y se pueden usar en el móvil, la tableta y el ordenador. |
+| RN5 | Excepción aceptada: el mensaje de bloqueo temporal (E01-HU02) solo lo ven las cuentas que existen, así que revela que el correo tiene cuenta ([ADR-N-0011](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)). |
 
 ## Criterios de aceptación
 
@@ -78,7 +79,7 @@ persona después de entrar lo definen las demás épicas (por ejemplo, el alumno
 
 - **Dado** que la instalación exige confirmar el correo y mi cuenta todavía no lo ha confirmado
 - **Cuando** inicio sesión con mi correo y mi contraseña correctos
-- **Entonces** no entro y veo un mensaje que indica que tengo que confirmar mi correo
+- **Entonces** no entro y llego a la página que indica que mi cuenta está pendiente de activación (E01-HU17)
 
 ### CA7: Cerrar la sesión
 
@@ -101,7 +102,7 @@ persona después de entrar lo definen las demás épicas (por ejemplo, el alumno
 ## Decisiones relacionadas
 
 - [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
-- [ADR-N-0010: Cuenta mínima, bloqueo temporal de la contraseña y desactivación de cuentas](../../adr-negocio.md#adr-n-0010-cuenta-mínima-bloqueo-temporal-de-la-contraseña-y-desactivación-de-cuentas)
+- [ADR-N-0011: Cuenta mínima sin desvincular Google y gestión de cuentas por el administrador y el profesor](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)
 
 ## Dudas abiertas
 
@@ -117,3 +118,5 @@ persona después de entrar lo definen las demás épicas (por ejemplo, el alumno
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Bloqueo temporal solo de la contraseña y cuentas con el correo sin confirmar (ADR-N-0009, ADR-N-0010) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Confirmada la regla del correo sin confirmar | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | La cuenta con el correo sin confirmar va a la página de cuenta pendiente de activación (E01-HU17) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Excepción aceptada: el mensaje de bloqueo temporal revela que el correo tiene cuenta | Enric Miralles (redacción asistida por IA) |

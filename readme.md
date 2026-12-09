@@ -75,13 +75,13 @@ Como punto diferencial respecto otras herramientas de aprendizaje en línea, se 
 
 ### **1.2. Características y funcionalidades principales:**
 
-El producto permite registrar usuarios, que podrán ser profesores o alumnos. 
+Los usuarios no se registran por su cuenta: el administrador da de alta las cuentas y decide quién es profesor, y los profesores dan de alta a sus alumnos. Ser alumno no es un perfil: es alumno cualquier usuario que tenga una clase asignada.
 
-Los profesores serán responsables de crear y gestionar sus grupos o aulas.
+Los profesores serán responsables de crear y gestionar sus clases.
 
-En cada grupo su profesor podrá:
+En cada clase su profesor podrá:
 
-    - Definir los alumnos que forman parte de ese grupo. 
+    - Definir los alumnos que forman parte de esa clase. 
 
     - Crear rondas semanales (normalmente serán semanales, aunque no tiene por qué ser así). En cada ronda incluirá un conjunto de verbos (podrán ser verbos nuevos, o ya usados en rondas anteriores).
 
@@ -89,11 +89,11 @@ En cada grupo su profesor podrá:
 
 Los alumnos podrán: 
 
-    - Acceder a las rondas activas de las clases en las que estén registrados. En cada ronda podrán:
+    - Acceder a las rondas de las clases en las que estén, activas o pasadas, y de las clases de cursos anteriores:
 
-        - Practicar de forma libre con los verbos de esa ronda (ellos eligen la forma verbal que se les da como ejemplo, y rellenan el resto).
+        - Practicar de forma libre con los verbos de cualquier ronda (ellos eligen la forma verbal que se les da como ejemplo, y rellenan el resto).
 
-        - Realizar una autoevaluación o prueba, simulando el sistema de evaluación que repiten en el aula (El sistema escogerá al azar un número máximo de verbos de cada ronda, y para cada verbo una forma verbal que se usará como pregunta o pista. Con esta forma verbal ya dada, los alumnos deberán completar el resto de formas verbales). Al finalizar la ronda obtendrán una puntuación.
+        - Solo en las rondas activas, realizar una autoevaluación o prueba, simulando el sistema de evaluación que repiten en el aula (El sistema escogerá al azar un número máximo de verbos de cada ronda, y para cada verbo una forma verbal que se usará como pregunta o pista. Con esta forma verbal ya dada, los alumnos deberán completar el resto de formas verbales). Al finalizar la ronda obtendrán una puntuación.
 
     - Acceder al historial de rondas pasadas, y consultar el contenido, número de prácticas, nº de pruebas realizadas y puntuación máxima obtenida.
 

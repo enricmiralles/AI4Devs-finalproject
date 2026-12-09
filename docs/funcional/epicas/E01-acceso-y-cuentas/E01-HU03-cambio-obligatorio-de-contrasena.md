@@ -38,7 +38,7 @@ contraseña ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-
 | ID | Regla |
 |---|---|
 | RN1 | Ponen la marca: la creación de una cuenta por invitación (E01-HU06), el restablecimiento de la contraseña y la orden del administrador de cambiarla (E01-HU15). No la llevan las cuentas creadas con contraseña permanente (E01-HU07). |
-| RN2 | Solo se quita la marca cambiando la contraseña. |
+| RN2 | Solo se quita la marca cambiando la contraseña, aquí o desde «Mi cuenta» (E01-HU05). |
 
 ## Criterios de aceptación
 
@@ -105,3 +105,4 @@ contraseña ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-
 |---|---|---|
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Dudas resueltas: el cambio obligatorio solo se pide al entrar con contraseña; aviso en las cuentas de Google | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | La marca también se quita al cambiar la contraseña desde «Mi cuenta» | Enric Miralles (redacción asistida por IA) |

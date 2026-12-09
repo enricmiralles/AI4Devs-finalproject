@@ -4,7 +4,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.4 |
+| Versión | 0.5 |
 | Estado | Borrador |
 | Responsable de producto | Enric Miralles |
 | Última actualización | 2026-12-09 |
@@ -60,8 +60,8 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 ### 4.1 Incluido
 
 **Acceso y cuentas**
-- Nadie se registra por su cuenta. Los únicos perfiles que se asignan son administrador y profesor: ser alumno no es un
-  perfil, es tener una clase asignada.
+- Nadie se registra por su cuenta. Los únicos perfiles son administrador (solo el inicial de la instalación) y
+  profesor, que asigna el administrador: ser alumno no es un perfil, es tener una clase asignada.
 - El administrador crea las cuentas, con un correo de cualquier dominio, de una de estas dos formas:
   - **por invitación:** la plataforma genera una contraseña temporal al azar, la envía por correo y la persona tiene
     que cambiarla en su siguiente acceso;
@@ -81,13 +81,16 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 - Si alguien entra con Google y no tiene cuenta en la plataforma, la plataforma solo le muestra un mensaje que le indica
   que no tiene cuenta y que, si cree que debería tenerla, hable con su profesor. No se le crea ninguna cuenta, no se avisa
   a nadie y no se guarda ninguna solicitud: es la propia persona quien habla con su profesor.
-- Quien olvida su contraseña la recupera por correo desde la página de inicio de sesión.
+- Quien olvida su contraseña la recupera por correo desde la página de inicio de sesión; no se envía otro correo
+  mientras el anterior siga vigente. Si no puede recibir correos, el administrador le fija una contraseña nueva.
 - Tras varios intentos con una contraseña incorrecta, no se puede entrar con contraseña durante un tiempo. Además, el
   administrador (y el profesor, para sus alumnos) puede desactivar una cuenta: no se puede entrar hasta que se reactive.
+  Los dos pueden reactivarla.
 - En «Mi cuenta», cada persona solo puede cambiar su contraseña y vincular su cuenta de Google. El resto de la gestión
   de las cuentas la hace el administrador, que también puede cambiar el correo de una cuenta sin Google vinculado.
 - Confirmar el correo es un ajuste de cada instalación: si está activado, las cuentas nuevas y las que cambian de correo
-  no pueden entrar hasta confirmarlo. El idioma de los correos que envía la plataforma también es un ajuste de cada
+  no pueden entrar hasta confirmarlo; mientras tanto ven una página de cuenta pendiente de activación desde la que
+  pueden reenviar el correo cuando el anterior haya caducado. El idioma de los correos que envía la plataforma también es un ajuste de cada
   instalación.
 - La plataforma está en castellano y catalán, y se puede usar en el móvil, la tableta y el ordenador.
 
@@ -152,7 +155,9 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 - Avisar al profesor o al administrador de que alguien sin cuenta ha intentado entrar, o pedir acceso desde la
   plataforma.
 - Notificar a una persona que ya tenía cuenta cuando se le añade el perfil de profesor o una clase.
-- Que cada persona edite sus datos, cambie su correo o elimine su cuenta desde «Mi cuenta».
+- Que cada persona edite sus datos, cambie su correo, desvincule su cuenta de Google o elimine su cuenta desde «Mi
+  cuenta».
+- Dar o quitar el perfil de administrador: solo existe el administrador inicial de la instalación.
 - Varios centros.
 - Que cada profesor tenga su propio catálogo de verbos.
 - Distinguir las traducciones por idioma.
@@ -233,3 +238,4 @@ historia.
 | 0.2 | 2026-12-04 | Distribución en épicas por capacidades (sección 7) | — |
 | 0.3 | 2026-12-09 | Acceso y cuentas detallados al redactar las historias de E01: dos formas de alta, el alumno no es un perfil, mensaje a quien entra con Google sin cuenta (solo un mensaje, sin avisar a nadie), dominios de Google, bloqueo temporal y cuentas inactivas, «Mi cuenta» mínima | [ADR-N-0006](adr-negocio.md#adr-n-0006-alta-de-cuentas-por-invitación-o-con-contraseña-permanente), [ADR-N-0007](adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil), [ADR-N-0008](adr-negocio.md#adr-n-0008-cuenta-mínima-y-desactivación-de-cuentas) |
 | 0.4 | 2026-12-09 | Todas las cuentas tienen contraseña propia y el acceso con Google no depende de ella; el bloqueo temporal solo afecta a la contraseña; confirmar el correo pasa a ser un ajuste de la instalación; el administrador puede cambiar el correo de una cuenta | [ADR-N-0009](adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella), [ADR-N-0010](adr-negocio.md#adr-n-0010-cuenta-mínima-bloqueo-temporal-de-la-contraseña-y-desactivación-de-cuentas) |
+| 0.5 | 2026-12-09 | Revisión de coherencia de E01: «Mi cuenta» sin desvincular Google, el profesor reactiva a sus alumnos, el administrador fija contraseñas y reenvía la confirmación del correo, página de cuenta pendiente de activación, sin reenvíos mientras el enlace siga vigente, solo el administrador inicial, el correo de una cuenta con Google vinculado no se cambia | [ADR-N-0011](adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor) |

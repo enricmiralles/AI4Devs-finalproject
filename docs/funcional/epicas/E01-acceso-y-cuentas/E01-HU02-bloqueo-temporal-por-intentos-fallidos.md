@@ -17,7 +17,7 @@ de varios intentos con una contraseña incorrecta **para** que nadie pueda entra
 
 La plataforma ya bloquea temporalmente las cuentas tras varios intentos fallidos. El bloqueo temporal es distinto de
 una cuenta inactiva: se levanta solo al pasar el tiempo, sin que nadie intervenga. Solo afecta al acceso con
-contraseña: mientras dura, se puede entrar con Google ([ADR-N-0010](../../adr-negocio.md#adr-n-0010-cuenta-mínima-bloqueo-temporal-de-la-contraseña-y-desactivación-de-cuentas)). En el piloto se mantienen los valores
+contraseña: mientras dura, se puede entrar con Google ([ADR-N-0011](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)). En el piloto se mantienen los valores
 actuales: 5 intentos y 15 minutos.
 
 ## Requerimientos
@@ -36,8 +36,9 @@ actuales: 5 intentos y 15 minutos.
 
 | ID | Regla |
 |---|---|
-| RN1 | El bloqueo temporal y la cuenta inactiva son situaciones distintas: el primero se levanta solo; la segunda, solo cuando se reactiva la cuenta ([ADR-N-0010](../../adr-negocio.md#adr-n-0010-cuenta-mínima-bloqueo-temporal-de-la-contraseña-y-desactivación-de-cuentas)). |
+| RN1 | El bloqueo temporal y la cuenta inactiva son situaciones distintas: el primero se levanta solo; la segunda, solo cuando se reactiva la cuenta ([ADR-N-0011](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)). |
 | RN2 | Solo cuentan los intentos con contraseña. |
+| RN3 | El mensaje de bloqueo temporal revela que el correo tiene cuenta; se acepta como excepción a E01-HU01 R3 ([ADR-N-0011](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)). |
 
 ## Criterios de aceptación
 
@@ -65,7 +66,13 @@ actuales: 5 intentos y 15 minutos.
 - **Cuando** inicio sesión con la contraseña correcta
 - **Entonces** entro, y un intento fallido posterior vuelve a contar como el primero
 
-### CA5: Entrar con Google durante el bloqueo
+### CA5: Desbloqueo por el administrador
+
+- **Dado** que mi cuenta está bloqueada temporalmente
+- **Cuando** el administrador la desbloquea antes de que pase el tiempo (E01-HU13)
+- **Entonces** puedo entrar enseguida con mi contraseña correcta
+
+### CA6: Entrar con Google durante el bloqueo
 
 - **Dado** que mi cuenta está bloqueada temporalmente y tiene vinculada mi cuenta de Google
 - **Cuando** entro con Google
@@ -74,11 +81,10 @@ actuales: 5 intentos y 15 minutos.
 ## Fuera de alcance
 
 - Avisar a la persona o al administrador del bloqueo.
-- Desbloquear la cuenta antes de tiempo (E01-HU13).
 
 ## Decisiones relacionadas
 
-- [ADR-N-0010: Cuenta mínima, bloqueo temporal de la contraseña y desactivación de cuentas](../../adr-negocio.md#adr-n-0010-cuenta-mínima-bloqueo-temporal-de-la-contraseña-y-desactivación-de-cuentas)
+- [ADR-N-0011: Cuenta mínima sin desvincular Google y gestión de cuentas por el administrador y el profesor](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)
 
 ## Dudas abiertas
 
@@ -93,3 +99,5 @@ actuales: 5 intentos y 15 minutos.
 |---|---|---|
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Dudas resueltas: el bloqueo solo afecta al acceso con contraseña; se mantienen 5 intentos y 15 minutos | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | El desbloqueo por el administrador deja de estar fuera de alcance (R6, CA5) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-09 | Excepción aceptada: el mensaje de bloqueo revela que el correo tiene cuenta | Enric Miralles (redacción asistida por IA) |
