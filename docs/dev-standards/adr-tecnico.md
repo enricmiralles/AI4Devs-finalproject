@@ -26,15 +26,18 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 
 ### Contexto y planteamiento del problema
 
-Hay que elegir el lenguaje y el framework de la plataforma (servidor y frontend web) para un piloto con un plazo de 6
-semanas. Es la decisión de partida: las demás decisiones técnicas se toman sobre ella. ¿Con qué plataforma se construye?
+Es una decisión de empresa, no solo de este proyecto: la plataforma (lenguaje y framework de servidor y frontend web) se
+elige valorando los proyectos que la empresa desarrolla habitualmente y las competencias de su equipo de desarrollo. Es
+la decisión de partida: las demás decisiones técnicas se toman sobre ella. ¿Con qué plataforma se construye?
 
 ### Factores de decisión
 
 - Experiencia del equipo de desarrollo de la empresa.
 - Un único lenguaje en servidor y cliente.
 - Poder reaprovechar el conocimiento y los componentes en apps nativas.
-- Despliegue sencillo para un piloto de baja carga.
+- Experiencia previa en proyectos que despliegan por separado el backend y el frontend, e incluyen un servidor
+  OpenID Connect propio: funcionan, pero cada pieza tiene su despliegue, su configuración y su ciclo de versiones.
+- Voluntad de producto de un despliegue más rápido y unificado.
 
 ### Opciones consideradas
 
@@ -46,7 +49,8 @@ semanas. Es la decisión de partida: las demás decisiones técnicas se toman so
 Opción elegida: «.NET 10 con Blazor Web App», porque, aunque ninguno de los factores es determinante por sí solo, en
 conjunto pesan a su favor: el equipo de la empresa ya domina .NET y C#; servidor y cliente comparten lenguaje, DTO y
 reglas de validación; los componentes Razor se pueden reaprovechar en apps nativas con .NET MAUI (Blazor Hybrid), y
-frontend y backend se despliegan juntos.
+frontend, backend y servidor OpenID Connect se despliegan juntos, que es lo que pedía producto frente a la experiencia de
+los despliegues por separado.
 
 #### Consecuencias
 
