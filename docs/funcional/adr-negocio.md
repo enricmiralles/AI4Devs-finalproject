@@ -24,6 +24,7 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-N-0013](#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse) | El acceso con Google pasa a una épica propia, la última en implementarse | 2026-12-10 | Aceptada |
 | [ADR-N-0014](#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos) | Catálogo precargado y ciclo de vida de sus verbos | 2026-12-10 | Aceptada |
 | [ADR-N-0015](#adr-n-0015-varios-administradores) | Varios administradores | 2026-12-10 | Aceptada |
+| [ADR-N-0016](#adr-n-0016-los-acentos-en-las-búsquedas-y-en-la-corrección) | Los acentos en las búsquedas y en la corrección | 2026-12-10 | Aceptada |
 
 ## Decisiones
 
@@ -836,6 +837,57 @@ desactivación y a la gestión de las cuentas de otros administradores.
   demás)
 - Ámbito: PRD, 4.1 y 4.2 (acceso y cuentas); E01 (E01-HU13, E01-HU14 y E01-HU18)
 - Relacionadas: ADR-N-0007, ADR-N-0011, ADR-N-0012
+
+## ADR-N-0016: Los acentos en las búsquedas y en la corrección
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-10
+- **Decisores:** Responsable de producto (Enric Miralles)
+
+### Contexto y planteamiento del problema
+
+La plataforma tiene búsquedas por texto (las cuentas en la gestión de usuarios y los verbos del catálogo) y corrige las
+respuestas de los alumnos, entre ellas las traducciones en castellano y catalán, que llevan acentos (p. ej. «reír»,
+«Núria»). Había que decidir si una palabra con acento y la misma sin él se tratan como iguales.
+
+### Factores de decisión
+
+- Quien busca no siempre escribe los acentos y espera encontrar lo que busca.
+- La ortografía forma parte de lo que se aprende: una traducción sin su acento no está bien escrita.
+- El mismo criterio en todas las búsquedas de la plataforma.
+
+### Opciones consideradas
+
+1. No distinguir los acentos en ningún caso.
+2. Distinguir los acentos en las búsquedas y en la corrección.
+3. No distinguirlos en las búsquedas y sí en la corrección.
+
+### Resultado de la decisión
+
+Opción elegida: «no distinguirlos en las búsquedas y sí en la corrección», porque buscar tiene que ser fácil y corregir
+tiene que ser exacto.
+
+- Todas las búsquedas por texto de la plataforma encuentran las palabras con o sin acento: buscar «nuria» encuentra
+  «Núria» y buscar «reir» encuentra «reír», y al revés.
+- La corrección distingue las palabras con acento de las que no lo llevan: una respuesta sin un acento que lleva el
+  catálogo, o con uno que no lleva, no es igual a la respuesta correcta.
+
+#### Consecuencias
+
+- Bueno, porque las búsquedas encuentran lo que se busca aunque no se escriban los acentos.
+- Bueno, porque la corrección no da por bien escrita una palabra a la que le falta o le sobra un acento.
+- Neutral, porque queda por decidir si un acento que falta o sobra cuenta como un error leve de escritura (con una parte
+  de la nota) o como una respuesta incorrecta (duda abierta de E05).
+
+#### Confirmación
+
+E01-HU14 CA17 y E02-HU01 CA9 comprueban las búsquedas sin acentos; las historias de E05 recogerán la corrección.
+
+### Más información
+
+- Sustituye a: —
+- Ámbito: PRD, 4.1 (corrección y puntuación); E01-HU14, E02-HU01, E02-HU08 y E05
+- Relacionadas: ADR-N-0001, ADR-N-0002
 
 ## Plantilla de una decisión
 
