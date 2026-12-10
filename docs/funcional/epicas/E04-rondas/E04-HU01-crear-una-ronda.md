@@ -10,12 +10,12 @@
 
 ## Historia
 
-**Como** profesor, **quiero** crear una ronda en una de mis clases, con su nombre, sus fechas, sus verbos y el máximo
+**Como** profesor, **quiero** crear una ronda en uno de mis cursos, con su nombre, sus fechas, sus verbos y el máximo
 de verbos de la prueba, **para** que mis alumnos sepan qué verbos tienen que estudiar y se evalúen con ellos.
 
 ## Descripción
 
-La ronda es la unidad de estudio de una clase, normalmente una semana. El profesor le pone un nombre, indica entre qué
+La ronda es la unidad de estudio de un curso, normalmente una semana. El profesor le pone un nombre, indica entre qué
 días está activa, elige sus verbos del catálogo y, si quiere, limita cuántos verbos tendrá cada prueba. La lista de
 verbos es siempre completa: no se suma a la de las rondas anteriores, aunque normalmente las acumula (para partir de
 una lista ya hecha, ver E04-HU02). Puede haber varias rondas activas a la vez.
@@ -24,34 +24,34 @@ una lista ya hecha, ver E04-HU02). Puede haber varias rondas activas a la vez.
 
 | ID | Requerimiento |
 |---|---|
-| R1 | El profesor crea una ronda en una clase suya activa, indicando un nombre, una fecha de inicio, una fecha de fin y los verbos. |
+| R1 | El profesor crea una ronda en un curso suyo activo, indicando un nombre, una fecha de inicio, una fecha de fin y los verbos. |
 | R2 | Opcionalmente indica el número máximo de verbos de la prueba. Si no lo indica, la prueba incluye todos los verbos de la ronda. |
 | R3 | Para elegir los verbos, el profesor busca en el catálogo (solo los verbos activos) sin que importen las mayúsculas ni los acentos, y marca los que quiere. |
 | R4 | La ronda debe tener al menos un verbo. |
 | R5 | Si falta el nombre, una fecha o los verbos, o los datos no son válidos, se le indica qué hay que corregir y no se crea la ronda. |
-| R6 | La ronda creada aparece en la lista de rondas de la clase (E04-HU03). |
+| R6 | La ronda creada aparece en la lista de rondas del curso (E04-HU03). |
 | R7 | No se avisa a los alumnos. |
 
 ## Reglas de negocio
 
 | ID | Regla |
 |---|---|
-| RN1 | El nombre de la ronda no se repite entre las rondas de la misma clase, sin distinguir mayúsculas ni acentos. Dos clases pueden tener rondas con el mismo nombre. |
+| RN1 | El nombre de la ronda no se repite entre las rondas del mismo curso, sin distinguir mayúsculas ni acentos. Dos cursos pueden tener rondas con el mismo nombre. |
 | RN2 | Las fechas son días completos: la ronda está activa desde el primer instante de su fecha de inicio hasta el último de su fecha de fin, ambos incluidos. |
 | RN3 | La fecha de fin no puede ser anterior a la de inicio. Pueden ser el mismo día. |
-| RN4 | Las rondas de una clase pueden solaparse en el tiempo. No hay duración mínima ni máxima. |
+| RN4 | Las rondas de un curso pueden solaparse en el tiempo. No hay duración mínima ni máxima. |
 | RN5 | Se puede crear una ronda con fechas ya pasadas: se muestra como activa o como pasada según el día de hoy. |
 | RN6 | El máximo de verbos de la prueba, si se indica, es un número entero de 1 o más. Puede ser mayor que el número de verbos de la ronda: entonces entran todos. |
-| RN7 | No se pueden crear rondas en una clase finalizada (E03-HU08), ni en una clase de otro profesor. |
+| RN7 | No se pueden crear rondas en un curso finalizado (E03-HU08), ni en un curso de otro profesor. |
 | RN8 | Solo se pueden añadir verbos activos del catálogo (E02-HU06). |
 
 ## Criterios de aceptación
 
 ### CA1: Crear una ronda
 
-- **Dado** una clase mía activa
+- **Dado** un curso mío activo
 - **Cuando** creo una ronda con nombre, fechas y tres verbos del catálogo
-- **Entonces** la ronda aparece en la lista de rondas de la clase con esos datos
+- **Entonces** la ronda aparece en la lista de rondas del curso con esos datos
 
 ### CA2: Máximo opcional
 
@@ -79,14 +79,14 @@ una lista ya hecha, ver E04-HU02). Puede haber varias rondas activas a la vez.
 
 ### CA6: Nombre repetido
 
-- **Dado** una clase mía con una ronda llamada «Semana 1»
-- **Cuando** creo otra ronda en esa clase llamada «semana 1»
-- **Entonces** se me indica que ese nombre ya existe en la clase y no se crea
+- **Dado** un curso mío con una ronda llamada «Semana 1»
+- **Cuando** creo otra ronda en ese curso llamada «semana 1»
+- **Entonces** se me indica que ese nombre ya existe en el curso y no se crea
 
-### CA7: Mismo nombre en otra clase
+### CA7: Mismo nombre en otro curso
 
-- **Dado** una ronda «Semana 1» en una clase mía
-- **Cuando** creo una ronda «Semana 1» en otra clase mía
+- **Dado** una ronda «Semana 1» en un curso mío
+- **Cuando** creo una ronda «Semana 1» en otro curso mío
 - **Entonces** se crea sin problema
 
 ### CA8: Máximo no válido
@@ -97,13 +97,13 @@ una lista ya hecha, ver E04-HU02). Puede haber varias rondas activas a la vez.
 
 ### CA9: Rondas solapadas
 
-- **Dado** una ronda activa en mi clase
+- **Dado** una ronda activa en mi curso
 - **Cuando** creo otra que coincide en parte con sus fechas
 - **Entonces** se crea, y las dos están activas a la vez
 
-### CA10: Clase finalizada
+### CA10: Curso finalizado
 
-- **Dado** una clase mía finalizada
+- **Dado** un curso mío finalizado
 - **Cuando** busco crear una ronda en ella
 - **Entonces** no puedo
 
@@ -123,7 +123,7 @@ una lista ya hecha, ver E04-HU02). Puede haber varias rondas activas a la vez.
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| ¿Cómo se identifica una ronda y cómo se definen sus fechas? | Responsable de producto | Con un nombre libre, único en la clase, y fechas de día completo, inicio y fin incluidos (RN1, RN2). |
+| ¿Cómo se identifica una ronda y cómo se definen sus fechas? | Responsable de producto | Con un nombre libre, único en el curso, y fechas de día completo, inicio y fin incluidos (RN1, RN2). |
 | ¿Qué restricciones tienen las fechas? | Responsable de producto | El fin no es anterior al inicio; se pueden solapar y no hay límite de duración (RN3, RN4). |
 | ¿Se puede crear una ronda sin verbos? | Responsable de producto | No: siempre al menos uno (R4). |
 | ¿Es obligatorio el máximo de verbos de la prueba? | Responsable de producto | No: si no se indica, entran todos los verbos de la ronda (R2). |

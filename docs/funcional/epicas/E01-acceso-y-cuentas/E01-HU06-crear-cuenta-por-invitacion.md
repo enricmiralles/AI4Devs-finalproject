@@ -17,7 +17,7 @@ contraseña temporal y la cambie al entrar, sin que yo tenga que inventarla ni c
 
 Es la forma habitual de crear una cuenta. La plataforma ya permite crear cuentas con la contraseña enviada por correo;
 esta historia fija cómo funciona la invitación. El profesor usará la misma invitación para dar de alta a sus alumnos
-desde su clase (E03). Que la cuenta sea de un profesor se decide al crearla (E01-HU08). Vale para un correo de cualquier
+desde su curso (E03). Que la cuenta sea de un profesor se decide al crearla (E01-HU08). Vale para un correo de cualquier
 dominio ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)).
 
 ## Requerimientos
@@ -40,7 +40,7 @@ dominio ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-toda
 | ID | Regla |
 |---|---|
 | RN1 | Si el correo ya tiene cuenta (también si está inactiva: para devolverle el acceso se reactiva, E01-HU13) y no se ha elegido el perfil de profesor, se muestra una advertencia, no se crea otra cuenta, no cambia nada y no se envía ningún correo. |
-| RN2 | La cuenta creada no tiene ningún perfil: será alumno cuando tenga una clase asignada ([ADR-N-0007](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)). |
+| RN2 | La cuenta creada no tiene ningún perfil: será alumno cuando tenga un curso asignado ([ADR-N-0007](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)). |
 | RN3 | La invitación solo está disponible si la plataforma tiene el envío de correo activado. |
 | RN4 | El correo tiene que tener un formato válido y solo admite letras sin acentos, números y los signos habituales de una dirección de correo. |
 | RN5 | Se puede crear una cuenta con un correo de cualquier dominio. *Lo relativo a los dominios de Google se ha movido a E10-HU04 (RN1).* |
@@ -109,7 +109,7 @@ dominio ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-toda
 
 ## Fuera de alcance
 
-- La invitación de alumnos por el profesor desde su clase (E03).
+- La invitación de alumnos por el profesor desde su curso (E03).
 - Reenviar la invitación: si no llega, el administrador restablece la contraseña (E01-HU15).
 
 ## Decisiones relacionadas

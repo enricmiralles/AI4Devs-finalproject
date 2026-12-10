@@ -25,7 +25,7 @@ profesor le añade al menos un verbo, la ronda funciona con normalidad.
 | ID | Requerimiento |
 |---|---|
 | R1 | Una ronda que se queda sin verbos sigue existiendo, con su nombre, fechas y máximo de la prueba. |
-| R2 | En la lista de rondas de la clase (E04-HU03), la ronda aparece marcada como «sin verbos», además de su situación por fechas. |
+| R2 | En la lista de rondas del curso (E04-HU03), la ronda aparece marcada como «sin verbos», además de su situación por fechas. |
 | R3 | Mientras no tenga verbos, los alumnos no pueden practicar ni hacer pruebas en ella aunque haya llegado su fecha de inicio. |
 | R4 | El profesor le añade verbos como en E04-HU05. Como una ronda sin verbos no ha empezado nunca a admitir pruebas, no se le avisa de ninguna pérdida de datos. |
 | R5 | En cuanto la ronda tiene al menos un verbo, deja de estar marcada y, si está activa, se puede practicar y hacer pruebas en ella. |
@@ -36,7 +36,7 @@ profesor le añade al menos un verbo, la ronda funciona con normalidad.
 | ID | Regla |
 |---|---|
 | RN1 | Una ronda solo se queda sin verbos por la desactivación de verbos del catálogo en una ronda que no había empezado. El profesor no puede dejar una ronda sin verbos (E04-HU01, E04-HU05). |
-| RN2 | No se avisa al profesor ni a los alumnos de que la ronda se ha quedado sin verbos. El profesor lo ve en la lista de su clase. |
+| RN2 | No se avisa al profesor ni a los alumnos de que la ronda se ha quedado sin verbos. El profesor lo ve en la lista de su curso. |
 | RN3 | Si el administrador reactiva los verbos, no vuelven a la ronda (E02-HU06). |
 | RN4 | Una ronda que ya había empezado no se queda sin verbos: conserva los desactivados (E02-HU06). |
 

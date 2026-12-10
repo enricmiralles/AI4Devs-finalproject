@@ -11,7 +11,7 @@
 ## Historia
 
 **Como** administrador, **quiero** indicar al crear una cuenta que es de un profesor, también si la persona ya tiene
-cuenta, **para** que pueda gestionar sus clases sin tener dos cuentas.
+cuenta, **para** que pueda gestionar sus cursos sin tener dos cuentas.
 
 ## Descripción
 
@@ -35,7 +35,7 @@ el piloto), no se crea otra: se le añade el perfil a la que ya tiene.
 | ID | Regla |
 |---|---|
 | RN1 | No se avisa a la persona de que se le ha añadido el perfil ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)). |
-| RN2 | Un profesor puede ser también alumno: el perfil no cambia sus clases como alumno ([ADR-N-0007](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)). |
+| RN2 | Un profesor puede ser también alumno: el perfil no cambia sus cursos como alumno ([ADR-N-0007](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)). |
 | RN3 | El nuevo perfil se aplica la próxima vez que la persona inicia sesión; volver a abrir la plataforma con «recordarme» también es una sesión nueva (E01-HU01 R10). No se cierran las sesiones abiertas. |
 | RN4 | Solo el administrador da el perfil de profesor. |
 | RN5 | El administrador puede darse a sí mismo el perfil de profesor, porque en el piloto es la misma persona: es la excepción a que no pueda gestionar su propia cuenta (E01-HU14 RN6). |
@@ -64,7 +64,7 @@ el piloto), no se crea otra: se le añade el perfil a la que ya tiene.
 
 - **Dado** que a mi cuenta se le acaba de añadir el perfil de profesor
 - **Cuando** vuelvo a iniciar sesión
-- **Entonces** tengo las opciones de profesor y conservo mis clases como alumno
+- **Entonces** tengo las opciones de profesor y conservo mis cursos como alumno
 
 ### CA5: El administrador se da el perfil de profesor
 

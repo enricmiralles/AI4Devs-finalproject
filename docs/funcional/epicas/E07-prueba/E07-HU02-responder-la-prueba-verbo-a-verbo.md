@@ -45,7 +45,7 @@ Mientras no la envíe, la prueba no existe como resultado: si la abandona, se de
 | RN2 | Las respuestas escritas en una prueba sin enviar no se guardan en ningún sitio más allá de la propia prueba en curso. |
 | RN3 | No hay límite de tiempo para responder. |
 | RN4 | Si el profesor cambia los verbos de la ronda mientras el alumno responde, o la ronda deja de estar activa, la prueba en curso no se puede enviar (E07-HU03). |
-| RN5 | Una prueba en curso se descarta también si el alumno es dado de baja de la clase o la clase se finaliza (E03-HU05 y E03-HU08). |
+| RN5 | Una prueba en curso se descarta también si el alumno es dado de baja del curso o el curso se finaliza (E03-HU05 y E03-HU08). |
 
 ## Criterios de aceptación
 
@@ -121,7 +121,7 @@ Mientras no la envíe, la prueba no existe como resultado: si la abandona, se de
 | ¿Qué pasa con una prueba que el alumno deja a medias? | Responsable de producto | Se descarta: solo cuenta una prueba enviada (R8, RN1). |
 | ¿Hay corrección mientras se responde? | Responsable de producto | No: solo al final, al enviar (R6). |
 | ¿Se puede ir atrás? | Responsable de producto | Sí, en ambas direcciones, conservando lo escrito (R2, R3). |
-| ¿Qué pasa con una prueba en curso si el alumno es dado de baja o se finaliza la clase? | Responsable de producto | Se descarta (RN5). |
+| ¿Qué pasa con una prueba en curso si el alumno es dado de baja o se finaliza el curso? | Responsable de producto | Se descarta (RN5). |
 
 ## Historial
 

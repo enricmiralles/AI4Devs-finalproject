@@ -28,7 +28,7 @@ Hasta entonces, el acceso con Google no se activa en ninguna instalación.
 ### Incluido
 
 - Nadie se registra por su cuenta. Los perfiles que se asignan son administrador y profesor; ser alumno no es un
-  perfil, es tener una clase asignada (E03).
+  perfil, es tener un curso asignado (E03).
 - Puede haber varios administradores: un administrador da el perfil de administrador a cualquier cuenta que ya exista
   (sea o no de un profesor o de un alumno) y se lo quita a otro administrador, también al inicial. No puede quitárselo
   a sí mismo ni desactivar su propia cuenta ([ADR-N-0015](../../adr-negocio.md#adr-n-0015-varios-administradores)).
@@ -62,17 +62,17 @@ Hasta entonces, el acceso con Google no se activa en ninguna instalación.
 ### Fuera de alcance
 
 - Que alguien se registre por su cuenta, sea alumno o profesor.
-- Que el profesor invite, dé de baja, desactive, reactive o desbloquee alumnos: lo hará desde su clase (E03).
+- Que el profesor invite, dé de baja, desactive, reactive o desbloquee alumnos: lo hará desde su curso (E03).
 - Dar el perfil de administrador al crear la cuenta (se da después, sobre la cuenta ya creada) y distintos niveles de
   administrador.
 - Todo lo relativo al acceso con la cuenta de Google del centro: entrar con Google, el aviso a quien entra con Google
   sin cuenta, vincular la cuenta de Google desde «Mi cuenta» y las reglas de las cuentas de Google. Se ha movido a
   E10, la última épica en implementarse ([ADR-N-0013](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)).
 - Avisar al profesor o al administrador de un intento de acceso sin cuenta, o pedir acceso desde la plataforma.
-- Notificar a una persona cuando se le añade o se le quita el perfil de profesor o de administrador, o una clase.
+- Notificar a una persona cuando se le añade o se le quita el perfil de profesor o de administrador, o un curso.
 - Que cada persona edite sus datos, cambie su correo, use la verificación en dos pasos o elimine su cuenta.
 - Eliminar cuentas: nadie puede hacerlo, se desactivan (E01-HU13).
-- Importar alumnos desde el centro o unirse a una clase con un código.
+- Importar alumnos desde el centro o unirse a un curso con un código.
 
 ## Historias de usuario
 

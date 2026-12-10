@@ -19,9 +19,9 @@ Esta historia viene de E07-HU05 y queda fuera del MVP: hasta que se implemente, 
 deja de estar activa se descarta al intentar enviarla, con un mensaje (E07-HU03), sin aviso previo.
 
 Una ronda puede dejar de estar activa mientras el alumno hace la prueba: porque llega su fecha de fin, porque el
-profesor le cambia las fechas (E04-HU04) o porque finaliza la clase (E03-HU08). En ese caso, la prueba en curso ya no
+profesor le cambia las fechas (E04-HU04) o porque finaliza el curso (E03-HU08). En ese caso, la prueba en curso ya no
 se puede enviar (E07-HU03). Para que el alumno no pierda el tiempo, la plataforma avisa en tiempo real a los alumnos de
-esa clase que estén conectados, sin que tengan que recargar la página ni intentar enviar la prueba.
+ese curso que estén conectados, sin que tengan que recargar la página ni intentar enviar la prueba.
 
 El aviso es solo informativo. A los que no están conectados en ese momento no se les avisa: lo verán al volver a
 entrar.
@@ -30,13 +30,13 @@ entrar.
 
 | ID | Requerimiento |
 |---|---|
-| R1 | Cuando una ronda deja de estar activa, se avisa en ese momento a los alumnos de su clase que estén conectados. |
+| R1 | Cuando una ronda deja de estar activa, se avisa en ese momento a los alumnos de su curso que estén conectados. |
 | R2 | Los avisados que estaban haciendo una prueba en esa ronda ven que la prueba ya no se podrá enviar y no contará. |
 | R3 | Los avisados que no estaban haciendo una prueba en esa ronda, y están en una pantalla de la ronda, ven que ya no admite pruebas. |
-| R4 | El aviso dice qué ronda es y por qué deja de estar activa: ha llegado su fecha de fin, el profesor ha cambiado sus fechas o la clase se ha finalizado. |
+| R4 | El aviso dice qué ronda es y por qué deja de estar activa: ha llegado su fecha de fin, el profesor ha cambiado sus fechas o el curso se ha finalizado. |
 | R5 | Si la ronda cambia otra vez y vuelve a estar activa, no se avisa; el alumno la ve activa al entrar. |
 | R6 | Si el profesor cambia los verbos de una ronda con una prueba en curso (E04-HU05), se avisa de la misma forma de que la prueba ya no se podrá enviar. |
-| R7 | Solo se avisa a los alumnos de la clase de esa ronda, nunca a los de otras clases. |
+| R7 | Solo se avisa a los alumnos del curso de esa ronda, nunca a los de otros cursos. |
 | R8 | El aviso se ve en el móvil, la tableta y el ordenador. |
 
 ## Reglas de negocio
@@ -63,11 +63,11 @@ entrar.
 - **Cuando** el profesor cambia su fecha de fin a ayer
 - **Entonces** veo al momento un aviso de que la ronda ya no está activa, sin recargar la página
 
-### CA3: Se finaliza la clase
+### CA3: Se finaliza el curso
 
-- **Dado** que estoy haciendo una prueba en una ronda de mi clase
-- **Cuando** el profesor finaliza la clase
-- **Entonces** veo un aviso de que la clase se ha finalizado y de que mi prueba ya no se podrá enviar
+- **Dado** que estoy haciendo una prueba en una ronda de mi curso
+- **Cuando** el profesor finaliza el curso
+- **Entonces** veo un aviso de que el curso se ha finalizado y de que mi prueba ya no se podrá enviar
 
 ### CA4: El profesor cambia los verbos
 
@@ -81,10 +81,10 @@ entrar.
 - **Cuando** la ronda deja de estar activa
 - **Entonces** veo que ya no admite pruebas
 
-### CA6: Alumnos de otra clase
+### CA6: Alumnos de otro curso
 
-- **Dado** que estoy conectado y pertenezco a otra clase
-- **Cuando** una ronda de la clase del profesor deja de estar activa
+- **Dado** que estoy conectado y pertenezco a otro curso
+- **Cuando** una ronda del curso del profesor deja de estar activa
 - **Entonces** no recibo ningún aviso
 
 ### CA7: Alumno no conectado
@@ -114,7 +114,7 @@ entrar.
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| ¿Qué pasa si la ronda deja de estar activa mientras se hace la prueba? | Responsable de producto | Se avisa en tiempo real a los conectados de la clase (R1, R2); en el MVP no se avisa y la prueba, si se envía ya caducada, se descarta (E07-HU03). |
+| ¿Qué pasa si la ronda deja de estar activa mientras se hace la prueba? | Responsable de producto | Se avisa en tiempo real a los conectados del curso (R1, R2); en el MVP no se avisa y la prueba, si se envía ya caducada, se descarta (E07-HU03). |
 | ¿Entra en el MVP? | Responsable de producto | No: se trata en una épica final, fuera del MVP (E11). |
 | ¿Es una notificación fuera del alcance del PRD? | Responsable de producto | Es un aviso dentro de la plataforma, solo a quien está conectado (RN5); el PRD sigue dejando fuera recordatorios y notificaciones fuera de ella. |
 | ¿El aviso también cubre un cambio de verbos de la ronda? | Responsable de producto | Propuesta: sí (R6). Pendiente de confirmar. |

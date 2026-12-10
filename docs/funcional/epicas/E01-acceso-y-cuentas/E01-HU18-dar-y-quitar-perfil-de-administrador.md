@@ -19,7 +19,7 @@ Puede haber varios administradores
 ([ADR-N-0015](../../adr-negocio.md#adr-n-0015-varios-administradores)). El administrador inicial se crea al instalar la
 plataforma y, a partir de ahí, cualquier administrador puede dar el perfil a otra cuenta que ya exista, sea de un
 profesor, de un alumno o de ninguno de los dos, y quitárselo a otro administrador. El perfil de administrador es
-independiente del de profesor y de tener clases como alumno.
+independiente del de profesor y de tener cursos como alumno.
 
 Un administrador gestiona las cuentas de los demás administradores como cualquier otra, pero no puede quitarse a sí mismo
 el perfil ni desactivar su propia cuenta: así, quien actúa siempre sigue siendo administrador.
@@ -32,7 +32,7 @@ el perfil ni desactivar su propia cuenta: así, quien actúa siempre sigue siend
 | R2 | El administrador puede quitar el perfil de administrador a cualquier otra cuenta que lo tenga, también a la del administrador inicial. |
 | R3 | El listado de usuarios muestra qué cuentas tienen el perfil de administrador y se puede filtrar por él (E01-HU14, R1 y R2). |
 | R4 | Dar el perfil no cierra las sesiones abiertas de la cuenta: se aplica la próxima vez que la persona inicia sesión, como el perfil de profesor (E01-HU08, RN3). |
-| R5 | Quitar el perfil cierra al momento las sesiones que la cuenta tuviera abiertas. La cuenta se conserva con sus datos, su contraseña, su perfil de profesor, si lo tiene, y sus clases como alumno. |
+| R5 | Quitar el perfil cierra al momento las sesiones que la cuenta tuviera abiertas. La cuenta se conserva con sus datos, su contraseña, su perfil de profesor, si lo tiene, y sus cursos como alumno. |
 | R6 | No se avisa a la persona de que se le ha dado o quitado el perfil. |
 | R7 | Un administrador puede aplicar a la cuenta de otro administrador todas las acciones de gestión, como a cualquier otra cuenta: quitarle el perfil de profesor (E01-HU09), desactivarla, reactivarla y desbloquearla (E01-HU13), editar sus datos y su correo y reenviar la confirmación (E01-HU14), y restablecer o fijar su contraseña o exigir su cambio (E01-HU15). |
 
@@ -59,7 +59,7 @@ el perfil ni desactivar su propia cuenta: así, quien actúa siempre sigue siend
 
 - **Dado** que a mi cuenta se le acaba de dar el perfil de administrador y tengo la sesión abierta
 - **Cuando** vuelvo a iniciar sesión
-- **Entonces** tengo las opciones de administrador y conservo mi perfil de profesor y mis clases como alumno, si los tenía
+- **Entonces** tengo las opciones de administrador y conservo mi perfil de profesor y mis cursos como alumno, si los tenía
 
 ### CA3: Quitar el perfil a otro administrador
 

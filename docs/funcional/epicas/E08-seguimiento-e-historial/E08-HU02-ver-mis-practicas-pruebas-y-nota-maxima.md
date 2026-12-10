@@ -15,7 +15,7 @@ nota **para** saber cómo voy y en qué rondas me falta estudiar.
 
 ## Descripción
 
-En la lista de rondas de su clase activa (E04-HU08), el alumno ve junto a cada ronda tres datos suyos: el número de
+En la lista de rondas de su curso activo (E04-HU08), el alumno ve junto a cada ronda tres datos suyos: el número de
 prácticas, el número de pruebas y su nota máxima. Rellena los campos que E04-HU08 ya muestra vacíos. Son datos del propio
 alumno: no ve los de sus compañeros. La nota es orientativa y no tiene valor académico.
 
@@ -23,7 +23,7 @@ alumno: no ve los de sus compañeros. La nota es orientativa y no tiene valor ac
 
 | ID | Requerimiento |
 |---|---|
-| R1 | De cada ronda de su clase activa que ve el alumno (E04-HU08), se muestra el número de prácticas suyas en ella (E06-HU03). |
+| R1 | De cada ronda de su curso activo que ve el alumno (E04-HU08), se muestra el número de prácticas suyas en ella (E06-HU03). |
 | R2 | De cada ronda se muestra el número de pruebas suyas que ha enviado en ella (E07-HU03). |
 | R3 | De cada ronda se muestra su nota máxima: la mejor nota de sus pruebas en esa ronda, de 0 a 100, redondeada a un número entero (E05-HU04). |
 | R4 | Si no ha hecho ninguna prueba en la ronda, en la nota máxima se indica «sin pruebas», no 0. |
@@ -47,7 +47,7 @@ alumno: no ve los de sus compañeros. La nota es orientativa y no tiene valor ac
 ### CA1: Contadores de una ronda
 
 - **Dado** una ronda en la que he practicado 12 verbos y he enviado 2 pruebas
-- **Cuando** consulto las rondas de mi clase
+- **Cuando** consulto las rondas de mi curso
 - **Entonces** esa ronda muestra 12 prácticas y 2 pruebas
 
 ### CA2: Nota máxima
@@ -108,8 +108,8 @@ alumno: no ve los de sus compañeros. La nota es orientativa y no tiene valor ac
 
 - El detalle de cada prueba y las gráficas de evolución (fuera del MVP).
 - Los verbos que más falla el alumno y el tiempo dedicado.
-- Comparar al alumno con sus compañeros o con la clase.
-- Las rondas de las clases pasadas (E08-HU04).
+- Comparar al alumno con sus compañeros o con el curso.
+- Las rondas de los cursos pasados (E08-HU04).
 
 ## Decisiones relacionadas
 

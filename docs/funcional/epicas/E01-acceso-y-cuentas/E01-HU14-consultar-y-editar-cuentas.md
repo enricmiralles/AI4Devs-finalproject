@@ -40,7 +40,7 @@ apellidos. El administrador no puede editar su propia cuenta (RN6).
 
 | ID | Regla |
 |---|---|
-| RN1 | Solo los administradores ven el listado de todas las cuentas, también las de los demás administradores. El profesor solo verá a los alumnos de sus clases (E03). *Resuelto en [E03-HU04](../E03-clases/E03-HU04-consultar-los-alumnos-de-mi-clase.md): ve el nombre, los apellidos, el correo y la situación de la cuenta de los alumnos de sus clases, y corrige el nombre y los apellidos de los de sus clases activas ([E03-HU06](../E03-clases/E03-HU06-corregir-el-nombre-de-un-alumno.md)).* |
+| RN1 | Solo los administradores ven el listado de todas las cuentas, también las de los demás administradores. El profesor solo verá a los alumnos de sus cursos (E03). *Resuelto en [E03-HU04](../E03-cursos/E03-HU04-consultar-los-alumnos-de-mi-curso.md): ve el nombre, los apellidos, el correo y la situación de la cuenta de los alumnos de sus cursos, y corrige el nombre y los apellidos de los de sus cursos activos ([E03-HU06](../E03-cursos/E03-HU06-corregir-el-nombre-de-un-alumno.md)).* |
 | RN2 | De cada cuenta solo se guardan el correo, el nombre y los apellidos ([ADR-N-0012](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)). |
 | RN3 | La búsqueda por texto no distingue mayúsculas de minúsculas ni palabras con o sin acento (buscar «nuria» encuentra «Núria», y al revés). |
 | RN4 | *Movido a [E10-HU04](../E10-acceso-con-google/E10-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (R4): el correo de una cuenta con Google vinculado no se puede cambiar.* |

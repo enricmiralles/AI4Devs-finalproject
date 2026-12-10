@@ -16,7 +16,7 @@ que sobran o que se dieron de alta por error.
 ## Descripción
 
 Borrar un verbo lo elimina del catálogo para siempre. Para no alterar nunca una ronda, solo se puede borrar un verbo
-que no está en ninguna; si lo está, aunque sea en una ronda pasada de una clase finalizada, solo se puede desactivar
+que no está en ninguna; si lo está, aunque sea en una ronda pasada de un curso finalizado, solo se puede desactivar
 (E02-HU06) ([ADR-N-0014](../../adr-negocio.md#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos)).
 Esto vale también para los verbos del catálogo precargado (E02-HU09).
 
@@ -33,7 +33,7 @@ Esto vale también para los verbos del catálogo precargado (E02-HU09).
 
 | ID | Regla |
 |---|---|
-| RN1 | Se tienen en cuenta todas las rondas de todas las clases: activas, pasadas y todavía no empezadas, también las de las clases finalizadas. |
+| RN1 | Se tienen en cuenta todas las rondas de todos los cursos: activas, pasadas y todavía no empezadas, también las de los cursos finalizados. |
 | RN2 | El borrado no se puede deshacer. |
 | RN3 | Solo el administrador borra verbos. |
 
@@ -57,9 +57,9 @@ Esto vale también para los verbos del catálogo precargado (E02-HU09).
 - **Cuando** intento borrarlo
 - **Entonces** veo un mensaje que indica que está en uso y que solo se puede desactivar, y el verbo no se borra
 
-### CA4: Verbo en una clase finalizada
+### CA4: Verbo en un curso finalizado
 
-- **Dado** un verbo que solo estuvo en una ronda pasada de una clase finalizada
+- **Dado** un verbo que solo estuvo en una ronda pasada de un curso finalizado
 - **Cuando** intento borrarlo
 - **Entonces** veo un mensaje que indica que está en uso y que solo se puede desactivar, y el verbo no se borra
 

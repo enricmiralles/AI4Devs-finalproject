@@ -11,7 +11,7 @@
 ## Historia
 
 **Como** profesor, **quiero** consultar los verbos del catálogo **para** conocer los verbos disponibles y cómo los verán
-mis alumnos antes de preparar las rondas de mis clases.
+mis alumnos antes de preparar las rondas de mis cursos.
 
 ## Descripción
 

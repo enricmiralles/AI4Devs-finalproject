@@ -18,7 +18,7 @@ compartido.
 
 Es la forma básica de entrar. La plataforma ya lo permite; lo que cambia es que la página de inicio de sesión deja de
 ofrecer la opción de registrarse, porque las cuentas solo las crean el administrador y el profesor. Lo que ve cada
-persona después de entrar lo definen las demás épicas (por ejemplo, el alumno va directamente a su clase activa, E08).
+persona después de entrar lo definen las demás épicas (por ejemplo, el alumno va directamente a su curso activo, E08).
 
 ## Requerimientos
 

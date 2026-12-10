@@ -11,7 +11,7 @@
 ## Historia
 
 **Como** administrador, **quiero** quitar el perfil de profesor a una cuenta **para** que esa persona deje de
-gestionar clases sin perder su cuenta.
+gestionar cursos sin perder su cuenta.
 
 ## Descripción
 
@@ -23,7 +23,7 @@ cuenta se conserva y la persona puede seguir siendo alumno.
 | ID | Requerimiento |
 |---|---|
 | R1 | Desde la gestión de usuarios, el administrador puede quitar el perfil de profesor a una cuenta. |
-| R2 | La cuenta se conserva con sus datos, su contraseña y sus clases como alumno. |
+| R2 | La cuenta se conserva con sus datos, su contraseña y sus cursos como alumno. |
 | R3 | Al quitarle el perfil se cierran al momento las sesiones que la cuenta tuviera abiertas, así que la persona deja de tener las opciones de profesor en cuanto vuelve a iniciar sesión. |
 | R4 | No se avisa a la persona. |
 
@@ -31,8 +31,8 @@ cuenta se conserva y la persona puede seguir siendo alumno.
 
 | ID | Regla |
 |---|---|
-| RN1 | En esta épica el perfil se puede quitar siempre. E03 añadirá la comprobación de que el profesor no tenga clases activas. *Resuelto en [E03-HU13](../E03-clases/E03-HU13-perfil-de-profesor-con-clases-activas.md) (R1): no se puede quitar a quien tiene clases activas.* |
-| RN2 | Qué pasa con las clases de las que era profesor lo decide E03. *Resuelto en [E03-HU13](../E03-clases/E03-HU13-perfil-de-profesor-con-clases-activas.md) (R2 a R4): sus clases finalizadas se conservan y el administrador puede pasarlas a otro profesor ([E03-HU12](../E03-clases/E03-HU12-pasar-una-clase-a-otro-profesor.md)).* |
+| RN1 | En esta épica el perfil se puede quitar siempre. E03 añadirá la comprobación de que el profesor no tenga cursos activos. *Resuelto en [E03-HU13](../E03-cursos/E03-HU13-perfil-de-profesor-con-cursos-activos.md) (R1): no se puede quitar a quien tiene cursos activos.* |
+| RN2 | Qué pasa con los cursos de los que era profesor lo decide E03. *Resuelto en [E03-HU13](../E03-cursos/E03-HU13-perfil-de-profesor-con-cursos-activos.md) (R2 a R4): sus cursos finalizados se conservan y el administrador puede pasarlos a otro profesor ([E03-HU12](../E03-cursos/E03-HU12-pasar-un-curso-a-otro-profesor.md)).* |
 | RN3 | Quitar el perfil de profesor no afecta al perfil de administrador. |
 | RN4 | El administrador puede quitarse a sí mismo el perfil de profesor: es la excepción a que no pueda gestionar su propia cuenta (E01-HU14 RN6). |
 
@@ -48,7 +48,7 @@ cuenta se conserva y la persona puede seguir siendo alumno.
 
 - **Dado** que a mi cuenta le han quitado el perfil de profesor
 - **Cuando** vuelvo a iniciar sesión
-- **Entonces** entro con mi contraseña, ya no tengo las opciones de profesor y conservo mis clases como alumno
+- **Entonces** entro con mi contraseña, ya no tengo las opciones de profesor y conservo mis cursos como alumno
 
 ### CA3: Administrador que también es profesor
 
@@ -64,7 +64,7 @@ cuenta se conserva y la persona puede seguir siendo alumno.
 
 ## Fuera de alcance
 
-- Impedir que se quite el perfil a un profesor con clases activas (E03-HU13).
+- Impedir que se quite el perfil a un profesor con cursos activos (E03-HU13).
 
 ## Decisiones relacionadas
 
@@ -76,7 +76,7 @@ cuenta se conserva y la persona puede seguir siendo alumno.
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| Ninguna en esta épica; la de las clases activas queda en E03. | Responsable de producto | Resuelta en E03-HU13 (ADR-N-0017). |
+| Ninguna en esta épica; la de los cursos activos queda en E03. | Responsable de producto | Resuelta en E03-HU13 (ADR-N-0017). |
 
 ## Historial
 

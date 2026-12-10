@@ -36,7 +36,7 @@ corregir: las tres formas de cada verbo, sus traducciones válidas y una imagen 
     sus traducciones, las notas de las pruebas ya hechas con él se recalculan (E07) y pueden subir o bajar.
   - **Desactivar** un verbo impide añadirlo a las rondas. Las rondas que ya han empezado (activas o pasadas) lo
     conservan sin cambios; las que todavía no han empezado lo pierden. Antes de desactivarlo se muestran al
-    administrador las clases y las rondas que lo incluyen.
+    administrador los cursos y las rondas que lo incluyen.
   - **Borrar** un verbo solo es posible si no está en ninguna ronda; si lo está, solo se puede desactivar.
 - El profesor consulta el catálogo en solo lectura y solo ve los verbos activos.
 

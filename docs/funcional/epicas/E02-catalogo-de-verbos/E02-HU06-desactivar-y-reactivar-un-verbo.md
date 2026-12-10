@@ -19,7 +19,7 @@ Un verbo que ya está en alguna ronda no se puede borrar (E02-HU07): se desactiv
 sin cambiar lo que ya ha ocurrido: las rondas que ya han empezado, activas o pasadas, lo conservan, y las que todavía
 no han empezado lo pierden
 ([ADR-N-0014](../../adr-negocio.md#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos)). Como esto afecta a
-rondas que ha preparado un profesor, antes de desactivarlo se le muestra al administrador qué clases y rondas lo
+rondas que ha preparado un profesor, antes de desactivarlo se le muestra al administrador qué cursos y rondas lo
 incluyen.
 
 ## Requerimientos
@@ -27,7 +27,7 @@ incluyen.
 | ID | Requerimiento |
 |---|---|
 | R1 | El administrador puede desactivar un verbo activo y reactivar uno desactivado. |
-| R2 | Antes de desactivar un verbo, se muestran las clases y las rondas que lo incluyen, separadas en dos grupos: las rondas ya empezadas (que lo conservan) y las que todavía no han empezado (de las que se quitará). El administrador confirma o cancela. |
+| R2 | Antes de desactivar un verbo, se muestran los cursos y las rondas que lo incluyen, separadas en dos grupos: las rondas ya empezadas (que lo conservan) y las que todavía no han empezado (de las que se quitará). El administrador confirma o cancela. |
 | R3 | Si el verbo no está en ninguna ronda, solo se pide confirmación. |
 | R4 | Un verbo desactivado no se puede añadir a ninguna ronda, ni nueva ni ya existente, y no aparece en la consulta del catálogo del profesor (E02-HU08). |
 | R5 | Las rondas ya empezadas (activas o pasadas) que incluyen el verbo no cambian: se sigue practicando, entra en la prueba de las rondas activas y se ve en el historial. |
@@ -52,11 +52,11 @@ incluyen.
 - **Cuando** lo desactivo y confirmo
 - **Entonces** el verbo aparece como desactivado en el catálogo
 
-### CA2: Aviso con las clases y las rondas
+### CA2: Aviso con los cursos y las rondas
 
-- **Dado** un verbo que está en una ronda activa de una clase y en una ronda todavía no empezada de otra
+- **Dado** un verbo que está en una ronda activa de un curso y en una ronda todavía no empezada de otra
 - **Cuando** pido desactivarlo
-- **Entonces** veo las dos clases y las dos rondas, con la activa entre las que lo conservan y la no empezada entre las que lo perderán, y se me pide confirmación
+- **Entonces** veo los dos cursos y las dos rondas, con la activa entre las que lo conservan y la no empezada entre las que lo perderán, y se me pide confirmación
 
 ### CA3: Cancelar
 
@@ -109,7 +109,7 @@ incluyen.
 | Duda | Responde | Respuesta |
 |---|---|---|
 | ¿Qué pasa con las rondas que ya incluyen un verbo cuando el administrador lo retira del catálogo? | Responsable de producto | Si está en alguna ronda no se puede borrar, solo desactivar. Las rondas ya empezadas lo conservan sin cambios y las que no han empezado lo pierden (R5, R6). |
-| ¿Se avisa al desactivar un verbo que está en rondas? | Responsable de producto | Sí: se muestran al administrador las clases y las rondas que lo incluyen (R2). |
+| ¿Se avisa al desactivar un verbo que está en rondas? | Responsable de producto | Sí: se muestran al administrador los cursos y las rondas que lo incluyen (R2). |
 
 ## Historial
 

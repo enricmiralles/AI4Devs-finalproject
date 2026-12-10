@@ -1,4 +1,4 @@
-# E04-HU08 — Consultar las rondas de mi clase como alumno
+# E04-HU08 — Consultar las rondas de mi curso como alumno
 
 | Campo | Valor |
 |---|---|
@@ -10,28 +10,28 @@
 
 ## Historia
 
-**Como** alumno, **quiero** ver las rondas de mi clase, con sus fechas y sus verbos, **para** saber qué tengo que
+**Como** alumno, **quiero** ver las rondas de mi curso, con sus fechas y sus verbos, **para** saber qué tengo que
 estudiar ahora y qué puedo repasar de semanas anteriores.
 
 ## Descripción
 
-El alumno ve las rondas de su clase activa que ya han empezado: las activas (en las que puede practicar y hacer
+El alumno ve las rondas de su curso activo que ya han empezado: las activas (en las que puede practicar y hacer
 pruebas) y las pasadas (en las que solo puede practicar). Las que todavía no han empezado no las ve, porque el profesor
 aún puede cambiarlas. De cada ronda ve su nombre, sus fechas, su situación y sus verbos. El número de prácticas y de
-pruebas, la nota máxima y las clases de cursos anteriores se consultan en el historial (E08), y desde aquí se elige con
+pruebas, la nota máxima y los cursos de años anteriores se consultan en el historial (E08), y desde aquí se elige con
 qué ronda practicar (E06) o hacer la prueba (E07).
 
 ## Requerimientos
 
 | ID | Requerimiento |
 |---|---|
-| R1 | El alumno ve la lista de las rondas ya empezadas de su clase activa, de la más reciente a la más antigua, separando las activas de las pasadas. |
+| R1 | El alumno ve la lista de las rondas ya empezadas de su curso activo, de la más reciente a la más antigua, separando las activas de las pasadas. |
 | R2 | De cada ronda ve el nombre, la fecha de inicio y la de fin, y si está activa o pasada. |
 | R3 | Al abrir una ronda ve sus verbos, en orden alfabético del infinitivo, con su infinitivo, su pasado simple, su participio y su traducción. |
 | R4 | No ve las rondas que todavía no han empezado ni las que están sin verbos (E04-HU07). |
 | R5 | No ve los verbos que el profesor quita de una ronda ni las pruebas borradas por un cambio de verbos (E04-HU05). |
 | R6 | Si no hay ninguna ronda empezada, se le indica que todavía no tiene rondas. |
-| R7 | Si el alumno no tiene ninguna clase activa, no ve rondas; sigue viendo sus clases pasadas en el historial (E08). |
+| R7 | Si el alumno no tiene ningún curso activo, no ve rondas; sigue viendo sus cursos pasados en el historial (E08). |
 | R8 | De cada ronda se muestran ya los campos del número de prácticas, el número de pruebas y la nota máxima, sin valor (vacíos) hasta que E08 los rellene. |
 
 ## Reglas de negocio
@@ -40,16 +40,16 @@ qué ronda practicar (E06) o hacer la prueba (E07).
 |---|---|
 | RN1 | Situación de una ronda: igual que en E04-HU03, RN1. |
 | RN2 | Los verbos de una ronda son los que tiene en este momento, con las formas y traducciones actuales del catálogo (E02-HU05). Los verbos desactivados que una ronda ya empezada conserva se siguen viendo (E02-HU06). |
-| RN3 | Las rondas de una clase finalizada se ven como pasadas y no admiten pruebas (E03-HU08). Si no habían empezado, no se ven. |
-| RN4 | El alumno solo ve las rondas de su propia clase, nunca las de otras clases. |
+| RN3 | Las rondas de un curso finalizado se ven como pasadas y no admiten pruebas (E03-HU08). Si no habían empezado, no se ven. |
+| RN4 | El alumno solo ve las rondas de su propio curso, nunca las de otros cursos. |
 | RN5 | El alumno ve la lista de verbos de la ronda completa, aunque la prueba use solo una parte por el máximo fijado por el profesor. |
 
 ## Criterios de aceptación
 
 ### CA1: Lista de rondas
 
-- **Dado** un alumno de una clase con una ronda activa, una pasada y una que empieza la semana próxima
-- **Cuando** consulta las rondas de su clase
+- **Dado** un alumno de un curso con una ronda activa, una pasada y una que empieza la semana próxima
+- **Cuando** consulta las rondas de su curso
 - **Entonces** ve la activa y la pasada, con su nombre y sus fechas, y no ve la próxima
 
 ### CA2: Verbos de una ronda
@@ -74,7 +74,7 @@ qué ronda practicar (E06) o hacer la prueba (E07).
 ### CA5: Ronda sin verbos
 
 - **Dado** una ronda que ha empezado pero se ha quedado sin verbos
-- **Cuando** el alumno consulta las rondas de su clase
+- **Cuando** el alumno consulta las rondas de su curso
 - **Entonces** no aparece en su lista
 
 ### CA6: Cambio de verbos por el profesor
@@ -85,31 +85,31 @@ qué ronda practicar (E06) o hacer la prueba (E07).
 
 ### CA7: Sin rondas
 
-- **Dado** un alumno cuya clase todavía no tiene rondas empezadas
+- **Dado** un alumno cuyo curso todavía no tiene rondas empezadas
 - **Cuando** consulta sus rondas
 - **Entonces** se le indica que todavía no tiene rondas
 
-### CA8: Clase finalizada
+### CA8: Curso finalizado
 
-- **Dado** un alumno cuya clase ha sido finalizada
+- **Dado** un alumno cuyo curso ha sido finalizado
 - **Cuando** abre una ronda que estaba activa
 - **Entonces** la ve como pasada y no puede hacer pruebas en ella
 
-### CA9: Rondas de otra clase
+### CA9: Rondas de otro curso
 
-- **Dado** un alumno de una clase
+- **Dado** un alumno de un curso
 - **Cuando** consulta rondas
-- **Entonces** solo ve las de su clase
+- **Entonces** solo ve las de su curso
 
 ### CA10: Campos de resultados vacíos
 
-- **Dado** una ronda de mi clase
+- **Dado** una ronda de mi curso
 - **Cuando** la consulto
 - **Entonces** veo los campos de prácticas, pruebas y nota máxima, todavía sin valor
 
 ## Fuera de alcance
 
-- Rellenar las prácticas, las pruebas y la nota máxima de cada ronda, y las rondas de clases anteriores (E08).
+- Rellenar las prácticas, las pruebas y la nota máxima de cada ronda, y las rondas de cursos anteriores (E08).
 - Practicar o hacer la prueba (E06, E07).
 
 ## Decisiones relacionadas
@@ -123,7 +123,7 @@ qué ronda practicar (E06) o hacer la prueba (E07).
 | Duda | Responde | Respuesta |
 |---|---|---|
 | ¿El alumno ve las rondas que todavía no han empezado? | Responsable de producto | No, porque el profesor aún puede cambiarlas (R4). |
-| ¿Cómo se reparte la consulta de rondas entre esta historia y el historial de E08? | Responsable de producto | Aquí, nombre, fechas y verbos de la clase activa; en E08, el contenido de las prácticas, las pruebas, la nota máxima y las clases anteriores. Esta historia ya muestra esos campos, vacíos (R8). |
+| ¿Cómo se reparte la consulta de rondas entre esta historia y el historial de E08? | Responsable de producto | Aquí, nombre, fechas y verbos del curso activo; en E08, el contenido de las prácticas, las pruebas, la nota máxima y los cursos anteriores. Esta historia ya muestra esos campos, vacíos (R8). |
 
 ## Historial
 
