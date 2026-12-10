@@ -79,22 +79,28 @@ decisión y, al final, la plantilla de una decisión.
   no un fichero aparte: se crea copiando la plantilla del final del documento y se añade al final de "Decisiones". El identificador es correlativo y no se reutiliza nunca,
   aunque la decisión se rechace.
 - Los metadatos van en una lista al principio de la sección, con los campos de MADR: **Estado** (`status`), **Fecha**
-  (`date`, `aaaa-mm-dd`), **Decisores** (`decision-makers`) y, opcionales, **Consultados** (`consulted`) e
-  **Informados** (`informed`).
+  (`date`, `aaaa-mm-dd`) y **Decisores** (`decision-makers`). No se registran Consultados ni Informados.
 - Apartados de cada decisión (subsecciones `###` de su sección), en este orden (los marcados como opcionales se pueden omitir):
 
   | Sección | Equivale en MADR a | Contenido |
   |---|---|---|
   | `## ADR-X-nnnn: <título>` | título | El problema y la solución elegida, en breve |
   | Contexto y planteamiento del problema | Context and Problem Statement | Qué obliga a decidir |
-  | Factores de decisión (opcional) | Decision Drivers | Fuerzas o requisitos que pesan en la decisión |
   | Opciones consideradas | Considered Options | Lista numerada de opciones |
   | Resultado de la decisión | Decision Outcome | `Opción elegida: «<opción>», porque <justificación>` |
-  | → Consecuencias | Consequences | Viñetas `Bueno, porque…`, `Malo, porque…` o `Neutral, porque…` |
-  | → Confirmación (opcional) | Confirmation | Cómo se comprueba que se cumple (test, comprobación de arranque, revisión...) |
+  | → Consecuencias de la decisión | Consequences | Viñetas `Bueno, porque…`, `Malo, porque…` o `Neutral, porque…` |
   | Pros y contras de las opciones (opcional) | Pros and Cons of the Options | Una subsección por opción con `Bueno/Malo/Neutral, porque…` |
   | Más información | More Information | `Sustituye a`, `Componentes afectados` (técnico) o `Ámbito` (negocio), `Relacionadas` y, en los técnicos, dónde está documentado |
 - Los ADR de negocio MUST NOT contener detalles técnicos (mismo criterio que el PRD).
+
+**Brevedad y fidelidad.** Un ADR es un registro breve de lo que se decidió, no un análisis.
+- Se escribe con la menor extensión que permita entenderlo: el título y el resumen en una o dos frases, el contexto en
+  pocas líneas y las consecuencias en viñetas cortas. El apartado opcional (Pros y contras de las opciones) se omite salvo que se
+  hayan discutido; no se rellena por completar la plantilla.
+- Un ADR MUST recoger solo lo que se ha tratado con el usuario en la conversación: las opciones que se discutieron, la
+  decisión que se tomó y los motivos y consecuencias que se mencionaron. La IA MUST NOT inventar opciones descartadas,
+  decisores, consultados, factores, consecuencias, motivos ni fechas. Si falta un dato necesario para completar un apartado
+  obligatorio, lo pregunta al usuario; si el apartado es opcional, lo omite.
 
 **Registro de solo añadir (*append-only*).**
 - Un ADR aceptado MUST NOT modificarse ni borrarse: ni su contexto, ni sus opciones, ni su decisión, ni sus

@@ -31,15 +31,6 @@ Es una decisión de empresa, no solo de este proyecto: la plataforma (lenguaje y
 elige valorando los proyectos que la empresa desarrolla habitualmente y las competencias de su equipo de desarrollo. Es
 la decisión de partida: las demás decisiones técnicas se toman sobre ella. ¿Con qué plataforma se construye?
 
-### Factores de decisión
-
-- Experiencia del equipo de desarrollo de la empresa.
-- Un único lenguaje en servidor y cliente.
-- Poder reaprovechar el conocimiento y los componentes en apps nativas.
-- Experiencia previa en proyectos que despliegan por separado el backend y el frontend, e incluyen un servidor
-  OpenID Connect propio: funcionan, pero cada pieza tiene su despliegue, su configuración y su ciclo de versiones.
-- Voluntad de producto de un despliegue más rápido y unificado.
-
 ### Opciones consideradas
 
 1. .NET 10 con Blazor Web App (C# en servidor y cliente).
@@ -59,7 +50,7 @@ WebAssembly separado del servidor de autorización obliga a varias redirecciones
 redirigir al servidor OpenID Connect, iniciar sesión, volver al *callback* y volver a arrancar la app). Con el frontend en
 el mismo despliegue, la sesión es la cookie del propio sitio y la primera carga llega ya prerenderizada.
 
-#### Consecuencias
+#### Consecuencias de la decisión
 
 - Bueno, porque un solo lenguaje y unas mismas clases para la API y los formularios evitan duplicar modelos y
   validaciones.
@@ -88,14 +79,6 @@ La empresa despliega habitualmente sin contenedores. Se quiere pasar a contenedo
 certificados SSL. Sobre la plataforma elegida ([ADR-T-0000](#adr-t-0000-plataforma-net-10-con-blazor-web-app-en-servidor-y-cliente)),
 hay que decidir cuántas unidades de despliegue tiene la aplicación: frontend, backend (API) y servidor OpenID Connect.
 
-### Factores de decisión
-
-- Tiempo de carga inicial (prioritario).
-- Voluntad de producto de un despliegue más rápido y unificado.
-- Piloto de baja carga: no se espera necesitar varias instancias.
-- Una sola configuración y una única versión de cliente y API.
-- Que sirva de arquitectura de transición a contenedores y se pueda separar más adelante con pocos cambios.
-
 ### Opciones consideradas
 
 1. Un único contenedor: frontend Blazor, API, servidor OpenID Connect y hub SignalR en el mismo proceso.
@@ -111,7 +94,7 @@ despliegue y una sola configuración, y deja abierta la separación: la API ya a
 alta un cliente WebAssembly con tokens (`irregularverbs-wasm`, con `Server:ClientBaseURL`) y el servidor distingue su
 dirección pública, el emisor de los tokens y la dirección interna.
 
-#### Consecuencias
+#### Consecuencias de la decisión
 
 - Bueno, porque la carga inicial es rápida: login estático y modo Server mientras se descarga WebAssembly.
 - Bueno, porque hay un único despliegue, una configuración y una versión de cliente y API.
@@ -145,14 +128,6 @@ visita, aunque el dato fuera el mismo en todas (datos generales o maestros, como
 solo evita la segunda llamada del render interactivo de esa misma carga, y una caché en memoria en los servicios del cliente
 no evita la del prerender. ¿Cómo se cargan los datos iniciales sin repetir llamadas al navegar?
 
-### Factores de decisión
-
-- No repetir las llamadas de los datos maestros al navegar.
-- Conservar el prerender (HTML inmediato en la carga completa) y la autenticación en WebAssembly
-  (`AddAuthenticationStateSerialization`, que viaja en el estado persistido del prerender).
-- Las páginas de Identity deben seguir siendo estáticas (la cookie necesita una petición HTTP real).
-- Un patrón sencillo y uniforme para las páginas.
-
 ### Opciones consideradas
 
 1. Interactividad por página y caché en el servidor (`IMemoryCache` en el host) para el prerender.
@@ -177,7 +152,7 @@ carga completa, en Server y en WebAssembly, y ninguna al navegar.
 - `ErrorBoundaryPlataforma` pasa al layout, y `AvisoNuevaVersion` y `RegistroNavegacion` heredan el modo del router y
   empiezan en `OnAfterRenderAsync`.
 
-#### Consecuencias
+#### Consecuencias de la decisión
 
 - Bueno, porque la navegación se hace en el navegador o en el circuito: sin prerender ni llamadas repetidas a los datos
   maestros.
@@ -190,11 +165,6 @@ carga completa, en Server y en WebAssembly, y ninguna al navegar.
 - Neutral, porque `AvisoNuevaVersion` también se ejecuta en Server, donde el aviso nunca aparece (la versión es la desplegada).
 - Neutral, porque los tests E2E que dependen de una llamada desde el navegador preparan antes WebAssembly
   (`PrepararWebAssemblyAsync`).
-
-#### Confirmación
-
-Tests de integración y E2E (`AvisoNuevaVersionTests` con `PrepararWebAssemblyAsync`). La caché se comprobó contando
-`ListarClientesQuery` en el log de rendimiento al cargar `/tareas` y navegar a `/clientes`, en Server y en WebAssembly.
 
 ### Pros y contras de las opciones
 
@@ -247,16 +217,6 @@ sus propias escrituras y al cerrar sesión. Un cambio de otra persona no se ve h
 pestaña puede mostrar, durante horas, un catálogo que ya cambió. ¿Cómo se entera cada cliente de que un dato que tiene en
 caché ha cambiado en el servidor?
 
-### Factores de decisión
-
-- Que el cambio de otra persona se vea al navegar, sin recargar.
-- Que lo decida el servidor, donde está la regla de negocio que cambia el dato (también los cambios indirectos, como la
-  tarea que activa su cliente), y no cada página.
-- Que solo se avise de cambios confirmados (después del commit).
-- Que sea opcional por entidad: solo las que se guardan en caché.
-- Que funcione en los dos modos interactivos (Server y WebAssembly) y respete las capas (`Domain` ← `Application` ←
-  `Infrastructure`).
-
 ### Opciones consideradas
 
 1. Caducidad por tiempo en la caché de cada servicio del cliente.
@@ -284,7 +244,7 @@ cambios del agregado, también los indirectos, solo cuando se confirman y sin re
 - Se activa por entidad: un valor en `EntidadSincronizada`, el evento de cambio en el agregado, su handler en `Application` y
   la entidad en `EntidadesSincronizadas` del servicio del cliente. Una entidad sin esas piezas no se sincroniza.
 
-#### Consecuencias
+#### Consecuencias de la decisión
 
 - Bueno, porque los cambios de otras personas se ven en la siguiente consulta del dato (al navegar), sin recargar.
 - Bueno, porque el aviso sale del dominio: cubre cualquier command que cambie el agregado, también los cambios hechos por
@@ -300,13 +260,6 @@ cambios del agregado, también los indirectos, solo cuando se confirman y sin re
   (no se filtra por permisos).
 - Neutral, porque el hub pasa a autenticar con la cookie y el token Bearer (antes, con el esquema de validación de
   OpenIddict, que no está registrado).
-
-#### Confirmación
-
-Unit tests de los eventos de `Cliente`, de `ClienteCambiadoEventHandler`, de `CanalCambiosEntidadesLocal` y de
-`NotificadorCambiosEntidades`; tests de integración `SincronizacionCacheClientesTests` (alta, modificación, baja, baja
-rechazada, cambio indirecto por una tarea y exclusión del origen), y E2E `SincronizacionCacheTests`, que comprueban en
-WebAssembly y en Server que un alta hecha desde otra sesión se ve al navegar sin recargar.
 
 ### Pros y contras de las opciones
 
@@ -373,7 +326,7 @@ Opción elegida: «configurar la autenticación existente»:
 - Las altas se hacen con `CrearUsuarioCommand` con envío de credenciales por correo, que genera la contraseña y marca
   `DebeCambiarPassword`.
 
-#### Consecuencias
+#### Consecuencias de la decisión
 
 - Bueno, porque el registro, el login con Google, la contraseña provisional y el cambio obligatorio ya existen.
 - Neutral, porque enviar las credenciales exige un proveedor de correo real (`EmailProvider:Provider` distinto de
@@ -397,7 +350,8 @@ Opción elegida: «configurar la autenticación existente»:
 ## Plantilla de una decisión
 
 Se copia el bloque siguiente al final de "Decisiones", se sustituye `nnnn` por el siguiente número libre y se rellenan
-los campos. Los títulos de la plantilla ya tienen el nivel que deben tener en el documento.
+solo los apartados sobre los que se ha hablado con el usuario: nada se inventa. Los títulos de la plantilla ya tienen
+el nivel que deben tener en el documento.
 
 ````markdown
 ## ADR-T-nnnn: <Título breve: el problema resuelto y la solución elegida>
@@ -405,55 +359,35 @@ los campos. Los títulos de la plantilla ya tienen el nivel que deben tener en e
 - **Estado:** Propuesta <!-- Propuesta | Aceptada | Rechazada | Sustituida por ADR-T-nnnn -->
 - **Fecha:** <aaaa-mm-dd>
 - **Decisores:** <personas o rol que deciden>
-- **Consultados:** <personas consultadas (comunicación en ambos sentidos); opcional>
-- **Informados:** <personas informadas (comunicación en un sentido); opcional>
 
 ### Contexto y planteamiento del problema
 
-<!-- Qué situación técnica obliga a decidir, en dos o tres frases o como pregunta. Se pueden enlazar incidencias o
-hallazgos. -->
-
-### Factores de decisión
-
-<!-- Opcional. Fuerzas o requisitos que pesan en la decisión. -->
-
-- <factor 1>
-- <factor 2>
+<!-- Qué situación técnica obliga a decidir, en pocas líneas. -->
 
 ### Opciones consideradas
 
 1. <opción 1>
 2. <opción 2>
-3. <opción 3>
 
 ### Resultado de la decisión
 
-Opción elegida: «<opción>», porque <justificación: cumple el factor X, es la única que..., etc.>.
+Opción elegida: «<opción>», porque <justificación>.
 
-#### Consecuencias
+#### Consecuencias de la decisión
+
+<!-- Qué se gana y qué se acepta, en viñetas cortas. -->
 
 - Bueno, porque <consecuencia positiva>.
-- Malo, porque <consecuencia negativa o coste que se acepta>.
-- Neutral, porque <consecuencia sin valoración clara>.
-
-#### Confirmación
-
-<!-- Opcional. Cómo se comprueba que la implementación cumple la decisión: un test de arquitectura, una comprobación de
-arranque, una revisión de código... -->
+- Malo, porque <consecuencia negativa que se acepta>.
 
 ### Pros y contras de las opciones
 
-<!-- Opcional. Una subsección por opción. -->
+<!-- Opcional: solo si se discutieron. Una subsección por opción. -->
 
 #### <opción 1>
 
-- Bueno, porque <argumento a favor>.
-- Malo, porque <argumento en contra>.
-
-#### <opción 2>
-
-- Bueno, porque <argumento a favor>.
-- Malo, porque <argumento en contra>.
+- Bueno, porque <ventaja>.
+- Malo, porque <inconveniente>.
 
 ### Más información
 

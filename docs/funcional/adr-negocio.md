@@ -58,7 +58,7 @@ bilingüe, hay que decidir en qué idioma se acepta esa traducción.
 Opción elegida: «aceptar la traducción en cualquiera de los dos idiomas», porque lo que se quiere comprobar es el
 inglés y que el alumno conoce el significado, sin favorecer ni perjudicar a quien prefiere un idioma u otro.
 
-#### Consecuencias
+#### Consecuencias de la decisión
 
 - Neutral, porque en el MVP las traducciones del catálogo no indican a qué idioma pertenecen: se muestra la primera
   como respuesta correcta y se acepta cualquiera de ellas.
@@ -96,7 +96,7 @@ Opción elegida: «parcialmente correcta, con un aviso y un descuento», igual e
 salvan las faltas leves y, con criterios distintos, parecería que el sistema se comporta de forma diferente según el
 caso. El criterio es propio de la herramienta y no depende del que se use en el aula.
 
-#### Consecuencias
+#### Consecuencias de la decisión
 
 - Bueno, porque una falta leve (*b* por *v*, *o* en lugar de *oo*...) no cuenta como un desconocimiento del verbo.
 - Malo, porque puede puntuar en parte una confusión real; es un riesgo asumido y siempre se muestra el error.
@@ -132,7 +132,7 @@ alumnos y profesores, y qué pasa si alguien entra con Google sin tener cuenta.
 Opción elegida: «sin autorregistro». El administrador da de alta a los profesores, o da el rol de profesor a una
 cuenta existente. El profesor da de alta a sus alumnos, o asocia a su clase a una cuenta existente.
 
-#### Consecuencias
+#### Consecuencias de la decisión
 
 - Neutral, porque cada alta recibe una contraseña provisional por correo, que cambia en su primer acceso, y no se
   valida el correo.
@@ -167,7 +167,7 @@ Opción elegida: «verbos nuevos más una selección aleatoria». Si la ronda ti
 entran todos. Si tiene más, entran todos los verbos nuevos (los que no salían en rondas anteriores) y el resto se
 completa al azar.
 
-#### Consecuencias
+#### Consecuencias de la decisión
 
 - Neutral, porque la selección aleatoria cambia en cada prueba: no se fija por ronda.
 
@@ -200,7 +200,7 @@ Opción elegida: «comprobar por pasos», por motivos económicos: la IA se rese
 la respuesta no es correcta y no se ha determinado antes que sea un error de escritura) para ahorrar tokens, es decir,
 el consumo que se paga al servicio de IA.
 
-#### Consecuencias
+#### Consecuencias de la decisión
 
 - Bueno, porque se reconocen sinónimos y traducciones al otro idioma que no están en el catálogo.
 - Malo, porque la IA tiene coste, depende de un servicio externo y no siempre responde igual.
@@ -254,7 +254,7 @@ habitual sin trabajo manual y deja al administrador una salida cuando el correo 
   es la propia persona quien habla con su profesor.
 - No se envía ninguna notificación a quien ya tenía cuenta cuando se le añade el perfil de profesor o una clase.
 
-#### Consecuencias
+#### Consecuencias de la decisión
 
 - Bueno, porque el alta habitual no necesita que el administrador invente ni comunique contraseñas.
 - Bueno, porque una misma persona conserva una sola cuenta aunque sea alumno y profesor.
@@ -289,7 +289,7 @@ vez (por ejemplo, para comprobar lo que ve un alumno). Hay que decidir si ser al
 Opción elegida: «sin perfil», porque cualquier usuario es un alumno en potencia y lo que le da acceso a las rondas,
 la práctica y la prueba es estar en una clase, no un perfil.
 
-#### Consecuencias
+#### Consecuencias de la decisión
 
 - Bueno, porque un profesor o el administrador pueden ser alumnos sin gestionar otro perfil.
 - Bueno, porque la cuenta que crea el profesor no necesita ningún perfil: pasa a ser alumno al quedar en su clase.
@@ -335,7 +335,7 @@ cuentas en manos de quien las crea.
   reactiva las inactivas.
 - El profesor puede dar de baja a un alumno de su clase sin que pierda la cuenta, y desactivarlo (E03).
 
-#### Consecuencias
+#### Consecuencias de la decisión
 
 - Bueno, porque se guardan menos datos de menores.
 - Bueno, porque el profesor puede actuar sobre sus alumnos sin esperar al administrador.
@@ -401,7 +401,7 @@ forma de entrar y todas las cuentas se gestionan igual, sea cual sea el dominio 
 - No se envía ninguna notificación a quien ya tenía cuenta cuando se le añade el perfil de profesor o una clase (se
   mantiene de ADR-N-0006).
 
-#### Consecuencias
+#### Consecuencias de la decisión
 
 - Bueno, porque una cuenta de Google puede seguir entrando con su contraseña si Google no está disponible.
 - Bueno, porque recuperar, restablecer y exigir el cambio de la contraseña funcionan igual en todas las cuentas.
@@ -457,7 +457,7 @@ con Google, y porque el correo identifica la cuenta y la vincula con Google.
 - El profesor puede dar de baja a un alumno de su clase sin que pierda la cuenta, y desactivarlo (E03) (se mantiene de
   ADR-N-0008).
 
-#### Consecuencias
+#### Consecuencias de la decisión
 
 - Bueno, porque se guardan menos datos de menores.
 - Bueno, porque el profesor puede actuar sobre sus alumnos sin esperar al administrador.
@@ -509,7 +509,7 @@ Opción elegida: «sustituir ADR-N-0010», porque los cambios afectan a lo que p
 - El profesor puede dar de baja a un alumno de su clase sin que pierda la cuenta, y desactivarlo y reactivarlo (E03).
 - Solo existe el administrador inicial de la instalación: nadie da ni quita el perfil de administrador.
 
-#### Consecuencias
+#### Consecuencias de la decisión
 
 - Bueno, porque se guardan menos datos de menores.
 - Bueno, porque el profesor puede actuar sobre sus alumnos sin esperar al administrador, también para reactivarlos.
@@ -539,13 +539,6 @@ cuenta obligaba a decidir qué pasa con las clases y los resultados de un menor.
 situaciones impiden entrar a la vez, qué acciones cierran las sesiones abiertas o levantan el bloqueo temporal, ni cómo
 afecta entrar con Google a una cuenta pendiente de confirmar el correo o rechazada. Tampoco había requisitos de
 contraseña ni estaban reconocidos algunos riesgos.
-
-### Factores de decisión
-
-- Los alumnos son menores de edad y solo se guarda lo imprescindible.
-- Solo existe un administrador y nadie puede dar ni quitar ese perfil (ADR-N-0011).
-- Una cuenta nueva no contiene datos sensibles.
-- No se quieren añadir exigencias que no sean imprescindibles.
 
 ### Opciones consideradas
 
@@ -599,7 +592,7 @@ quedar fijadas en un solo sitio.
   - Los mensajes de bloqueo temporal, de cuenta inactiva y de «ya se ha enviado» el enlace de recuperación revelan que el
     correo tiene cuenta.
 
-#### Consecuencias
+#### Consecuencias de la decisión
 
 - Bueno, porque no se pierden las clases ni los resultados de un menor al dar de baja su cuenta.
 - Bueno, porque el administrador no puede quedarse sin acceso por error al gestionar su propia cuenta.
@@ -613,12 +606,6 @@ quedar fijadas en un solo sitio.
   correos, no hay recuperación desde la plataforma.
 - Malo, porque quien entra siempre con Google y no conoce su contraseña depende del administrador para cambiarla.
 - Neutral, porque no se exige más a la contraseña que su longitud mínima.
-
-#### Confirmación
-
-Los criterios de aceptación de E01 recogen estas reglas; por ejemplo, E01-HU13 CA9 a CA11 (reactivar, vinculación con
-Google y cuentas sin eliminar), E01-HU14 CA11 (el administrador no gestiona su propia cuenta), E01-HU11 CA8 y CA9
-(entrar con Google), E01-HU01 CA11 y CA12 (orden de los mensajes) y E01-HU17 CA9 y CA11 (confirmar el correo).
 
 ### Más información
 
@@ -640,13 +627,6 @@ centro. Las reglas de Google (vinculación, dominios habilitados, avisos sobre l
 bloqueo temporal, el cambio obligatorio, la desactivación y la confirmación del correo) estaban repartidas en casi
 todas las historias de E01, que se hacía larga y difícil de validar. E01 es la base de todas las demás épicas y el plazo
 es de 6 semanas, mientras que en el piloto (un profesor y un alumno) basta con entrar con correo y contraseña.
-
-### Factores de decisión
-
-- El plazo máximo de 6 semanas y el orden de prioridad del PRD.
-- Cuanto antes se valide e implemente E01, antes se pueden empezar las demás épicas.
-- En el piloto, comunicar una contraseña a una sola persona no es un problema.
-- No se quiere perder lo ya decidido sobre Google (ADR-N-0009, ADR-N-0012).
 
 ### Opciones consideradas
 
@@ -673,7 +653,7 @@ imprescindible para empezar sin perder lo ya decidido sobre Google.
   revisar»: antes de validarlas de nuevo hay que comprobar que siguen siendo coherentes con E01.
 - Las reglas sobre Google de ADR-N-0009 y ADR-N-0012 siguen vigentes y se aplican cuando se implemente E09.
 
-#### Consecuencias
+#### Consecuencias de la decisión
 
 - Bueno, porque E01 es más corta y se puede validar e implementar antes.
 - Bueno, porque no se pierde nada de lo decidido sobre Google: queda en E09.
@@ -683,12 +663,6 @@ imprescindible para empezar sin perder lo ya decidido sobre Google.
   Google del centro.
 - Malo, porque si se llega al final del plazo sin tiempo, el acceso con Google es lo primero que se queda fuera.
 - Neutral, porque las historias de E09 tendrán que revisarse y validarse otra vez.
-
-#### Confirmación
-
-E01 y sus historias no tienen requerimientos, reglas ni criterios sobre Google (los movidos conservan su identificador
-con una nota que indica adónde han ido); E09 contiene E09-HU01 a E09-HU04 en estado «Pendiente de revisar», y el PRD
-sitúa E09 la última en el orden de prioridad.
 
 ### Más información
 
@@ -709,14 +683,6 @@ El catálogo de verbos es único para toda la plataforma y los profesores lo usa
 clases, que los alumnos practican, en las que hacen pruebas y que consultan en su historial. Al redactar las historias
 de E02 había que decidir cómo se carga el catálogo antes de la primera ronda y qué pasa con las rondas y las notas
 cuando el administrador retira o modifica un verbo que ya se está usando (duda abierta de E02).
-
-### Factores de decisión
-
-- El administrador tiene que tener el catálogo listo antes de la primera ronda, y el listado tiene más de un centenar
-  de verbos.
-- Lo que el alumno ya ha hecho (rondas empezadas, su historial) no debe cambiar por sorpresa.
-- Un error del catálogo no debe perjudicar ni favorecer al alumno de forma permanente.
-- Coherencia con las cuentas, que no se eliminan sino que se desactivan (ADR-N-0012).
 
 ### Opciones consideradas
 
@@ -753,7 +719,7 @@ entre en rondas que aún no han empezado.
   las respuestas de cada prueba (E07), aunque ver el detalle de las pruebas sigue fuera de alcance.
 - **Profesor.** Consulta el catálogo en solo lectura y solo ve los verbos activos.
 
-#### Consecuencias
+#### Consecuencias de la decisión
 
 - Bueno, porque el catálogo está listo desde el primer día y el administrador solo tiene que revisarlo y añadir las
   imágenes.
@@ -764,11 +730,6 @@ entre en rondas que aún no han empezado.
 - Malo, porque una ronda que todavía no ha empezado puede perder verbos sin que se avise al profesor, que lo ve en la
   ronda; qué pasa si se queda sin verbos se decide en E04.
 - Neutral, porque hay que guardar las respuestas de cada prueba (E07) para poder recalcular las notas.
-
-#### Confirmación
-
-Las historias E02-HU04 a E02-HU07 y E02-HU09 recogen estas reglas en sus criterios de aceptación; E04 y E07 las
-incluyen en su alcance.
 
 ### Más información
 
@@ -788,13 +749,6 @@ Hasta ahora solo existía el administrador inicial de la instalación y nadie po
 administrador (ADR-N-0011, del que parte ADR-N-0012). Si esa persona deja de estar disponible, pierde el acceso o
 cambia de puesto, nadie puede mantener las cuentas ni el catálogo, y al ampliar el piloto a una clase o a un centro la
 gestión recae en una sola persona.
-
-### Factores de decisión
-
-- Que la plataforma no dependa de una sola persona para mantener las cuentas y el catálogo.
-- Que nunca se pueda quedar sin ningún administrador por un error.
-- Coherencia con el resto de perfiles: el perfil de administrador es independiente del de profesor y de ser alumno
-  (ADR-N-0007).
 
 ### Opciones consideradas
 
@@ -823,7 +777,7 @@ administrador: quien actúa no puede quitarse el perfil ni desactivarse, así qu
 - El resto de ADR-N-0012 sigue vigente: esta decisión solo cambia el factor «solo existe un administrador y nadie puede
   dar ni quitar ese perfil».
 
-#### Consecuencias
+#### Consecuencias de la decisión
 
 - Bueno, porque la plataforma no depende de una sola persona.
 - Bueno, porque siempre queda al menos un administrador con acceso.
@@ -832,11 +786,6 @@ administrador: quien actúa no puede quitarse el perfil ni desactivarse, así qu
   lo sepa: se confía en las personas a las que se da el perfil.
 - Neutral, porque el administrador sigue sin poder corregir sus propios datos, pero ahora puede hacerlo otro
   administrador.
-
-#### Confirmación
-
-E01-HU18 recoge estas reglas en sus criterios de aceptación (CA1 a CA8); E01-HU13 RN1 y E01-HU14 RN6 las aplican a la
-desactivación y a la gestión de las cuentas de otros administradores.
 
 ### Más información
 
@@ -857,12 +806,6 @@ La plataforma tiene búsquedas por texto (las cuentas en la gestión de usuarios
 respuestas de los alumnos, entre ellas las traducciones en castellano y catalán, que llevan acentos (p. ej. «reír»,
 «Núria»). Había que decidir si una palabra con acento y la misma sin él se tratan como iguales.
 
-### Factores de decisión
-
-- Quien busca no siempre escribe los acentos y espera encontrar lo que busca.
-- La ortografía forma parte de lo que se aprende: una traducción sin su acento no está bien escrita.
-- El mismo criterio en todas las búsquedas de la plataforma.
-
 ### Opciones consideradas
 
 1. No distinguir los acentos en ningún caso.
@@ -879,16 +822,12 @@ tiene que ser exacto.
 - La corrección distingue las palabras con acento de las que no lo llevan: una respuesta sin un acento que lleva el
   catálogo, o con uno que no lleva, no es igual a la respuesta correcta.
 
-#### Consecuencias
+#### Consecuencias de la decisión
 
 - Bueno, porque las búsquedas encuentran lo que se busca aunque no se escriban los acentos.
 - Bueno, porque la corrección no da por bien escrita una palabra a la que le falta o le sobra un acento.
 - Neutral, porque queda por decidir si un acento que falta o sobra cuenta como un error leve de escritura (con una parte
   de la nota) o como una respuesta incorrecta (duda abierta de E05).
-
-#### Confirmación
-
-E01-HU14 CA17 y E02-HU01 CA9 comprueban las búsquedas sin acentos; las historias de E05 recogerán la corrección.
 
 ### Más información
 
@@ -908,13 +847,6 @@ Al redactar las historias de E03 quedaban por decidir varias reglas de las clase
 alumno que ya está en otra clase activa, qué conserva un alumno dado de baja, si una clase finalizada se puede reabrir o
 una clase se puede borrar, qué puede hacer el profesor con las cuentas de sus alumnos y qué pasa con las clases de un
 profesor que deja de serlo. E01 dejó algunas de estas dudas para esta épica (E01-HU09, E01-HU13 y E01-HU14).
-
-### Factores de decisión
-
-- Los alumnos son menores de edad: no se pierde nada de lo que han hecho y el profesor solo ve lo imprescindible.
-- Ningún profesor tiene que perder un alumno sin saberlo.
-- El profesor tiene que poder resolver solo los problemas habituales de sus alumnos, sin depender del administrador.
-- Ningún alumno se tiene que quedar en una clase sin profesor.
 
 ### Opciones consideradas
 
@@ -950,7 +882,7 @@ controla quién está en su clase y los problemas habituales se resuelven en la 
   otro profesor. No se puede quitar el perfil de profesor a quien tiene clases activas; sí se puede desactivar su
   cuenta, y después el administrador pasa sus clases a otro profesor.
 
-#### Consecuencias
+#### Consecuencias de la decisión
 
 - Bueno, porque ningún alumno pierde lo que ha hecho al cambiar de clase, al ser dado de baja o al finalizar el curso.
 - Bueno, porque ningún profesor pierde un alumno sin enterarse.
@@ -961,12 +893,6 @@ controla quién está en su clase y los problemas habituales se resuelven en la 
   como riesgo, igual que los mensajes de E01 que revelan que un correo tiene cuenta.
 - Neutral, porque mientras una clase está sin profesor (por ejemplo, con la cuenta de su profesor desactivada), sus
   alumnos siguen trabajando con las rondas que ya tenía.
-
-#### Confirmación
-
-Los criterios de aceptación de E03 recogen estas reglas; por ejemplo, E03-HU03 CA2 (alumno de otra clase activa),
-E03-HU05 CA3 (lo que conserva el alumno dado de baja), E03-HU07 CA7 (desbloquear a un alumno), E03-HU09 CA2 (reabrir
-una clase) y E03-HU13 CA1 (perfil de profesor con clases activas).
 
 ### Más información
 
@@ -985,12 +911,6 @@ una clase) y E03-HU13 CA1 (perfil de profesor con clases activas).
 Al redactar las historias de E04 quedaban por decidir qué puede hacer el profesor con una ronda que ya tiene prácticas o
 pruebas, si una ronda se puede borrar, cómo se definen sus fechas y qué pasa con una ronda que todavía no ha empezado y
 se queda sin verbos porque el administrador los ha desactivado (ADR-N-0014).
-
-### Factores de decisión
-
-- Las notas de las pruebas solo son comparables si se hicieron con los mismos verbos.
-- No se pierde el trabajo de los alumnos sin que el profesor lo sepa y lo confirme.
-- El profesor corrige sus errores (un nombre, una fecha, un verbo) sin depender del administrador.
 
 ### Opciones consideradas
 
@@ -1019,19 +939,13 @@ rondas, y no se pierde ningún resultado sin que lo confirme.
   catálogo sin distinguir acentos.
 - **Alumno.** Ve las rondas ya empezadas de su clase activa y sus verbos, no las no empezadas ni las sin verbos.
 
-#### Consecuencias
+#### Consecuencias de la decisión
 
 - Bueno, porque el profesor corrige errores sin perder el trabajo de los alumnos por descuido.
 - Bueno, porque las notas guardadas de una ronda siempre corresponden a su lista actual de verbos.
 - Malo, porque un cambio de verbos borra las pruebas de todos los alumnos de la ronda, aunque se confirme.
 - Malo, porque el profesor no sabe que una ronda se ha quedado sin verbos hasta que la ve en su lista.
 - Neutral, porque cambiar las fechas o los verbos de una ronda cambia qué verbos son nuevos en las demás.
-
-#### Confirmación
-
-Los criterios de aceptación de E04 recogen estas reglas; por ejemplo, E04-HU05 CA2 (aviso de borrado de pruebas),
-E04-HU04 CA1 (cambio de nombre sin aviso), E04-HU06 CA3 (no se borra una ronda con prácticas) y E04-HU07 CA1 (ronda sin
-verbos).
 
 ### Más información
 
@@ -1051,13 +965,6 @@ Al redactar las historias de E05 quedaban por concretar los criterios de correcc
 leve de escritura (pendiente desde ADR-N-0002), si un acento mal puesto es un error leve o una respuesta incorrecta
 (pendiente desde ADR-N-0016), cómo se puntúan las palabras que faltan o sobran en una forma, cómo se muestra la nota y
 cómo se comporta la corrección con IA (ADR-N-0005).
-
-### Factores de decisión
-
-- Distinguir un despiste de no saberse el verbo, que es el elemento diferencial del producto.
-- No premiar que el alumno escriba varias respuestas a la vez para acertar alguna.
-- Reglas sencillas, que el alumno entienda al ver su corrección.
-- El coste y la disponibilidad del servicio de IA.
 
 ### Opciones consideradas
 
@@ -1108,7 +1015,7 @@ real. Los criterios quedan así:
   recordar sus decisiones. Si no responde, la traducción se corrige sin ella (vale 0), sin aviso. Solo se le envían el
   verbo y la respuesta, nunca datos del alumno.
 
-#### Consecuencias
+#### Consecuencias de la decisión
 
 - Bueno, porque un despiste o una falta de ortografía puntúa en parte, siempre con su aviso.
 - Bueno, porque escribir varias respuestas a la vez no sube la nota.
@@ -1116,12 +1023,6 @@ real. Los criterios quedan así:
   cada corrección de una traducción dudosa tiene coste.
 - Malo, porque si la IA no responde, una traducción válida vale 0 y el alumno no sabe por qué.
 - Neutral, porque sin las prioridades 2 y 3 del plazo los errores leves, los acentos y los sinónimos valen 0.
-
-#### Confirmación
-
-Los criterios de aceptación de E05 recogen estas reglas; por ejemplo, E05-HU02 CA5 (palabras de más), E05-HU05 CA2
-(tecla de la fila de abajo), E05-HU05 CA10 (dos errores en la traducción), E05-HU06 CA4 (diéresis) y E05-HU07 CA7 (la IA
-no está disponible).
 
 ### Más información
 
@@ -1142,15 +1043,6 @@ historias de E06 había que concretar cómo se practica: si el alumno elige cada
 qué orden, cuándo se elige la pista, qué cuenta como una práctica y cómo se presentan las tarjetas de los verbos.
 Además, ninguna historia fijaba en qué orden se muestran los verbos de una ronda, y a las rondas de las clases
 anteriores del alumno solo se llega desde el historial (E08), que se implementa después.
-
-### Factores de decisión
-
-- Que practicar sea rápido y sin interrupciones: responder un verbo tras otro, sin volver a la lista cada vez.
-- Que quien practica un rato cada vez acabe repasando todos los verbos de la ronda.
-- Que el número de prácticas refleje el estudio real, porque es el dato con el que el profesor decide si mantiene la
-  herramienta.
-- Guardar solo lo necesario: los alumnos son menores de edad.
-- El plazo de 6 semanas.
 
 ### Opciones consideradas
 
@@ -1207,7 +1099,7 @@ así:
 - **Clases anteriores.** Se puede practicar en las rondas de las clases anteriores del alumno, pero se llega a ellas
   desde el historial (E08).
 
-#### Consecuencias
+#### Consecuencias de la decisión
 
 - Bueno, porque el alumno practica seguido, sin volver a la lista después de cada verbo.
 - Bueno, porque quien practica un rato cada vez acaba repasando todos los verbos de la ronda.
@@ -1216,12 +1108,6 @@ así:
 - Malo, porque, en orden alfabético, el alumno puede llegar a recordar las respuestas por la posición del verbo y no por
   el verbo.
 - Neutral, porque hasta que se implemente E08 no se practica en las rondas de las clases anteriores.
-
-#### Confirmación
-
-Los criterios de aceptación de E06 recogen estas reglas; por ejemplo, E06-HU01 CA1 (orden alfabético), E06-HU02 CA6
-(vuelta a empezar), E06-HU02 CA9 (la pista no se cambia a mitad), E06-HU03 CA4 (todo en blanco) y E06-HU04 CA1
-(continuar donde se dejó).
 
 ### Más información
 
@@ -1240,12 +1126,6 @@ Los criterios de aceptación de E06 recogen estas reglas; por ejemplo, E06-HU01 
 La corrección con IA (traducción aceptada por la IA) era la última historia de E05, junto a la corrección con los datos
 existentes. Mezclarlas hacía que E05 dependiera de un servicio externo, con coste y que no siempre responde igual, aunque
 la IA es la parte menos prioritaria y condicional del plazo. Había que decidir dónde vive y cuándo interviene.
-
-### Factores de decisión
-
-- Que la corrección con los datos existentes (catálogo, errores leves de escritura y acentos) sea siempre determinista.
-- Limitar el coste y la dependencia del servicio de IA a lo que no se ha podido resolver sin él.
-- Poder sacar la IA del alcance sin tocar E05 (ADR-N-0005).
 
 ### Opciones consideradas
 
@@ -1269,7 +1149,7 @@ reduce las consultas a la IA a lo que el código no ha podido corregir.
 - Los ADR anteriores no se modifican: donde ADR-N-0013 dice «E09» (Google) debe leerse «E10», y donde ADR-N-0019 dice
   «E05-HU07», «E09-HU01».
 
-#### Consecuencias
+#### Consecuencias de la decisión
 
 - Bueno, porque la corrección de E05 es determinista y se puede implementar y validar sin el servicio de IA.
 - Bueno, porque solo se paga la IA por lo que el código no ha podido corregir.
@@ -1277,10 +1157,6 @@ reduce las consultas a la IA a lo que el código no ha podido corregir.
 - Malo, porque una traducción incorrecta puede corregirse distinto en dos momentos, al no recordarse lo que decidió la IA
   (ya asumido en ADR-N-0019).
 - Neutral, porque cambia la numeración de las épicas y hay que leer los ADR anteriores con la equivalencia anterior.
-
-#### Confirmación
-
-E09-HU01 recoge estas reglas (R2 y RN6), y E05-HU03, E05-HU05 y E05-HU06 definen la corrección determinista previa.
 
 ### Más información
 
@@ -1299,14 +1175,6 @@ E09-HU01 recoge estas reglas (R2 y RN6), y E05-HU03, E05-HU05 y E05-HU06 definen
 Al redactar las historias de E07 había que decidir cómo se hace la prueba, qué ve el alumno al terminarla y qué pasa con
 una prueba que no llega a enviarse, que la ronda deja de estar activa o que el administrador modifica un verbo mientras
 se hace.
-
-### Factores de decisión
-
-- Que la prueba simule la del aula: sin corrección intermedia.
-- Que el alumno aprenda de sus errores en el momento en que más le interesan.
-- Que la nota máxima y el historial (E08) solo recojan pruebas terminadas.
-- Los alumnos son menores de edad: solo se guarda lo necesario.
-- El plazo del piloto.
 
 ### Opciones consideradas
 
@@ -1334,7 +1202,7 @@ repasar y deja la nota máxima y el historial limpios.
 - Al modificar un verbo, se vuelven a corregir las pruebas ya hechas con él y su nota puede subir o bajar (sin avisar
   al alumno, y sin conservar la nota anterior).
 
-#### Consecuencias
+#### Consecuencias de la decisión
 
 - Bueno, porque el alumno ve qué verbos fallar y por qué, sin perder el carácter de examen.
 - Bueno, porque la nota máxima y el historial solo cuentan pruebas completas.
@@ -1342,10 +1210,6 @@ repasar y deja la nota máxima y el historial limpios.
 - Malo, porque, sin el aviso en tiempo real, un alumno puede responder una prueba entera y enterarse al enviarla de que
   no contará.
 - Neutral, porque la nota de una prueba ya hecha puede cambiar después, al corregirse el catálogo.
-
-#### Confirmación
-
-Los criterios de aceptación de E07-HU01 a E07-HU04 y E07-HU06, y E11-HU01 para el aviso futuro.
 
 ### Más información
 
@@ -1364,13 +1228,6 @@ Los criterios de aceptación de E07-HU01 a E07-HU04 y E07-HU06, y E11-HU01 para 
 Al redactar las historias de E08 había que decidir a dónde va el alumno al entrar (también si no tiene clase activa o es
 a la vez profesor), cómo ve el profesor los resultados, qué pasa con los alumnos dados de baja y cómo se muestra la nota
 máxima.
-
-### Factores de decisión
-
-- Que el profesor sepa cuánto se practica en casa, que es el problema de partida.
-- Que el alumno pueda seguir repasando aunque no tenga clase activa.
-- Los alumnos son menores de edad: el profesor solo ve datos de uso.
-- El plazo del piloto.
 
 ### Opciones consideradas
 
@@ -1394,16 +1251,12 @@ ronda?» y a «¿cuánto estudia este alumno?» con el mismo dato.
   creen después de su baja.
 - Se muestran totales de prácticas y pruebas, y cuántos alumnos han practicado en una ronda.
 
-#### Consecuencias
+#### Consecuencias de la decisión
 
 - Bueno, porque el profesor dispone de la métrica de uso del piloto sin pantallas de informes.
 - Bueno, porque el alumno nunca se queda sin acceso a su historial.
 - Malo, porque dos vistas del profesor duplican parte de la consulta.
 - Neutral, porque un alumno de baja puede practicar en rondas creadas después de su baja.
-
-#### Confirmación
-
-Los criterios de aceptación de E08-HU01 a E08-HU06.
 
 ### Más información
 
@@ -1414,7 +1267,8 @@ Los criterios de aceptación de E08-HU01 a E08-HU06.
 ## Plantilla de una decisión
 
 Se copia el bloque siguiente al final de "Decisiones", se sustituye `nnnn` por el siguiente número libre y se rellenan
-los campos. Los títulos de la plantilla ya tienen el nivel que deben tener en el documento.
+solo los apartados sobre los que se ha hablado con el usuario: nada se inventa. Los títulos de la plantilla ya tienen
+el nivel que deben tener en el documento.
 
 ````markdown
 ## ADR-N-nnnn: <Título breve de la decisión>
@@ -1422,19 +1276,10 @@ los campos. Los títulos de la plantilla ya tienen el nivel que deben tener en e
 - **Estado:** Propuesta <!-- Propuesta | Aceptada | Rechazada | Sustituida por ADR-N-nnnn -->
 - **Fecha:** <aaaa-mm-dd>
 - **Decisores:** <personas o rol que deciden>
-- **Consultados:** <personas consultadas (comunicación en ambos sentidos); opcional>
-- **Informados:** <personas informadas (comunicación en un sentido); opcional>
 
 ### Contexto y planteamiento del problema
 
-<!-- Qué situación o necesidad de negocio obliga a decidir, en lenguaje no técnico. -->
-
-### Factores de decisión
-
-<!-- Opcional. Qué pesa en la decisión para el negocio: plazos, costes, usuarios afectados, normativa... -->
-
-- <factor 1>
-- <factor 2>
+<!-- Qué necesidad de negocio obliga a decidir, en pocas líneas y en lenguaje no técnico. -->
 
 ### Opciones consideradas
 
@@ -1445,27 +1290,18 @@ los campos. Los títulos de la plantilla ya tienen el nivel que deben tener en e
 
 Opción elegida: «<opción>», porque <justificación en lenguaje no técnico>.
 
-#### Consecuencias
+#### Consecuencias de la decisión
 
-<!-- Qué cambia para usuarios, procesos o alcance; qué se gana y qué se acepta perder. -->
+<!-- Qué cambia para usuarios, procesos o alcance, en viñetas cortas. -->
 
 - Bueno, porque <consecuencia positiva>.
 - Malo, porque <consecuencia negativa que se acepta>.
 
-#### Confirmación
-
-<!-- Opcional. Cómo comprueba negocio que se cumple la decisión (p. ej. criterios de aceptación de una historia). -->
-
 ### Pros y contras de las opciones
 
-<!-- Opcional. Una subsección por opción, con ventajas e inconvenientes para el negocio. -->
+<!-- Opcional: solo si se discutieron. Una subsección por opción. -->
 
 #### <opción 1>
-
-- Bueno, porque <ventaja>.
-- Malo, porque <inconveniente>.
-
-#### <opción 2>
 
 - Bueno, porque <ventaja>.
 - Malo, porque <inconveniente>.
