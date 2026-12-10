@@ -87,6 +87,7 @@ decisión y, al final, la plantilla de una decisión.
   | `## ADR-X-nnnn: <título>` | título | El problema y la solución elegida, en breve |
   | Contexto y planteamiento del problema | Context and Problem Statement | Qué obliga a decidir |
   | Opciones consideradas | Considered Options | Lista numerada de opciones |
+  | Factores de decisión (opcional, solo técnicos) | Decision Drivers | Fuerzas o requisitos que pesan en la decisión; va después de las opciones |
   | Resultado de la decisión | Decision Outcome | `Opción elegida: «<opción>», porque <justificación>` |
   | → Consecuencias de la decisión | Consequences | Viñetas `Bueno, porque…`, `Malo, porque…` o `Neutral, porque…` |
   | Pros y contras de las opciones (opcional) | Pros and Cons of the Options | Una subsección por opción con `Bueno/Malo/Neutral, porque…` |
@@ -95,7 +96,7 @@ decisión y, al final, la plantilla de una decisión.
 
 **Brevedad y fidelidad.** Un ADR es un registro breve de lo que se decidió, no un análisis.
 - Se escribe con la menor extensión que permita entenderlo: el título y el resumen en una o dos frases, el contexto en
-  pocas líneas y las consecuencias en viñetas cortas. El apartado opcional (Pros y contras de las opciones) se omite salvo que se
+  pocas líneas y las consecuencias en viñetas cortas. Los apartados opcionales (Factores de decisión, solo en los técnicos, y Pros y contras de las opciones) se omiten salvo que se
   hayan discutido; no se rellena por completar la plantilla.
 - Un ADR MUST recoger solo lo que se ha tratado con el usuario en la conversación: las opciones que se discutieron, la
   decisión que se tomó y los motivos y consecuencias que se mencionaron. La IA MUST NOT inventar opciones descartadas,

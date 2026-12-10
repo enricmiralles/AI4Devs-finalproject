@@ -37,6 +37,15 @@ la decisión de partida: las demás decisiones técnicas se toman sobre ella. ¿
 2. SPA en JavaScript (React, Angular o Vue) con una API ASP.NET Core.
 3. Frontend Blazor solo WebAssembly, desplegado por separado de la API y del servidor OpenID Connect.
 
+### Factores de decisión
+
+- Experiencia del equipo de desarrollo de la empresa.
+- Un único lenguaje en servidor y cliente.
+- Poder reaprovechar el conocimiento y los componentes en apps nativas.
+- Experiencia previa en proyectos que despliegan por separado el backend y el frontend, e incluyen un servidor
+  OpenID Connect propio: funcionan, pero cada pieza tiene su despliegue, su configuración y su ciclo de versiones.
+- Voluntad de producto de un despliegue más rápido y unificado.
+
 ### Resultado de la decisión
 
 Opción elegida: «.NET 10 con Blazor Web App», porque, aunque ninguno de los factores es determinante por sí solo, en
@@ -84,6 +93,14 @@ hay que decidir cuántas unidades de despliegue tiene la aplicación: frontend, 
 1. Un único contenedor: frontend Blazor, API, servidor OpenID Connect y hub SignalR en el mismo proceso.
 2. Frontend y backend desplegados por separado, con el servidor de identidad integrado en el backend.
 3. Frontend, backend y servidor de identidad, cada uno con su propio despliegue.
+
+### Factores de decisión
+
+- Tiempo de carga inicial (prioritario).
+- Voluntad de producto de un despliegue más rápido y unificado.
+- Piloto de baja carga: no se espera necesitar varias instancias.
+- Una sola configuración y una única versión de cliente y API.
+- Que sirva de arquitectura de transición a contenedores y se pueda separar más adelante con pocos cambios.
 
 ### Resultado de la decisión
 
@@ -135,6 +152,14 @@ no evita la del prerender. ¿Cómo se cargan los datos iniciales sin repetir lla
 3. Router interactivo global sin prerender y caché en memoria en los servicios del cliente.
 4. Router interactivo global con prerender, `[PersistentState]` para los datos de la página y caché en los servicios del
    cliente persistida del prerender con `RegisterPersistentService`.
+
+### Factores de decisión
+
+- No repetir las llamadas de los datos maestros al navegar.
+- Conservar el prerender (HTML inmediato en la carga completa) y la autenticación en WebAssembly
+  (`AddAuthenticationStateSerialization`, que viaja en el estado persistido del prerender).
+- Las páginas de Identity deben seguir siendo estáticas (la cookie necesita una petición HTTP real).
+- Un patrón sencillo y uniforme para las páginas.
 
 ### Resultado de la decisión
 
@@ -224,6 +249,16 @@ caché ha cambiado en el servidor?
 3. Aviso del servidor por SignalR desde el controller tras cada escritura.
 4. Aviso del servidor a partir de un evento de dominio del agregado, tratado en `Application` y enviado por `Infrastructure`
    después del commit, por SignalR (WebAssembly) y por un canal en memoria (circuitos de Server).
+
+### Factores de decisión
+
+- Que el cambio de otra persona se vea al navegar, sin recargar.
+- Que lo decida el servidor, donde está la regla de negocio que cambia el dato (también los cambios indirectos, como la
+  tarea que activa su cliente), y no cada página.
+- Que solo se avise de cambios confirmados (después del commit).
+- Que sea opcional por entidad: solo las que se guardan en caché.
+- Que funcione en los dos modos interactivos (Server y WebAssembly) y respete las capas (`Domain` ← `Application` ←
+  `Infrastructure`).
 
 ### Resultado de la decisión
 
@@ -368,6 +403,12 @@ el nivel que deben tener en el documento.
 
 1. <opción 1>
 2. <opción 2>
+
+### Factores de decisión
+
+<!-- Opcional: solo si se discutieron. Fuerzas o requisitos que pesan en la decisión. -->
+
+- <factor 1>
 
 ### Resultado de la decisión
 
