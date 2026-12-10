@@ -30,6 +30,7 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-N-0019](#adr-n-0019-criterios-de-corrección-proporción-de-palabras-errores-leves-y-corrección-con-ia) | Criterios de corrección: proporción de palabras, errores leves y corrección con IA | 2026-12-10 | Aceptada |
 | [ADR-N-0020](#adr-n-0020-práctica-seguida-la-plataforma-propone-los-verbos-y-el-alumno-elige-la-pista) | Práctica seguida: la plataforma propone los verbos y el alumno elige la pista | 2026-12-10 | Aceptada |
 | [ADR-N-0021](#adr-n-0021-la-corrección-con-ia-pasa-a-una-épica-propia-e09-y-solo-actúa-sobre-lo-incorrecto) | La corrección con IA pasa a una épica propia (E09) y solo actúa sobre lo incorrecto | 2026-12-10 | Aceptada |
+| [ADR-N-0022](#adr-n-0022-la-prueba-se-responde-verbo-a-verbo-con-detalle-de-errores-al-terminar-y-se-descarta-si-no-se-envía-a-tiempo) | La prueba se responde verbo a verbo, con detalle de errores al terminar, y se descarta si no se envía a tiempo | 2026-12-10 | Aceptada |
 
 ## Decisiones
 
@@ -1285,6 +1286,71 @@ E09-HU01 recoge estas reglas (R2 y RN6), y E05-HU03, E05-HU05 y E05-HU06 definen
 - Sustituye a: —
 - Ámbito: PRD, 7 (épicas) y 8; E05, E09 y E10
 - Relacionadas: ADR-N-0005, ADR-N-0013, ADR-N-0019
+
+## ADR-N-0022: La prueba se responde verbo a verbo, con detalle de errores al terminar, y se descarta si no se envía a tiempo
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-10
+- **Decisores:** Responsable de producto (Enric Miralles)
+
+### Contexto y planteamiento del problema
+
+Al redactar las historias de E07 había que decidir cómo se hace la prueba, qué ve el alumno al terminarla y qué pasa con
+una prueba que no llega a enviarse, que la ronda deja de estar activa o que el administrador modifica un verbo mientras
+se hace.
+
+### Factores de decisión
+
+- Que la prueba simule la del aula: sin corrección intermedia.
+- Que el alumno aprenda de sus errores en el momento en que más le interesan.
+- Que la nota máxima y el historial (E08) solo recojan pruebas terminadas.
+- Los alumnos son menores de edad: solo se guarda lo necesario.
+- El plazo del piloto.
+
+### Opciones consideradas
+
+1. Prueba de una sola pantalla, solo con la nota al terminar.
+2. Prueba verbo a verbo, con la nota y el detalle de los errores al terminar.
+3. Permitir retomar una prueba a medias o contarla como hecha.
+
+### Resultado de la decisión
+
+Opción elegida: «verbo a verbo, con nota y detalle de errores al terminar», porque da al alumno lo que necesita para
+repasar y deja la nota máxima y el historial limpios.
+
+- La prueba se responde de un verbo en uno, en tarjetas como las de la práctica, en orden aleatorio, pudiendo ir hacia
+  delante y hacia atrás. No hay corrección intermedia.
+- Solo cuenta una prueba que el alumno envía. Una prueba abandonada o a medias se descarta y no se puede retomar.
+- Al enviarla se corrige con los criterios de E05 y el catálogo vigente en ese momento (no el de cuando empezó) y el
+  alumno ve su nota y el detalle de sus errores, agrupados por verbo. Ese detalle solo se ve al terminar; consultarlo
+  después queda fuera de alcance.
+- Se guardan las respuestas de cada prueba, a diferencia de la práctica, porque tiene nota y hay que poder volver a
+  corregirla.
+- Si la ronda ya no está activa, o el profesor ha cambiado sus verbos, cuando el alumno envía la prueba, esta se descarta
+  y se le informa. El aviso en tiempo real a los alumnos conectados queda para una épica final, E11, fuera del MVP.
+- La pista de cada verbo puede ser también la traducción (se muestra la primera del catálogo).
+- Se puede enviar la prueba con verbos sin responder, tras un aviso: lo no respondido vale 0.
+- Al modificar un verbo, se vuelven a corregir las pruebas ya hechas con él y su nota puede subir o bajar (sin avisar
+  al alumno, y sin conservar la nota anterior).
+
+#### Consecuencias
+
+- Bueno, porque el alumno ve qué verbos fallar y por qué, sin perder el carácter de examen.
+- Bueno, porque la nota máxima y el historial solo cuentan pruebas completas.
+- Malo, porque quien se queda sin tiempo o pierde la conexión pierde lo respondido: tiene que empezar otra prueba.
+- Malo, porque, sin el aviso en tiempo real, un alumno puede responder una prueba entera y enterarse al enviarla de que
+  no contará.
+- Neutral, porque la nota de una prueba ya hecha puede cambiar después, al corregirse el catálogo.
+
+#### Confirmación
+
+Los criterios de aceptación de E07-HU01 a E07-HU04 y E07-HU06, y E11-HU01 para el aviso futuro.
+
+### Más información
+
+- Sustituye a: —
+- Ámbito: PRD, 4.1 (prueba) y 7 (épicas); E07 y E11
+- Relacionadas: ADR-N-0002, ADR-N-0004, ADR-N-0014, ADR-N-0019
 
 ## Plantilla de una decisión
 

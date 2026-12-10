@@ -4,8 +4,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.14 |
-| 0.15 | 2026-12-10 | La corrección con IA sale de E05 y pasa a la nueva E09, que solo actúa cuando la corrección con los datos existentes da la traducción por incorrecta; el acceso con Google pasa de E09 a E10 | [ADR-N-0021](adr-negocio.md#adr-n-0021-la-corrección-con-ia-pasa-a-una-épica-propia-e09-y-solo-actúa-sobre-lo-incorrecto) |
+| Versión | 0.16 |
 | Estado | Borrador |
 | Responsable de producto | Enric Miralles |
 | Última actualización | 2026-12-10 |
@@ -176,13 +175,19 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 
 **Prueba (alumno)**
 - Solo se puede hacer en las rondas activas, sin límite de tiempo y tantas veces como se quiera.
+- Se hace verbo a verbo, en tarjetas como las de la práctica y en orden aleatorio. El alumno puede ir hacia delante y
+  hacia atrás, y no hay corrección intermedia.
+- Solo cuenta una prueba que se envía: una prueba abandonada o a medias se descarta y no se puede retomar.
 - Verbos que entran:
   - si la ronda tiene tantos verbos como el máximo o menos, entran todos;
   - si tiene más, entran todos los verbos nuevos de la ronda (los que no salían en ninguna ronda anterior de la clase)
     y el resto se completa con una selección aleatoria, distinta en cada prueba.
 - De cada verbo se da una forma al azar como pista y el alumno completa las demás.
-- Al terminar, el alumno ve su nota en porcentaje (de 0 a 100). Se guarda el resultado de cada prueba, para poder ver
-  la evolución.
+- De cada verbo, la pista puede ser cualquiera de sus formas o la traducción.
+- Al enviarla, se corrige con el catálogo vigente en ese momento y el alumno ve su nota en porcentaje (de 0 a 100) y el
+  detalle de sus errores, agrupados por verbo. El detalle solo se ve al terminar la prueba. Si la ronda ya no está
+  activa en el momento de enviarla, la prueba se descarta.
+- Se guarda el resultado de cada prueba, con las respuestas, para poder ver la evolución.
 
 **Corrección y puntuación**
 - Cada forma que hay que completar vale un punto. La nota final es el porcentaje sobre el total.
@@ -224,8 +229,9 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 - Que cada profesor tenga su propio catálogo de verbos.
 - Distinguir las traducciones por idioma.
 - Hacer pruebas en las rondas que ya no están activas.
-- Ver el detalle de las pruebas ya hechas (respuesta a respuesta) y gráficas de evolución. Es una mejora futura.
+- Consultar más tarde el detalle de las pruebas ya hechas (solo se ve al terminar la prueba) y gráficas de evolución. Es una mejora futura.
 - El tiempo dedicado y los verbos que más falla cada alumno o la clase. Son deseables para una versión posterior.
+- Avisar en tiempo real a los alumnos conectados de que una ronda deja de estar activa: queda para una épica posterior al MVP (E11).
 - Gamificación, rankings, notificaciones y recordatorios, exportación de notas, repetición espaciada, vocabulario que
   no sean verbos irregulares, otros idiomas y una aplicación nativa.
 - Cualquier uso de las notas con valor académico.
@@ -292,7 +298,8 @@ Las épicas se agrupan por capacidades del producto. El detalle y sus historias 
 | [E07 — Prueba](epicas/E07-prueba/epica.md) | Autoevaluarse | 1 |
 | [E08 — Seguimiento e historial](epicas/E08-seguimiento-e-historial/epica.md) | Ver el progreso | 1 |
 | [E09 — Corrección con IA](epicas/E09-correccion-con-ia/epica.md) | Aceptar traducciones válidas que el catálogo no recoge, solo cuando la corrección ha dado incorrecto | 3 |
-| [E10 — Acceso con Google](epicas/E10-acceso-con-google/epica.md) | Entrar con la cuenta de Google del centro | 4 (la última) |
+| [E10 — Acceso con Google](epicas/E10-acceso-con-google/epica.md) | Entrar con la cuenta de Google del centro | 4 (la última del plazo) |
+| [E11 — Avisos en tiempo real](epicas/E11-avisos-en-tiempo-real/epica.md) | Avisar a los alumnos conectados de que una ronda deja de estar activa | Fuera del MVP |
 
 El idioma (castellano y catalán) y el uso en el móvil, la tableta y el ordenador no son una épica: los cumple cada
 historia.
@@ -315,3 +322,5 @@ historia.
 | 0.12 | 2026-12-10 | Rondas detalladas al redactar las historias de E04: nombre y fechas de día completo, máximo de la prueba opcional, partir de otra ronda, verbos nuevos, cambiar los verbos borra las pruebas con aviso y confirmación, borrar solo sin actividad y rondas sin verbos | [ADR-N-0018](adr-negocio.md#adr-n-0018-rondas-edición-borrado-y-rondas-sin-verbos) |
 | 0.13 | 2026-12-10 | Corrección y puntuación detalladas al redactar las historias de E05: un error leve vale la mitad, los acentos y la diéresis mal puestos son errores leves, regla de proporción para las palabras que faltan o sobran, nota redondeada a un entero y corrección con IA en cualquier idioma, sin recordar sus decisiones | [ADR-N-0019](adr-negocio.md#adr-n-0019-criterios-de-corrección-proporción-de-palabras-errores-leves-y-corrección-con-ia) |
 | 0.14 | 2026-12-10 | Práctica detallada al redactar las historias de E06: tarjetas con todo a la vista, verbos de la ronda en orden alfabético, la plataforma propone los verbos y el alumno solo elige la pista, continuar donde se dejó y qué cuenta como una práctica | [ADR-N-0020](adr-negocio.md#adr-n-0020-práctica-seguida-la-plataforma-propone-los-verbos-y-el-alumno-elige-la-pista) |
+| 0.15 | 2026-12-10 | La corrección con IA sale de E05 y pasa a la nueva E09, que solo actúa cuando la corrección con los datos existentes da la traducción por incorrecta; el acceso con Google pasa de E09 a E10 | [ADR-N-0021](adr-negocio.md#adr-n-0021-la-corrección-con-ia-pasa-a-una-épica-propia-e09-y-solo-actúa-sobre-lo-incorrecto) |
+| 0.16 | 2026-12-10 | Prueba detallada al redactar las historias de E07: verbo a verbo y en orden aleatorio, sin corrección intermedia, nota y detalle de errores por verbo al terminar, descarte de la prueba no enviada o enviada con la ronda caducada, corrección con el catálogo vigente al enviar; el aviso en tiempo real pasa a la nueva E11, fuera del MVP | [ADR-N-0022](adr-negocio.md#adr-n-0022-la-prueba-se-responde-verbo-a-verbo-con-detalle-de-errores-al-terminar-y-se-descarta-si-no-se-envía-a-tiempo) |
