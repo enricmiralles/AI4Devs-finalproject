@@ -23,7 +23,7 @@ preparación de la ronda (E04).
 
 | ID | Requerimiento |
 |---|---|
-| R1 | El profesor ve el listado de los verbos activos del catálogo con la misma información, el mismo orden y la misma búsqueda que el administrador (E02-HU01, R1 a R3), sin la situación. |
+| R1 | El profesor ve el listado de los verbos activos del catálogo con la misma información, el mismo orden y la misma búsqueda que el administrador (E02-HU01, R1 a R3 y RN2: sin distinguir mayúsculas ni acentos), sin la situación. |
 | R2 | El profesor puede abrir la ficha de un verbo: sus tres formas, sus traducciones en su orden (la primera, señalada) y su imagen, si la tiene. |
 | R3 | El profesor no ve los verbos desactivados ni el filtro por situación. |
 | R4 | El profesor no puede dar de alta, modificar, desactivar ni borrar verbos, ni cambiar su imagen: no se le ofrece ninguna de esas acciones. |
@@ -90,3 +90,4 @@ preparación de la ronda (E04).
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | La búsqueda no distingue las palabras con o sin acento, como en E02-HU01 (R1) | Enric Miralles (redacción asistida por IA) |

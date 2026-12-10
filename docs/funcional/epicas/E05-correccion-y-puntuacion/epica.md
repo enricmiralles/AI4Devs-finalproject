@@ -5,7 +5,7 @@
 | Estado | Borrador |
 | Prioridad | Alta (núcleo); la tolerancia a errores de escritura y la corrección con IA, según el plazo |
 | Responsable de negocio | Enric Miralles |
-| Última actualización | 2026-12-04 |
+| Última actualización | 2026-12-10 |
 
 ## Objetivo de negocio
 
@@ -25,6 +25,9 @@ Es el elemento diferencial del producto: distinguir un despiste de no saberse el
   forma tiene una sola palabra y el alumno da más de una, se descuenta en la misma proporción.
 - En una forma con dos alternativas opcionales vale cualquiera de las dos, y dar las dos no resta.
 - La traducción es correcta si coincide con cualquiera de las del catálogo, en castellano o en catalán.
+- La corrección distingue las palabras con acento de las que no lo llevan: una respuesta sin un acento que lleva el
+  catálogo, o con uno que no lleva (p. ej. «reir» en lugar de «reír»), no es igual a la respuesta correcta. Las
+  búsquedas de la plataforma, en cambio, no distinguen los acentos.
 - Se muestra siempre la respuesta correcta y, si hay error, de qué tipo es.
 - **Prioridad 2 del plazo.** Un error leve de escritura (una tecla de al lado, una letra que falta o sobra, dos letras
   cambiadas de orden) cuenta como parcialmente correcto, con un aviso y un descuento.
@@ -51,3 +54,5 @@ para poder sacarlas del alcance sin afectar al resto.
 ## Dudas abiertas
 
 - Cuánto se descuenta por un error leve de escritura (pendiente en el PRD).
+- Si un acento que falta o que sobra cuenta como un error leve de escritura (prioridad 2 del plazo) o como una
+  respuesta incorrecta.

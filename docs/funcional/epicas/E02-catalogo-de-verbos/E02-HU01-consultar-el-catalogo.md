@@ -40,7 +40,7 @@ propia vista, de solo lectura (E02-HU08).
 | ID | Regla |
 |---|---|
 | RN1 | Solo el administrador ve el catálogo completo, con los verbos desactivados. El profesor tiene su propia consulta, que solo muestra los activos (E02-HU08). Quien no es administrador ni profesor no accede al catálogo. |
-| RN2 | La búsqueda por texto no distingue mayúsculas de minúsculas y encuentra el verbo aunque el texto sea solo una parte de una forma o de una traducción. |
+| RN2 | La búsqueda por texto no distingue mayúsculas de minúsculas ni palabras con o sin acento (buscar «reir» encuentra «reír», y al revés), y encuentra el verbo aunque el texto sea solo una parte de una forma o de una traducción. |
 | RN3 | Los textos del catálogo (formas y traducciones) son los mismos sea cual sea el idioma en que se usa la plataforma: solo cambian los textos de la propia plataforma. |
 
 ## Criterios de aceptación
@@ -93,6 +93,12 @@ propia vista, de solo lectura (E02-HU08).
 - **Cuando** intento abrir el catálogo
 - **Entonces** no puedo verlo
 
+### CA9: Buscar sin acentos
+
+- **Dado** un verbo con la traducción «reír»
+- **Cuando** busco «reir»
+- **Entonces** el verbo aparece en el listado
+
 ## Fuera de alcance
 
 - La consulta del profesor, de solo lectura (E02-HU08).
@@ -108,10 +114,11 @@ propia vista, de solo lectura (E02-HU08).
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| ¿La búsqueda ignora los acentos (buscar «reir» y encontrar «reír»)? Es la misma duda que en la búsqueda de cuentas (E01-HU14). | Responsable de producto | |
+| ¿La búsqueda ignora los acentos (buscar «reir» y encontrar «reír»)? Es la misma duda que en la búsqueda de cuentas (E01-HU14). | Responsable de producto | Sí: las búsquedas no distinguen las palabras con o sin acento (RN2). La corrección, en cambio, sí las distingue (E05). |
 
 ## Historial
 
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Duda resuelta: la búsqueda no distingue las palabras con o sin acento (RN2, CA9) | Enric Miralles (redacción asistida por IA) |

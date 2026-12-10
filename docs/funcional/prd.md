@@ -4,7 +4,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.8 |
+| Versión | 0.9 |
 | Estado | Borrador |
 | Responsable de producto | Enric Miralles |
 | Última actualización | 2026-12-10 |
@@ -159,6 +159,8 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 - Si una forma tiene dos palabras obligatorias y el alumno solo da una, puntúa en proporción a las que faltan (0,5 si
   da 1 de 2). Si la forma tiene una sola palabra y el alumno da más de una, se descuenta en la misma proporción.
 - La traducción es correcta si coincide con cualquiera de las del catálogo, en castellano o en catalán.
+- La corrección distingue las palabras con acento de las que no lo llevan (p. ej. «reir» no es igual a «reír»). Las
+  búsquedas de la plataforma (cuentas, catálogo...), en cambio, no distinguen los acentos.
 - Un error leve de escritura cuenta como parcialmente correcto, con un aviso que explica el error, y se descuenta una
   parte de la nota. Son errores leves: una tecla de al lado, una letra que falta, una que sobra o dos letras cambiadas
   de orden.
@@ -271,3 +273,4 @@ historia.
 | 0.6 | 2026-12-09 | Revisión de casos límite de E01: las cuentas no se eliminan (se desactivan), el administrador no gestiona su propia cuenta, acciones que cierran las sesiones, contraseña de al menos 6 caracteres y riesgos asumidos en las cuentas | [ADR-N-0012](adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas) |
 | 0.7 | 2026-12-10 | El acceso con Google sale de E01 y pasa a E09, la última épica en implementarse; hasta entonces solo hay cuentas locales, con los mismos perfiles | [ADR-N-0013](adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse) |
 | 0.8 | 2026-12-10 | Catálogo de verbos detallado al redactar las historias de E02: catálogo precargado sin imágenes, imagen opcional, infinitivo único, borrar solo los verbos sin uso, desactivar (las rondas empezadas lo conservan y las no empezadas lo pierden), modificar con recálculo de las notas y consulta del profesor | [ADR-N-0014](adr-negocio.md#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos) |
+| 0.9 | 2026-12-10 | Las búsquedas no distinguen las palabras con o sin acento; la corrección sí las distingue | — |
