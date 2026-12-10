@@ -79,6 +79,12 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 - Tras varios intentos con una contraseña incorrecta, no se puede entrar con contraseña durante un tiempo. Además, el
   administrador (y el profesor, para sus alumnos) puede desactivar una cuenta: no se puede entrar hasta que se reactive.
   Los dos pueden reactivarla.
+- Las cuentas no se eliminan: dar de baja a alguien es desactivar su cuenta, que conserva sus datos, sus clases y sus
+  resultados. El administrador no puede gestionar su propia cuenta: solo cambia su contraseña desde «Mi cuenta» y puede
+  darse o quitarse el perfil de profesor.
+- Las acciones que cambian cómo se entra en una cuenta (desactivarla, restablecer o fijar su contraseña, exigir su
+  cambio, cambiar su correo o quitarle el perfil de profesor) cierran al momento sus sesiones abiertas. La contraseña
+  exige al menos 6 caracteres y nada más.
 - En «Mi cuenta», cada persona solo puede cambiar su contraseña. El resto de la gestión de las cuentas la hace el
   administrador, que también puede cambiar el correo de una cuenta.
 - Confirmar el correo es un ajuste de cada instalación: si está activado, las cuentas nuevas y las que cambian de correo
@@ -165,6 +171,7 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 - Que cada persona edite sus datos, cambie su correo, desvincule su cuenta de Google o elimine su cuenta desde «Mi
   cuenta».
 - Dar o quitar el perfil de administrador: solo existe el administrador inicial de la instalación.
+- Eliminar cuentas: se desactivan.
 - Varios centros.
 - Que cada profesor tenga su propio catálogo de verbos.
 - Distinguir las traducciones por idioma.
@@ -213,6 +220,7 @@ informes.
 | El alcance no cabe en las 6 semanas | No se llega a producción a tiempo | Prioridad fijada; el acceso con Google y, después, la corrección con IA son lo primero que sale del alcance |
 | **Riesgo asumido:** la tolerancia a errores da por buena en parte una confusión real | El alumno puede creer que domina el verbo cuando no es así | Se asume a propósito: la herramienta tiene su propio criterio de puntuación, que no depende del que se use en el aula (donde un profesor también puede dar por medio bien un error ortográfico o tipográfico). Siempre se muestra el error y se descuenta una parte de la nota |
 | La corrección con IA tiene coste, depende de un servicio externo y no siempre responde igual | Notas que no se pueden reproducir, o un coste inesperado | Solo como último paso y solo para la traducción |
+| **Riesgo asumido en las cuentas:** la contraseña temporal de una invitación no caduca; quien conozca el correo de otra persona puede mantener bloqueado su acceso con contraseña; algunos mensajes (bloqueo temporal, cuenta inactiva, enlace ya enviado) revelan que un correo tiene cuenta | Acceso a una cuenta nueva por error en el correo, molestias a una persona, saber quién tiene cuenta | Una cuenta nueva no contiene datos sensibles; el administrador puede restablecer la contraseña y desbloquear la cuenta |
 | Un piloto con un solo alumno | No permite concluir que la herramienta mejore el aprendizaje | El piloto valida que funciona; el efecto en el aprendizaje se mide al ampliar a una clase |
 
 **Pendiente de decidir**
@@ -248,4 +256,5 @@ historia.
 | 0.3 | 2026-12-09 | Acceso y cuentas detallados al redactar las historias de E01: dos formas de alta, el alumno no es un perfil, mensaje a quien entra con Google sin cuenta (solo un mensaje, sin avisar a nadie), dominios de Google, bloqueo temporal y cuentas inactivas, «Mi cuenta» mínima | [ADR-N-0006](adr-negocio.md#adr-n-0006-alta-de-cuentas-por-invitación-o-con-contraseña-permanente), [ADR-N-0007](adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil), [ADR-N-0008](adr-negocio.md#adr-n-0008-cuenta-mínima-y-desactivación-de-cuentas) |
 | 0.4 | 2026-12-09 | Todas las cuentas tienen contraseña propia y el acceso con Google no depende de ella; el bloqueo temporal solo afecta a la contraseña; confirmar el correo pasa a ser un ajuste de la instalación; el administrador puede cambiar el correo de una cuenta | [ADR-N-0009](adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella), [ADR-N-0010](adr-negocio.md#adr-n-0010-cuenta-mínima-bloqueo-temporal-de-la-contraseña-y-desactivación-de-cuentas) |
 | 0.5 | 2026-12-09 | Revisión de coherencia de E01: «Mi cuenta» sin desvincular Google, el profesor reactiva a sus alumnos, el administrador fija contraseñas y reenvía la confirmación del correo, página de cuenta pendiente de activación, sin reenvíos mientras el enlace siga vigente, solo el administrador inicial, el correo de una cuenta con Google vinculado no se cambia | [ADR-N-0011](adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor) |
+| 0.6 | 2026-12-09 | Revisión de casos límite de E01: las cuentas no se eliminan (se desactivan), el administrador no gestiona su propia cuenta, acciones que cierran las sesiones, contraseña de al menos 6 caracteres y riesgos asumidos en las cuentas | [ADR-N-0012](adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas) |
 | 0.7 | 2026-12-10 | El acceso con Google sale de E01 y pasa a E09, la última épica en implementarse; hasta entonces solo hay cuentas locales, con los mismos perfiles | [ADR-N-0013](adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse) |

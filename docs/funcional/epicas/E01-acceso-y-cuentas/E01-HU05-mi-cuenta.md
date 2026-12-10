@@ -38,7 +38,7 @@ la cuenta de Google se ha movido a E09-HU03.
 | ID | Regla |
 |---|---|
 | RN1 | Todas las cuentas tienen contraseña ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)). |
-| RN2 | El nombre, los apellidos y el resto de la gestión de la cuenta, incluido desactivarla, los hace el administrador (E01-HU13, E01-HU14) ([ADR-N-0011](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)). |
+| RN2 | El nombre, los apellidos y el resto de la gestión de la cuenta, incluido desactivarla, los hace el administrador (E01-HU13, E01-HU14) ([ADR-N-0012](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)). |
 | RN3 | La contraseña nueva tiene que tener al menos 6 caracteres. No se exige nada más. |
 | RN4 | *Movido a [E09-HU03](../E09-acceso-con-google/E09-HU03-vincular-cuenta-de-google.md) (RN1): solo se vinculan cuentas de Google de los dominios habilitados.* |
 | RN5 | Cambiar la contraseña quita la marca de cambio obligatorio, si la cuenta la tenía (E01-HU03). |
@@ -107,7 +107,7 @@ la cuenta de Google se ha movido a E09-HU03.
 ## Decisiones relacionadas
 
 - [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
-- [ADR-N-0011: Cuenta mínima sin desvincular Google y gestión de cuentas por el administrador y el profesor](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)
+- [ADR-N-0012: Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)
 - [ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)
 
 ## Dudas abiertas
@@ -129,3 +129,4 @@ la cuenta de Google se ha movido a E09-HU03.
 | 2026-12-09 | Perfil con los perfiles del PRD, según la plantilla | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Revisión de casos límite: contraseña de 6 caracteres (RN3), vincular solo con dominios habilitados (R3, CA10), cierre de las demás sesiones (R8, CA11), quien no conoce su contraseña la pide al administrador (RN6), sin eliminación de cuentas (RN2) y el administrador cambia su contraseña aquí (RN7) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Solo cuentas locales: «Mi cuenta» solo cambia la contraseña; vincular Google se separa en E09-HU03 y el aviso de las cuentas de Google pasa a E09-HU04 (ADR-N-0013) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Enlace a la decisión vigente (ADR-N-0012 sustituye a ADR-N-0011) | Enric Miralles (redacción asistida por IA) |

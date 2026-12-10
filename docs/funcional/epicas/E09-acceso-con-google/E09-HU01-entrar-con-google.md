@@ -115,7 +115,7 @@ acceso con Google se activará en el piloto cuando se implemente esta épica, la
 ## Decisiones relacionadas
 
 - [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
-- [ADR-N-0011: Cuenta mínima sin desvincular Google y gestión de cuentas por el administrador y el profesor](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)
+- [ADR-N-0012: Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)
 - [ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)
 
 ## Dudas abiertas
@@ -139,3 +139,4 @@ acceso con Google se activará en el piloto cuando se implemente esta épica, la
 | 2026-12-09 | Perfil con los perfiles del PRD, según la plantilla | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Revisión de casos límite: la verificación de Google no confirma el correo; la entrada rechazada por cuenta inactiva o dominio no habilitado no vincula y la de una cuenta pendiente sí (R8, R9, RN4, CA8); el dominio no habilitado prevalece sobre cualquier otro mensaje (R4, CA9); alias «+» (RN5) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Movida de E01 (era E01-HU11) a E09, la última épica (ADR-N-0013). Incorpora lo relativo a Google de E01-HU02 (RN7), E01-HU03 (R7, CA6) y E01-HU17 (CA10). Pendiente de revisar | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Enlace a la decisión vigente (ADR-N-0012 sustituye a ADR-N-0011) | Enric Miralles (redacción asistida por IA) |

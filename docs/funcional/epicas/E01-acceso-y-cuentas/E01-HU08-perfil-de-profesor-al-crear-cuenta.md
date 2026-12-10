@@ -81,6 +81,7 @@ el piloto), no se crea otra: se le añade el perfil a la que ya tiene.
 
 - [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
 - [ADR-N-0007: El alumno no es un perfil](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)
+- [ADR-N-0012: Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)
 
 ## Dudas abiertas
 
@@ -95,3 +96,4 @@ el piloto), no se crea otra: se le añade el perfil a la que ya tiene.
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Enlace a la decisión vigente (ADR-N-0009 sustituye a ADR-N-0006) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Revisión de casos límite: el administrador puede darse a sí mismo el perfil de profesor (RN5, CA5) y «recordarme» es una sesión nueva (RN3) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Enlace a ADR-N-0012, que afecta a esta historia | Enric Miralles (redacción asistida por IA) |

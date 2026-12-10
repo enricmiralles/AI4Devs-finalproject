@@ -83,6 +83,7 @@ cualquier dominio ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-prop
 ## Decisiones relacionadas
 
 - [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
+- [ADR-N-0012: Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)
 - [ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)
 
 ## Dudas abiertas
@@ -103,3 +104,4 @@ cualquier dominio ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-prop
 | 2026-12-09 | Se indica que E01-HU10 está eliminada | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Revisión de casos límite: contraseña de 6 caracteres (RN2), nombre y apellidos obligatorios (R5), fallo al enviar la confirmación (R2, CA6) y tratamiento del correo (RN6) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Solo cuentas locales: lo relativo a los dominios de Google se mueve a E09-HU04 (CA5, RN6; ADR-N-0013) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Enlace a ADR-N-0012, que afecta a esta historia | Enric Miralles (redacción asistida por IA) |

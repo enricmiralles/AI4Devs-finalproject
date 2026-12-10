@@ -69,6 +69,7 @@ cuenta se conserva y la persona puede seguir siendo alumno.
 ## Decisiones relacionadas
 
 - [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
+- [ADR-N-0012: Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)
 
 ## Dudas abiertas
 
@@ -83,3 +84,4 @@ cuenta se conserva y la persona puede seguir siendo alumno.
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Enlace a la decisión vigente (ADR-N-0009 sustituye a ADR-N-0006) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Revisión de casos límite: al quitar el perfil se cierran las sesiones abiertas (R3, CA4) y el administrador puede quitárselo a sí mismo (RN4) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Enlace a ADR-N-0012, que afecta a esta historia | Enric Miralles (redacción asistida por IA) |

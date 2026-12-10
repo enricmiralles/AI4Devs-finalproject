@@ -17,7 +17,7 @@ de varios intentos con una contraseña incorrecta **para** que nadie pueda entra
 
 La plataforma ya bloquea temporalmente las cuentas tras varios intentos fallidos. El bloqueo temporal es distinto de
 una cuenta inactiva: se levanta solo al pasar el tiempo, sin que nadie intervenga. Solo afecta al acceso con
-contraseña ([ADR-N-0011](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)). En el piloto se mantienen los valores
+contraseña ([ADR-N-0012](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)). En el piloto se mantienen los valores
 actuales: 5 intentos y 15 minutos.
 
 ## Requerimientos
@@ -37,9 +37,9 @@ actuales: 5 intentos y 15 minutos.
 
 | ID | Regla |
 |---|---|
-| RN1 | El bloqueo temporal y la cuenta inactiva son situaciones distintas: el primero se levanta solo; la segunda, solo cuando se reactiva la cuenta ([ADR-N-0011](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)). |
+| RN1 | El bloqueo temporal y la cuenta inactiva son situaciones distintas: el primero se levanta solo; la segunda, solo cuando se reactiva la cuenta ([ADR-N-0012](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)). |
 | RN2 | Solo cuentan los intentos con contraseña. |
-| RN3 | El mensaje de bloqueo temporal revela que el correo tiene cuenta; se acepta como excepción a E01-HU01 R3 ([ADR-N-0011](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)). |
+| RN3 | El mensaje de bloqueo temporal revela que el correo tiene cuenta; se acepta como excepción a E01-HU01 R3 ([ADR-N-0012](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)). |
 | RN4 | El recuento de los intentos fallidos y del bloqueo funciona como hasta ahora en la plataforma: no se define ninguna regla nueva (ventana de tiempo, prórroga del bloqueo...). |
 | RN5 | Riesgo aceptado: quien conozca el correo de otra persona puede mantener bloqueado su acceso con contraseña repitiendo intentos fallidos. Mientras tanto, el administrador puede desbloquearla. |
 
@@ -97,7 +97,7 @@ actuales: 5 intentos y 15 minutos.
 
 ## Decisiones relacionadas
 
-- [ADR-N-0011: Cuenta mínima sin desvincular Google y gestión de cuentas por el administrador y el profesor](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)
+- [ADR-N-0012: Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)
 - [ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)
 
 ## Dudas abiertas
@@ -120,3 +120,4 @@ actuales: 5 intentos y 15 minutos.
 | 2026-12-09 | Perfil con los perfiles del PRD, según la plantilla | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Revisión de casos límite: recuperar, restablecer, fijar y reactivar levantan el bloqueo (R8); el recuento no cambia (RN4); riesgo aceptado de bloqueo por terceros (RN5); precedencia con cuenta inactiva o pendiente (R3) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Solo cuentas locales: entrar con Google durante el bloqueo se mueve a E09-HU01 (R7, RN5, CA6; ADR-N-0013) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Enlace a la decisión vigente (ADR-N-0012 sustituye a ADR-N-0011) | Enric Miralles (redacción asistida por IA) |

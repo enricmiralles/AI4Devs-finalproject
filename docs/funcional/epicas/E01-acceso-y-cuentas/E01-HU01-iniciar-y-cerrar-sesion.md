@@ -43,7 +43,7 @@ persona después de entrar lo definen las demás épicas (por ejemplo, el alumno
 | RN2 | Tras varios intentos con una contraseña incorrecta, no se puede entrar con contraseña durante un tiempo (E01-HU02). |
 | RN3 | Si la cuenta tiene la marca de cambio obligatorio de contraseña, antes de seguir tiene que cambiarla (E01-HU03). |
 | RN4 | Las pantallas se ven en castellano o en catalán, según el idioma elegido, y se pueden usar en el móvil, la tableta y el ordenador. |
-| RN5 | Excepciones aceptadas: el mensaje de bloqueo temporal (E01-HU02) ([ADR-N-0011](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)) y el de cuenta inactiva (R5) solo los ven las cuentas que existen, así que revelan que el correo tiene cuenta. |
+| RN5 | Excepciones aceptadas: el mensaje de bloqueo temporal (E01-HU02) ([ADR-N-0012](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)) y el de cuenta inactiva (R5) solo los ven las cuentas que existen, así que revelan que el correo tiene cuenta. |
 | RN6 | Cuando varias situaciones impiden entrar con contraseña, se muestra solo el mensaje de la primera de esta lista: 1) cuenta inactiva, sea cual sea la contraseña; 2) cuenta pendiente de confirmar el correo, solo si la contraseña es correcta (E01-HU17); 3) bloqueo temporal (E01-HU02); 4) acceso no válido. |
 
 ## Criterios de aceptación
@@ -130,7 +130,7 @@ persona después de entrar lo definen las demás épicas (por ejemplo, el alumno
 ## Decisiones relacionadas
 
 - [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
-- [ADR-N-0011: Cuenta mínima sin desvincular Google y gestión de cuentas por el administrador y el profesor](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)
+- [ADR-N-0012: Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)
 - [ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)
 
 ## Dudas abiertas
@@ -154,3 +154,4 @@ persona después de entrar lo definen las demás épicas (por ejemplo, el alumno
 | 2026-12-09 | Perfil con los perfiles del PRD, según la plantilla | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Revisión de casos límite: orden de los mensajes (RN6), cuenta inactiva con cualquier contraseña, correo sin espacios ni mayúsculas, «recordarme» como sesión nueva y cierre de sesión sin pantallas cargadas | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Solo cuentas locales: entrar con Google se mueve a E09 (ADR-N-0013) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Enlace a la decisión vigente (ADR-N-0012 sustituye a ADR-N-0011) | Enric Miralles (redacción asistida por IA) |

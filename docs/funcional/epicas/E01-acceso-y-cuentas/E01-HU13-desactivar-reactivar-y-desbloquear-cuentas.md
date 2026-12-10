@@ -15,7 +15,7 @@ temporalmente **para** controlar quién puede entrar en la plataforma.
 
 ## Descripción
 
-Hay dos situaciones que impiden entrar ([ADR-N-0011](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)):
+Hay dos situaciones que impiden entrar ([ADR-N-0012](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)):
 el bloqueo temporal por intentos fallidos (E01-HU02), que solo impide entrar con contraseña y se levanta solo, y la cuenta inactiva, que no puede entrar
 hasta que se reactiva. La plataforma ya permite bloquear y desbloquear cuentas; esta historia separa las dos
 situaciones. El profesor podrá desactivar y reactivar a sus alumnos desde su clase (E03). Las cuentas no se eliminan:
@@ -117,7 +117,7 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 
 ## Decisiones relacionadas
 
-- [ADR-N-0011: Cuenta mínima sin desvincular Google y gestión de cuentas por el administrador y el profesor](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)
+- [ADR-N-0012: Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)
 - [ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)
 
 ## Dudas abiertas
@@ -138,3 +138,4 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 | 2026-12-09 | Nueva situación «pendiente de confirmar el correo» y prioridad de «inactiva» | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Revisión de casos límite: la sesión se cierra al momento (R2); reactivar levanta el bloqueo (R3, CA9); desactivar elimina la vinculación con Google (R8, CA10); las cuentas no se eliminan (R9, CA11, sustituye a E01-HU16); quién reactiva (RN4); el administrador no gestiona su propia cuenta (RN1) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Solo cuentas locales: lo relativo a Google se mueve a E09-HU04 (R1, R3, R8, CA1, CA3, CA10; ADR-N-0013) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Enlace a la decisión vigente (ADR-N-0012 sustituye a ADR-N-0011) | Enric Miralles (redacción asistida por IA) |

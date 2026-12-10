@@ -116,6 +116,7 @@ dominio ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-toda
 
 - [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
 - [ADR-N-0007: El alumno no es un perfil](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)
+- [ADR-N-0012: Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)
 - [ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)
 
 ## Dudas abiertas
@@ -134,3 +135,4 @@ dominio ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-toda
 | 2026-12-09 | Dudas resueltas: apellidos obligatorios; incorpora el mensaje para los dominios de Google de la eliminada E01-HU10; confirmación del correo según la instalación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Revisión de casos límite: nombre y apellidos obligatorios con 200 caracteres como máximo (R1, R9), fallo al enviar el correo (R10), correo sin espacios ni mayúsculas (RN7), alias «+» (RN8), riesgo aceptado de la contraseña temporal (RN9) y cuenta inactiva con el mismo correo (RN1) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Solo cuentas locales: el correo de invitación de los dominios de Google se mueve a E09-HU04 (R8, RN5, RN6, RN8, CA6, CA7; ADR-N-0013) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Enlace a ADR-N-0012, que afecta a esta historia | Enric Miralles (redacción asistida por IA) |

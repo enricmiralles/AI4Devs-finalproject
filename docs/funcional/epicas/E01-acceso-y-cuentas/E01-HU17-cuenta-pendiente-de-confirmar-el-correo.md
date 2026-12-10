@@ -116,7 +116,7 @@ el correo ya confirmado.
 
 ## Decisiones relacionadas
 
-- [ADR-N-0011: Cuenta mínima sin desvincular Google y gestión de cuentas por el administrador y el profesor](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)
+- [ADR-N-0012: Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)
 - [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
 - [ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)
 
@@ -137,3 +137,4 @@ el correo ya confirmado.
 | 2026-12-09 | Perfil con los perfiles del PRD, según la plantilla | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Revisión de casos límite: el enlace abre una página con un botón y solo el botón confirma (R5, CA7); enlaces obsoletos (R4, CA8); cuentas anteriores a exigir la confirmación (R2, CA9); el primer acceso con Google vincula la cuenta pero no confirma el correo (R1, RN6, CA6); fallo al enviar (R7, CA10); el administrador inicial nace confirmado (RN5, CA11) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Solo cuentas locales: el acceso con Google de una cuenta pendiente se mueve a E09-HU01 (R1, RN2, RN6, CA2, CA6; ADR-N-0013) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Enlace a la decisión vigente (ADR-N-0012 sustituye a ADR-N-0011) | Enric Miralles (redacción asistida por IA) |
