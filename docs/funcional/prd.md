@@ -4,7 +4,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.16 |
+| Versión | 0.17 |
 | Estado | Borrador |
 | Responsable de producto | Enric Miralles |
 | Última actualización | 2026-12-10 |
@@ -214,7 +214,12 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 **Seguimiento e historial**
 - Al entrar, el alumno va directamente a su clase activa. Desde ahí puede consultar las rondas pasadas y las clases
   finalizadas. De cada ronda ve los verbos, el número de prácticas y de pruebas y su nota máxima.
-- El profesor ve, para cada alumno y ronda, el número de prácticas, el número de pruebas y la nota máxima.
+- Si el alumno no tiene clase activa, ve un mensaje y sus clases pasadas; quien es profesor y alumno entra en su clase
+  activa como alumno. Las clases pasadas incluyen aquellas de las que lo dieron de baja: puede practicar en sus rondas,
+  no hacer pruebas.
+- El profesor ve, para cada alumno y ronda, el número de prácticas, el número de pruebas y la nota máxima, por ronda y
+  por alumno. Los alumnos dados de baja se ocultan por defecto y se pueden mostrar. La nota máxima es un número entero
+  y, sin pruebas, se indica «sin pruebas».
 
 ### 4.2 Fuera de alcance
 
@@ -324,3 +329,4 @@ historia.
 | 0.14 | 2026-12-10 | Práctica detallada al redactar las historias de E06: tarjetas con todo a la vista, verbos de la ronda en orden alfabético, la plataforma propone los verbos y el alumno solo elige la pista, continuar donde se dejó y qué cuenta como una práctica | [ADR-N-0020](adr-negocio.md#adr-n-0020-práctica-seguida-la-plataforma-propone-los-verbos-y-el-alumno-elige-la-pista) |
 | 0.15 | 2026-12-10 | La corrección con IA sale de E05 y pasa a la nueva E09, que solo actúa cuando la corrección con los datos existentes da la traducción por incorrecta; el acceso con Google pasa de E09 a E10 | [ADR-N-0021](adr-negocio.md#adr-n-0021-la-corrección-con-ia-pasa-a-una-épica-propia-e09-y-solo-actúa-sobre-lo-incorrecto) |
 | 0.16 | 2026-12-10 | Prueba detallada al redactar las historias de E07: verbo a verbo y en orden aleatorio, sin corrección intermedia, nota y detalle de errores por verbo al terminar, descarte de la prueba no enviada o enviada con la ronda caducada, corrección con el catálogo vigente al enviar; el aviso en tiempo real pasa a la nueva E11, fuera del MVP | [ADR-N-0022](adr-negocio.md#adr-n-0022-la-prueba-se-responde-verbo-a-verbo-con-detalle-de-errores-al-terminar-y-se-descarta-si-no-se-envía-a-tiempo) |
+| 0.17 | 2026-12-10 | Seguimiento e historial detallados al redactar las historias de E08: el alumno sin clase activa ve sus clases pasadas, resultados por ronda y por alumno para el profesor, alumnos de baja ocultos por defecto y nota máxima entera o «sin pruebas» | [ADR-N-0023](adr-negocio.md#adr-n-0023-seguimiento-e-historial-vistas-del-alumno-y-del-profesor) |

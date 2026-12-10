@@ -31,6 +31,7 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-N-0020](#adr-n-0020-práctica-seguida-la-plataforma-propone-los-verbos-y-el-alumno-elige-la-pista) | Práctica seguida: la plataforma propone los verbos y el alumno elige la pista | 2026-12-10 | Aceptada |
 | [ADR-N-0021](#adr-n-0021-la-corrección-con-ia-pasa-a-una-épica-propia-e09-y-solo-actúa-sobre-lo-incorrecto) | La corrección con IA pasa a una épica propia (E09) y solo actúa sobre lo incorrecto | 2026-12-10 | Aceptada |
 | [ADR-N-0022](#adr-n-0022-la-prueba-se-responde-verbo-a-verbo-con-detalle-de-errores-al-terminar-y-se-descarta-si-no-se-envía-a-tiempo) | La prueba se responde verbo a verbo, con detalle de errores al terminar, y se descarta si no se envía a tiempo | 2026-12-10 | Aceptada |
+| [ADR-N-0023](#adr-n-0023-seguimiento-e-historial-vistas-del-alumno-y-del-profesor) | Seguimiento e historial: vistas del alumno y del profesor | 2026-12-10 | Aceptada |
 
 ## Decisiones
 
@@ -1351,6 +1352,64 @@ Los criterios de aceptación de E07-HU01 a E07-HU04 y E07-HU06, y E11-HU01 para 
 - Sustituye a: —
 - Ámbito: PRD, 4.1 (prueba) y 7 (épicas); E07 y E11
 - Relacionadas: ADR-N-0002, ADR-N-0004, ADR-N-0014, ADR-N-0019
+
+## ADR-N-0023: Seguimiento e historial: vistas del alumno y del profesor
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-10
+- **Decisores:** Responsable de producto (Enric Miralles)
+
+### Contexto y planteamiento del problema
+
+Al redactar las historias de E08 había que decidir a dónde va el alumno al entrar (también si no tiene clase activa o es
+a la vez profesor), cómo ve el profesor los resultados, qué pasa con los alumnos dados de baja y cómo se muestra la nota
+máxima.
+
+### Factores de decisión
+
+- Que el profesor sepa cuánto se practica en casa, que es el problema de partida.
+- Que el alumno pueda seguir repasando aunque no tenga clase activa.
+- Los alumnos son menores de edad: el profesor solo ve datos de uso.
+- El plazo del piloto.
+
+### Opciones consideradas
+
+1. Solo vista por ronda para el profesor, y mensaje sin historial para el alumno sin clase.
+2. Vistas por ronda y por alumno, y el alumno sin clase activa ve sus clases pasadas.
+3. Mostrar siempre a los alumnos dados de baja y la nota máxima con decimales.
+
+### Resultado de la decisión
+
+Opción elegida: «vistas por ronda y por alumno, con el historial siempre accesible», porque responde a «¿se usó esta
+ronda?» y a «¿cuánto estudia este alumno?» con el mismo dato.
+
+- Al entrar, el alumno va a su clase activa. Si no tiene ninguna, ve un mensaje y la lista de sus clases pasadas. Quien es
+  profesor y alumno a la vez entra en su clase activa como alumno.
+- El alumno ve de cada ronda sus prácticas, sus pruebas y su nota máxima, y puede abrir las rondas de sus clases pasadas
+  (finalizadas o de las que lo dieron de baja) para repasar y practicar, pero no para hacer pruebas.
+- El profesor ve los resultados por ronda (una fila por alumno) y por alumno (una fila por ronda), solo con datos de uso.
+  Los alumnos dados de baja se ocultan por defecto y se pueden mostrar.
+- La nota máxima se muestra como número entero; si no hay pruebas, se indica «sin pruebas», no 0.
+- Un alumno dado de baja ve las rondas empezadas de su antigua clase en el momento de consultar, incluidas las que se
+  creen después de su baja.
+- Se muestran totales de prácticas y pruebas, y cuántos alumnos han practicado en una ronda.
+
+#### Consecuencias
+
+- Bueno, porque el profesor dispone de la métrica de uso del piloto sin pantallas de informes.
+- Bueno, porque el alumno nunca se queda sin acceso a su historial.
+- Malo, porque dos vistas del profesor duplican parte de la consulta.
+- Neutral, porque un alumno de baja puede practicar en rondas creadas después de su baja.
+
+#### Confirmación
+
+Los criterios de aceptación de E08-HU01 a E08-HU06.
+
+### Más información
+
+- Sustituye a: —
+- Ámbito: PRD, 4.1 (seguimiento e historial), 7 y 8; E08
+- Relacionadas: ADR-N-0007, ADR-N-0017, ADR-N-0020, ADR-N-0022
 
 ## Plantilla de una decisión
 

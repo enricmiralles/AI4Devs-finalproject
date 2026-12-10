@@ -18,7 +18,7 @@ cada historia.
 | [E05 — Corrección y puntuación](E05-correccion-y-puntuacion/epica.md) | Decidir si una respuesta es correcta y cuánto vale | 6 | Borrador |
 | [E06 — Práctica](E06-practica/epica.md) | Que el alumno estudie con corrección inmediata | 4 | Borrador |
 | [E07 — Prueba](E07-prueba/epica.md) | Que el alumno se autoevalúe como en el aula | 5 | Borrador |
-| [E08 — Seguimiento e historial](E08-seguimiento-e-historial/epica.md) | Que el alumno vea su progreso y el profesor el uso | 0 | Borrador |
+| [E08 — Seguimiento e historial](E08-seguimiento-e-historial/epica.md) | Que el alumno vea su progreso y el profesor el uso | 6 | Borrador |
 | [E09 — Corrección con IA](E09-correccion-con-ia/epica.md) | Que las traducciones válidas que el catálogo no recoge no penalicen, con IA solo para lo incorrecto | 1 | Borrador |
 | [E10 — Acceso con Google](E10-acceso-con-google/epica.md) | Que quien ya tiene cuenta entre con la cuenta de Google de su centro | 4 | Borrador |
 | [E11 — Avisos en tiempo real](E11-avisos-en-tiempo-real/epica.md) | Que los alumnos conectados sepan al momento que una ronda deja de estar activa. Fuera del MVP | 1 | Borrador |
