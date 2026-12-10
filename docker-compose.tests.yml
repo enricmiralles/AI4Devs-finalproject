@@ -5,10 +5,11 @@
 # Los valores (contraseña de postgres, cadenas de conexión, cuenta administradora...) salen de `.env.tests` (copiar
 # `.env.tests.example`), el mismo fichero que leen los proyectos de test. Ambos servicios lo reciben con `env_file`, así
 # que no hace falta `--env-file`.
-# Es un stack aparte del de desarrollo (docker-compose.yml): otro nombre, otros contenedores y sin volúmenes, así que los
+# Es un stack aparte del de desarrollo (docker-compose.yml): otro nombre, otros contenedores y sin volúmenes de datos, así que los
 # tests no tocan la BD de desarrollo. Publica otros puertos (7187 y 5196, en vez de 7087 y 5096), así que puede estar en
-# marcha a la vez que el entorno de desarrollo y que los tests de integración: estos llaman a https://localhost:7087 desde el
-# prerender (Server:BaseURL por defecto) y, si allí respondiera esta app, la cookie de su sesión no valdría.
+# marcha a la vez que el entorno de desarrollo y que los tests de integración: estos arrancan su app con
+# Server:InternalURL = https://localhost:7287 (IrregularVerbsWebFactory), distinta de la de esta app (7187) y de la de
+# desarrollo (7087).
 
 name: irregularverbs-tests
 

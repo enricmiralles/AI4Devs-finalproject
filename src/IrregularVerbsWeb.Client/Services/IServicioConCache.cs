@@ -12,7 +12,7 @@ namespace IrregularVerbsWeb.Client.Services;
 public interface IServicioConCache
 {
     /// <summary>
-    /// Entidades guardadas en esta caché cuyos cambios avisa el servidor (ADR-T-0002): al recibir el aviso de una de ellas se
+    /// Entidades guardadas en esta caché cuyos cambios avisa el servidor (ADR-T-0003): al recibir el aviso de una de ellas se
     /// llama a <see cref="LimpiarCache"/>. Vacía si la caché no se sincroniza (solo se vacía tras las escrituras propias y al
     /// cerrar sesión).
     /// </summary>

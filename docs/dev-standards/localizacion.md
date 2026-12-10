@@ -9,7 +9,7 @@ de Identity. Las indicaciones generales están en [AGENTS.md](../../AGENTS.md); 
 ## Recursos y claves
 
 **Localización.** `IrregularVerbs.Idioma` ofrece localizers fuertemente tipados basados en `.resx` (`Textos`, `Auth`, `Errores`),
-registrados como singletons en `Program.cs`. Los ficheros de recursos tienen una variante por defecto
+registrados como singletons en `Program.cs` del host (los tres) y del cliente WebAssembly (`Textos` y `Errores`). Los ficheros de recursos tienen una variante por defecto
 (`.resx`, español) y otra `.ca.resx` (catalán): al añadir una clave de recurso hay que añadirla en ambos.
 
 Todos los textos nuevos de la plataforma (pantallas, mensajes y claves de error que devuelve la API) van en el recurso
@@ -35,8 +35,8 @@ en `TextosRol`); en ese caso los llamadores que la pasan usan `nameof` igualment
 **Idioma de la plataforma.** La plataforma se ofrece en español (`es`, por defecto) y catalán (`ca`). Las culturas
 soportadas están en un único sitio, `CulturasPlataforma` (`IrregularVerbs.Idioma`), y son culturas neutras: `ca-ES` cae en
 `ca` por `FallBackToParentCultures`. El host las resuelve con `UseRequestLocalization` (justo después de
-`UseHttpsRedirection`) y solo dos proveedores, en este orden: cookie de cultura y `Accept-Language`; si ninguno encaja,
-`es`. No hay proveedor de query string. La cookie **solo** la escribe `GET /Culture/Set` (anónimo, a un año, con
+`UseHttpsRedirection`) y tres proveedores, en este orden: `CulturaApiRequestCultureProvider` (solo actúa en `/api`, con la
+cabecera `X-Idioma`; ver "Idioma de la API"), cookie de cultura y `Accept-Language`; si ninguno encaja, `es`. No hay proveedor de query string. La cookie **solo** la escribe `GET /Culture/Set` (anónimo, a un año, con
 redirección únicamente local): ningún otro código la crea, para que sin elección del usuario mande el navegador. La
 cultura de WebAssembly no se guarda en otro almacén: `App.razor` declara `<html lang>` con la cultura de la petición y
 `IrregularVerbsWeb.Client/Program.cs` la lee de ahí antes de `RunAsync`, de modo que el prerender y la parte interactiva

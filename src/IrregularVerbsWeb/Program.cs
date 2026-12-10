@@ -103,6 +103,9 @@ builder.Services.AddScoped<ClaimsUsuario>();
 builder.Services.AddLocalization(options => options.ResourcesPath = "Recursos");
 builder.Services.AddSingleton<IStringLocalizer<Auth>, StringLocalizer<Auth>>();
 builder.Services.AddSingleton<IStringLocalizer<RecursosApp>, StringLocalizer<RecursosApp>>();
+// Mensajes de validación de los DTO (DataAnnotations). Los atributos los leen con ErrorMessageResourceType, pero se
+// registra también para poder inyectarlo.
+builder.Services.AddSingleton<IStringLocalizer<Errores>, StringLocalizer<Errores>>();
 
 
 builder.Services.AddHttpContextAccessor();
@@ -405,7 +408,7 @@ builder.Services.AddHttpClient("ApiClient", client =>
 // servidor (prerender y circuito de Server); en ese caso usan el "ApiClient" del host, que reenvía la cookie. Los servicios con
 // caché se registran además con RegisterPersistentService (en AddRazorComponents).
 builder.Services.AddServiciosCliente(webAssembly: false);
-// Avisos de cambio que invalidan la caché de los servicios (ADR-T-0002). En un circuito de Server el receptor se suscribe al canal
+// Avisos de cambio que invalidan la caché de los servicios (ADR-T-0003). En un circuito de Server el receptor se suscribe al canal
 // en memoria del servidor (WebAssembly usa el hub de SignalR). Scoped: uno por circuito.
 builder.Services.AddScoped<IReceptorCambiosEntidades, ReceptorCambiosEntidadesServidor>();
 
@@ -785,7 +788,7 @@ app.MapCulturaEndpoints();
 
 if (builder.Configuration.GetValue<bool>("SignalR:enabled"))
 {
-    // Lo usan los clientes WebAssembly para recibir los avisos de cambio que invalidan su caché (ADR-T-0002).
+    // Lo usan los clientes WebAssembly para recibir los avisos de cambio que invalidan su caché (ADR-T-0003).
     app.MapHub<IrregularVerbsHub>(ContratoSincronizacionCache.RutaHub);
 }
 
@@ -839,7 +842,7 @@ static void ComprobarConfiguracionObligatoria(IConfiguration cfg, IHostEnvironme
     }
 
     var errores = claves
-        .Where(clave => string.IsNullOrWhiteSpace(cfg[clave]) || cfg[clave]!.Equals("<UserSecret>", StringComparison.OrdinalIgnoreCase))
+        .Where(clave => string.IsNullOrWhiteSpace(cfg[clave]))
         .Select(clave => $"falta la clave de configuración '{clave}'")
         .ToList();
 

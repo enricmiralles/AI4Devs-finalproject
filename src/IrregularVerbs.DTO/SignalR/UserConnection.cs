@@ -15,12 +15,13 @@ namespace IrregularVerbs.DTO.SignalR
             UserName = "";
         }
 
-        public UserConnection(string connection, string userName)
+        /// <param name="date">Hora local de la conexión: la informa quien la crea, con <c>TimeProvider</c>.</param>
+        public UserConnection(string connection, string userName, DateTime date)
         {
             ConnectionId = connection;
             UserName = userName;
 
-            Date = DateTime.Now;
+            Date = date;
         }
 
         public string ConnectionId { get; set; }

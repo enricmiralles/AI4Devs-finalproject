@@ -48,8 +48,8 @@ tal cual (EF los entrecomilla: en SQL a mano hay que escribirlos entre comillas 
   Npgsql tiene activado el tipo (`UseVector`, paquete `Pgvector.EntityFrameworkCore`): una propiedad `Pgvector.Vector`
   se mapea a `vector(n)` con `HasColumnType("vector(<dimensiones>)")`.
 - **Fechas.** Npgsql guarda `DateTime` como `timestamp with time zone` y solo admite fechas UTC. Las fechas locales del
-  dominio y de los logs (`Usuario.CreationDate` y todas las de `LogDbContext`, que se toman con `DateTime.Now` o
-  `TimeProvider.GetLocalNow()`) se guardan en `timestamp without time zone` con `ConversorFechaSinZona`, que las guarda tal
+  dominio y de los logs (`Usuario.CreationDate` y todas las de `LogDbContext`, que se toman con
+  `TimeProvider.GetLocalNow().DateTime`) se guardan en `timestamp without time zone` con `ConversorFechaSinZona`, que las guarda tal
   cual (como el `datetime` de SQL Server). Una fecha nueva MUST decidir una de las dos opciones: UTC
   (`timestamp with time zone`, por defecto) o local (`ConfiguracionPostgreSql.TipoFechaSinZona` + `ConversorFechaSinZona`).
 - **Errores de la BD.** Se reconocen por el `SqlState` de `PostgresException` (`PostgresErrorCodes`), nunca por el texto
@@ -77,17 +77,22 @@ local, o `docker compose down` y `docker volume rm irregularverbs-postgresql-pgd
 eliminaron al pasar a PostgreSQL: una BD de SQL Server no se migra, se crea de nuevo.
 
 Normalmente `dotnet ef database update` no hace falta: `DatabaseInitializer` aplica las migraciones pendientes de ambos contextos
-(primero `DbContext`, después `LogDbContext`) y hace el seed de los datos automáticamente al arrancar la app (ver `Program.cs` → `InitializeDatabasesAsync`).
+(primero `DbContext`, después `LogDbContext`) al arrancar la app (ver `Program.cs` → `InitializeDatabasesAsync`). El seed de
+los datos (scope `api`, clientes de OpenIddict, roles y cuenta administradora) no lo hace `DatabaseInitializer`, sino el
+servicio hospedado `OpenIddctWorker`.
 
 ## Arquitectura del servidor
 
 **CQRS con MediatR.** Cada caso de uso es un par `IRequest`/`IRequestHandler` de MediatR (ver
 `IrregularVerbs.Application/AdministracionUsuarios/Commands`, `AdministracionUsuarios/Queries`, `Usuario/Auth/*`). Normalmente el command/query vive en
-el mismo fichero que su handler. Las páginas Blazor y los controllers no acceden directamente a `DbContext` ni a
+el mismo fichero que su handler. Un command o una query puede declararse con las interfaces marcadoras `ICommand`/`ICommand<T>`
+o `IQuery<T>` (`IrregularVerbs.Application/Interfaces`), que solo heredan de `IRequest`/`IRequest<T>`: no cambian el
+comportamiento de MediatR ni el de los `pipeline behaviours`. Las páginas Blazor y los controllers no acceden directamente a `DbContext` ni a
 `UserManager`: solo inyectan `IMediator` (el constructor de los controllers `/api/*` pide únicamente `IMediator`; ver "Errores entre la
-API y el cliente"). La única excepción es `AuthorizationController` (los endpoints propios de
-OpenIddict authorize/token/userinfo), que es infraestructura de protocolo y usa `UserManager`/`SignInManager`
-directamente, igual que todos los ejemplos oficiales de OpenIddict.
+API y el cliente"). Las únicas excepciones son `AuthorizationController` (los endpoints propios de
+OpenIddict authorize/token/userinfo) y `AuthenticationController` (el callback del login externo, que usa
+`UserManager`/`SignInManager` para vincular la cuenta y guardar los tokens del proveedor): son infraestructura de
+protocolo y usan `UserManager`/`SignInManager` directamente, igual que todos los ejemplos oficiales de OpenIddict.
 
 **Pipeline behaviours** (registrados en `IrregularVerbs.Application.DependencyInjection.AddApplication`, en
 `IrregularVerbs.Application/Behaviours`), aplicados a toda request en este orden:
@@ -137,8 +142,8 @@ el primero. `TransactionPipeline` lo impide con `CoordinadorTransacciones` (`Beh
 - `[RequiereSesion]`: basta con una sesión, sea de una persona o de una aplicación (401 sin ella). Para operaciones que
   también puede llamar un cliente de servicio y que no dependen de la cuenta. Hoy ningún request la usa.
 - `[SinReglasAcceso("motivo")]`: no se comprueba nada y el motivo es obligatorio (flujos de cuenta de `Usuario/Auth`,
-  que llaman las páginas de Identity, y commands de log, que se lanzan desde procesos internos). No se combina con las
-  otras marcas.
+  que llaman las páginas de Identity, commands de log, que se lanzan desde procesos internos, y `ObtenerVersionQuery`, la
+  consulta pública de la versión del cliente). No se combina con las otras marcas.
 
 `ICurrentUser.EstaAutenticado` indica que hay una sesión (persona o aplicación) y `ICurrentUser.EsUsuario`, que es de una
 persona. `CurrentUser` la distingue por el id de la cuenta: la cookie lo lleva en `NameIdentifier` y un token con persona,
@@ -169,7 +174,8 @@ errores de Identity traducidos, en [localizacion.md](localizacion.md).
   `Persistence/LogDBContext/EntitiesConfiguration`: cada contexto solo aplica las de su namespace, así que una entidad nueva de
   log se configura ahí y se añade como `DbSet` en `LogDbContext`.
 
-Los repositorios están en `Persistence/Repositories/<Aggregate>`, e implementan las interfaces `I*Repository` declaradas en
+Los repositorios están en `Persistence/Repositories/<Aggregate>` y se llaman `Repository<Agregado>`: implementan las
+interfaces `IRepository<Agregado>` (p. ej. `IRepositoryUsuario`, `IRepositoryMensajeLog`) declaradas en
 `IrregularVerbs.Application/<Aggregate>/IRepositories`. `IUnitOfWork` e `IGenericApplicationDbContext` resuelven a la misma instancia
 de `DbContext`. `LogDbContext` **no** participa en `TransactionPipeline`: los logs se escriben con su propia
 conexión y sobreviven a un rollback de la operación de negocio; los commands que solo escriben en él (`MensajeLogAdd`,
@@ -216,7 +222,7 @@ repositorio.
   `Clientes/EventHandlers`, activa el cliente de la tarea si era potencial y guarda su cambio). `ClienteCambiadoEvent` es el
   ejemplo de evento tratado por la propia capa de aplicación del agregado para avisar a los clientes conectados de que
   invaliden su caché, con una acción post-commit (ver "Sincronización de la caché entre clientes" en
-  [frontend.md](frontend.md) y ADR-T-0002).
+  [frontend.md](frontend.md) y ADR-T-0003).
 
 **Autenticación.** La autenticación por cookie y JWT bearer, el login externo, OpenIddict (clientes, scopes, PKCE y
 consentimiento), los claims de la persona, la revocación de sesiones y la configuración de las cuentas están en
@@ -257,14 +263,17 @@ Qué contiene (rutas de esa rama):
 - Sincronización de la caché entre clientes (ver ese apartado en [frontend.md](frontend.md)): cada alta, modificación o baja
   de un cliente lanza `ClienteCambiadoEvent`; `ClienteCambiadoEventHandler` encola el aviso como acción post-commit, el valor
   `Clientes` de `EntidadSincronizada` lo identifica e `IClientesService` vacía su caché al recibirlo.
-- DTO y formularios (ver "DTO compartidos y validación" en [api-cliente.md](api-cliente.md)): `ClienteDTO` y `TareaDTO`
-  (`IrregularVerbs.DTO/Clientes` y `Tareas`), con `[Display]` y validaciones de DataAnnotations con recursos, usados como
-  modelo de los formularios en `ModalBootstrap`.
+- DTO y formularios (ver "DTO compartidos y validación" en [api-cliente.md](api-cliente.md)): `GuardarClienteRequest` y
+  `GuardarTareaRequest` (`IrregularVerbs.DTO/Clientes` y `Tareas`, en los mismos ficheros que `ClienteDTO` y `TareaDTO`), con
+  `[Display]` y validaciones de DataAnnotations con recursos, que son la entrada de `POST`/`PUT` y el modelo de los
+  formularios en `ModalBootstrap`. `ClienteDTO` y `TareaDTO` son los DTO de salida y no llevan atributos.
 - API: `ClientesController` (`/api/clientes`) y `TareasController` (`/api/tareas`), con `GET`, `GET {id}`, `POST`,
   `PUT {id}` y `DELETE {id}`.
-- Cliente: páginas `/clientes` y `/tareas` (`[StreamRendering]`, `[PersistentState]`, formularios en `ModalBootstrap`),
+- Cliente: páginas `/clientes` y `/tareas` (`[StreamRendering]` y formularios en `ModalBootstrap`),
   servicios `IClientesService` (caché del listado de clientes, ejemplo de dato maestro con `IServicioConCache` y
-  `RegisterPersistentService`) e `ITareasService`, y entradas del menú en `NavMenu`.
+  `RegisterPersistentService`) e `ITareasService`, y entradas del menú en `NavMenu`. `/tareas` persiste sus tareas con
+  `[PersistentState]` (`ListaTareas`); `/clientes` no persiste nada en la página, porque su listado es un dato maestro y lo
+  persiste la caché de `ClientesService` (propiedad `Clientes` con `[PersistentState]`).
 - Tests: `Tests.IrregularVerbs.UnitTests.Domain/{Clientes,Tareas}`, `Tests.IrregularVerbs.UnitTests.Application/{Clientes,Tareas}`,
   `Tests.IrregularVerbs.IntegrationTests/{Clientes,Tareas}` y el E2E `SincronizacionCacheTests`.
 
@@ -277,11 +286,11 @@ caché por SignalR) y la migración `EliminarAgregadosDemostracion` borra sus ta
 |---|---|---|
 | `Server` | `BaseURL`, `Issuer`, `InternalURL`, `InternalAllowUntrustedCertificate`, `ForwardedHeaders` (ver "Direcciones del servidor" (`AGENTS.md`)) y `ClientBaseURL` (ver "Clientes de OpenIddict" en `autenticacion.md`) | `https://localhost:7087`; `ClientBaseURL` `null` (la misma); `InternalAllowUntrustedCertificate` `false` (`true` en `appsettings.Development.json`) |
 | `EmailProvider:Provider` | Proveedor de correo: `None` (no envía nada), `Microsoft` (Microsoft Graph) o `SMTP` (ver "Integraciones externas") | `None` |
-| `Autenticacion` | Ver "Configuración de la autenticación" en `autenticacion.md` | locales y registro activados, sin confirmar email |
-| `Microsoft:Authentication` | Login externo con Microsoft (`TenantID`, `ClientId`, `ClientSecret`, `RedirectURL`). Sin `ClientId` no se registra | vacío |
+| `Autenticacion` | Ver "Configuración de la autenticación" en `autenticacion.md` | usuarios locales, sin registro (solo el Administrador crea cuentas, ADR-T-0004) y sin confirmar email |
+| `Microsoft:Authentication` | Login externo con Microsoft (`TenantID`, `ClientId`, `ClientSecret`, `RedirectURL`). Sin `ClientId` no se registra. Al activarlo hay que informar también `RedirectURL` (`https://<host>/callback/login/microsoft`) | vacío |
 | `Google:Authentication` | Login externo con Google (`ClientId`, `ClientSecret`, `RedirectURL`). No está en `appsettings.json`: se añade (o se define en User Secrets/variables de entorno) para activarlo | sin definir |
-| `Microsoft:MailSender` | Aplicación de Entra ID que envía el correo por Microsoft Graph | vacío |
-| `Smtp` | Servidor SMTP con el que se envía el correo si `EmailProvider:Provider` es `SMTP` (ver "Integraciones externas"). `Usuario` y `Password` son `<UserSecret>` | puerto `587` con `StartTls`, con autenticación |
+| `Microsoft:MailSender` | Aplicación de Entra ID que envía el correo por Microsoft Graph (`Instance`, `TenantID`, `ClientId`, `ClientSecret`, `EmailFrom`). Al activarlo hay que informar también `Instance` (`https://login.microsoftonline.com/{0}`) y `EmailFrom` | vacío |
+| `Smtp` | Servidor SMTP con el que se envía el correo si `EmailProvider:Provider` es `SMTP` (ver "Integraciones externas"). `Usuario` y `Password` son sensibles (vacíos en `appsettings.json`) | puerto `587` con `StartTls`, con autenticación |
 | `LogPerformance` | `Success`/`Errors` → `Enabled` (registrar las requests correctas/con error en `LogPerformanceEntity`) y `SaveContent` (guardar también el contenido de la request) | correctas sin contenido; errores con contenido |
 | `SignalR:Enabled` | Registra SignalR y el hub `/IrregularVerbsHub` | `true` |
 | `LogsCliente:PeticionesPorMinuto` | Límite de `/api/logs-cliente` (ver "Errores y navegación del cliente" (`docs/dev-standards/frontend.md`)) | `60` |
@@ -298,7 +307,9 @@ circuitos de Server.
 **Fecha y hora.** El código que necesita la hora actual inyecta `TimeProvider` (registrado como `TimeProvider.System` en
 `IrregularVerbs.Infrastructure`), nunca `DateTime.Now`/`UtcNow`. Los tests de integración lo sustituyen por `RelojDePrueba` y
 los unit tests lo simulan con `Substitute.For<TimeProvider>()` (`GetUtcNow` y `LocalTimeZone`). Los registros de log
-(`MensajeLog`, `EstadisticaUso`) guardan la hora local (`GetLocalNow().DateTime`).
+(`MensajeLog`, `EstadisticaUso`) y las altas de cuentas guardan la hora local (`GetLocalNow().DateTime`). El dominio y los
+DTO no leen el reloj: quien los crea o publica informa la fecha (p. ej. `DomainEventService` la marca en el evento con
+`DomainEvent.MarcarFecha`, y `IrregularVerbsHub` pasa la hora a `UserConnection`).
 
 **Logging.** Se usa `ILogger<T>` de `Microsoft.Extensions.Logging`, configurado en la sección `Logging`. No hay otro
 framework de logging.
@@ -342,14 +353,15 @@ la gestión de roles y se retira al guardar los roles de una cuenta que lo tenga
 datos de otro agregado, la regla se comprueba en `ActualizarRolesUsuarioCommand` con una lectura directa del repositorio
 de ese agregado (no hace falta un evento: no se modifica el otro agregado).
 
-**Integraciones externas.** El envío de correo (`IEmailClient`, en `IrregularVerbs.Infrastructure/Mail`) depende de
+**Integraciones externas.** El envío de correo (`IEmailClient`, declarado en `IrregularVerbs.Application/Interfaces` e implementado en
+`IrregularVerbs.Infrastructure/Mail`) depende de
 `EmailProvider:Provider`; con `None` (por defecto) no se envía nada:
 - `Microsoft`: Microsoft Graph (`MsGraphEmailSender`) con el flujo `client_credentials` de la aplicación registrada en
   `Microsoft:MailSender`.
 - `SMTP`: cualquier servidor SMTP (`SmtpEmailSender`, con MailKit), configurado en la sección `Smtp` (`SmtpSettings`):
   `Host`, `Port`, `Seguridad` (`StartTls` por defecto, `SslOnConnect`, `StartTlsWhenAvailable`, `Auto` o `None`, este
   último solo para un servidor de pruebas local), `RequiereAutenticacion`, `EmailFrom`, `NombreFrom` y `TimeoutSegundos`.
-  `Usuario` y `Password` son sensibles: en `appsettings.json` llevan `<UserSecret>` y se definen en User Secrets o en el
+  `Usuario` y `Password` son sensibles: en `appsettings.json` están vacíos y se definen en User Secrets o en el
   `.env` (`Smtp__Usuario`, `Smtp__Password`). Con `RequiereAutenticacion = false` se envía sin autenticarse (relay
   interno) y no se piden. Abre una conexión por correo. `ComprobarConfiguracionObligatoria` (`Program.cs`) no deja
   arrancar si falta `Host`, `EmailFrom`, el usuario o la contraseña (cuando hay autenticación) o `Seguridad` no es válida.

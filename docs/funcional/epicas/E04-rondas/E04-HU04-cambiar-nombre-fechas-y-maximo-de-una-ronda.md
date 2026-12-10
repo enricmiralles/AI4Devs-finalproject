@@ -1,0 +1,120 @@
+# E04-HU04 — Cambiar el nombre, las fechas y el máximo de una ronda
+
+| Campo | Valor |
+|---|---|
+| Épica | [E04 — Rondas](epica.md) |
+| Estado | Pendiente de validar |
+| Prioridad | Media |
+| Perfil | Profesor |
+| Validada por | — |
+
+## Historia
+
+**Como** profesor, **quiero** cambiar el nombre, las fechas y el máximo de verbos de la prueba de una ronda **para**
+corregir un error o ajustar el calendario sin perder lo que mis alumnos ya han hecho.
+
+## Descripción
+
+El profesor puede cambiar estos tres datos de una ronda en cualquier momento, también cuando ya tiene prácticas o
+pruebas, y también si la ronda es pasada (por ejemplo, para alargarla un día). Como no cambia los verbos, no se borra
+nada ni se avisa de pérdidas: los resultados ya guardados se conservan. Cambiar los verbos tiene su propia historia
+(E04-HU05).
+
+## Requerimientos
+
+| ID | Requerimiento |
+|---|---|
+| R1 | El profesor cambia el nombre, la fecha de inicio, la fecha de fin y el máximo de verbos de la prueba de una ronda de una clase suya activa. |
+| R2 | Puede quitar el máximo, de modo que la prueba incluya todos los verbos. |
+| R3 | Se aplican las mismas validaciones que al crear la ronda (E04-HU01): nombre único en la clase, fin no anterior al inicio, máximo entero de 1 o más. |
+| R4 | Al cambiar solo el nombre, las fechas o el máximo, no se muestra ningún aviso de pérdida de datos y no se borra ninguna práctica ni prueba. |
+| R5 | La situación de la ronda (no empezada, activa, pasada) se recalcula con las fechas nuevas. |
+
+## Reglas de negocio
+
+| ID | Regla |
+|---|---|
+| RN1 | Las prácticas y pruebas ya hechas se conservan siempre al cambiar el nombre, las fechas o el máximo. |
+| RN2 | El nuevo máximo solo afecta a las pruebas que se hagan a partir del cambio: la nota de las pruebas ya hechas no cambia. |
+| RN3 | Si se alargan las fechas de una ronda pasada y vuelve a estar activa, admite pruebas de nuevo, salvo que su clase esté finalizada. |
+| RN4 | En una clase finalizada no se puede cambiar ninguna ronda (E03-HU08), ni en las clases de otros profesores. |
+| RN5 | Cambiar las fechas de una ronda puede cambiar qué verbos son nuevos en las demás (E04-HU03, RN5). No se borra nada por ello. |
+| RN6 | No se avisa a los alumnos de los cambios. |
+
+## Criterios de aceptación
+
+### CA1: Cambiar el nombre
+
+- **Dado** una ronda mía con pruebas hechas
+- **Cuando** cambio solo su nombre y guardo
+- **Entonces** el nombre cambia, sin ningún aviso, y las pruebas se conservan
+
+### CA2: Cambiar las fechas
+
+- **Dado** una ronda activa con prácticas y pruebas
+- **Cuando** alargo su fecha de fin y guardo
+- **Entonces** la ronda sigue activa más días y se conservan las prácticas y las pruebas
+
+### CA3: Reabrir una ronda pasada
+
+- **Dado** una ronda pasada de una clase activa
+- **Cuando** pongo una fecha de fin posterior a hoy
+- **Entonces** la ronda vuelve a estar activa y los alumnos pueden volver a hacer pruebas
+
+### CA4: Cambiar el máximo
+
+- **Dado** una ronda con un máximo de 10 verbos
+- **Cuando** lo cambio a 15 y guardo
+- **Entonces** las pruebas siguientes usan 15 como máximo y las ya hechas conservan su nota
+
+### CA5: Quitar el máximo
+
+- **Dado** una ronda con máximo de verbos
+- **Cuando** lo quito y guardo
+- **Entonces** las pruebas siguientes incluyen todos los verbos de la ronda
+
+### CA6: Nombre repetido
+
+- **Dado** dos rondas de mi clase, «Semana 1» y «Semana 2»
+- **Cuando** llamo a la segunda «Semana 1»
+- **Entonces** se me indica que el nombre ya existe en la clase y no se guarda el cambio
+
+### CA7: Fechas incoherentes
+
+- **Dado** una ronda mía
+- **Cuando** pongo un fin anterior a su inicio
+- **Entonces** se me indica el error y no se guarda
+
+### CA8: Clase finalizada
+
+- **Dado** una ronda de una clase mía finalizada
+- **Cuando** busco cambiar su nombre o sus fechas
+- **Entonces** no puedo
+
+### CA9: Adelantar el inicio de una ronda con pruebas
+
+- **Dado** una ronda activa con pruebas hechas
+- **Cuando** cambio su fecha de inicio a un día posterior a hoy
+- **Entonces** la ronda pasa a no empezada, no se borra ninguna práctica ni prueba, y los alumnos no pueden practicar ni hacer pruebas hasta que llegue la fecha
+
+## Fuera de alcance
+
+- Cambiar los verbos de la ronda (E04-HU05).
+- Mover una ronda a otra clase.
+
+## Decisiones relacionadas
+
+- [ADR-N-0004: Selección de los verbos de la prueba](../../adr-negocio.md#adr-n-0004-selección-de-los-verbos-de-la-prueba)
+
+## Dudas abiertas
+
+| Duda | Responde | Respuesta |
+|---|---|---|
+| ¿Qué puede hacer el profesor con una ronda que ya tiene prácticas o pruebas? | Responsable de producto | Puede cambiar el nombre y las fechas sin aviso; solo cambiar los verbos borra pruebas y exige confirmación (R4, E04-HU05). |
+| ¿Se puede mover el inicio de una ronda ya empezada a una fecha futura? | Responsable de producto | Sí, sin borrar nada (CA9). |
+
+## Historial
+
+| Fecha | Cambio | Autor |
+|---|---|---|
+| 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |

@@ -16,6 +16,18 @@ namespace IrregularVerbs.Infrastructure
 {
     public static class DependencyInjection
     {
+        /// <summary>
+        /// Cadena de conexión de <c>LogDbContext</c>: <c>ConnectionStrings:LogConnection</c> y, si no está definida o está
+        /// vacía, <c>ConnectionStrings:DefaultConnection</c>. La usan el registro en DI y la factoría de diseño.
+        /// </summary>
+        public static string? CadenaConexionLogs(IConfiguration configuration)
+        {
+            var logConnection = configuration.GetConnectionString("LogConnection");
+            return string.IsNullOrWhiteSpace(logConnection)
+                ? configuration.GetConnectionString("DefaultConnection")
+                : logConnection;
+        }
+
         public static IServiceCollection AddInfraestructure(this IServiceCollection services, IConfiguration configuration)
         {
             services.AddApplication();
@@ -24,19 +36,16 @@ namespace IrregularVerbs.Infrastructure
             {
                 ConfiguracionPostgreSql.UsarPostgreSql(options, configuration.GetConnectionString("DefaultConnection"));
 
-                ////Añade Servicio OpenIddict vinculado al PickingDBContext
+                ////Añade Servicio OpenIddict vinculado al DbContext
                 options.UseOpenIddict();
             }
             );
 
             // Contexto independiente de logs (MensajeLog, EstadisticaUso, LogPerformanceEntity).
             // LogConnection puede apuntar a la misma BD que DefaultConnection o a una distinta; si no
-            // está definida se usa DefaultConnection.
+            // está definida (o está vacía) se usa DefaultConnection.
             services.AddDbContext<LogDbContext>(options =>
-                LogDbContext.ConfigurePostgreSql(
-                    options,
-                    configuration.GetConnectionString("LogConnection")
-                        ?? configuration.GetConnectionString("DefaultConnection")));
+                LogDbContext.ConfigurePostgreSql(options, CadenaConexionLogs(configuration)));
 
             // var applicationInterfaces = Assembly.Load("IrregularVerbs.Application");
             // var infrastructureAssembly = Assembly.Load("IrregularVerbs.Infrastructure");
@@ -57,7 +66,7 @@ namespace IrregularVerbs.Infrastructure
             // }
 
             services.AddScoped<IrregularVerbs.Application.Interfaces.IGenericApplicationDbContext>(provider => provider.GetService<DbContext>());
-            services.AddScoped<IrregularVerbs.Application.Interfaces.ILogAccionesRepositoryEF, Persistence.Repositories.LogAcciones.RepositoryLogAcciones>();
+            services.AddScoped<IrregularVerbs.Application.Interfaces.IRepositoryLogAccionesEF, Persistence.Repositories.LogAcciones.RepositoryLogAcciones>();
             services.AddScoped<IrregularVerbs.Application.MensajeLog.IRepositories.IRepositoryMensajeLog, IrregularVerbs.Infrastructure.Persistence.Repositories.MensajeLog.RepositoryMensajeLog>();
             services.AddScoped<IrregularVerbs.Application.Usuario.IRepositories.IRepositoryUsuario, IrregularVerbs.Infrastructure.Persistence.Repositories.Usuario.RepositoryUsuario>();
 
@@ -68,7 +77,7 @@ namespace IrregularVerbs.Infrastructure
             
             services.AddSingleton(sp => sp.GetRequiredService<IOptions<SignalRSettings>>().Value);
 
-            // Aviso a los clientes conectados de los cambios de las entidades que guardan en caché (ADR-T-0002). Se registra
+            // Aviso a los clientes conectados de los cambios de las entidades que guardan en caché (ADR-T-0003). Se registra
             // siempre: sin SignalR solo avisa a los circuitos de Server (canal en memoria).
             services.AddSingleton<SincronizacionCache.CanalCambiosEntidadesLocal>();
             services.AddScoped<IrregularVerbs.Application.SincronizacionCache.INotificadorCambiosEntidades, SincronizacionCache.NotificadorCambiosEntidades>();

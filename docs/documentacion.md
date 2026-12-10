@@ -10,6 +10,7 @@ Las instrucciones para trabajar con el código están aparte: [AGENTS.md](../AGE
 ```
 docs/
   documentacion.md            Este fichero
+  registro-prompts/           Prompts de cada sesión con la IA, guardados por un hook (no se suben a git, ver más abajo)
   dev-standards/              Instrucciones de código y decisiones técnicas
     backend.md                Servidor: dominio, aplicación (CQRS), persistencia y configuración
     autenticacion.md          Autenticación y cuentas de usuario
@@ -52,6 +53,13 @@ docs/
 | `funcional/epicas/<épica>/epica.md` | Objetivo y alcance de una épica e índice de sus historias | Negocio, producto, equipo | No técnico | Sí |
 | `funcional/epicas/<épica>/<historia>.md` | Una historia de usuario: descripción, requerimientos y criterios de aceptación | Negocio (para validarla), equipo | No técnico | Sí, hasta que se valida (ver "Historias de usuario") |
 
+## Registro de prompts
+
+El hook `.claude/hooks/registrar-prompt.cs` guarda en `docs/registro-prompts/` los prompts de cada sesión con la IA (un
+fichero `.md` por sesión, con el modelo, el effort y el modo de permisos de cada petición). Esos ficheros **no se suben a
+git** (`docs/registro-prompts/*.md` está en `.gitignore`: el repositorio es público) y no son documentación del producto.
+Los prompts MUST NOT incluir información confidencial (ver "Reglas de proceso" en [AGENTS.md](../AGENTS.md)).
+
 ## PRD
 
 `funcional/prd.md` describe el producto que se va a construir desde el punto de vista de negocio. MUST NOT contener detalles
@@ -71,22 +79,29 @@ decisión y, al final, la plantilla de una decisión.
   no un fichero aparte: se crea copiando la plantilla del final del documento y se añade al final de "Decisiones". El identificador es correlativo y no se reutiliza nunca,
   aunque la decisión se rechace.
 - Los metadatos van en una lista al principio de la sección, con los campos de MADR: **Estado** (`status`), **Fecha**
-  (`date`, `aaaa-mm-dd`), **Decisores** (`decision-makers`) y, opcionales, **Consultados** (`consulted`) e
-  **Informados** (`informed`).
+  (`date`, `aaaa-mm-dd`) y **Decisores** (`decision-makers`). No se registran Consultados ni Informados.
 - Apartados de cada decisión (subsecciones `###` de su sección), en este orden (los marcados como opcionales se pueden omitir):
 
   | Sección | Equivale en MADR a | Contenido |
   |---|---|---|
   | `## ADR-X-nnnn: <título>` | título | El problema y la solución elegida, en breve |
   | Contexto y planteamiento del problema | Context and Problem Statement | Qué obliga a decidir |
-  | Factores de decisión (opcional) | Decision Drivers | Fuerzas o requisitos que pesan en la decisión |
   | Opciones consideradas | Considered Options | Lista numerada de opciones |
+  | Factores de decisión (opcional, solo técnicos) | Decision Drivers | Fuerzas o requisitos que pesan en la decisión; va después de las opciones |
   | Resultado de la decisión | Decision Outcome | `Opción elegida: «<opción>», porque <justificación>` |
-  | → Consecuencias | Consequences | Viñetas `Bueno, porque…`, `Malo, porque…` o `Neutral, porque…` |
-  | → Confirmación (opcional) | Confirmation | Cómo se comprueba que se cumple (test, comprobación de arranque, revisión...) |
+  | → Consecuencias de la decisión | Consequences | Viñetas `Bueno, porque…`, `Malo, porque…` o `Neutral, porque…` |
   | Pros y contras de las opciones (opcional) | Pros and Cons of the Options | Una subsección por opción con `Bueno/Malo/Neutral, porque…` |
   | Más información | More Information | `Sustituye a`, `Componentes afectados` (técnico) o `Ámbito` (negocio), `Relacionadas` y, en los técnicos, dónde está documentado |
 - Los ADR de negocio MUST NOT contener detalles técnicos (mismo criterio que el PRD).
+
+**Brevedad y fidelidad.** Un ADR es un registro breve de lo que se decidió, no un análisis.
+- Se escribe con la menor extensión que permita entenderlo: el título y el resumen en una o dos frases, el contexto en
+  pocas líneas y las consecuencias en viñetas cortas. Los apartados opcionales (Factores de decisión, solo en los técnicos, y Pros y contras de las opciones) se omiten salvo que se
+  hayan discutido; no se rellena por completar la plantilla.
+- Un ADR MUST recoger solo lo que se ha tratado con el usuario en la conversación: las opciones que se discutieron, la
+  decisión que se tomó y los motivos y consecuencias que se mencionaron. La IA MUST NOT inventar opciones descartadas,
+  decisores, consultados, factores, consecuencias, motivos ni fechas. Si falta un dato necesario para completar un apartado
+  obligatorio, lo pregunta al usuario; si el apartado es opcional, lo omite.
 
 **Registro de solo añadir (*append-only*).**
 - Un ADR aceptado MUST NOT modificarse ni borrarse: ni su contexto, ni sus opciones, ni su decisión, ni sus
@@ -107,6 +122,9 @@ decisión y, al final, la plantilla de una decisión.
 - Cada épica tiene una subcarpeta en `funcional/epicas/` con el nombre `E<nn>-<nombre-en-kebab-case>` (p. ej.
   `E01-gestion-clientes`), que contiene su `epica.md` y un fichero por historia de usuario. La épica se añade al índice
   `funcional/epicas/README.md` y a la lista de épicas del PRD.
+- El orden de implementación de las épicas lo fijan la prioridad de la lista de épicas del PRD y el orden de
+  dependencia del índice de épicas. Un cambio de ese orden o del alcance de una épica es una decisión de negocio: se
+  registra en `funcional/adr-negocio.md` y se refleja en el PRD, en el índice y en las épicas afectadas.
 - Cada historia de usuario es un fichero `E<nn>-HU<nn>-<nombre-en-kebab-case>.md` (p. ej.
   `E01-HU01-alta-de-cliente.md`). Su identificador (`E01-HU01`) no se reutiliza aunque la historia se descarte.
 - Las historias son documentos de **validación de negocio**: describen qué se necesita y cómo se comprueba que está
@@ -115,6 +133,16 @@ decisión y, al final, la plantilla de una decisión.
 - Los criterios de aceptación se escriben como escenarios `Dado / Cuando / Entonces`, comprobables por una persona de
   negocio.
 - Estados de una historia: `Borrador` → `Pendiente de validar` → `Validada` (negocio la aprueba) → `Implementada`. También
-  `Descartada`. Una historia `Validada` solo se modifica con una nueva validación de negocio, anotada en su historial.
+  `Descartada` y `Pendiente de revisar`: la historia ha cambiado de contexto (p. ej. se ha movido a otra épica o ha
+  cambiado el alcance del que depende) y hay que revisar su contenido antes de volver a `Pendiente de validar`. Una
+  historia `Validada` solo se modifica con una nueva validación de negocio, anotada en su historial.
+- **Mover una historia a otra épica.** Recibe el siguiente identificador libre de la épica de destino y su fichero se
+  renombra y se mueve a la carpeta de esa épica (con `git mv`, para conservar su historia). Conserva su historial, en
+  el que se anota el movimiento con el identificador anterior, y pasa a `Pendiente de revisar`. La épica de origen la
+  quita de su tabla de historias e indica a qué historia se ha movido; el identificador anterior no se reutiliza.
+- **Mover parte de una historia.** Si solo se mueven algunos requerimientos, reglas o criterios de aceptación, en la
+  historia de origen cada uno conserva su identificador con una nota que indica adónde se ha movido (no se renumera,
+  para no romper las referencias desde otras historias), y en la de destino cada uno indica de dónde procede. La
+  historia de destino que los recibe pasa a `Pendiente de revisar`.
 - Las decisiones que surjan al redactar o validar una historia se registran en `funcional/adr-negocio.md` y la historia las enlaza.
 - Las épicas y historias nuevas se crean a partir de las plantillas de `funcional/plantillas/`.

@@ -25,19 +25,18 @@ Irregular Verbs
 
 Plataforma web que permite a los estudiantes de la asignatura de inglés, practicar y autoevaluarse en la memorización de los verbos irregulares.
 
-No tiene, ni pretende llegar a abarcar, fines evaluativos válidos a nivel académicos. Se trata únicamente de un sistema pensado para facilitar el aprendizaje incremental y que el propio alumno pueda evaluar su evolución y grado de asolimiento. Inicialmente se contempla solo para alumnos cuya lengua habitual sea el español o catalan.
+No pretende ser una herramienta de evaluación con resultados utilizables a nivel académico. Se trata únicamente de un sistema pensado para facilitar el aprendizaje incremental y que el propio alumno pueda evaluar su evolución y grado de asimilación. Inicialmente se contempla solo para alumnos cuya lengua habitual sea el español o el catalán.
 
 #### Proyecto montado sobre una base de código ya existente:
 
-Se parte de un proyecto base que ya incluye la arquitectua inicial, y las opciones de autenticación. 
+Se parte de un proyecto base que ya incluye la arquitectura inicial, y las funcionalidades de autenticación. 
 
-**Se usa el proyecto base como punto de partida para simular un proyecto brownflield no documentado**, de forma que el código se importa sin documentación funcional,  (si contiene instrucciones y reglas de implementación).
+**Se usa el proyecto base como punto de partida para simular un proyecto brownfield no documentado**, de forma que el código se importa sin documentación funcional,  (sí contiene instrucciones y reglas de implementación).
 
-Este proyecto base del cual se parte se ha ido generando de forma paralela a la realización de las primeras sesiones del curso AI4Devs de LIDR. Se realizó en paralelo como proyecto de pruebas, además de servir como  plantilla reutilizable para otros proyectos basados en la misma arquitectura, stack tecnológico.
+Este proyecto base del cual se parte se ha ido generando de forma paralela a la realización de las primeras sesiones del curso AI4Devs de LIDR. Se realizó en paralelo como proyecto de pruebas. Su finalidad era servir como  plantilla reutilizable para otros proyectos basados en la misma arquitectura, stack tecnológico.
 
-
-El proyecto base del cual se parte implementa un sistema de autenticación completo (basado en cookies de sesión). Además reaprovecha la autenticación ya existentee como mecanismo para autenticación en un servidor OpenID Connect (implementado mediante Openiddict). Esto permite que las apis definidas en el proyecto puedan ser expuestas y reaprovechadas por sistemas externos que precisen autenticarse con otros sistemas.
-Dado que se pensó la plantilla o carga incial como proyecto reaprovechable para varios proyectos, ofrece opciones de configuración según necesidades del proyecto (como permitir cuentas locales o solo integracion openID, validación de email, 2FA...)
+El proyecto base del cual se parte implementa un sistema de autenticación completo (basado en cookies de sesión). Además reaprovecha la autenticación ya existente como mecanismo para autenticación en un servidor OpenID Connect (implementado mediante OpenIddict). Esto permite que las apis definidas en el proyecto actual puedan ser expuestas y reaprovechadas por sistemas externos que precisen autenticarse con otros sistemas.
+Dado que se pensó la plantilla o carga inicial como proyecto reaprovechable para varios proyectos, ofrece opciones de configuración según necesidades del proyecto (como permitir cuentas locales o no, poder integrarse contra proveedores de identidad externos, requerir validación de email o no, posibilidad de usar 2FA...)
 
 
 
@@ -59,47 +58,50 @@ Dado que se pensó la plantilla o carga incial como proyecto reaprovechable para
 
 ### **1.1. Objetivo:**
 
-El proposito del proyecto es facilitar a los alumnos el aperendizaje y memorización incremental de verbos irregulares.
+El propósito del proyecto es facilitar a los alumnos el aprendizaje y memorización incremental de verbos irregulares.
 
-Aprota a los alumnos la capacidad de realizar una autoevaluación (no acadmémica), previa a la realización de las pruebas reales en el aula.
+Aporta a los alumnos la capacidad de realizar una autoevaluación (no académica), previa a la realización de las pruebas reales en el aula.
 
-Sigue la metodologia de aprendizaje incremental: Hay un conjunto de verbos sobre los que se les evaluara. En este conjunto de verbos cada semana se introducen nuevos verbos en el conjunto a memorizar. 
+Sigue la metodología de aprendizaje incremental: Hay un conjunto de verbos sobre los que se les evaluará. En este conjunto de verbos cada semana se introducen nuevos verbos en el conjunto a memorizar. 
 
-En clase se les evalua de forma que se les da alguna forma verbal de cada verbo (Infinitivo, Past Simple, Past Pariciple, o la traducción), y los alumons deben completar el resto de fromas y/o traducción. 
+En clase se les evalúa de forma que se les da alguna forma verbal de cada verbo (Infinitivo, Past Simple, Past Participle, o la traducción), y los alumnos deben completar el resto de formas y/o traducción. 
 
-> A los alumnos les aporta una herramienta para facilitar la autoevaluzación y conocer su nivel de apredizaje.
+> A los alumnos les aporta una herramienta para facilitar la autoevaluación y conocer su nivel de aprendizaje.
 
 > A los profesores les aporta la posibilidad de ver la dedicación que cada alumno ha dedicado en casa (más allá del resultado de las pruebas que realicen en clase).
 
+Como punto diferencial respecto otras herramientas de aprendizaje en línea, se quiere estudiar los fallos antes de marcar una opción como incorrecta en caso de que la respuesta del alumno no coincida al 100% con la esperada. A tal efecto se prevé la posibilidad de dejar varios resultados posibles como válidos ya configurados. En caso contrario, se plantea el análisis de la distancia de tecleo, la omisión, adición o transposición de caracteres. En última instancia, en caso de error y solo para las traducciones, se plantea el uso de herramientas de IA para determinar si la palabra introducida es un sinónimo de la esperada o bien si está escrita en otro idioma distinto al previsto (confusión de alumnos bilingües, por ejemplo español-catalán).
+
+
 ### **1.2. Características y funcionalidades principales:**
 
-El producto permite registrar usuarios, que poderán ser profefores o alumnos. 
+Los usuarios no se registran por su cuenta: el administrador da de alta las cuentas y decide quién es profesor, y los profesores dan de alta a sus alumnos. Ser alumno no es un perfil: es alumno cualquier usuario que tenga una clase asignada.
 
-Los profedores serán responsables de crear y gestionar sus grupos o aulas.
+Los profesores serán responsables de crear y gestionar sus clases.
 
-En cada grupo su profesor podrá:
+En cada clase su profesor podrá:
 
-    - Definir los alumonos que forman parte de ese grupo. 
+    - Definir los alumnos que forman parte de esa clase. 
 
-    - Crear rondas semanales (normalmente serán semanales, auque no tiene porque ser así). En cada ronda incluirá un conjunto de verbos (podrán ser verbos nuevos, o ya usados en rondas anteriores).
+    - Crear rondas semanales (normalmente serán semanales, aunque no tiene por qué ser así). En cada ronda incluirá un conjunto de verbos (podrán ser verbos nuevos, o ya usados en rondas anteriores).
 
     - Ver el número de intentos y resultado máximo de cada alumno / ronda.
 
 Los alumnos podrán: 
 
-    - Acceder a las rondas activas de las clases en las que estén registrados. En cada ronda podrán:
+    - Acceder a las rondas de las clases en las que estén, activas o pasadas, y de las clases de cursos anteriores:
 
-        -Practicar de forma libre con los verbos de esa ronda (ellos eligen la forma verbal que se les da como ejemplo, y rellenan el resto).
+        - Practicar de forma libre con los verbos de cualquier ronda (ellos eligen la forma verbal que se les da como ejemplo, y rellenan el resto).
 
-        - Realizar una autoevaluación o prueba, simulando el sistema de evaluación que reptien en el aula (El sistema escogerá al hazar un número máximo de verbos de cada ronda, y para cada verbo una forma verbal que se usará como pregunta o pista. Con esta forma verbal ya dada, los alumnos deberán completar el resto de formas verbales). Al finalizar la ronda obtendrán una puntuación.
+        - Solo en las rondas activas, realizar una autoevaluación o prueba, simulando el sistema de evaluación que repiten en el aula (El sistema escogerá al azar un número máximo de verbos de cada ronda, y para cada verbo una forma verbal que se usará como pregunta o pista. Con esta forma verbal ya dada, los alumnos deberán completar el resto de formas verbales). Al finalizar la ronda obtendrán una puntuación.
 
-    - Acceder al historial de rondas pasadas, y consultar el contenido, número de practicas, nº de pruebas realizadas y puntuación máxima obtenida.
+    - Acceder al historial de rondas pasadas, y consultar el contenido, número de prácticas, nº de pruebas realizadas y puntuación máxima obtenida.
 
 
 
 ### **1.3. Diseño y experiencia de usuario:**
 
-Inicialmente únicamente se plantea que cada verbo aparezca como una tarjeta, donde constarán las 3 formas verbales la taducción, y una imagen asociado a cada verbo para facilitar la memorización.
+Inicialmente únicamente se plantea que cada verbo aparezca como una tarjeta, donde constarán las 3 formas verbales, la traducción y una imagen asociada a cada verbo para facilitar la memorización.
 
 ### **1.4. Instrucciones de instalación:**
 
@@ -109,41 +111,220 @@ Inicialmente únicamente se plantea que cada verbo aparezca como una tarjeta, do
 
 ### **2.1. Diagrama de arquitectura:**
 
+Diagrama de componentes basado en el modelo C4. Por decisión expresa (ver la nota de 2.2), backend y frontend se agrupan en un único contenedor de despliegue, la aplicación web ASP.NET Core: un solo proceso, con un mismo hostname y una misma configuración. Dentro de él están el frontend Blazor (que se entrega al navegador y se ejecuta allí como WebAssembly), la API, la identidad (páginas de cuenta y servidor OpenID Connect) y el hub de SignalR. El otro contenedor es PostgreSQL, con dos bases de datos. Los sistemas externos son el inicio de sesión con Google, el correo con el que se envían las credenciales y, como último recurso para corregir traducciones, un servicio de IA (previsto).
 
+```mermaid
+C4Component
+    title Diagrama de componentes - Irregular Verbs
+
+    Person(alumno, "Alumno", "Practica los verbos de las rondas activas, hace pruebas y consulta su historial")
+    Person(profesor, "Profesor", "Gestiona sus clases y alumnos, publica rondas y sigue la actividad")
+    Person(admin, "Administrador", "Mantiene el catálogo de verbos y da de alta a los profesores")
+    System_Ext(sistemaExterno, "Sistema externo", "Aplicación de terceros que consume la API")
+
+    System_Boundary(plataforma, "Irregular Verbs") {
+        Container_Boundary(app, "Aplicación web ASP.NET Core - contenedor único: backend + frontend (decisión expresa)") {
+            Component(frontend, "Frontend Blazor", "Blazor, render InteractiveAuto", "Páginas de la plataforma. Prerender y modo Server en el servidor; WebAssembly en el navegador. Accede a los datos solo por la API")
+            Component(identidad, "Identidad", "ASP.NET Core Identity, OpenIddict", "Páginas de cuenta (HTML estático), cookie de sesión y servidor OAuth2 / OpenID Connect")
+            Component(api, "API REST", "Controllers /api/*, MediatR, EF Core", "Casos de uso (CQRS), reglas de negocio y acceso a datos")
+            Component(hub, "Hub SignalR", "ASP.NET Core SignalR", "Avisos en tiempo real a los clientes conectados")
+        }
+        Container_Boundary(postgres, "PostgreSQL 19 + pgvector - contenedor de base de datos") {
+            ComponentDb(db, "Base de datos principal", "PostgreSQL", "Cuentas y roles, aplicaciones y tokens de OpenIddict y datos del dominio")
+            ComponentDb(logs, "Base de datos de logs", "PostgreSQL", "Errores, estadísticas de uso y tiempos de las peticiones")
+        }
+    }
+
+    System_Ext(google, "Google", "Inicio de sesión con la cuenta del centro (OpenID Connect)")
+    System_Ext(correo, "Servidor de correo", "SMTP o Microsoft Graph")
+    System_Ext(ia, "Servicio de IA", "Comprueba sinónimos y traducciones a otro idioma (previsto)")
+
+    Rel(alumno, frontend, "Practica y hace pruebas", "HTTPS")
+    Rel(profesor, frontend, "Gestiona clases y rondas", "HTTPS")
+    Rel(admin, frontend, "Administra catálogo y cuentas", "HTTPS")
+    Rel(frontend, identidad, "Inicia y cierra sesión", "HTTPS, cookie")
+    Rel(frontend, api, "Llama a la API", "HTTPS, JSON, cookie de sesión")
+    Rel(hub, frontend, "Avisa de cambios para invalidar la caché", "SignalR, WebSocket")
+    Rel(sistemaExterno, identidad, "Obtiene un token", "OAuth2")
+    Rel(sistemaExterno, api, "Llama a la API", "HTTPS, token Bearer")
+    Rel(api, hub, "Publica los cambios tras el commit")
+    Rel(identidad, db, "Cuentas y tokens", "EF Core, Npgsql")
+    Rel(api, db, "Lee y escribe", "EF Core, Npgsql")
+    Rel(api, logs, "Escribe", "EF Core, Npgsql")
+    Rel(identidad, google, "Autentica a la persona", "OpenID Connect")
+    Rel(api, correo, "Envía las credenciales de las cuentas nuevas", "SMTP o HTTPS")
+    Rel(api, ia, "Corrige traducciones dudosas", "HTTPS")
+
+    UpdateLayoutConfig($c4ShapeInRow="4", $c4BoundaryInRow="2")
+```
 
 ### **2.2. Descripción de componentes principales:**
 
-Stack tecnológico:
+**Stack tecnológico**
 
-    .Net 10.
-    
-    Backend API y Frontend basado en Blazor (usando render mode Auto: SSR interactivo, Static Server, Webassembly). 
+- .NET 10 y C# en servidor y cliente. Solución `IrregularVerbs.slnx`.
+- Blazor Web App con modo de render `InteractiveAuto`: prerender en el servidor, interactividad en el servidor (circuito SignalR) mientras se descarga WebAssembly y, después, en el navegador.
+- ASP.NET Core Identity (cookie de sesión) y OpenIddict (servidor OAuth2/OpenID Connect y cliente para el login externo).
+- MediatR (CQRS) y EF Core con PostgreSQL 19 y la extensión pgvector (Npgsql).
+- SignalR para los avisos en tiempo real del servidor a los clientes.
+- Recursos `.resx` para los textos, en español y catalán.
+- xUnit v3, NSubstitute, Testcontainers y Playwright para los tests. Docker Compose para el entorno local y el de los tests E2E.
 
-    Autenticaicón compatible con OpenID connect (mediante openIddict). Páginas / componentes de autenticación con ejecución privada en modo servidor html estático.
+**Componentes** (los del diagrama 2.1)
 
-    Base de datos postgreSQL.
+Frontend, identidad, API y hub de SignalR forman un único contenedor de despliegue, la aplicación web `IrregularVerbsWeb`. Las dos bases de datos viven en el contenedor de PostgreSQL.
 
-    Canal de comunicación servidor / clientes via push a tiempo real con  websockets / SignalR.
-    
-    Implementación bajo arquitectura hexagonal / clean code. CQRS
+| Componente | Responsabilidad |
+|---|---|
+| Frontend Blazor (`IrregularVerbsWeb.Client`) | Páginas de la plataforma (práctica, pruebas, gestión de clases y rondas). La aplicación web las prerenderiza y las ejecuta en modo Server en la primera visita; después se ejecutan en el navegador como WebAssembly. No accede nunca a la base de datos: usa un servicio por controller de la API. |
+| Identidad | Páginas de cuenta (login, 2FA, recuperación de contraseña) en HTML estático, cookie de sesión de ASP.NET Core Identity y servidor OAuth2/OpenID Connect de OpenIddict, que emite los tokens para sistemas externos y gestiona el login con Google. |
+| API REST (`/api/*`) | Casos de uso de la plataforma como commands y queries de MediatR, con las reglas de negocio, la autorización y el acceso a datos con EF Core. Todas las respuestas usan el mismo envoltorio. |
+| Hub SignalR | Avisa a los clientes conectados de los cambios de los datos que guardan en caché, para que la invaliden. |
+| Base de datos principal (PostgreSQL) | Cuentas y roles (Identity), aplicaciones y tokens de OpenIddict y datos del dominio. |
+| Base de datos de logs (PostgreSQL) | Errores (también los del navegador), estadísticas de navegación y tiempos de las peticiones. Tiene su propia conexión: los logs se conservan aunque la operación de negocio haga rollback. Puede apuntar a la misma base de datos que la principal. |
 
-    Backend y Frontend desplegados como un único servicio conjunto (bajo un mismo hostname, configuración y proceso)    
+Al arrancar, la aplicación web aplica las migraciones de las dos bases de datos y crea los datos iniciales (roles, cuenta administradora y clientes OAuth).
 
+**Aspectos transversales**
 
-*Esta arquitectura responde a la necesidad de desplegar aplicaciones de la forma más rápida y facil posible. Indicada para proyectos de baja carga / prototipaje. En proyectos donde la escalabilidad sea un requisito esta arquitectura no es la indicada. En su lugar se separaria el frontend del backend (Separado por responsabilidades o controladores. El servidor de autenticación openID conservaria los componentes UI de autenticación*
+- **Autenticación:** cookie de Identity para el navegador y token Bearer (OAuth2, flujo `authorization_code` con PKCE o `client_credentials`) para sistemas externos. El login externo con Google vincula la cuenta existente por correo verificado. No hay autorregistro: las cuentas las crea quien tiene permiso.
+- **Contrato de la API:** toda respuesta usa el mismo envoltorio con `success`, `data` y un error tipado. El cliente traduce los códigos de error al idioma de la persona y se comprueba la versión del cliente WebAssembly tras cada despliegue.
+- **Tiempo real:** el servidor avisa por SignalR a los clientes conectados para que invaliden su caché de datos maestros.
+- **Idioma:** español y catalán, elegidos por la persona o tomados del navegador.
+
+*Esta arquitectura (backend y frontend desplegados como un único servicio conjunto, bajo un mismo hostname, configuración y proceso) responde a la necesidad de desplegar aplicaciones de la forma más rápida y fácil posible. Está indicada para proyectos de baja carga o prototipos. En proyectos donde la escalabilidad sea un requisito esta arquitectura no es la indicada: en su lugar se separaría el frontend del backend (separado por responsabilidades o controladores), y el servidor de autenticación OpenID conservaría los componentes de interfaz de autenticación.*
 
 
 ### **2.3. Descripción de alto nivel del proyecto y estructura de ficheros**
 
-> Representa la estructura del proyecto y explica brevemente el propósito de las carpetas principales, así como si obedece a algún patrón o arquitectura específica.
+El servidor sigue una arquitectura limpia (hexagonal) en capas, con CQRS sobre MediatR. Las dependencias apuntan siempre hacia el dominio: las capas interiores no conocen a las exteriores, y lo que una capa interior necesita de fuera (repositorios, correo, hora, usuario actual) lo declara como interfaz y lo implementa una capa exterior. Un test de arquitectura (`ReferenciasProyectosTests`) falla si un proyecto referencia a otro que no tiene permitido.
+
+```
+IrregularVerbs.slnx
+src/
+  IrregularVerbs.Domain/          Entidades, agregados, reglas de negocio y eventos de dominio
+  IrregularVerbs.Application/     Casos de uso: commands y queries de MediatR con sus handlers, pipeline behaviours,
+                                  configuración e interfaces que implementa Infrastructure
+  IrregularVerbs.Infrastructure/  EF Core (contexto principal y de logs, migraciones, repositorios), correo, SignalR
+  IrregularVerbs.DTO/             Contratos compartidos por servidor y cliente: DTO con sus validaciones y envoltorio de la API
+  IrregularVerbs.Idioma/          Textos traducidos (.resx en español y catalán)
+  IrregularVerbs.Shared/          Tipos comunes sin dependencias: roles, políticas, excepciones
+  IrregularVerbsWeb/              Host: Program.cs, controllers /api/*, páginas de cuenta (Identity), OpenIddict, Dockerfile
+  IrregularVerbsWeb.Client/       Frontend Blazor: páginas, layout y servicios que llaman a la API
+tests/
+  UnitTests/                      Unit tests del dominio y de la aplicación (xUnit, NSubstitute)
+  IntegrationTests/               La app completa sobre un PostgreSQL real (Testcontainers)
+  E2E/                            Flujos de usuario en un navegador real (Playwright)
+docs/
+  dev-standards/                  Instrucciones de código y ADR técnicos
+  funcional/                      PRD, ADR de negocio, épicas e historias de usuario
+docker-compose*.yml               Entorno local, hot reload y entorno de los tests E2E
+AGENTS.md, CLAUDE.md              Instrucciones para los agentes de IA
+```
+
+**Capas del servidor**
+
+| Capa | Proyecto | Contenido | Depende de |
+|---|---|---|---|
+| Dominio | `IrregularVerbs.Domain` | Entidades y agregados con sus reglas; los cambios entre agregados se coordinan con eventos de dominio | `Shared` |
+| Aplicación | `IrregularVerbs.Application` | Un command o query por caso de uso. Cada petición pasa por un pipeline común: registro de tiempos, transacción (con acciones que solo se ejecutan tras el commit) y autorización (cada command o query declara quién puede ejecutarlo) | `Domain`, `DTO` |
+| Infraestructura | `IrregularVerbs.Infrastructure` | Persistencia con EF Core sobre PostgreSQL, repositorios, envío de correo (SMTP o Microsoft Graph), SignalR y publicación de los eventos de dominio | `Application` |
+| Presentación (host) | `IrregularVerbsWeb` | Arranque y configuración, controllers de la API (solo envían commands y queries a MediatR), Identity y OpenIddict | `Infrastructure`, `IrregularVerbsWeb.Client` |
+| Frontend | `IrregularVerbsWeb.Client` | Páginas Blazor y servicios de cliente que llaman a la API; nunca accede al dominio ni a la base de datos | `DTO`, `Idioma` |
+
+`DTO`, `Idioma` y `Shared` no dependen de ninguna capa: los comparten el servidor y el cliente, de modo que los formularios y la API usan las mismas clases y reglas de validación.
 
 ### **2.4. Infraestructura y despliegue**
 
-> Detalla la infraestructura del proyecto, incluyendo un diagrama en el formato que creas conveniente, y explica el proceso de despliegue que se sigue
+**Infraestructura**
+
+La aplicación se ejecuta en contenedores Docker y solo necesita dos: la aplicación web y PostgreSQL. `docker-compose.yml` define el entorno local con esa estructura:
+
+```mermaid
+flowchart LR
+    navegador["Navegador"]
+
+    subgraph host["Equipo anfitrión"]
+        cert[("Certificado HTTPS de desarrollo<br/>~/.aspnet/https")]
+        subgraph red["Red Docker irregularverbs-postgresql-net"]
+            web["Contenedor web<br/>ASP.NET Core (.NET 10)<br/>Kestrel 8080 / 8081"]
+            db[("Contenedor db<br/>PostgreSQL 19 + pgvector<br/>5432")]
+        end
+        vweb[("Volumen webhome<br/>claves DataProtection y<br/>certificados de OpenIddict")]
+        vdb[("Volumen pgdata<br/>datos de PostgreSQL")]
+    end
+
+    navegador -- "https://localhost:7087" --> web
+    navegador -. "localhost:15432 (psql, pgAdmin)" .-> db
+    web -- "Npgsql" --> db
+    cert -. "solo lectura" .-> web
+    vweb --- web
+    vdb --- db
+```
+
+- **Contenedor `web`.** Imagen construida con `src/IrregularVerbsWeb/Dockerfile` sobre `mcr.microsoft.com/dotnet/aspnet:10.0`. Kestrel escucha en 8080 (HTTP) y 8081 (HTTPS), publicados en el anfitrión como 5096 y 7087. Arranca cuando PostgreSQL está sano (`healthcheck`) y, al iniciarse, aplica las migraciones y crea los datos iniciales.
+- **Contenedor `db`.** Imagen `pgvector/pgvector:0.8.7-pg19`. Aloja las dos bases de datos (principal y de logs) en el volumen `pgdata`.
+- **Volúmenes.** `pgdata` conserva los datos. `webhome` conserva las claves de DataProtection (cookies y tokens cifrados) y los certificados de firma y cifrado de OpenIddict, para que las sesiones sobrevivan a un reinicio del contenedor.
+- **Configuración y secretos.** `appsettings.json` no contiene ningún valor sensible. En Docker los secretos (cadenas de conexión, cuenta administradora inicial, credenciales de correo y de los proveedores externos) llegan como variables de entorno desde el fichero `.env`, que no se versiona (`.env.example` es la plantilla). Fuera de Docker, en desarrollo, van en User Secrets.
+- **Certificados.** En desarrollo se usan el certificado HTTPS de desarrollo de ASP.NET (montado en solo lectura) y los certificados de desarrollo de OpenIddict. En producción OpenIddict usa sus propios certificados `.pfx` de firma y cifrado, con las contraseñas como secretos.
+- **Direcciones.** La aplicación distingue su dirección pública (`Server:BaseURL`), el emisor de los tokens (`Server:Issuer`) y la dirección con la que se llama a sí misma desde dentro del contenedor (`Server:InternalURL`). Detrás de un proxy o túnel se activa `Server:ForwardedHeaders` para que respete el host y el protocolo públicos.
+- **Otros entornos Docker.** `docker-compose.watch.yml` sustituye el contenedor `web` por uno con `dotnet watch` (hot reload) que monta el código fuente. `docker-compose.tests.yml` levanta un stack aparte para los tests E2E (puertos 7187, 5196 y 15433, entorno `Test`), con la base de datos en memoria (`tmpfs`), de modo que pueden convivir con el entorno de desarrollo.
+- **Limitaciones.** La arquitectura está pensada para una sola instancia: no hay *backplane* de SignalR y las claves de DataProtection se guardan en el disco del contenedor. Escalar a varias instancias exigiría compartir ambas cosas.
+
+**Proceso de despliegue**
+
+***TBD***
 
 ### **2.5. Seguridad**
 
-> Enumera y describe las prácticas de seguridad principales que se han implementado en el proyecto, añadiendo ejemplos si procede
+**Autenticación y sesiones**
+
+- **Dos mecanismos de autenticación.** El navegador usa la cookie de ASP.NET Core Identity. Los sistemas externos usan un token Bearer emitido por el servidor OAuth2/OpenID Connect propio (OpenIddict), con los flujos `authorization_code` (con PKCE en los clientes del sistema) y `client_credentials`.
+- **Validación estricta del token.** La API solo acepta access tokens (cabecera `typ` = `at+jwt`, RFC 9068) que incluyan el scope `api`. Un ID token del mismo emisor, aunque esté firmado con la misma clave, no autentica:
+
+  ```csharp
+  // Program.cs (ConfigurarJwtBearer)
+  options.MapInboundClaims = false;
+  // Solo access tokens: OpenIddict los emite con la cabecera typ "at+jwt" (RFC 9068), y los ID tokens con "JWT".
+  options.TokenValidationParameters.ValidTypes = [OpenIddictConstants.JsonWebTokenTypes.AccessToken];
+  ```
+- **Revocación de sesiones.** Bloquear una cuenta, cambiar o restablecer la contraseña, o cualquier otra acción que renueve el sello de seguridad, cierra las sesiones de esa cuenta. Los refresh tokens se rechazan al instante y la cookie, en la siguiente revalidación (como mucho, 1 minuto). Los access tokens ya emitidos son válidos hasta que caducan.
+- **Protección de las cuentas.** Hay bloqueo temporal tras 5 intentos fallidos (15 minutos, configurable), doble factor opcional con una app TOTP y códigos de recuperación, y cambio de contraseña obligatorio tras un alta con contraseña provisional o tras un restablecimiento. No hay autorregistro: las cuentas las crea quien tiene permiso, y la contraseña provisional la genera el sistema y se envía por correo.
+- **Login externo seguro.** Una identidad de Google solo se vincula a una cuenta existente si Google indica que el correo está verificado (`email_verified`). Si no, quien registrara en Google el correo de otra persona podría entrar en su cuenta.
+- **Redirecciones solo locales.** Las direcciones de vuelta (`ReturnUrl`) de las páginas de cuenta se resuelven contra la dirección base y se descartan si no son del propio sitio. Esto evita el *open redirect*, también con trucos como `//otro.com` o `/\otro.com`:
+
+  ```csharp
+  // Components/Account/DireccionLocal.cs
+  bool mismoOrigen = Uri.Compare(raiz, destino, UriComponents.SchemeAndServer,
+      UriFormat.SafeUnescaped, StringComparison.OrdinalIgnoreCase) == 0;
+  bool dentroDeLaBase = destino.AbsolutePath.StartsWith(raiz.AbsolutePath, StringComparison.OrdinalIgnoreCase);
+  return mismoOrigen && dentroDeLaBase ? destino : raiz;
+  ```
+
+**Autorización**
+
+- **Cada caso de uso declara quién puede ejecutarlo.** Todo command o query de MediatR lleva una marca: un rol o política (`[AuthorizeActions]`), una sesión de persona (`[RequiereUsuario]`), cualquier sesión (`[RequiereSesion]`) o la exención explícita y con un motivo obligatorio (`[SinReglasAcceso("motivo")]`). Un *pipeline behaviour* la comprueba antes de ejecutar el handler. Un unit test recorre todos los commands y queries por reflexión y falla si alguno no lleva marca, así que olvidarla rompe la batería de tests:
+
+  ```csharp
+  [AuthorizeActions(Rol.Administrador)]
+  public class CrearUsuarioCommand : IRequest<CrearUsuarioResultadoDTO> { ... }
+  ```
+- **Mismas políticas en todas partes.** Las políticas se definen una sola vez y se aplican igual en el servidor, en el prerender y en el navegador. En el cliente se ocultan las opciones sin permiso, pero quien decide siempre es el servidor.
+- **No se revela la existencia de datos ajenos.** Un recurso que no existe y uno que pertenece a otra persona devuelven el mismo error (`<Entidad>NoEncontrada`). La API responde 401 o 403 sin cuerpo y sin redirigir al login.
+
+**Protección de la API y de las páginas**
+
+- **Errores sin detalle técnico.** Cualquier excepción no controlada se registra en el log y la API devuelve un error genérico con el identificador de la petición (`requestId`), sin trazas ni mensajes internos.
+- **Validación en el servidor.** Las reglas de validación se declaran en los DTO compartidos, pero el servidor vuelve a validar siempre, porque la API puede llamarse sin el cliente.
+- **Defensas web.** HTTPS obligatorio con HSTS fuera de desarrollo y antiforgery en los formularios. La página de consentimiento OAuth no se puede enmarcar (`X-Frame-Options: DENY`, `frame-ancestors 'none'`) ni guardar en caché.
+- **Límite de peticiones.** El endpoint anónimo que registra los errores y la navegación del navegador admite como máximo 60 peticiones por minuto por usuario o IP. Además, guarda las rutas sin la consulta ni el fragmento, que podrían contener datos personales o códigos de un solo uso.
+- **Versión del cliente.** El servidor rechaza las llamadas de un cliente WebAssembly de una versión que ya no admite, para que un cliente obsoleto no use una API que ha cambiado.
+
+**Secretos y dependencias**
+
+- **Sin secretos en el repositorio.** `appsettings.json` tiene las claves sensibles vacías. Los valores reales van en User Secrets (desarrollo) o en variables de entorno (Docker, tests y despliegue), y la aplicación no arranca si falta alguno obligatorio. En producción, los certificados de firma y cifrado de OpenIddict son ficheros `.pfx` no versionados.
+- **Dependencias vulnerables fijadas.** Los paquetes transitivos con vulnerabilidades conocidas se fijan a una versión corregida, con el identificador del aviso (GHSA) en un comentario del `.csproj`.
+- **Datos de menores.** Los alumnos son menores de edad: el PRD exige guardar solo lo necesario y que el profesor vea únicamente los datos de uso y las notas. El registro de prompts de desarrollo no se sube al repositorio, que es público.
 
 ### **2.6. Tests**
 

@@ -14,8 +14,7 @@
         {
             var configuration = ConfiguracionTiempoDiseno.Cargar();
 
-            var connectionString = configuration.GetConnectionString("LogConnection")
-                ?? configuration.GetConnectionString("DefaultConnection");
+            var connectionString = DependencyInjection.CadenaConexionLogs(configuration);
 
             var optionsBuilder = new DbContextOptionsBuilder<LogDbContext>();
             LogDbContext.ConfigurePostgreSql(optionsBuilder, connectionString);

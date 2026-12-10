@@ -1,0 +1,112 @@
+# E05-HU03 — Corregir la traducción
+
+| Campo | Valor |
+|---|---|
+| Épica | [E05 — Corrección y puntuación](epica.md) |
+| Estado | Pendiente de validar |
+| Prioridad | Alta (prioridad 1 del plazo) |
+| Perfil | Alumno |
+| Validada por | — |
+
+## Historia
+
+**Como** alumno, **quiero** que mi traducción se dé por buena si coincide con cualquiera de las del catálogo, en
+castellano o en catalán, **para** demostrar que conozco el significado del verbo en el idioma que prefiera.
+
+## Descripción
+
+Cada verbo del catálogo tiene una o varias traducciones, en castellano o en catalán, sin indicar a qué idioma pertenece
+cada una (E02-HU02). Lo que se quiere comprobar es que el alumno conoce el significado, así que vale cualquiera de ellas,
+sea cual sea el idioma en que usa la plataforma
+([ADR-N-0001](../../adr-negocio.md#adr-n-0001-traducción-válida-en-cualquier-idioma-de-la-plataforma)).
+
+A diferencia de las formas, una traducción puede tener varias palabras (p. ej. «posar-se d'acord»), así que se compara
+la respuesta entera y no se aplica la proporción de las palabras de E05-HU02.
+
+## Requerimientos
+
+| ID | Requerimiento |
+|---|---|
+| R1 | La traducción es correcta si coincide con cualquiera de las del catálogo, en castellano o en catalán, y vale 1 punto. |
+| R2 | Al comparar no se tienen en cuenta las mayúsculas ni los espacios del principio y del final, y varios espacios seguidos cuentan como uno (como en E05-HU01). |
+| R3 | Se compara la respuesta entera con cada traducción. Si el alumno escribe varias traducciones (p. ej. «coger, agafar»), la respuesta no coincide con ninguna y vale 0. |
+| R4 | Una respuesta en blanco vale 0 y se indica que no se ha respondido. |
+| R5 | Una respuesta que no coincide con ninguna traducción vale 0 y se indica que es incorrecta. |
+| R6 | Si la respuesta es correcta, se muestra como respuesta correcta la traducción del catálogo con la que coincide. Si no lo es, se muestra la primera traducción del catálogo. |
+
+## Reglas de negocio
+
+| ID | Regla |
+|---|---|
+| RN1 | No se indica ni se tiene en cuenta a qué idioma pertenece cada traducción ([ADR-N-0001](../../adr-negocio.md#adr-n-0001-traducción-válida-en-cualquier-idioma-de-la-plataforma)). |
+| RN2 | La corrección distingue los acentos: «reir» no es igual a «reír» ([ADR-N-0016](../../adr-negocio.md#adr-n-0016-los-acentos-en-las-búsquedas-y-en-la-corrección)). Un acento que falta o que sobra puede puntuar en parte (E05-HU06). |
+| RN3 | El criterio es el mismo en la práctica y en la prueba. |
+| RN4 | Una traducción que no está en el catálogo solo se puede dar por buena con la corrección con IA (E09-HU01). |
+
+## Criterios de aceptación
+
+### CA1: Traducción en castellano
+
+- **Dado** el verbo *take*, con las traducciones «coger» y «agafar»
+- **Cuando** respondo «coger»
+- **Entonces** la traducción es correcta y vale 1 punto
+
+### CA2: Traducción en el otro idioma de la plataforma
+
+- **Dado** que uso la plataforma en castellano y el verbo *take* tiene las traducciones «coger» y «agafar»
+- **Cuando** respondo «agafar»
+- **Entonces** la traducción es correcta, vale 1 punto y veo «agafar» como respuesta correcta
+
+### CA3: Traducción con varias palabras
+
+- **Dado** el verbo *agree*, con la traducción «posar-se d'acord»
+- **Cuando** respondo «Posar-se  d'acord» (con mayúscula y dos espacios)
+- **Entonces** la traducción es correcta y vale 1 punto
+
+### CA4: Traducción incorrecta
+
+- **Dado** el verbo *take*, con las traducciones «coger» y «agafar», en este orden
+- **Cuando** respondo «comer»
+- **Entonces** la traducción es incorrecta, vale 0 y veo «coger» como respuesta correcta
+
+### CA5: Varias traducciones a la vez
+
+- **Dado** el verbo *take*, con las traducciones «coger» y «agafar»
+- **Cuando** respondo «coger, agafar»
+- **Entonces** la traducción no se da por correcta y vale 0
+
+### CA6: Sin el acento
+
+- **Dado** el verbo *laugh*, con la traducción «reír»
+- **Cuando** respondo «reir»
+- **Entonces** la traducción no se da por correcta
+
+### CA7: Sin respuesta
+
+- **Dado** el verbo *take*
+- **Cuando** dejo la traducción en blanco
+- **Entonces** se indica que no he respondido, vale 0 y veo la primera traducción del catálogo
+
+## Fuera de alcance
+
+- Distinguir las traducciones por idioma.
+- Puntuar en parte una traducción con un error leve o un acento de menos o de más (E05-HU05 y E05-HU06).
+- Aceptar sinónimos o traducciones que no están en el catálogo (E09-HU01).
+
+## Decisiones relacionadas
+
+- [ADR-N-0001: Traducción válida en cualquier idioma de la plataforma](../../adr-negocio.md#adr-n-0001-traducción-válida-en-cualquier-idioma-de-la-plataforma)
+- [ADR-N-0016: Los acentos en las búsquedas y en la corrección](../../adr-negocio.md#adr-n-0016-los-acentos-en-las-búsquedas-y-en-la-corrección)
+- [ADR-N-0019: Criterios de corrección: proporción de palabras, errores leves y corrección con IA](../../adr-negocio.md#adr-n-0019-criterios-de-corrección-proporción-de-palabras-errores-leves-y-corrección-con-ia)
+
+## Dudas abiertas
+
+| Duda | Responde | Respuesta |
+|---|---|---|
+| Si el alumno escribe varias traducciones separadas por comas, ¿cómo se corrige? | Responsable de producto | Se compara la respuesta entera: no coincide con ninguna traducción y vale 0 (R3). |
+
+## Historial
+
+| Fecha | Cambio | Autor |
+|---|---|---|
+| 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |

@@ -26,7 +26,7 @@ namespace IrregularVerbs.Application.Configuration
         /// Si es false, nadie puede darse de alta por sí mismo (ni con usuario y contraseña ni con un proveedor externo): las
         /// cuentas las crea el Administrador. Las páginas y los commands de registro responden con error.
         /// </summary>
-        public bool UserRegistration { get; set; } = true;
+        public bool UserRegistration { get; set; } = false;
 
         /// <summary>Exigir la confirmación del email solo tiene efecto con usuarios locales.</summary>
         public bool ExigeConfirmarEmail => this.LocalUsers && this.RequiereConfirmarEmail;

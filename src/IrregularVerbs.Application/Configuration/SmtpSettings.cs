@@ -2,8 +2,8 @@ namespace IrregularVerbs.Application.Configuration
 {
     /// <summary>
     /// Configuración del envío de correo por SMTP (sección <c>Smtp</c>), que se usa cuando <c>EmailProvider:Provider</c> es
-    /// <c>SMTP</c>. <see cref="Usuario"/> y <see cref="Password"/> son valores sensibles: en <c>appsettings.json</c> llevan
-    /// <c>&lt;UserSecret&gt;</c> y se definen en User Secrets o en variables de entorno (<c>Smtp__Usuario</c>, <c>Smtp__Password</c>).
+    /// <c>SMTP</c>. <see cref="Usuario"/> y <see cref="Password"/> son valores sensibles: en <c>appsettings.json</c> están
+    /// vacíos y se definen en User Secrets o en variables de entorno (<c>Smtp__Usuario</c>, <c>Smtp__Password</c>).
     /// </summary>
     public class SmtpSettings
     {

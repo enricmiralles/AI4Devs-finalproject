@@ -9,13 +9,6 @@
 		<RunAnalyzersDuringLiveAnalysis>true</RunAnalyzersDuringLiveAnalysis>
 	</PropertyGroup>
 	
-  <PropertyGroup Label="Globals">
-    <SccProjectName>SAK</SccProjectName>
-    <SccProvider>SAK</SccProvider>
-    <SccAuxPath>SAK</SccAuxPath>
-    <SccLocalPath>SAK</SccLocalPath>
-  </PropertyGroup>
-
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -34,9 +27,5 @@
     <ProjectReference Include="..\IrregularVerbs.DTO\IrregularVerbs.DTO.csproj" />
   </ItemGroup>
 
-
-	<ItemGroup>
-	  <Folder Include="Usuario\EventHandlers\" />
-	</ItemGroup>
 
 </Project>

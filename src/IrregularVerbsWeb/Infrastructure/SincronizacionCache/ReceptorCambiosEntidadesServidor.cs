@@ -7,7 +7,7 @@ namespace IrregularVerbsWeb.InfrastructureWeb.SincronizacionCache;
 /// Receptor de los circuitos de Blazor Server (scoped: uno por circuito; en el prerender no se arranca). El circuito ya se
 /// ejecuta en el servidor, así que no se conecta al hub de SignalR: se suscribe al canal en memoria
 /// (<see cref="CanalCambiosEntidadesLocal"/>) con un id propio, que <see cref="ConexionSincronizacion"/> envía en las llamadas a
-/// la API para no recibir sus propios cambios (ADR-T-0002). Se da de baja al cerrarse el circuito (fin del scope).
+/// la API para no recibir sus propios cambios (ADR-T-0003). Se da de baja al cerrarse el circuito (fin del scope).
 /// </summary>
 /// <remarks>
 /// El aviso llega en el hilo de la petición que hizo el cambio, no en el del circuito: solo vacía la caché (asignaciones a

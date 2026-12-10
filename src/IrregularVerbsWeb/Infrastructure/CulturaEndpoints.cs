@@ -17,7 +17,7 @@ namespace IrregularVerbsWeb.InfrastructureWeb
         {
             ArgumentNullException.ThrowIfNull(endpoints);
 
-            return endpoints.MapGet("/Culture/Set", (HttpContext context, string? culture, string? redirectUri) =>
+            return endpoints.MapGet("/Culture/Set", (HttpContext context, TimeProvider timeProvider, string? culture, string? redirectUri) =>
             {
                 string? soportada = CulturasPlataforma.Soportadas.FirstOrDefault(
                     c => string.Equals(c, culture, StringComparison.OrdinalIgnoreCase));
@@ -29,7 +29,7 @@ namespace IrregularVerbsWeb.InfrastructureWeb
                         CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(soportada)),
                         new CookieOptions
                         {
-                            Expires = DateTimeOffset.UtcNow.AddYears(1),
+                            Expires = timeProvider.GetUtcNow().AddYears(1),
                             Secure = true,
                             SameSite = SameSiteMode.Lax,
                             HttpOnly = true,

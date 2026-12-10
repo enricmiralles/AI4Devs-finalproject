@@ -18,10 +18,12 @@ Al añadir o modificar documentación, la IA debe seguir esta misma regla.
 
 Irregular Verbs (solución `IrregularVerbs.slnx`): plataforma web para que los alumnos de inglés practiquen y se
 autoevalúen en la memorización de los verbos irregulares, sin fines evaluativos académicos. Se ofrece en español y
-catalán. Los profesores crean sus grupos, les asignan alumnos y publican rondas (normalmente semanales) con un conjunto
+catalán. No hay autorregistro: el administrador da de alta las cuentas y a los profesores, y los profesores, a sus
+alumnos. Los profesores crean sus clases, les asignan alumnos y publican rondas (normalmente semanales) con un conjunto
 de verbos, y ven los intentos y la puntuación máxima de cada alumno en cada ronda. Los alumnos practican libremente con
-los verbos de las rondas activas, hacen pruebas que simulan la evaluación del aula (se da una forma verbal o la
-traducción y se completan las demás) y consultan el historial de rondas. La visión funcional está en
+los verbos de cualquier ronda de sus clases (activas o pasadas), hacen pruebas en las rondas activas que simulan la
+evaluación del aula (se da una forma verbal o la traducción y se completan las demás) y consultan el historial de
+rondas. La visión funcional está en
 `docs/funcional/prd.md` y la ficha del proyecto, en `readme.md`.
 
 Es un proyecto *brownfield*: parte de una base de código existente sin documentación funcional, que ya trae resuelto lo
@@ -63,7 +65,8 @@ dotnet build IrregularVerbs.slnx
 
 ### Configuración sensible (User Secrets)
 
-`appsettings.json` NO contiene ningún valor sensible. Estas claves se definen en **User Secrets** del proyecto
+`appsettings.json` NO contiene ningún valor sensible: las claves sensibles están vacías (`""`), con un comentario que indica
+que se cargan de User Secrets o de variables de entorno. Estas claves se definen en **User Secrets** del proyecto
 `IrregularVerbsWeb` (`UserSecretsId` en el `.csproj`) o, en Docker, tests y despliegues, como variables de entorno (`:` → `__`):
 
 | Clave | Contenido |
@@ -76,6 +79,10 @@ dotnet build IrregularVerbs.slnx
 | `Autenticacion:PasswordUsuarioAdmin` | Contraseña inicial de esa cuenta |
 | `Smtp:Usuario` | Usuario del servidor SMTP (solo con `EmailProvider:Provider = SMTP` y `Smtp:RequiereAutenticacion = true`) |
 | `Smtp:Password` | Contraseña de ese usuario (mismas condiciones) |
+| `Microsoft:Authentication:ClientSecret` | Secreto del login externo con Microsoft (solo si se activa: `Microsoft:Authentication:ClientId`) |
+| `Microsoft:MailSender:ClientSecret` | Secreto de la aplicación de Entra ID que envía el correo (solo con `EmailProvider:Provider = Microsoft`) |
+| `Google:Authentication:ClientId` | Identificador del login externo con Google (solo si se activa; no está en `appsettings.json`) |
+| `Google:Authentication:ClientSecret` | Secreto del login externo con Google (mismas condiciones) |
 
 ```powershell
 cd src/IrregularVerbsWeb
@@ -263,18 +270,20 @@ el dominio): una capa interior MUST NOT referenciar a una exterior, ni directa n
 ## Notas
 
 - MediatR está en la v14 (doble licencia a partir de un umbral de facturación/tamaño de equipo); se usa directamente el
-  patrón `IRequest`/`IRequestHandler` (sin interfaces marcadoras `ICommand`/`IQuery` separadas).
+  patrón `IRequest`/`IRequestHandler`. Los commands y queries pueden declararse con las interfaces marcadoras
+  `ICommand`/`ICommand<T>` e `IQuery<T>` (`IrregularVerbs.Application/Interfaces`), que solo heredan de
+  `IRequest`/`IRequest<T>` y no cambian el comportamiento de MediatR ni de los `pipeline behaviours`.
 - El fichero de solución es `IrregularVerbs.slnx` (nuevo formato de solución basado en XML), no `.sln`.
 
 
 ## Reglas de proceso
 
-- La rama es por unidad de trabajo, no por petición. Antes de tocar código, mira en qué rama estás: si ya es una rama de trabajo —cualquiera que no sea `main`—, sigue en ella en vez de crear otra. Solo desde main crea una nueva (`git checkout -b feat/<slug>`). Nunca commitear directo en main.
+- La rama es por unidad de trabajo, no por petición. Antes de tocar código, mira en qué rama estás: si ya es una rama de trabajo —cualquiera que no sea `main`—, sigue en ella en vez de crear otra. Solo desde main crea una nueva: `docs/<slug>` si la unidad de trabajo es solo de documentación (PRD, épicas, historias, ADR, `docs/`) y `feat/<slug>` en el resto de casos (`git checkout -b <prefijo>/<slug>`). Nunca commitear directo en main.
 - El commit sí es por petición: al cerrar cada una, usar la skill /commit.
 - No des una unidad de trabajo por cerrada sin confirmación. Pregunta antes si la termina y lanza PR.
 - Al cerrar la unidad de trabajo, solicita permiso para lanzar un PR y créalo (`gh pr create` con una descripción completa de los cambios). Después lanza el agente `adversarial-reviewer` con el número del PR y publica su resultado como comentario del PR (`gh pr comment <n> --body-file <fichero>`). Si hay hallazgos críticos o altos, indícalo en el chat junto a la URL. La revisión se repite cada vez que se suben commits nuevos a un PR ya abierto: se lanza de nuevo el agente sobre el estado actual del PR y se publica su resultado como un comentario nuevo (sin editar los anteriores).
 - No repitas ese resumen en el chat: la sesión se va a perder, el PR no. Responde solo con la URL del PR y los hallazgos críticos.
-- Los ADR (`docs/dev-standards/adr-tecnico.md` y `docs/funcional/adr-negocio.md`) solo se escriben con la confirmación del usuario. Cuando una decisión merezca un ADR, el agente propone registrarlo (identificador, título y resumen de la decisión) y espera: registrarlo o no lo decide el usuario. Esto incluye cambiar el **Estado** de un ADR existente.
+- Los ADR (`docs/dev-standards/adr-tecnico.md` y `docs/funcional/adr-negocio.md`) solo se escriben con la confirmación del usuario. Cuando una decisión merezca un ADR, el agente propone registrarlo (identificador, título y resumen de la decisión) y espera: registrarlo o no lo decide el usuario. Esto incluye cambiar el **Estado** de un ADR existente. El ADR es breve y MUST NOT contener nada que no se haya tratado con el usuario (opciones, motivos, consecuencias, decisores, fechas): lo que falte se pregunta o se omite, nunca se inventa (ver "Reglas de los ADR" en `docs/documentacion.md`).
 - Un hook (`.claude/hooks/registrar-prompt.cs`) registra todos los prompts de cada sesión en `docs/registro-prompts`. Los
   usuarios MUST NOT incluir información confidencial en los prompts (contraseñas, tokens, claves, cadenas de conexión,
   datos personales...). Cada petición lleva el modelo, el effort y el modo de permisos. El modelo y el effort son los

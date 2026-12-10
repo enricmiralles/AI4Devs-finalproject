@@ -26,15 +26,18 @@ public class FiltroErroresApi : IAsyncExceptionFilter
     private readonly ILogger<FiltroErroresApi> logger;
     private readonly ISender sender;
     private readonly ILogPerformanceRequestIdentifier requestIdentifier;
+    private readonly TimeProvider timeProvider;
 
     public FiltroErroresApi(
         ILogger<FiltroErroresApi> logger,
         ISender sender,
-        ILogPerformanceRequestIdentifier requestIdentifier)
+        ILogPerformanceRequestIdentifier requestIdentifier,
+        TimeProvider timeProvider)
     {
         this.logger = logger;
         this.sender = sender;
         this.requestIdentifier = requestIdentifier;
+        this.timeProvider = timeProvider;
     }
 
     public async Task OnExceptionAsync(ExceptionContext context)
@@ -84,7 +87,7 @@ public class FiltroErroresApi : IAsyncExceptionFilter
                 this.requestIdentifier.GetRequestIdentifier(),
                 context.HttpContext.Request.Path.Value ?? "",
                 "", "",
-                DateTime.Now, 0, excepcion.ToString(),
+                this.timeProvider.GetLocalNow().DateTime, 0, excepcion.ToString(),
                 context.HttpContext.User?.Identity?.Name ?? "");
 
             await this.sender.Send(new LogPerformanceAdd(entidad), CancellationToken.None);
