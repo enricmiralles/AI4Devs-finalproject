@@ -37,7 +37,7 @@ guarda su resultado se resuelve en E07; la nota máxima de cada ronda, en E08.
 | ID | Regla |
 |---|---|
 | RN1 | La nota va de 0 a 100. |
-| RN2 | Solo se muestra 100 si la nota exacta es 100: una nota exacta por debajo de 100 se muestra, como mucho, como 99. Del mismo modo, solo se muestra 0 si no se ha obtenido ningún punto. |
+| RN2 | El redondeo se aplica siempre, también cerca de los extremos: una nota exacta de 99,6 se muestra como 100 y una de 0,2, como 0. |
 | RN3 | La nota es orientativa y no tiene valor académico. |
 | RN4 | Cuando una prueba se vuelve a corregir (E02-HU05 y E07), la nota se calcula con esta misma regla. |
 
@@ -65,13 +65,13 @@ guarda su resultado se resuelve en E07; la nota máxima de cada ronda, en E08.
 
 - **Dado** una prueba de 50 verbos (150 puntos posibles)
 - **Cuando** obtengo 149,5 puntos (99,67 %)
-- **Entonces** veo la nota 99, no 100
+- **Entonces** veo la nota 100, aunque no lo he acertado todo
 
 ### CA5: Casi nada correcto
 
 - **Dado** una prueba de 50 verbos (150 puntos posibles)
 - **Cuando** obtengo medio punto (0,33 %)
-- **Entonces** veo la nota 1, no 0
+- **Entonces** veo la nota 0, aunque he acertado algo
 
 ### CA6: Nada correcto
 
@@ -96,7 +96,7 @@ guarda su resultado se resuelve en E07; la nota máxima de cada ronda, en E08.
 | Duda | Responde | Respuesta |
 |---|---|---|
 | ¿Cómo se muestra una nota que no es un número entero? | Responsable de producto | Como un entero redondeado; se guarda la nota exacta (R4, R5). |
-| ¿Se puede ver 100 sin haberlo acertado todo, o 0 habiendo acertado algo, por el redondeo? | Responsable de producto | No (RN2). Pendiente de validar. |
+| ¿Se puede ver 100 sin haberlo acertado todo, o 0 habiendo acertado algo, por el redondeo? | Responsable de producto | Sí: se redondea siempre (RN2). Un 99,6 se muestra como 100 y un 0,2, como 0. |
 
 ## Historial
 
