@@ -163,13 +163,13 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 - El alumno ve las rondas ya empezadas de su clase activa y sus verbos.
 
 **Práctica (alumno)**
-- Se puede practicar con los verbos de cualquier ronda: las activas y las ya pasadas, tanto de la clase actual como de
-  las anteriores.
+- Se puede practicar con los verbos de cualquier ronda de la clase activa: las activas y las ya pasadas. Las clases
+  pasadas (finalizadas o de baja) son de solo consulta.
 - Los verbos de una ronda se muestran como tarjetas, en orden alfabético, con la imagen, las tres formas y la
   traducción a la vista.
 - El alumno elige la forma que se le da como pista (o «al azar») y la plataforma le propone los verbos de la ronda uno
   tras otro, en orden alfabético, hasta que decide parar. Cada vez continúa por el verbo siguiente al último que
-  practicó en esa ronda. A las rondas de las clases anteriores se llega desde el historial.
+  practicó en esa ronda. Las rondas de las clases anteriores se consultan desde el historial.
 - La corrección es inmediata, con las mismas reglas que la prueba: se muestra la respuesta correcta y, si hay error,
   de qué tipo es.
 
@@ -215,8 +215,8 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 - Al entrar, el alumno va directamente a su clase activa. Desde ahí puede consultar las rondas pasadas y las clases
   finalizadas. De cada ronda ve los verbos, el número de prácticas y de pruebas y su nota máxima.
 - Si el alumno no tiene clase activa, ve un mensaje y sus clases pasadas; quien es profesor y alumno entra en su clase
-  activa como alumno. Las clases pasadas incluyen aquellas de las que lo dieron de baja: ve sus resultados y los verbos de
-  sus rondas, pero ni practica ni hace pruebas en ellas.
+  activa como alumno. Las clases pasadas, también aquellas de las que lo dieron de baja, son de solo consulta: ve sus resultados y
+  los verbos de sus rondas, pero ni practica ni hace pruebas en ellas.
 - El profesor ve, para cada alumno y ronda, el número de prácticas, el número de pruebas y la nota máxima, por ronda y
   por alumno. Los alumnos dados de baja se ocultan por defecto y se pueden mostrar. La nota máxima es un número entero
   y, sin pruebas, se indica «sin pruebas».

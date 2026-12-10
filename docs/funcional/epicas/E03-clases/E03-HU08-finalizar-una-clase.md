@@ -26,7 +26,7 @@ avisa al profesor antes de finalizarla, porque dejan de admitir pruebas.
 |---|---|
 | R1 | El profesor da por finalizada una clase activa suya, tras confirmarlo. |
 | R2 | Si la clase tiene rondas activas o que todavía no han empezado, antes de confirmar se le muestran al profesor, con el aviso de que dejarán de admitir pruebas. |
-| R3 | Desde que se finaliza la clase, ninguna de sus rondas admite pruebas. Las rondas activas pasan a ser pasadas y se pueden seguir practicando; las que todavía no habían empezado no llegan a abrirse: no se pueden practicar ni hacer pruebas en ellas. |
+| R3 | Desde que se finaliza la clase, ninguna de sus rondas admite pruebas. Las rondas activas pasan a ser pasadas y los alumnos las consultan desde su historial, sin practicar (E08-HU04); las que todavía no habían empezado no llegan a abrirse. |
 | R4 | Los alumnos siguen en la clase finalizada, que ven en su historial como una clase pasada, y quedan libres para estar en otra clase activa (E03-HU03). |
 | R5 | El profesor sigue viendo la clase en su lista, como finalizada (E03-HU01), con sus alumnos (E03-HU04) y sus resultados (E08), en solo lectura. Solo puede cambiarle el nombre o reabrirla (E03-HU09). |
 | R6 | No se avisa a los alumnos. |

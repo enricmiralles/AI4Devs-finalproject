@@ -22,8 +22,8 @@ sin que cuente como prueba.
 
 - Ver los verbos de una ronda como tarjetas, en orden alfabético, con sus tres formas, la traducción y la imagen a la
   vista.
-- Practicar con los verbos de cualquier ronda: las activas y las pasadas, de la clase actual y de las finalizadas. A las
-  rondas de las clases anteriores se llega desde el historial (E08).
+- Practicar con los verbos de cualquier ronda de la clase activa, activa o pasada. Las clases pasadas (finalizadas o de
+  baja) se consultan desde el historial (E08) pero no se practican.
 - El alumno elige la forma que se le da como pista (o «al azar») y la plataforma le propone los verbos de la ronda uno
   tras otro, en orden alfabético, hasta que decide parar. Cada vez continúa por el verbo siguiente al último que
   practicó en esa ronda.
@@ -63,4 +63,4 @@ Las dudas pendientes están en cada historia, en su apartado «Dudas abiertas».
 - El alumno no elige los verbos: elige la pista al empezar y la plataforma le propone los verbos en orden alfabético,
   continuando donde lo dejó (E06-HU02 y E06-HU04).
 - Un verbo enviado todo en blanco se corrige, pero no cuenta como práctica (E06-HU03).
-- A las rondas de las clases anteriores se llega desde el historial de E08.
+- Las rondas de las clases anteriores se consultan desde el historial de E08, sin practicar.
