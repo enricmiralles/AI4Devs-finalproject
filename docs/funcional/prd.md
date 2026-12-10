@@ -215,8 +215,8 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 - Al entrar, el alumno va directamente a su clase activa. Desde ahí puede consultar las rondas pasadas y las clases
   finalizadas. De cada ronda ve los verbos, el número de prácticas y de pruebas y su nota máxima.
 - Si el alumno no tiene clase activa, ve un mensaje y sus clases pasadas; quien es profesor y alumno entra en su clase
-  activa como alumno. Las clases pasadas incluyen aquellas de las que lo dieron de baja: puede practicar en sus rondas,
-  no hacer pruebas.
+  activa como alumno. Las clases pasadas incluyen aquellas de las que lo dieron de baja: ve sus resultados y los verbos de
+  sus rondas, pero ni practica ni hace pruebas en ellas.
 - El profesor ve, para cada alumno y ronda, el número de prácticas, el número de pruebas y la nota máxima, por ronda y
   por alumno. Los alumnos dados de baja se ocultan por defecto y se pueden mostrar. La nota máxima es un número entero
   y, sin pruebas, se indica «sin pruebas».

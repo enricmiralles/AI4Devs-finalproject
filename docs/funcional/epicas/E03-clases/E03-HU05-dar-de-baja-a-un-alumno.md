@@ -27,7 +27,7 @@ entrando.
 | R1 | Desde una clase activa suya, el profesor da de baja a un alumno, tras confirmarlo. |
 | R2 | El alumno deja de estar en la clase activa: queda libre para que lo añadan a otra clase activa (E03-HU03). |
 | R3 | La cuenta del alumno no cambia: sigue con su situación y su contraseña, y sus sesiones abiertas no se cierran. |
-| R4 | El alumno sigue viendo la clase en su historial como una clase pasada: puede practicar con los verbos de sus rondas, pero no puede hacer pruebas en ellas. |
+| R4 | El alumno sigue viendo la clase en su historial como una clase pasada: ve sus rondas, sus resultados y sus verbos, pero ni practica ni hace pruebas en ellas (E08-HU04). |
 | R5 | El profesor sigue viendo al alumno en la clase, marcado como baja (E03-HU04), y sus resultados en el seguimiento (E08). |
 | R6 | Se conserva todo lo que el alumno hizo en la clase. Si se le vuelve a añadir, lo recupera (E03-HU03 R8). |
 | R7 | No se avisa al alumno. |
@@ -58,7 +58,7 @@ entrando.
 
 - **Dado** que me han dado de baja de mi clase
 - **Cuando** entro en la plataforma
-- **Entonces** puedo entrar con mi contraseña, veo esa clase como una clase pasada y puedo practicar con sus rondas, pero no hacer pruebas
+- **Entonces** puedo entrar con mi contraseña, veo esa clase como una clase pasada, con mis resultados y sus verbos, pero no puedo practicar ni hacer pruebas
 
 ### CA4: Puede entrar en otra clase
 
@@ -93,7 +93,7 @@ entrando.
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| Al dar de baja a un alumno, ¿qué conserva él y qué conserva el profesor? | Responsable de producto | Todo: el alumno ve la clase como pasada y puede practicar sus rondas; el profesor sigue viendo sus resultados, marcado como baja (R4 a R6). |
+| Al dar de baja a un alumno, ¿qué conserva él y qué conserva el profesor? | Responsable de producto | Todo: el alumno ve la clase como pasada y consulta sus resultados y verbos, sin poder practicar (rectificado en E08-HU04); el profesor sigue viendo sus resultados, marcado como baja (R4 a R6). |
 
 ## Historial
 
