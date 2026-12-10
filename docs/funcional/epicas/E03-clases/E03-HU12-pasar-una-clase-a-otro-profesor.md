@@ -77,6 +77,7 @@ la clase entera, con sus alumnos, sus rondas y sus resultados, a otro profesor.
 ## Decisiones relacionadas
 
 - [ADR-N-0015: Varios administradores](../../adr-negocio.md#adr-n-0015-varios-administradores)
+- [ADR-N-0017: Pertenencia a las clases y gestión de los alumnos por el profesor](../../adr-negocio.md#adr-n-0017-pertenencia-a-las-clases-y-gestión-de-los-alumnos-por-el-profesor)
 
 ## Dudas abiertas
 

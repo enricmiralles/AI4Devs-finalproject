@@ -74,16 +74,18 @@ profesor (E03-HU12). Las clases finalizadas se conservan.
 ## Decisiones relacionadas
 
 - [ADR-N-0012: Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)
+- [ADR-N-0017: Pertenencia a las clases y gestión de los alumnos por el profesor](../../adr-negocio.md#adr-n-0017-pertenencia-a-las-clases-y-gestión-de-los-alumnos-por-el-profesor)
 
 ## Dudas abiertas
 
 | Duda | Responde | Respuesta |
 |---|---|---|
 | ¿Qué pasa con las clases de un profesor al que se le quita el perfil? | Responsable de producto | No se le puede quitar si tiene clases activas; las finalizadas se conservan y el administrador puede pasarlas a otro profesor (R1 a R4). |
-| ¿Se puede desactivar la cuenta de un profesor que tiene clases activas? | Responsable de producto | Pendiente de confirmar. Propuesta: sí, como hasta ahora (E01-HU13); sus clases siguen activas y el administrador las pasa a otro profesor (RN2). |
+| ¿Se puede desactivar la cuenta de un profesor que tiene clases activas? | Responsable de producto | Sí (E01-HU13); sus clases siguen activas y después el administrador las pasa a otro profesor (RN2). |
 
 ## Historial
 
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Duda resuelta: se puede desactivar la cuenta de un profesor con clases activas (RN2; ADR-N-0017) | Enric Miralles (redacción asistida por IA) |

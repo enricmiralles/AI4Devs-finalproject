@@ -83,6 +83,7 @@ los demás.
 
 - [ADR-N-0015: Varios administradores](../../adr-negocio.md#adr-n-0015-varios-administradores)
 - [ADR-N-0016: Los acentos en las búsquedas y en la corrección](../../adr-negocio.md#adr-n-0016-los-acentos-en-las-búsquedas-y-en-la-corrección)
+- [ADR-N-0017: Pertenencia a las clases y gestión de los alumnos por el profesor](../../adr-negocio.md#adr-n-0017-pertenencia-a-las-clases-y-gestión-de-los-alumnos-por-el-profesor)
 
 ## Dudas abiertas
 

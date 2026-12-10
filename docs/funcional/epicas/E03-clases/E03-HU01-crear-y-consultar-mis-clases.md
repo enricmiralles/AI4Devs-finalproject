@@ -99,6 +99,7 @@ cursos anteriores, ya finalizadas (E03-HU08). De una clase solo se guarda su nom
 ## Decisiones relacionadas
 
 - [ADR-N-0007: El alumno no es un perfil](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)
+- [ADR-N-0017: Pertenencia a las clases y gestión de los alumnos por el profesor](../../adr-negocio.md#adr-n-0017-pertenencia-a-las-clases-y-gestión-de-los-alumnos-por-el-profesor)
 
 ## Dudas abiertas
 

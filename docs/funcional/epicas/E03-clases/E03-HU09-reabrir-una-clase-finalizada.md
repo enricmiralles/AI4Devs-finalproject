@@ -69,6 +69,7 @@ activa a la vez, esos alumnos no vuelven a ella.
 ## Decisiones relacionadas
 
 - [ADR-N-0007: El alumno no es un perfil](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)
+- [ADR-N-0017: Pertenencia a las clases y gestión de los alumnos por el profesor](../../adr-negocio.md#adr-n-0017-pertenencia-a-las-clases-y-gestión-de-los-alumnos-por-el-profesor)
 
 ## Dudas abiertas
 

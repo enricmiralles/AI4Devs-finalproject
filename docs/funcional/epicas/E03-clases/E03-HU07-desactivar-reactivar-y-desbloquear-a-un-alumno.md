@@ -1,4 +1,4 @@
-# E03-HU07 — Desactivar y reactivar a un alumno
+# E03-HU07 — Desactivar, reactivar y desbloquear a un alumno
 
 | Campo | Valor |
 |---|---|
@@ -10,8 +10,8 @@
 
 ## Historia
 
-**Como** profesor, **quiero** desactivar la cuenta de un alumno de mi clase, y reactivarla cuando haga falta, **para**
-impedir que entre en la plataforma sin perder lo que ya ha hecho.
+**Como** profesor, **quiero** desactivar la cuenta de un alumno de mi clase, reactivarla y desbloquearla cuando haga
+falta, **para** decidir si puede entrar en la plataforma sin perder lo que ya ha hecho ni depender del administrador.
 
 ## Descripción
 
@@ -19,7 +19,8 @@ Desactivar una cuenta impide entrar con ella hasta que se reactiva (E01-HU13). E
 alumnos, por ejemplo si sospecha que otra persona usa la cuenta. También puede reactivar a un alumno de su clase cuya
 cuenta desactivó el administrador o que añadió ya inactiva (E03-HU03 R6)
 ([ADR-N-0012](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)).
-Desactivar no es dar de baja de la clase (E03-HU05): el alumno sigue en ella.
+Desactivar no es dar de baja de la clase (E03-HU05): el alumno sigue en ella. Además, si un alumno se queda bloqueado
+temporalmente por intentos fallidos (E01-HU02), el profesor lo puede desbloquear sin esperar a que pase el tiempo.
 
 ## Requerimientos
 
@@ -29,14 +30,15 @@ Desactivar no es dar de baja de la clase (E03-HU05): el alumno sigue en ella.
 | R2 | El alumno sigue en la clase, con la situación «inactiva» (E03-HU04), y conserva sus datos y sus resultados. |
 | R3 | El profesor reactiva la cuenta inactiva de un alumno de su clase activa, aunque la desactivara el administrador. Reactivar levanta también el bloqueo temporal que hubiera (E01-HU13 R3). |
 | R4 | No se avisa al alumno. |
+| R5 | El profesor desbloquea la cuenta de un alumno de su clase activa que está bloqueada temporalmente por intentos fallidos, sin esperar a que pase el tiempo, igual que el administrador (E01-HU13 R4). |
 
 ## Reglas de negocio
 
 | ID | Regla |
 |---|---|
-| RN1 | El profesor solo desactiva y reactiva a los alumnos de sus clases activas; no a los dados de baja ni a los de sus clases finalizadas. |
-| RN2 | El profesor no puede desactivar ni reactivar una cuenta con el perfil de profesor o de administrador, aunque esté como alumno en su clase, ni su propia cuenta. |
-| RN3 | El profesor no puede desbloquear una cuenta bloqueada temporalmente: se desbloquea sola al pasar el tiempo, o lo hace el administrador (E01-HU13 R4). |
+| RN1 | El profesor solo desactiva, reactiva y desbloquea a los alumnos de sus clases activas; no a los dados de baja ni a los de sus clases finalizadas. |
+| RN2 | El profesor no puede desactivar, reactivar ni desbloquear una cuenta con el perfil de profesor o de administrador, aunque esté como alumno en su clase, ni su propia cuenta. |
+| RN3 | Desbloquear no cambia la contraseña ni la marca de cambio obligatorio: el alumno entra con su contraseña correcta. |
 | RN4 | Desactivar una cuenta no la saca de la clase, y darla de baja de la clase no la desactiva. |
 
 ## Criterios de aceptación
@@ -68,32 +70,40 @@ Desactivar no es dar de baja de la clase (E03-HU05): el alumno sigue en ella.
 ### CA5: Cuenta de un profesor o administrador
 
 - **Dado** que un profesor o un administrador está como alumno en mi clase
-- **Cuando** busco la opción de desactivar su cuenta
+- **Cuando** busco la opción de desactivar, reactivar o desbloquear su cuenta
 - **Entonces** no la tengo disponible
 
 ### CA6: Alumno de otra clase
 
 - **Dado** un alumno dado de baja de mi clase, o de una clase mía finalizada
-- **Cuando** busco la opción de desactivarlo o reactivarlo
+- **Cuando** busco la opción de desactivarlo, reactivarlo o desbloquearlo
 - **Entonces** no la tengo disponible
+
+### CA7: Desbloquear a un alumno
+
+- **Dado** un alumno de mi clase activa bloqueado temporalmente por intentos fallidos
+- **Cuando** lo desbloqueo
+- **Entonces** el alumno puede entrar enseguida con su contraseña correcta
 
 ## Fuera de alcance
 
-- Desbloquear una cuenta bloqueada temporalmente (lo hace el administrador, E01-HU13).
+- Restablecer la contraseña del alumno o exigir su cambio (lo hace el administrador, E01-HU15).
 
 ## Decisiones relacionadas
 
 - [ADR-N-0012: Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)
+- [ADR-N-0017: Pertenencia a las clases y gestión de los alumnos por el profesor](../../adr-negocio.md#adr-n-0017-pertenencia-a-las-clases-y-gestión-de-los-alumnos-por-el-profesor)
 
 ## Dudas abiertas
 
 | Duda | Responde | Respuesta |
 |---|---|---|
 | ¿A qué alumnos puede desactivar el profesor? | Responsable de producto | Solo a los de sus clases activas, y nunca cuentas con el perfil de profesor o de administrador (RN1, RN2). |
-| ¿Puede el profesor desbloquear la cuenta de un alumno bloqueada temporalmente? | Responsable de producto | Pendiente de confirmar. Propuesta: no; se desbloquea sola o lo hace el administrador (RN3). |
+| ¿Puede el profesor desbloquear la cuenta de un alumno bloqueada temporalmente? | Responsable de producto | Sí, para los alumnos de sus clases activas (R5, CA7). |
 
 ## Historial
 
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Duda resuelta: el profesor desbloquea a los alumnos de sus clases activas (R5, RN3, CA7; ADR-N-0017). Cambia el título y el nombre del fichero | Enric Miralles (redacción asistida por IA) |

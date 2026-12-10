@@ -31,8 +31,8 @@ cuenta se conserva y la persona puede seguir siendo alumno.
 
 | ID | Regla |
 |---|---|
-| RN1 | En esta épica el perfil se puede quitar siempre. E03 añadirá la comprobación de que el profesor no tenga clases activas. |
-| RN2 | Qué pasa con las clases de las que era profesor lo decide E03. |
+| RN1 | En esta épica el perfil se puede quitar siempre. E03 añadirá la comprobación de que el profesor no tenga clases activas. *Resuelto en [E03-HU13](../E03-clases/E03-HU13-perfil-de-profesor-con-clases-activas.md) (R1): no se puede quitar a quien tiene clases activas.* |
+| RN2 | Qué pasa con las clases de las que era profesor lo decide E03. *Resuelto en [E03-HU13](../E03-clases/E03-HU13-perfil-de-profesor-con-clases-activas.md) (R2 a R4): sus clases finalizadas se conservan y el administrador puede pasarlas a otro profesor ([E03-HU12](../E03-clases/E03-HU12-pasar-una-clase-a-otro-profesor.md)).* |
 | RN3 | Quitar el perfil de profesor no afecta al perfil de administrador. |
 | RN4 | El administrador puede quitarse a sí mismo el perfil de profesor: es la excepción a que no pueda gestionar su propia cuenta (E01-HU14 RN6). |
 
@@ -64,18 +64,19 @@ cuenta se conserva y la persona puede seguir siendo alumno.
 
 ## Fuera de alcance
 
-- Impedir que se quite el perfil a un profesor con clases activas (E03).
+- Impedir que se quite el perfil a un profesor con clases activas (E03-HU13).
 
 ## Decisiones relacionadas
 
 - [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
 - [ADR-N-0012: Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)
+- [ADR-N-0017: Pertenencia a las clases y gestión de los alumnos por el profesor](../../adr-negocio.md#adr-n-0017-pertenencia-a-las-clases-y-gestión-de-los-alumnos-por-el-profesor)
 
 ## Dudas abiertas
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| Ninguna en esta épica; la de las clases activas queda en E03. | | |
+| Ninguna en esta épica; la de las clases activas queda en E03. | Responsable de producto | Resuelta en E03-HU13 (ADR-N-0017). |
 
 ## Historial
 
@@ -85,3 +86,4 @@ cuenta se conserva y la persona puede seguir siendo alumno.
 | 2026-12-09 | Enlace a la decisión vigente (ADR-N-0009 sustituye a ADR-N-0006) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Revisión de casos límite: al quitar el perfil se cierran las sesiones abiertas (R3, CA4) y el administrador puede quitárselo a sí mismo (RN4) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Enlace a ADR-N-0012, que afecta a esta historia | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Notas en RN1 y RN2 con su resolución en E03-HU13 (ADR-N-0017) | Enric Miralles (redacción asistida por IA) |

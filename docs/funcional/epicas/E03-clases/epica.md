@@ -34,8 +34,8 @@ profesor solo vea los datos de sus alumnos.
 - El profesor ve los alumnos de sus clases, con el nombre, los apellidos, el correo y la situación de su cuenta.
 - El profesor puede dar de baja a un alumno de su clase: el alumno conserva su cuenta y la clase como clase pasada, y el
   profesor sigue viendo sus resultados.
-- El profesor puede corregir el nombre y los apellidos de los alumnos de sus clases activas, y desactivar y reactivar
-  sus cuentas (E01-HU13): una cuenta inactiva no puede entrar. Nunca sobre cuentas con el perfil de profesor o de
+- El profesor puede corregir el nombre y los apellidos de los alumnos de sus clases activas, y desactivar, reactivar y
+  desbloquear sus cuentas (E01-HU13): una cuenta inactiva no puede entrar. Nunca sobre cuentas con el perfil de profesor o de
   administrador.
 - Al terminar el curso, el profesor da la clase por finalizada: sus rondas dejan de admitir pruebas y sus alumnos
   quedan libres para otra clase activa. Puede reabrirla si se ha equivocado.
@@ -46,8 +46,8 @@ profesor solo vea los datos de sus alumnos.
 
 - Varios centros.
 - Que el alumno se una a una clase por su cuenta.
-- Que el profesor cree cuentas con contraseña permanente, cambie el correo de sus alumnos, restablezca su contraseña o
-  los desbloquee (lo hace el administrador, E01).
+- Que el profesor cree cuentas con contraseña permanente, cambie el correo de sus alumnos o restablezca su contraseña
+  (lo hace el administrador, E01).
 - Clases con varios profesores a la vez.
 - Dar de alta o importar varios alumnos a la vez.
 
@@ -61,7 +61,7 @@ profesor solo vea los datos de sus alumnos.
 | [E03-HU04](E03-HU04-consultar-los-alumnos-de-mi-clase.md) | Consultar los alumnos de mi clase | Alta | Pendiente de validar |
 | [E03-HU05](E03-HU05-dar-de-baja-a-un-alumno.md) | Dar de baja a un alumno de mi clase | Media | Pendiente de validar |
 | [E03-HU06](E03-HU06-corregir-el-nombre-de-un-alumno.md) | Corregir el nombre y los apellidos de un alumno | Baja | Pendiente de validar |
-| [E03-HU07](E03-HU07-desactivar-y-reactivar-a-un-alumno.md) | Desactivar y reactivar a un alumno | Media | Pendiente de validar |
+| [E03-HU07](E03-HU07-desactivar-reactivar-y-desbloquear-a-un-alumno.md) | Desactivar, reactivar y desbloquear a un alumno | Media | Pendiente de validar |
 | [E03-HU08](E03-HU08-finalizar-una-clase.md) | Finalizar una clase | Alta | Pendiente de validar |
 | [E03-HU09](E03-HU09-reabrir-una-clase-finalizada.md) | Reabrir una clase finalizada | Baja | Pendiente de validar |
 | [E03-HU10](E03-HU10-borrar-una-clase-vacia.md) | Borrar una clase sin uso | Baja | Pendiente de validar |
@@ -79,16 +79,18 @@ que ve el alumno de sus clases pasadas, con el historial (E08).
 - [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella) (sustituye a [ADR-N-0006](../../adr-negocio.md#adr-n-0006-alta-de-cuentas-por-invitación-o-con-contraseña-permanente))
 - [ADR-N-0007: El alumno no es un perfil](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)
 - [ADR-N-0012: Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas) (sustituye a [ADR-N-0011](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor))
+- [ADR-N-0015: Varios administradores](../../adr-negocio.md#adr-n-0015-varios-administradores)
+- [ADR-N-0017: Pertenencia a las clases y gestión de los alumnos por el profesor](../../adr-negocio.md#adr-n-0017-pertenencia-a-las-clases-y-gestión-de-los-alumnos-por-el-profesor)
 
 ## Dudas abiertas
 
 Las dudas pendientes están en cada historia, en su apartado «Dudas abiertas». Las que tenía la épica se han resuelto
-así:
+así ([ADR-N-0017](../../adr-negocio.md#adr-n-0017-pertenencia-a-las-clases-y-gestión-de-los-alumnos-por-el-profesor)):
 
 - Un alumno que ya está en otra clase activa no se puede añadir a otra (E03-HU03).
 - El profesor ve el nombre, los apellidos, el correo y la situación de la cuenta de sus alumnos (E03-HU04) y corrige su
   nombre y sus apellidos (E03-HU06).
-- El profesor desactiva y reactiva solo a los alumnos de sus clases activas, y nunca cuentas con el perfil de profesor o
-  de administrador (E03-HU07).
+- El profesor desactiva, reactiva y desbloquea solo a los alumnos de sus clases activas, y nunca cuentas con el perfil
+  de profesor o de administrador (E03-HU07).
 - No se puede quitar el perfil de profesor a quien tiene clases activas; sus clases finalizadas se conservan y el
   administrador puede pasarlas a otro profesor (E03-HU12, E03-HU13).

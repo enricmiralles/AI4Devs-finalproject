@@ -4,7 +4,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.10 |
+| Versión | 0.11 |
 | Estado | Borrador |
 | Responsable de producto | Enric Miralles |
 | Última actualización | 2026-12-10 |
@@ -80,9 +80,10 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 - No se avisa a nadie cuando a una cuenta existente se le añade el perfil de profesor o de administrador o una clase.
 - Quien olvida su contraseña la recupera por correo desde la página de inicio de sesión; no se envía otro correo
   mientras el anterior siga vigente. Si no puede recibir correos, el administrador le fija una contraseña nueva.
-- Tras varios intentos con una contraseña incorrecta, no se puede entrar con contraseña durante un tiempo. Además, el
-  administrador (y el profesor, para sus alumnos) puede desactivar una cuenta: no se puede entrar hasta que se reactive.
-  Los dos pueden reactivarla.
+- Tras varios intentos con una contraseña incorrecta, no se puede entrar con contraseña durante un tiempo; el
+  administrador (y el profesor, para sus alumnos) puede levantar ese bloqueo antes. Además, el administrador (y el
+  profesor, para sus alumnos) puede desactivar una cuenta: no se puede entrar hasta que se reactive. Los dos pueden
+  reactivarla.
 - Las cuentas no se eliminan: dar de baja a alguien es desactivar su cuenta, que conserva sus datos, sus clases y sus
   resultados. Un administrador no puede gestionar su propia cuenta (solo cambia su contraseña desde «Mi cuenta» y puede
   darse o quitarse el perfil de profesor), pero sí las de los demás administradores, como cualquier otra.
@@ -90,7 +91,8 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
   cambio, cambiar su correo o quitarle el perfil de profesor o de administrador) cierran al momento sus sesiones abiertas. La contraseña
   exige al menos 6 caracteres y nada más.
 - En «Mi cuenta», cada persona solo puede cambiar su contraseña. El resto de la gestión de las cuentas la hace el
-  administrador, que también puede cambiar el correo de una cuenta.
+  administrador, que también puede cambiar el correo de una cuenta, salvo lo que el profesor puede hacer con los alumnos
+  de sus clases activas: corregir su nombre y sus apellidos, y desactivar, reactivar y desbloquear su cuenta.
 - Confirmar el correo es un ajuste de cada instalación: si está activado, las cuentas nuevas y las que cambian de correo
   no pueden entrar hasta confirmarlo; mientras tanto ven una página de cuenta pendiente de activación desde la que
   pueden reenviar el correo cuando el anterior haya caducado. El idioma de los correos que envía la plataforma también es un ajuste de cada
@@ -129,10 +131,20 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
   - solo se puede borrar un verbo que no está en ninguna ronda.
 - Los profesores consultan el catálogo (solo los verbos activos), pero no lo modifican.
 
-**Clases (profesor)**
-- El profesor crea sus clases y decide qué alumnos tiene cada una.
-- Un alumno solo está en una clase activa a la vez, pero conserva las clases de cursos anteriores.
-- Al terminar el curso, el profesor da la clase por finalizada.
+**Clases**
+- El profesor crea sus clases, con un nombre que no repite entre las suyas, y decide qué alumnos tiene cada una. Solo
+  puede borrar una clase que nunca ha tenido alumnos ni rondas.
+- Un alumno solo está en una clase activa a la vez, pero conserva las clases de cursos anteriores. Si ya está en otra
+  clase activa, no se le puede añadir a una nueva: quien lleva esa clase tiene que darlo de baja antes.
+- Dar de baja a un alumno de una clase no borra nada: el alumno la conserva como clase pasada y el profesor sigue viendo
+  sus resultados.
+- El profesor ve el nombre, los apellidos, el correo y la situación de la cuenta de sus alumnos. Con los de sus clases
+  activas, salvo las cuentas de profesores y administradores, corrige el nombre y los apellidos y desactiva, reactiva y
+  desbloquea su cuenta.
+- Al terminar el curso, el profesor da la clase por finalizada: sus rondas dejan de admitir pruebas y sus alumnos quedan
+  libres para otra clase activa. Si se equivoca, puede reabrirla.
+- El administrador consulta todas las clases y puede pasar una clase a otro profesor. No se puede quitar el perfil de
+  profesor a quien tiene clases activas.
 
 **Rondas (profesor)**
 - En cada clase, el profesor crea y edita rondas. Para cada ronda decide:
@@ -278,3 +290,4 @@ historia.
 | 0.8 | 2026-12-10 | Catálogo de verbos detallado al redactar las historias de E02: catálogo precargado sin imágenes, imagen opcional, infinitivo único, borrar solo los verbos sin uso, desactivar (las rondas empezadas lo conservan y las no empezadas lo pierden), modificar con recálculo de las notas y consulta del profesor | [ADR-N-0014](adr-negocio.md#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos) |
 | 0.9 | 2026-12-10 | Las búsquedas no distinguen las palabras con o sin acento; la corrección sí las distingue | [ADR-N-0016](adr-negocio.md#adr-n-0016-los-acentos-en-las-búsquedas-y-en-la-corrección) |
 | 0.10 | 2026-12-10 | Puede haber varios administradores: un administrador da el perfil a otra cuenta y lo quita a otros administradores, pero no a sí mismo, y no puede desactivar su propia cuenta | [ADR-N-0015](adr-negocio.md#adr-n-0015-varios-administradores) |
+| 0.11 | 2026-12-10 | Clases detalladas al redactar las historias de E03: una sola clase activa por alumno (sin moverlo de una a otra sin su profesor), la baja conserva todo, reabrir y borrar clases, el profesor corrige el nombre y desactiva, reactiva y desbloquea a sus alumnos, y el administrador consulta todas las clases y las pasa a otro profesor | [ADR-N-0017](adr-negocio.md#adr-n-0017-pertenencia-a-las-clases-y-gestión-de-los-alumnos-por-el-profesor) |

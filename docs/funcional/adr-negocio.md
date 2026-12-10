@@ -25,6 +25,7 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-N-0014](#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos) | Catálogo precargado y ciclo de vida de sus verbos | 2026-12-10 | Aceptada |
 | [ADR-N-0015](#adr-n-0015-varios-administradores) | Varios administradores | 2026-12-10 | Aceptada |
 | [ADR-N-0016](#adr-n-0016-los-acentos-en-las-búsquedas-y-en-la-corrección) | Los acentos en las búsquedas y en la corrección | 2026-12-10 | Aceptada |
+| [ADR-N-0017](#adr-n-0017-pertenencia-a-las-clases-y-gestión-de-los-alumnos-por-el-profesor) | Pertenencia a las clases y gestión de los alumnos por el profesor | 2026-12-10 | Aceptada |
 
 ## Decisiones
 
@@ -888,6 +889,84 @@ E01-HU14 CA17 y E02-HU01 CA9 comprueban las búsquedas sin acentos; las historia
 - Sustituye a: —
 - Ámbito: PRD, 4.1 (corrección y puntuación); E01-HU14, E02-HU01, E02-HU08 y E05
 - Relacionadas: ADR-N-0001, ADR-N-0002
+
+## ADR-N-0017: Pertenencia a las clases y gestión de los alumnos por el profesor
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-10
+- **Decisores:** Responsable de producto (Enric Miralles)
+
+### Contexto y planteamiento del problema
+
+Al redactar las historias de E03 quedaban por decidir varias reglas de las clases: qué pasa si se añade a una clase a un
+alumno que ya está en otra clase activa, qué conserva un alumno dado de baja, si una clase finalizada se puede reabrir o
+una clase se puede borrar, qué puede hacer el profesor con las cuentas de sus alumnos y qué pasa con las clases de un
+profesor que deja de serlo. E01 dejó algunas de estas dudas para esta épica (E01-HU09, E01-HU13 y E01-HU14).
+
+### Factores de decisión
+
+- Los alumnos son menores de edad: no se pierde nada de lo que han hecho y el profesor solo ve lo imprescindible.
+- Ningún profesor tiene que perder un alumno sin saberlo.
+- El profesor tiene que poder resolver solo los problemas habituales de sus alumnos, sin depender del administrador.
+- Ningún alumno se tiene que quedar en una clase sin profesor.
+
+### Opciones consideradas
+
+1. Reglas mínimas: el alumno se mueve solo de una clase a otra, la baja y la finalización son definitivas y el profesor
+   no gestiona las cuentas de sus alumnos.
+2. Reglas que conservan todo, piden a cada profesor que libere a sus alumnos y dan al profesor la gestión básica de las
+   cuentas de sus alumnos.
+
+### Resultado de la decisión
+
+Opción elegida: «reglas que conservan todo», porque no se pierde nada de lo que han hecho los alumnos, cada profesor
+controla quién está en su clase y los problemas habituales se resuelven en la clase.
+
+- **Pertenencia.**
+  - Un alumno solo está en una clase activa a la vez. Si ya está en otra, no se le puede añadir: se indica la clase y su
+    profesor, y quien la lleva tiene que darlo de baja antes. Se puede añadir como alumno cualquier cuenta, también la de
+    un profesor o un administrador.
+  - Al añadir un correo que ya tiene cuenta, se añade esa cuenta aunque esté inactiva, y se avisa al profesor.
+  - Dar de baja a un alumno no borra nada: el alumno ve la clase como pasada y puede practicar sus rondas, pero no hacer
+    pruebas; el profesor sigue viendo sus resultados, marcado como baja. Se le puede volver a añadir.
+- **Clases.**
+  - Una clase tiene solo un nombre, que no se repite entre las clases del profesor y se puede cambiar.
+  - Solo se puede borrar una clase que nunca ha tenido alumnos ni rondas; las demás se finalizan.
+  - Se puede finalizar una clase con rondas activas o pendientes, con un aviso: desde entonces ninguna ronda admite
+    pruebas, las activas se pueden seguir practicando y las no empezadas no se abren. Los alumnos quedan libres para otra
+    clase activa.
+  - Una clase finalizada se puede reabrir; los alumnos que ya están en otra clase activa quedan como baja.
+- **Cuentas de los alumnos.** El profesor ve el nombre, los apellidos, el correo y la situación de la cuenta de los
+  alumnos de sus clases. De los alumnos de sus clases activas corrige el nombre y los apellidos y desactiva, reactiva y
+  desbloquea su cuenta, salvo las cuentas con el perfil de profesor o de administrador y la suya. El correo y la
+  contraseña los sigue gestionando solo el administrador.
+- **Administrador.** Consulta todas las clases y puede pasar una clase, con sus alumnos, sus rondas y sus resultados, a
+  otro profesor. No se puede quitar el perfil de profesor a quien tiene clases activas; sí se puede desactivar su
+  cuenta, y después el administrador pasa sus clases a otro profesor.
+
+#### Consecuencias
+
+- Bueno, porque ningún alumno pierde lo que ha hecho al cambiar de clase, al ser dado de baja o al finalizar el curso.
+- Bueno, porque ningún profesor pierde un alumno sin enterarse.
+- Bueno, porque el profesor corrige un nombre, desbloquea o reactiva a un alumno sin esperar al administrador.
+- Bueno, porque una clase no se queda sin profesor: el administrador la pasa a otro.
+- Malo, porque para cambiar a un alumno de clase hacen falta dos pasos, y a veces dos profesores.
+- Malo, porque al añadir un correo el profesor sabe si tiene cuenta y, si está en otra clase activa, en cuál: se acepta
+  como riesgo, igual que los mensajes de E01 que revelan que un correo tiene cuenta.
+- Neutral, porque mientras una clase está sin profesor (por ejemplo, con la cuenta de su profesor desactivada), sus
+  alumnos siguen trabajando con las rondas que ya tenía.
+
+#### Confirmación
+
+Los criterios de aceptación de E03 recogen estas reglas; por ejemplo, E03-HU03 CA2 (alumno de otra clase activa),
+E03-HU05 CA3 (lo que conserva el alumno dado de baja), E03-HU07 CA7 (desbloquear a un alumno), E03-HU09 CA2 (reabrir
+una clase) y E03-HU13 CA1 (perfil de profesor con clases activas).
+
+### Más información
+
+- Sustituye a: —
+- Ámbito: PRD, 4.1 (acceso y cuentas, clases); E03; E01-HU09, E01-HU13 y E01-HU14
+- Relacionadas: ADR-N-0007, ADR-N-0012, ADR-N-0015
 
 ## Plantilla de una decisión
 

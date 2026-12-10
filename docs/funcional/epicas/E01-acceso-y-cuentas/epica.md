@@ -62,7 +62,7 @@ Hasta entonces, el acceso con Google no se activa en ninguna instalación.
 ### Fuera de alcance
 
 - Que alguien se registre por su cuenta, sea alumno o profesor.
-- Que el profesor invite, dé de baja, desactive o reactive alumnos: lo hará desde su clase (E03).
+- Que el profesor invite, dé de baja, desactive, reactive o desbloquee alumnos: lo hará desde su clase (E03).
 - Dar el perfil de administrador al crear la cuenta (se da después, sobre la cuenta ya creada) y distintos niveles de
   administrador.
 - Todo lo relativo al acceso con la cuenta de Google del centro: entrar con Google, el aviso a quien entra con Google

@@ -28,7 +28,7 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 | R1 | El administrador puede desactivar una cuenta. Desde ese momento no se puede entrar con ella, sea cual sea la contraseña que se escriba, y se ve el mensaje de cuenta inactiva. |
 | R2 | Si la persona tenía la sesión abierta, se cierra al momento. |
 | R3 | El administrador puede reactivar una cuenta inactiva. La persona vuelve a entrar con su contraseña y conserva sus datos, sus clases y sus resultados. Reactivar levanta también el bloqueo temporal que hubiera. |
-| R4 | El administrador puede desbloquear una cuenta bloqueada temporalmente, sin esperar a que pase el tiempo. |
+| R4 | El administrador puede desbloquear una cuenta bloqueada temporalmente, sin esperar a que pase el tiempo. *El profesor también puede, para los alumnos de sus clases activas ([E03-HU07](../E03-clases/E03-HU07-desactivar-reactivar-y-desbloquear-a-un-alumno.md)).* |
 | R5 | El listado de usuarios indica si cada cuenta está activa, inactiva, bloqueada temporalmente o pendiente de confirmar el correo, y se puede filtrar por esa situación. Por defecto muestra todas las cuentas. |
 | R6 | Desactivar una cuenta no borra ningún dato. |
 | R7 | Si una cuenta inactiva está además bloqueada temporalmente o pendiente de confirmar el correo, el listado la muestra como inactiva. |
@@ -112,7 +112,7 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 
 ## Fuera de alcance
 
-- Que el profesor desactive y reactive a sus alumnos (E03).
+- Que el profesor desactive, reactive y desbloquee a sus alumnos (E03-HU07).
 - Eliminar cuentas: no se permite (R9).
 
 ## Decisiones relacionadas
@@ -120,6 +120,7 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 - [ADR-N-0012: Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)
 - [ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)
 - [ADR-N-0015: Varios administradores](../../adr-negocio.md#adr-n-0015-varios-administradores)
+- [ADR-N-0017: Pertenencia a las clases y gestión de los alumnos por el profesor](../../adr-negocio.md#adr-n-0017-pertenencia-a-las-clases-y-gestión-de-los-alumnos-por-el-profesor)
 
 ## Dudas abiertas
 
@@ -141,3 +142,4 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 | 2026-12-10 | Solo cuentas locales: lo relativo a Google se mueve a E09-HU04 (R1, R3, R8, CA1, CA3, CA10; ADR-N-0013) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Enlace a la decisión vigente (ADR-N-0012 sustituye a ADR-N-0011) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Varios administradores: se puede desactivar la cuenta de otro administrador (RN1; ADR-N-0015) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Nota en R4: el profesor también desbloquea a los alumnos de sus clases activas (E03-HU07, ADR-N-0017) | Enric Miralles (redacción asistida por IA) |
