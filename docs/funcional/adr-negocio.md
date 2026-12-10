@@ -19,7 +19,9 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-N-0008](#adr-n-0008-cuenta-mínima-y-desactivación-de-cuentas) | Cuenta mínima y desactivación de cuentas | 2026-12-09 | Sustituida por ADR-N-0010 |
 | [ADR-N-0009](#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella) | Contraseña propia en todas las cuentas y acceso con Google independiente de ella | 2026-12-09 | Aceptada |
 | [ADR-N-0010](#adr-n-0010-cuenta-mínima-bloqueo-temporal-de-la-contraseña-y-desactivación-de-cuentas) | Cuenta mínima, bloqueo temporal de la contraseña y desactivación de cuentas | 2026-12-09 | Sustituida por ADR-N-0011 |
-| [ADR-N-0011](#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor) | Cuenta mínima sin desvincular Google y gestión de cuentas por el administrador y el profesor | 2026-12-09 | Aceptada |
+| [ADR-N-0011](#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor) | Cuenta mínima sin desvincular Google y gestión de cuentas por el administrador y el profesor | 2026-12-09 | Sustituida por ADR-N-0012 |
+| [ADR-N-0012](#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas) | Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas | 2026-12-09 | Aceptada |
+| [ADR-N-0013](#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse) | El acceso con Google pasa a una épica propia, la última en implementarse | 2026-12-10 | Aceptada |
 
 ## Decisiones
 
@@ -462,7 +464,7 @@ con Google, y porque el correo identifica la cuenta y la vincula con Google.
 
 ## ADR-N-0011: Cuenta mínima sin desvincular Google y gestión de cuentas por el administrador y el profesor
 
-- **Estado:** Aceptada
+- **Estado:** Sustituida por ADR-N-0012
 - **Fecha:** 2026-12-09
 - **Decisores:** Responsable de producto (Enric Miralles)
 
@@ -512,6 +514,178 @@ Opción elegida: «sustituir ADR-N-0010», porque los cambios afectan a lo que p
 - Sustituye a: ADR-N-0010
 - Ámbito: PRD, 4.1 y 4.2 (acceso y cuentas); E01 (E01-HU01, E01-HU02, E01-HU05, E01-HU13 a E01-HU17); E03
 - Relacionadas: ADR-N-0007, ADR-N-0009
+
+## ADR-N-0012: Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-09
+- **Decisores:** Responsable de producto (Enric Miralles)
+
+### Contexto y planteamiento del problema
+
+Una revisión de los criterios de aceptación de E01 en busca de casos no previstos encontró situaciones sin resolver. El
+administrador, que es único en la instalación, podía dejarse sin acceso al gestionar su propia cuenta. Eliminar una
+cuenta obligaba a decidir qué pasa con las clases y los resultados de un menor. No estaba claro qué ocurre cuando varias
+situaciones impiden entrar a la vez, qué acciones cierran las sesiones abiertas o levantan el bloqueo temporal, ni cómo
+afecta entrar con Google a una cuenta pendiente de confirmar el correo o rechazada. Tampoco había requisitos de
+contraseña ni estaban reconocidos algunos riesgos.
+
+### Factores de decisión
+
+- Los alumnos son menores de edad y solo se guarda lo imprescindible.
+- Solo existe un administrador y nadie puede dar ni quitar ese perfil (ADR-N-0011).
+- Una cuenta nueva no contiene datos sensibles.
+- No se quieren añadir exigencias que no sean imprescindibles.
+
+### Opciones consideradas
+
+1. Mantener ADR-N-0011 y resolver cada caso en su historia.
+2. Sustituir ADR-N-0011 por una decisión que fije estas reglas.
+
+### Resultado de la decisión
+
+Opción elegida: «sustituir ADR-N-0011», porque las reglas afectan a casi todas las historias de E01 y a E03, y deben
+quedar fijadas en un solo sitio.
+
+- **Cuentas.**
+  - Las cuentas no se eliminan, tampoco por el administrador. Para dar de baja a alguien se desactiva su cuenta: conserva
+    sus datos, sus clases y sus resultados, y pierde su vinculación con la cuenta de Google. Su correo sigue ocupado.
+  - Reactiva una cuenta el administrador o, para sus alumnos, el profesor actual de su clase, aunque la desactivación la
+    hubiera hecho el administrador. Reactivar levanta el bloqueo temporal.
+  - El administrador no puede aplicarse a sí mismo ninguna acción de gestión de cuentas: editar sus datos, cambiar su
+    correo, desactivarla, restablecer o fijar su contraseña, exigir su cambio ni reenviar la confirmación del correo. Solo
+    cambia su contraseña, desde «Mi cuenta». Puede darse y quitarse el perfil de profesor, porque en el piloto es la misma
+    persona. La cuenta del administrador inicial se crea con el correo confirmado.
+- **Entrar.**
+  - Cuando varias situaciones impiden entrar con contraseña, se muestra solo el mensaje de la primera: 1) cuenta
+    inactiva, sea cual sea la contraseña; 2) cuenta pendiente de confirmar el correo, si la contraseña es correcta;
+    3) bloqueo temporal; 4) acceso no válido.
+  - La verificación del correo que hace Google no cuenta como correo confirmado. Una entrada con Google rechazada porque
+    la cuenta está inactiva o el dominio no está habilitado no vincula la cuenta; la de una cuenta pendiente de confirmar
+    el correo sí la vincula, pero no la deja entrar ni confirma el correo. El mensaje de dominio no habilitado se muestra
+    antes que cualquier otro. Una cuenta con un correo con «+» no podrá entrar con Google.
+  - Si la instalación empieza a exigir confirmar el correo cuando ya hay cuentas en uso, las que no lo habían
+    confirmado quedan pendientes.
+  - Una cuenta pendiente de confirmar el correo no recibe el correo de restablecimiento de la contraseña: lo resuelve el
+    administrador. Quien entra siempre con Google y no conoce su contraseña actual se la pide al administrador.
+- **Sesiones, enlaces y correos.**
+  - Desactivar una cuenta, restablecer o fijar su contraseña, exigir su cambio, cambiar su correo y quitar el perfil de
+    profesor cierran al momento las sesiones abiertas de la cuenta. Cambiar la contraseña (en «Mi cuenta», con el enlace de
+    recuperación o al entrar con el cambio obligatorio) cierra las demás sesiones.
+  - Recuperar, restablecer o fijar la contraseña levantan el bloqueo temporal, igual que reactivar la cuenta.
+  - Un enlace con código deja de ser válido cuando queda obsoleto: al usarlo, al caducar, al cambiar la contraseña por
+    otra vía, al cambiar el correo de la cuenta o al enviar otro enlace más reciente. Abrir el enlace de confirmación del
+    correo solo muestra una página con un botón; el correo se confirma al pulsarlo.
+  - Si una acción envía un correo y el correo no se puede enviar, la acción no se hace.
+- **Datos.**
+  - La contraseña exige al menos 6 caracteres y nada más.
+  - El correo, el nombre y los apellidos son obligatorios y admiten como máximo 200 caracteres cada uno. El correo se
+    compara sin espacios al principio ni al final y sin distinguir mayúsculas de minúsculas.
+- **Riesgos aceptados.**
+  - La contraseña temporal de una invitación no caduca y, si el correo se escribe mal, llega a otro buzón: se acepta
+    porque una cuenta nueva no contiene datos sensibles y el administrador puede restablecer la contraseña.
+  - Quien conozca el correo de otra persona puede mantener bloqueado su acceso con contraseña: mientras tanto puede entrar
+    con Google y el administrador puede desbloquearla.
+  - Los mensajes de bloqueo temporal, de cuenta inactiva y de «ya se ha enviado» el enlace de recuperación revelan que el
+    correo tiene cuenta.
+
+#### Consecuencias
+
+- Bueno, porque no se pierden las clases ni los resultados de un menor al dar de baja su cuenta.
+- Bueno, porque el administrador no puede quedarse sin acceso por error al gestionar su propia cuenta.
+- Bueno, porque una cuenta de la que se sale queda sin vinculación con Google y sin forma de entrar, pero se puede
+  reactivar sin perder nada.
+- Malo, porque la plataforma conserva el correo, el nombre y los apellidos de las personas que ya no la usan; si se pidiera
+  suprimirlos, habría que tomar otra decisión.
+- Malo, porque el correo de una cuenta inactiva sigue ocupado: para usarlo en otra cuenta hay que cambiar el correo de
+  la inactiva (E01-HU14).
+- Malo, porque el administrador no puede corregir su propio nombre ni su correo y, si pierde el acceso sin poder recibir
+  correos, no hay recuperación desde la plataforma.
+- Malo, porque quien entra siempre con Google y no conoce su contraseña depende del administrador para cambiarla.
+- Neutral, porque no se exige más a la contraseña que su longitud mínima.
+
+#### Confirmación
+
+Los criterios de aceptación de E01 recogen estas reglas; por ejemplo, E01-HU13 CA9 a CA11 (reactivar, vinculación con
+Google y cuentas sin eliminar), E01-HU14 CA11 (el administrador no gestiona su propia cuenta), E01-HU11 CA8 y CA9
+(entrar con Google), E01-HU01 CA11 y CA12 (orden de los mensajes) y E01-HU17 CA9 y CA11 (confirmar el correo).
+
+### Más información
+
+- Sustituye a: ADR-N-0011
+- Ámbito: PRD, 4.1, 4.2 y 6 (acceso y cuentas, riesgos); E01 (E01-HU01 a E01-HU09, E01-HU11 a E01-HU15 y E01-HU17;
+  E01-HU16 se elimina); E03
+- Relacionadas: ADR-N-0007, ADR-N-0009
+
+## ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-10
+- **Decisores:** Responsable de producto (Enric Miralles)
+
+### Contexto y planteamiento del problema
+
+E01 mezclaba las cuentas locales (correo y contraseña de la plataforma) con el acceso con la cuenta de Google del
+centro. Las reglas de Google (vinculación, dominios habilitados, avisos sobre la contraseña y su combinación con el
+bloqueo temporal, el cambio obligatorio, la desactivación y la confirmación del correo) estaban repartidas en casi
+todas las historias de E01, que se hacía larga y difícil de validar. E01 es la base de todas las demás épicas y el plazo
+es de 6 semanas, mientras que en el piloto (un profesor y un alumno) basta con entrar con correo y contraseña.
+
+### Factores de decisión
+
+- El plazo máximo de 6 semanas y el orden de prioridad del PRD.
+- Cuanto antes se valide e implemente E01, antes se pueden empezar las demás épicas.
+- En el piloto, comunicar una contraseña a una sola persona no es un problema.
+- No se quiere perder lo ya decidido sobre Google (ADR-N-0009, ADR-N-0012).
+
+### Opciones consideradas
+
+1. Mantener el acceso con Google en E01.
+2. Mover el acceso con Google a una épica propia, la última en implementarse, y que hasta entonces solo haya cuentas
+   locales.
+3. Sacar el acceso con Google del alcance del producto.
+
+### Resultado de la decisión
+
+Opción elegida: «mover el acceso con Google a una épica propia, la última en implementarse», porque reduce E01 a lo
+imprescindible para empezar sin perder lo ya decidido sobre Google.
+
+- Todo lo relativo al acceso con Google pasa a la nueva épica E09 — Acceso con Google: entrar con Google, el mensaje a
+  quien entra con Google sin cuenta, vincular la cuenta de Google desde «Mi cuenta» y las reglas de las cuentas de
+  Google en la gestión de cuentas y contraseñas.
+- E09 es la última épica en orden de implementación, también después de la corrección con IA: es la prioridad 4 del
+  plazo.
+- Hasta que se implemente E09, solo hay cuentas locales: se entra con el correo y la contraseña, con los mismos perfiles
+  que ya hay (administrador y profesor; ser alumno sigue siendo tener una clase asignada), y el acceso con Google no se
+  activa en ninguna instalación.
+- E01-HU11 y E01-HU12 pasan a E09 como E09-HU01 y E09-HU02. Lo relativo a Google de las demás historias de E01 se reúne
+  en E09-HU03 (vincular la cuenta de Google, de E01-HU05) y E09-HU04. Las historias de E09 quedan «Pendiente de
+  revisar»: antes de validarlas de nuevo hay que comprobar que siguen siendo coherentes con E01.
+- Las reglas sobre Google de ADR-N-0009 y ADR-N-0012 siguen vigentes y se aplican cuando se implemente E09.
+
+#### Consecuencias
+
+- Bueno, porque E01 es más corta y se puede validar e implementar antes.
+- Bueno, porque no se pierde nada de lo decidido sobre Google: queda en E09.
+- Bueno, porque todas las cuentas ya tienen contraseña (ADR-N-0009): las que se creen antes de E09 no hay que cambiarlas
+  al activar el acceso con Google.
+- Malo, porque hasta E09 los alumnos tienen que recordar una contraseña de la plataforma, aunque tengan la cuenta de
+  Google del centro.
+- Malo, porque si se llega al final del plazo sin tiempo, el acceso con Google es lo primero que se queda fuera.
+- Neutral, porque las historias de E09 tendrán que revisarse y validarse otra vez.
+
+#### Confirmación
+
+E01 y sus historias no tienen requerimientos, reglas ni criterios sobre Google (los movidos conservan su identificador
+con una nota que indica adónde han ido); E09 contiene E09-HU01 a E09-HU04 en estado «Pendiente de revisar», y el PRD
+sitúa E09 la última en el orden de prioridad.
+
+### Más información
+
+- Sustituye a: —
+- Ámbito: PRD, 4.1, 6 y 7; E01 (E01-HU01 a E01-HU07, E01-HU13 a E01-HU15 y E01-HU17; E01-HU11 y E01-HU12 pasan a
+  E09); E09
+- Relacionadas: ADR-N-0009, ADR-N-0012
 
 ## Plantilla de una decisión
 

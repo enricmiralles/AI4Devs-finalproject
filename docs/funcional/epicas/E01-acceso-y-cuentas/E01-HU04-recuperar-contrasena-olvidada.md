@@ -30,7 +30,7 @@ correo activado.
 | R5 | El enlace del correo solo sirve una vez y caduca pasado un tiempo. |
 | R6 | Después de fijar la contraseña nueva, la persona entra con ella y la anterior deja de servir. |
 | R7 | El correo se envía en el idioma configurado en la instalación. |
-| R8 | Si es una cuenta de Google (con una cuenta de Google vinculada o, si la instalación tiene dominios de Google habilitados, con un correo de uno de ellos), en el correo y en la página para fijar la contraseña nueva se indica que se cambia la contraseña de acceso a la plataforma, no la de Google. |
+| R8 | *Movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (R1): aviso de que es la contraseña de la plataforma en las cuentas de Google.* |
 | R9 | Si ya se ha enviado un enlace a ese correo y todavía no ha caducado, no se envía otro: se indica que ya se ha enviado y que en unos minutos se podrá pedir de nuevo. |
 | R10 | Un enlace deja de ser válido, además de al usarlo o al caducar, cuando se cambia la contraseña de la cuenta por otra vía (E01-HU03, E01-HU05, E01-HU15) o cuando se cambia su correo (E01-HU14). |
 | R11 | Al fijar la contraseña nueva se cierran al momento las demás sesiones que la cuenta tuviera abiertas y se levanta el bloqueo temporal, si lo hubiera (E01-HU02 R8). |
@@ -80,9 +80,7 @@ correo activado.
 
 ### CA6: Cuenta de Google
 
-- **Dado** que mi cuenta es una cuenta de Google
-- **Cuando** pido restablecer la contraseña y abro el enlace del correo
-- **Entonces** el correo y la página indican que cambio la contraseña de acceso a la plataforma, no la de Google
+*Movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (CA2).*
 
 ### CA7: Enlace todavía vigente
 
@@ -117,12 +115,13 @@ correo activado.
 
 - [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
 - [ADR-N-0011: Cuenta mínima sin desvincular Google y gestión de cuentas por el administrador y el profesor](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)
+- [ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)
 
 ## Dudas abiertas
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| Una cuenta de un dominio de Google del centro no tiene contraseña (E01-HU10, eliminada). Si pide restablecerla, ¿se le envía un correo que le recuerda entrar con Google, o no se envía nada? | Responsable de producto | Ya no hay cuentas sin contraseña (ADR-N-0009): recibe el correo de siempre, con el aviso de R8. |
+| Una cuenta de un dominio de Google del centro no tiene contraseña (E01-HU10, eliminada). Si pide restablecerla, ¿se le envía un correo que le recuerda entrar con Google, o no se envía nada? | Responsable de producto | Ya no hay cuentas sin contraseña (ADR-N-0009): recibe el correo de siempre. El aviso de las cuentas de Google se ha movido a E09-HU04 (R1). |
 | Una cuenta pendiente de confirmar el correo, ¿puede recuperar la contraseña por sí misma? | Responsable de producto | No: queda en manos del administrador (RN5). |
 | El mensaje de «ya se ha enviado» distingue las cuentas que existen de las que no, ¿se acepta? | Responsable de producto | Sí, como excepción (RN6). |
 
@@ -136,3 +135,4 @@ correo activado.
 | 2026-12-09 | Se indica que E01-HU10 está eliminada | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Perfil con los perfiles del PRD, según la plantilla | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Revisión de casos límite: contraseña de 6 caracteres (RN2), cuenta pendiente sin correo de restablecimiento (RN5, CA8), enlaces obsoletos (R10, CA9), sesiones y bloqueo (R11, CA10), excepción aceptada del mensaje «ya se ha enviado» (RN6) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Solo cuentas locales: el aviso de las cuentas de Google se mueve a E09-HU04 (R8, CA6; ADR-N-0013) | Enric Miralles (redacción asistida por IA) |

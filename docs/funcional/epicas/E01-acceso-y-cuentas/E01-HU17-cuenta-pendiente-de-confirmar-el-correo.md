@@ -27,7 +27,7 @@ el correo ya confirmado.
 
 | ID | Requerimiento |
 |---|---|
-| R1 | Al entrar, con contraseña o con Google, con una cuenta pendiente de confirmar el correo, la persona no entra y llega a una página que indica que su cuenta está pendiente de activación y que tiene que confirmar el correo. Si entra con Google y la cuenta no estaba vinculada, queda vinculada (E01-HU11 R8). |
+| R1 | Al entrar con una cuenta pendiente de confirmar el correo, la persona no entra y llega a una página que indica que su cuenta está pendiente de activación y que tiene que confirmar el correo. *Lo que pasa al entrar con Google se ha movido a [E09-HU01](../E09-acceso-con-google/E09-HU01-entrar-con-google.md) (R8).* |
 | R2 | Si no hay ningún enlace de confirmación vigente (porque el del último correo ya ha caducado o porque nunca se envió ninguno, como en las cuentas que ya existían al exigir confirmar el correo), la página permite enviarlo. |
 | R3 | Si el enlace todavía no ha caducado, la página indica que el correo ya se ha enviado y que en unos minutos se podrá reenviar. |
 | R4 | El enlace de confirmación solo sirve una vez, caduca pasado un tiempo y deja de ser válido si se envía otro más reciente o si se cambia el correo de la cuenta. |
@@ -40,11 +40,11 @@ el correo ya confirmado.
 | ID | Regla |
 |---|---|
 | RN1 | Si la instalación no exige confirmar el correo, esta página no aparece nunca. |
-| RN2 | Solo se llega a la página después de escribir la contraseña correcta o de entrar con Google, así que no revela a nadie más si un correo tiene cuenta. |
+| RN2 | Solo se llega a la página después de escribir la contraseña correcta, así que no revela a nadie más si un correo tiene cuenta. |
 | RN3 | Una cuenta inactiva ve el mensaje de cuenta inactiva, no esta página (E01-HU01). |
 | RN4 | El administrador también puede reenviar el correo de confirmación (E01-HU14). |
 | RN5 | La cuenta del administrador inicial se crea con el correo confirmado: nunca está pendiente. |
-| RN6 | La verificación del correo que hace Google al entrar no cuenta como correo confirmado (E01-HU11 RN4). |
+| RN6 | *Movido a [E09-HU01](../E09-acceso-con-google/E09-HU01-entrar-con-google.md) (RN4): la verificación del correo que hace Google no cuenta como correo confirmado.* |
 
 ## Criterios de aceptación
 
@@ -56,9 +56,7 @@ el correo ya confirmado.
 
 ### CA2: Acceso con Google
 
-- **Dado** que mi cuenta está pendiente de confirmar el correo y tiene vinculada mi cuenta de Google
-- **Cuando** entro con Google
-- **Entonces** no entro y llego a la misma página
+*Movido a [E09-HU01](../E09-acceso-con-google/E09-HU01-entrar-con-google.md) (CA10).*
 
 ### CA3: Reenviar con el enlace caducado
 
@@ -80,9 +78,7 @@ el correo ya confirmado.
 
 ### CA6: Primer acceso con Google
 
-- **Dado** que mi cuenta está pendiente de confirmar el correo y todavía no está vinculada con mi cuenta de Google
-- **Cuando** entro con Google con el mismo correo
-- **Entonces** no entro, llego a la misma página, mi cuenta queda vinculada con Google y mi correo sigue sin confirmar
+*Movido a [E09-HU01](../E09-acceso-con-google/E09-HU01-entrar-con-google.md) (CA8).*
 
 ### CA7: Abrir el enlace sin confirmar
 
@@ -122,6 +118,7 @@ el correo ya confirmado.
 
 - [ADR-N-0011: Cuenta mínima sin desvincular Google y gestión de cuentas por el administrador y el profesor](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)
 - [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
+- [ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)
 
 ## Dudas abiertas
 
@@ -129,7 +126,7 @@ el correo ya confirmado.
 |---|---|---|
 | Texto de la página de cuenta pendiente de activación. | Responsable de producto | |
 | Si la instalación empieza a exigir confirmar el correo con cuentas ya en uso, ¿qué pasa con las que no lo habían confirmado? | Responsable de producto | Quedan pendientes y no pueden entrar hasta confirmarlo (R2, CA9). |
-| ¿La verificación de Google cuenta como correo confirmado? | Responsable de producto | No (RN6). |
+| ¿La verificación de Google cuenta como correo confirmado? | Responsable de producto | No. Se ha movido a E09-HU01 (RN4). |
 | Confirmar el correo de una cuenta inactiva, ¿la reactiva? | Responsable de producto | |
 
 ## Historial
@@ -139,3 +136,4 @@ el correo ya confirmado.
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Perfil con los perfiles del PRD, según la plantilla | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Revisión de casos límite: el enlace abre una página con un botón y solo el botón confirma (R5, CA7); enlaces obsoletos (R4, CA8); cuentas anteriores a exigir la confirmación (R2, CA9); el primer acceso con Google vincula la cuenta pero no confirma el correo (R1, RN6, CA6); fallo al enviar (R7, CA10); el administrador inicial nace confirmado (RN5, CA11) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Solo cuentas locales: el acceso con Google de una cuenta pendiente se mueve a E09-HU01 (R1, RN2, RN6, CA2, CA6; ADR-N-0013) | Enric Miralles (redacción asistida por IA) |

@@ -4,12 +4,13 @@
 docs/funcional/plantillas/epica.md. Reglas en docs/documentacion.md. -->
 
 Las épicas se agrupan por capacidades del producto. Orden de dependencia: E01 → E02 → E03 → E04 → E05 → E06 y E07 →
-E08. El idioma (castellano y catalán) y el uso en el móvil, la tableta y el ordenador no son una épica: los cumple
+E08 → E09. E09 (acceso con Google) es la última en implementarse: hasta entonces solo hay cuentas locales
+([ADR-N-0013](../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)). El idioma (castellano y catalán) y el uso en el móvil, la tableta y el ordenador no son una épica: los cumple
 cada historia.
 
 | Épica | Objetivo | Historias | Estado |
 |---|---|---|---|
-| [E01 — Acceso y cuentas](E01-acceso-y-cuentas/epica.md) | Que solo entren las personas dadas de alta por el administrador o un profesor | 15 | Borrador |
+| [E01 — Acceso y cuentas](E01-acceso-y-cuentas/epica.md) | Que solo entren las personas dadas de alta por el administrador o un profesor, con cuentas locales | 13 | Borrador |
 | [E02 — Catálogo de verbos](E02-catalogo-de-verbos/epica.md) | Un catálogo común con formas, traducciones e imágenes | 0 | Borrador |
 | [E03 — Clases](E03-clases/epica.md) | Que el profesor organice a sus alumnos en clases | 0 | Borrador |
 | [E04 — Rondas](E04-rondas/epica.md) | Que el profesor planifique el estudio en rondas | 0 | Borrador |
@@ -17,3 +18,4 @@ cada historia.
 | [E06 — Práctica](E06-practica/epica.md) | Que el alumno estudie con corrección inmediata | 0 | Borrador |
 | [E07 — Prueba](E07-prueba/epica.md) | Que el alumno se autoevalúe como en el aula | 0 | Borrador |
 | [E08 — Seguimiento e historial](E08-seguimiento-e-historial/epica.md) | Que el alumno vea su progreso y el profesor el uso | 0 | Borrador |
+| [E09 — Acceso con Google](E09-acceso-con-google/epica.md) | Que quien ya tiene cuenta entre con la cuenta de Google de su centro | 4 | Borrador |

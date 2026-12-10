@@ -18,8 +18,7 @@ contraseña temporal y la cambie al entrar, sin que yo tenga que inventarla ni c
 Es la forma habitual de crear una cuenta. La plataforma ya permite crear cuentas con la contraseña enviada por correo;
 esta historia fija cómo funciona la invitación. El profesor usará la misma invitación para dar de alta a sus alumnos
 desde su clase (E03). Que la cuenta sea de un profesor se decide al crearla (E01-HU08). Vale para un correo de cualquier
-dominio: las cuentas de los dominios de Google del centro también tienen contraseña y solo cambia el mensaje del
-correo ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)).
+dominio ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)).
 
 ## Requerimientos
 
@@ -32,7 +31,7 @@ correo ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas
 | R5 | El correo se envía en el idioma configurado en la instalación. |
 | R6 | La cuenta nueva aparece en el listado de usuarios. |
 | R7 | Si la instalación exige confirmar el correo, la persona recibe también el correo de confirmación y no puede entrar, de ninguna forma, hasta confirmarlo. |
-| R8 | Si el correo es de un dominio de Google habilitado, el correo de invitación indica además que puede entrar con su cuenta de Google del centro. |
+| R8 | *Movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (R2): el correo de invitación de un dominio de Google habilitado indica que puede entrar con Google.* |
 | R9 | El correo, el nombre y los apellidos admiten como máximo 200 caracteres cada uno. |
 | R10 | Si el correo de invitación no se puede enviar, la cuenta no se crea y el administrador ve un mensaje de error. |
 
@@ -44,10 +43,10 @@ correo ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas
 | RN2 | La cuenta creada no tiene ningún perfil: será alumno cuando tenga una clase asignada ([ADR-N-0007](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)). |
 | RN3 | La invitación solo está disponible si la plataforma tiene el envío de correo activado. |
 | RN4 | El correo tiene que tener un formato válido y solo admite letras sin acentos, números y los signos habituales de una dirección de correo. |
-| RN5 | Se puede crear una cuenta con un correo de cualquier dominio. La de un dominio de Google habilitado también tiene contraseña y marca de cambio obligatorio; lo único que cambia es el mensaje del correo (R8). |
-| RN6 | Quien entra con Google no tiene que usar la contraseña temporal ni cambiarla (E01-HU03, E01-HU11). |
+| RN5 | Se puede crear una cuenta con un correo de cualquier dominio. *Lo relativo a los dominios de Google se ha movido a E09-HU04 (RN1).* |
+| RN6 | *Movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (RN2): quien entra con Google no usa la contraseña temporal.* |
 | RN7 | El correo se compara sin espacios al principio ni al final y sin distinguir mayúsculas de minúsculas (también para saber si ya tiene cuenta), y se guarda en minúsculas. |
-| RN8 | Un correo con «+» (un alias) se admite, pero esa cuenta no podrá entrar con Google. |
+| RN8 | Un correo con «+» (un alias) se admite. |
 | RN9 | Riesgo aceptado: la contraseña temporal no caduca y, si el correo se escribe mal, llega a otro buzón. Se acepta porque una cuenta nueva no contiene datos sensibles; si hace falta, el administrador restablece la contraseña (E01-HU15). |
 
 ## Criterios de aceptación
@@ -84,15 +83,11 @@ correo ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas
 
 ### CA6: Correo de un dominio de Google habilitado
 
-- **Dado** que la instalación tiene habilitado el dominio de Google del centro
-- **Cuando** creo una cuenta por invitación con un correo de ese dominio
-- **Entonces** la cuenta se crea con una contraseña temporal y la marca de cambio obligatorio, y el correo de invitación indica además que puede entrar con su cuenta de Google del centro
+*Movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (CA6).*
 
 ### CA7: Correo de otro dominio
 
-- **Dado** que la instalación tiene habilitado el dominio de Google del centro
-- **Cuando** creo una cuenta por invitación con un correo de otro dominio
-- **Entonces** la cuenta se crea con una contraseña temporal y el correo de invitación no menciona Google
+*Movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (CA7).*
 
 ### CA8: Instalación que exige confirmar el correo
 
@@ -121,6 +116,7 @@ correo ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas
 
 - [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
 - [ADR-N-0007: El alumno no es un perfil](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)
+- [ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)
 
 ## Dudas abiertas
 
@@ -137,3 +133,4 @@ correo ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas
 | 2026-12-09 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Dudas resueltas: apellidos obligatorios; incorpora el mensaje para los dominios de Google de la eliminada E01-HU10; confirmación del correo según la instalación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Revisión de casos límite: nombre y apellidos obligatorios con 200 caracteres como máximo (R1, R9), fallo al enviar el correo (R10), correo sin espacios ni mayúsculas (RN7), alias «+» (RN8), riesgo aceptado de la contraseña temporal (RN9) y cuenta inactiva con el mismo correo (RN1) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Solo cuentas locales: el correo de invitación de los dominios de Google se mueve a E09-HU04 (R8, RN5, RN6, RN8, CA6, CA7; ADR-N-0013) | Enric Miralles (redacción asistida por IA) |

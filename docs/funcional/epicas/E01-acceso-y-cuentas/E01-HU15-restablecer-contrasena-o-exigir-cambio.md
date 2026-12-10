@@ -29,8 +29,8 @@ conocerla otra persona. El administrador no puede hacer nada de esto en su propi
 | R2 | Exigir el cambio: la cuenta queda con la marca de cambio obligatorio, sin cambiar la contraseña. |
 | R3 | Con cualquiera de las tres acciones se cierran al momento las sesiones abiertas de la cuenta. |
 | R4 | El correo se envía en el idioma configurado en la instalación. |
-| R5 | Si es una cuenta de Google (con una cuenta de Google vinculada o, si la instalación tiene dominios de Google habilitados, con un correo de uno de ellos), en el correo de restablecimiento se indica que se cambia la contraseña de acceso a la plataforma, no la de Google. |
-| R6 | Las tres acciones solo afectan al acceso con contraseña: quien entra con Google no tiene que cambiarla (E01-HU03). |
+| R5 | *Movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (R1): aviso de que es la contraseña de la plataforma en las cuentas de Google.* |
+| R6 | *Movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (R5): estas acciones no obligan a cambiar la contraseña a quien entra con Google.* |
 | R7 | Fijar una contraseña nueva: el administrador la escribe dos veces y elige si la persona tiene que cambiarla en su siguiente acceso con contraseña. No se envía ningún correo y la contraseña anterior deja de servir. |
 | R8 | Restablecer y fijar una contraseña nueva levantan el bloqueo temporal de la cuenta, si lo tuviera (E01-HU02 R8). |
 | R9 | Si el correo de restablecimiento no se puede enviar, la contraseña no cambia y el administrador ve un mensaje de error. |
@@ -76,9 +76,7 @@ conocerla otra persona. El administrador no puede hacer nada de esto en su propi
 
 ### CA5: Cuenta de Google
 
-- **Dado** una cuenta de Google
-- **Cuando** restablezco su contraseña
-- **Entonces** el correo indica que la contraseña nueva es la de acceso a la plataforma, no la de Google, y la persona puede seguir entrando con Google sin cambiarla
+*Movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (CA4).*
 
 ### CA6: Fijar una contraseña nueva
 
@@ -118,6 +116,7 @@ conocerla otra persona. El administrador no puede hacer nada de esto en su propi
 
 - [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
 - [ADR-N-0011: Cuenta mínima sin desvincular Google y gestión de cuentas por el administrador y el profesor](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)
+- [ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)
 
 ## Dudas abiertas
 
@@ -136,3 +135,4 @@ conocerla otra persona. El administrador no puede hacer nada de esto en su propi
 | 2026-12-09 | Duda resuelta: todas las cuentas tienen contraseña; aviso en las cuentas de Google | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | El administrador puede fijar a mano una contraseña nueva, con o sin cambio obligatorio | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Revisión de casos límite: las sesiones se cierran al momento (R3); restablecer y fijar levantan el bloqueo (R8, CA9); fallo al enviar el correo (R9, CA10); enlaces anteriores invalidados (R10); contraseña de 6 caracteres (RN5); el administrador no la aplica a su propia cuenta (RN6, CA8); riesgo aceptado de la contraseña temporal (RN7) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Solo cuentas locales: lo relativo a Google se mueve a E09-HU04 (R5, R6, CA5; ADR-N-0013) | Enric Miralles (redacción asistida por IA) |

@@ -25,14 +25,14 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 
 | ID | Requerimiento |
 |---|---|
-| R1 | El administrador puede desactivar una cuenta. Desde ese momento no se puede entrar con ella, ni con contraseña (sea cual sea la que se escriba) ni con Google, y se ve el mensaje de cuenta inactiva. |
+| R1 | El administrador puede desactivar una cuenta. Desde ese momento no se puede entrar con ella, sea cual sea la contraseña que se escriba, y se ve el mensaje de cuenta inactiva. |
 | R2 | Si la persona tenía la sesión abierta, se cierra al momento. |
-| R3 | El administrador puede reactivar una cuenta inactiva. La persona vuelve a entrar con su contraseña, o con Google (la cuenta se vincula de nuevo al entrar, E01-HU11), y conserva sus datos, sus clases y sus resultados. Reactivar levanta también el bloqueo temporal que hubiera. |
+| R3 | El administrador puede reactivar una cuenta inactiva. La persona vuelve a entrar con su contraseña y conserva sus datos, sus clases y sus resultados. Reactivar levanta también el bloqueo temporal que hubiera. |
 | R4 | El administrador puede desbloquear una cuenta bloqueada temporalmente, sin esperar a que pase el tiempo. |
 | R5 | El listado de usuarios indica si cada cuenta está activa, inactiva, bloqueada temporalmente o pendiente de confirmar el correo, y se puede filtrar por esa situación. Por defecto muestra todas las cuentas. |
 | R6 | Desactivar una cuenta no borra ningún dato. |
 | R7 | Si una cuenta inactiva está además bloqueada temporalmente o pendiente de confirmar el correo, el listado la muestra como inactiva. |
-| R8 | Desactivar una cuenta elimina su vinculación con la cuenta de Google, si la tenía. |
+| R8 | *Movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (R3): desactivar una cuenta elimina su vinculación con Google.* |
 | R9 | Las cuentas no se pueden eliminar: la gestión de usuarios no ofrece esa opción. |
 
 ## Reglas de negocio
@@ -50,7 +50,7 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 
 - **Dado** una cuenta activa
 - **Cuando** la desactivo
-- **Entonces** el listado la muestra como inactiva y la persona no puede entrar, ni con contraseña ni con Google, y ve el mensaje de cuenta inactiva
+- **Entonces** el listado la muestra como inactiva y la persona no puede entrar con ninguna contraseña y ve el mensaje de cuenta inactiva
 
 ### CA2: Sesión abierta
 
@@ -62,7 +62,7 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 
 - **Dado** una cuenta inactiva
 - **Cuando** la reactivo
-- **Entonces** la persona puede volver a entrar con su contraseña o con Google y conserva sus datos y sus resultados
+- **Entonces** la persona puede volver a entrar con su contraseña y conserva sus datos y sus resultados
 
 ### CA4: Desbloquear una cuenta bloqueada temporalmente
 
@@ -102,9 +102,7 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 
 ### CA10: Desactivar elimina la vinculación con Google
 
-- **Dado** una cuenta vinculada con la cuenta de Google de la persona
-- **Cuando** la desactivo y, más tarde, la reactivo
-- **Entonces** la cuenta ya no está vinculada y se vincula de nuevo cuando la persona entra con Google con el mismo correo
+*Movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (CA9).*
 
 ### CA11: No se pueden eliminar cuentas
 
@@ -120,13 +118,14 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 ## Decisiones relacionadas
 
 - [ADR-N-0011: Cuenta mínima sin desvincular Google y gestión de cuentas por el administrador y el profesor](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)
+- [ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)
 
 ## Dudas abiertas
 
 | Duda | Responde | Respuesta |
 |---|---|---|
 | ¿Qué filtro muestra el listado por defecto (hoy, las cuentas activas)? | Responsable de producto | Todas las cuentas (R5). |
-| ¿Se pueden eliminar cuentas? ¿Qué pasa con las de quien ya no usa la plataforma? | Responsable de producto | No se eliminan: se desactivan, y se elimina su vinculación con Google (R8, R9). |
+| ¿Se pueden eliminar cuentas? ¿Qué pasa con las de quien ya no usa la plataforma? | Responsable de producto | No se eliminan: se desactivan (R9). Que desactivar elimine la vinculación con Google se ha movido a E09-HU04 (R3). |
 | ¿Reactivar una cuenta con el bloqueo temporal vigente lo conserva? | Responsable de producto | No: reactivar lo levanta (R3). |
 | ¿Quién puede reactivar una cuenta que desactivó el administrador? | Responsable de producto | El administrador y el profesor actual de la clase del alumno (RN4). |
 
@@ -138,3 +137,4 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 | 2026-12-09 | Duda resuelta: el listado muestra por defecto todas las cuentas | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Nueva situación «pendiente de confirmar el correo» y prioridad de «inactiva» | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Revisión de casos límite: la sesión se cierra al momento (R2); reactivar levanta el bloqueo (R3, CA9); desactivar elimina la vinculación con Google (R8, CA10); las cuentas no se eliminan (R9, CA11, sustituye a E01-HU16); quién reactiva (RN4); el administrador no gestiona su propia cuenta (RN1) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Solo cuentas locales: lo relativo a Google se mueve a E09-HU04 (R1, R3, R8, CA1, CA3, CA10; ADR-N-0013) | Enric Miralles (redacción asistida por IA) |

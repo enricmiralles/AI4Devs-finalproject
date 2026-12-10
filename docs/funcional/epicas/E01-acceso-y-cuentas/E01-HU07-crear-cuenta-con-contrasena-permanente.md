@@ -17,7 +17,7 @@ persona cuando no se le puede enviar un correo.
 
 Es la alternativa a la invitación (E01-HU06). La plataforma ya permite crear una cuenta escribiendo la contraseña. La
 persona conserva esa contraseña hasta que decida cambiarla desde «Mi cuenta» (E01-HU05). Vale para un correo de
-cualquier dominio, también de los dominios de Google del centro ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)).
+cualquier dominio ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)).
 
 ## Requerimientos
 
@@ -38,7 +38,7 @@ cualquier dominio, también de los dominios de Google del centro ([ADR-N-0009](.
 | RN3 | Si el correo ya tiene cuenta, se aplica lo mismo que en la invitación: advertencia y no cambia nada, salvo que se haya elegido el perfil de profesor (E01-HU08). |
 | RN4 | La cuenta creada no tiene ningún perfil, salvo que se elija el de profesor ([ADR-N-0007](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)). |
 | RN5 | Esta forma de alta no depende de que la plataforma tenga el envío de correo activado. La instalación solo puede exigir confirmar el correo si tiene el envío activado (E01-HU17). |
-| RN6 | El correo se trata como en la invitación: sin espacios ni mayúsculas, y un correo con «+» no podrá entrar con Google (E01-HU06 RN7, RN8). |
+| RN6 | El correo se trata como en la invitación: sin espacios ni mayúsculas, y se admite un correo con «+» (E01-HU06 RN7, RN8). |
 
 ## Criterios de aceptación
 
@@ -68,9 +68,7 @@ cualquier dominio, también de los dominios de Google del centro ([ADR-N-0009](.
 
 ### CA5: Correo de un dominio de Google habilitado
 
-- **Dado** que la instalación tiene habilitado el dominio de Google del centro
-- **Cuando** creo una cuenta con contraseña permanente con un correo de ese dominio
-- **Entonces** la cuenta se crea con esa contraseña y la persona puede entrar con ella o con su cuenta de Google
+*Movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (CA8).*
 
 ### CA6: Fallo al enviar el correo de confirmación
 
@@ -85,6 +83,7 @@ cualquier dominio, también de los dominios de Google del centro ([ADR-N-0009](.
 ## Decisiones relacionadas
 
 - [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
+- [ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)
 
 ## Dudas abiertas
 
@@ -103,3 +102,4 @@ cualquier dominio, también de los dominios de Google del centro ([ADR-N-0009](.
 | 2026-12-09 | Confirmada la regla del correo sin confirmar | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Se indica que E01-HU10 está eliminada | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Revisión de casos límite: contraseña de 6 caracteres (RN2), nombre y apellidos obligatorios (R5), fallo al enviar la confirmación (R2, CA6) y tratamiento del correo (RN6) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Solo cuentas locales: lo relativo a los dominios de Google se mueve a E09-HU04 (CA5, RN6; ADR-N-0013) | Enric Miralles (redacción asistida por IA) |

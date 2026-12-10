@@ -6,7 +6,7 @@ Documento de validación de negocio: sin especificación técnica (ni endpoints,
 | Campo | Valor |
 |---|---|
 | Épica | [E<nn> — <nombre>](epica.md) |
-| Estado | Borrador / Pendiente de validar / Validada / Implementada / Descartada |
+| Estado | Borrador / Pendiente de validar / Pendiente de revisar / Validada / Implementada / Descartada |
 | Prioridad | Alta / Media / Baja |
 | Perfil | <perfil del PRD> |
 | Validada por | <nombre> — <aaaa-mm-dd> |

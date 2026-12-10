@@ -17,9 +17,8 @@ una contraseña nueva al entrar **para** que solo yo conozca mi contraseña.
 
 La plataforma ya lo permite. Una cuenta puede tener una marca que obliga a cambiar la contraseña en el siguiente
 acceso. La plataforma solo mira si la cuenta tiene la marca, no cómo se creó: hoy la llevan por defecto las cuentas
-creadas por invitación, pero es un criterio que puede cambiar sin afectar a esta historia. La marca solo cuenta al
-entrar con contraseña: quien entra con Google entra directamente y la cuenta conserva la marca hasta que cambie la
-contraseña ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)).
+creadas por invitación, pero es un criterio que puede cambiar sin afectar a esta historia. Qué pasa con la marca al entrar
+con Google lo define E09-HU01.
 
 ## Requerimientos
 
@@ -30,8 +29,8 @@ contraseña ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-
 | R3 | La contraseña nueva tiene que tener al menos 6 caracteres. No se exige nada más (mayúsculas, números, símbolos...). |
 | R4 | Al cambiarla, se quita la marca y la persona sigue a la plataforma. |
 | R5 | Si la cuenta no tiene la marca, no se pide nada. |
-| R6 | Al entrar con Google no se pide el cambio aunque la cuenta tenga la marca, y la marca se conserva. |
-| R7 | Si es una cuenta de Google (con una cuenta de Google vinculada o, si la instalación tiene dominios de Google habilitados, con un correo de uno de ellos), en la pantalla del cambio se indica que se cambia la contraseña de acceso a la plataforma, no la de Google. |
+| R6 | *Movido a [E09-HU01](../E09-acceso-con-google/E09-HU01-entrar-con-google.md) (R7): al entrar con Google no se pide el cambio y la marca se conserva.* |
+| R7 | *Movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (R1): aviso de que es la contraseña de la plataforma en las cuentas de Google.* |
 | R8 | Al cambiar la contraseña se cierran al momento las demás sesiones que la cuenta tuviera abiertas. |
 
 ## Reglas de negocio
@@ -75,19 +74,15 @@ contraseña ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-
 
 ### CA6: Entrar con Google con la marca
 
-- **Dado** que mi cuenta tiene la marca de cambio obligatorio y tiene vinculada mi cuenta de Google
-- **Cuando** entro con Google
-- **Entonces** entro directamente, sin que se me pida cambiar la contraseña, y la próxima vez que entre con contraseña se me pedirá
+*Movido a [E09-HU01](../E09-acceso-con-google/E09-HU01-entrar-con-google.md) (CA6).*
 
 ### CA7: Aviso en una cuenta de Google
 
-- **Dado** que mi cuenta es una cuenta de Google y tiene la marca de cambio obligatorio
-- **Cuando** entro con contraseña y se me pide una contraseña nueva
-- **Entonces** veo un aviso que indica que cambio la contraseña de acceso a la plataforma, no la de Google
+*Movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (CA1).*
 
 ### CA8: Otras sesiones abiertas
 
-- **Dado** que mi cuenta tiene la marca de cambio obligatorio y tengo una sesión abierta en otro dispositivo (porque entré con Google)
+- **Dado** que mi cuenta tiene la marca de cambio obligatorio y tengo una sesión abierta en otro dispositivo
 - **Cuando** cambio la contraseña al entrar con contraseña
 - **Entonces** la sesión del otro dispositivo se cierra al momento
 
@@ -100,12 +95,13 @@ contraseña ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-
 ## Decisiones relacionadas
 
 - [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
+- [ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)
 
 ## Dudas abiertas
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| Si una cuenta con la marca entra con Google, ¿se le pide igualmente que cambie la contraseña? | Responsable de producto | No: solo se pide al entrar con contraseña (R6, ADR-N-0009). |
+| Si una cuenta con la marca entra con Google, ¿se le pide igualmente que cambie la contraseña? | Responsable de producto | No: solo se pide al entrar con contraseña (ADR-N-0009). Se ha movido a E09-HU01 (R7). |
 | ¿Qué requisitos tiene la contraseña nueva? | Responsable de producto | Al menos 6 caracteres y nada más (R3). |
 
 ## Historial
@@ -117,3 +113,4 @@ contraseña ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-
 | 2026-12-09 | La marca también se quita al cambiar la contraseña desde «Mi cuenta» | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Perfil con los perfiles del PRD, según la plantilla | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Revisión de casos límite: la contraseña exige 6 caracteres y nada más; al cambiarla se cierran las demás sesiones (R8, CA8) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Solo cuentas locales: lo relativo a Google se mueve a E09-HU01 (R6, CA6) y E09-HU04 (R7, CA7) (ADR-N-0013) | Enric Miralles (redacción asistida por IA) |

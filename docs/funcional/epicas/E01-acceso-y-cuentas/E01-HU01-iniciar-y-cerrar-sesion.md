@@ -123,13 +123,15 @@ persona después de entrar lo definen las demás épicas (por ejemplo, el alumno
 ## Fuera de alcance
 
 - Registrarse por cuenta propia.
-- Recuperar la contraseña olvidada (E01-HU04) y entrar con Google (E01-HU11).
+- Recuperar la contraseña olvidada (E01-HU04).
+- Entrar con la cuenta de Google del centro: se ha movido a E09, la última épica en implementarse.
 - La pantalla a la que se llega después de entrar (E03, E08).
 
 ## Decisiones relacionadas
 
 - [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
 - [ADR-N-0011: Cuenta mínima sin desvincular Google y gestión de cuentas por el administrador y el profesor](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)
+- [ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)
 
 ## Dudas abiertas
 
@@ -151,3 +153,4 @@ persona después de entrar lo definen las demás épicas (por ejemplo, el alumno
 | 2026-12-09 | Excepción aceptada: el mensaje de bloqueo temporal revela que el correo tiene cuenta | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Perfil con los perfiles del PRD, según la plantilla | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Revisión de casos límite: orden de los mensajes (RN6), cuenta inactiva con cualquier contraseña, correo sin espacios ni mayúsculas, «recordarme» como sesión nueva y cierre de sesión sin pantallas cargadas | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Solo cuentas locales: entrar con Google se mueve a E09 (ADR-N-0013) | Enric Miralles (redacción asistida por IA) |

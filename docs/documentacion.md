@@ -115,6 +115,9 @@ decisión y, al final, la plantilla de una decisión.
 - Cada épica tiene una subcarpeta en `funcional/epicas/` con el nombre `E<nn>-<nombre-en-kebab-case>` (p. ej.
   `E01-gestion-clientes`), que contiene su `epica.md` y un fichero por historia de usuario. La épica se añade al índice
   `funcional/epicas/README.md` y a la lista de épicas del PRD.
+- El orden de implementación de las épicas lo fijan la prioridad de la lista de épicas del PRD y el orden de
+  dependencia del índice de épicas. Un cambio de ese orden o del alcance de una épica es una decisión de negocio: se
+  registra en `funcional/adr-negocio.md` y se refleja en el PRD, en el índice y en las épicas afectadas.
 - Cada historia de usuario es un fichero `E<nn>-HU<nn>-<nombre-en-kebab-case>.md` (p. ej.
   `E01-HU01-alta-de-cliente.md`). Su identificador (`E01-HU01`) no se reutiliza aunque la historia se descarte.
 - Las historias son documentos de **validación de negocio**: describen qué se necesita y cómo se comprueba que está
@@ -123,6 +126,16 @@ decisión y, al final, la plantilla de una decisión.
 - Los criterios de aceptación se escriben como escenarios `Dado / Cuando / Entonces`, comprobables por una persona de
   negocio.
 - Estados de una historia: `Borrador` → `Pendiente de validar` → `Validada` (negocio la aprueba) → `Implementada`. También
-  `Descartada`. Una historia `Validada` solo se modifica con una nueva validación de negocio, anotada en su historial.
+  `Descartada` y `Pendiente de revisar`: la historia ha cambiado de contexto (p. ej. se ha movido a otra épica o ha
+  cambiado el alcance del que depende) y hay que revisar su contenido antes de volver a `Pendiente de validar`. Una
+  historia `Validada` solo se modifica con una nueva validación de negocio, anotada en su historial.
+- **Mover una historia a otra épica.** Recibe el siguiente identificador libre de la épica de destino y su fichero se
+  renombra y se mueve a la carpeta de esa épica (con `git mv`, para conservar su historia). Conserva su historial, en
+  el que se anota el movimiento con el identificador anterior, y pasa a `Pendiente de revisar`. La épica de origen la
+  quita de su tabla de historias e indica a qué historia se ha movido; el identificador anterior no se reutiliza.
+- **Mover parte de una historia.** Si solo se mueven algunos requerimientos, reglas o criterios de aceptación, en la
+  historia de origen cada uno conserva su identificador con una nota que indica adónde se ha movido (no se renumera,
+  para no romper las referencias desde otras historias), y en la de destino cada uno indica de dónde procede. La
+  historia de destino que los recibe pasa a `Pendiente de revisar`.
 - Las decisiones que surjan al redactar o validar una historia se registran en `funcional/adr-negocio.md` y la historia las enlaza.
 - Las épicas y historias nuevas se crean a partir de las plantillas de `funcional/plantillas/`.

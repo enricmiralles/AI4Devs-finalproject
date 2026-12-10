@@ -1,9 +1,9 @@
-# E01-HU12 — Aviso de cuenta inexistente al entrar con Google
+# E09-HU02 — Aviso de cuenta inexistente al entrar con Google
 
 | Campo | Valor |
 |---|---|
-| Épica | [E01 — Acceso y cuentas](epica.md) |
-| Estado | Pendiente de validar |
+| Épica | [E09 — Acceso con Google](epica.md) |
+| Estado | Pendiente de revisar |
 | Prioridad | Alta |
 | Perfil | Alumno, Profesor (todavía sin cuenta en la plataforma) |
 | Validada por | — |
@@ -34,7 +34,7 @@ cuenta y no guarda ninguna solicitud. Es la propia persona quien habla con su pr
 | RN1 | No se crea ninguna cuenta. |
 | RN2 | No se avisa a nadie: ni al profesor ni al administrador. |
 | RN3 | No se guarda ninguna solicitud de acceso. |
-| RN4 | Si la cuenta de Google es de un dominio no habilitado, se ve el mensaje de dominio no habilitado (E01-HU11 R4), no este. |
+| RN4 | Si la cuenta de Google es de un dominio no habilitado, se ve el mensaje de dominio no habilitado (E09-HU01 R4), no este. |
 
 ## Criterios de aceptación
 
@@ -76,6 +76,7 @@ cuenta y no guarda ninguna solicitud. Es la propia persona quien habla con su pr
 ## Decisiones relacionadas
 
 - [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
+- [ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)
 
 ## Dudas abiertas
 
@@ -91,3 +92,4 @@ cuenta y no guarda ninguna solicitud. Es la propia persona quien habla con su pr
 | 2026-12-09 | Enlace a la decisión vigente (ADR-N-0009 sustituye a ADR-N-0006) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Perfil con los perfiles del PRD, según la plantilla | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Con un dominio no habilitado se ve el mensaje de dominio no habilitado (RN4) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Movida de E01 (era E01-HU12) a E09, la última épica (ADR-N-0013). Pendiente de revisar | Enric Miralles (redacción asistida por IA) |

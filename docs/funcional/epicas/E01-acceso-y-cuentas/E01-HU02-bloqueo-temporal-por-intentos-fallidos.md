@@ -17,7 +17,7 @@ de varios intentos con una contraseña incorrecta **para** que nadie pueda entra
 
 La plataforma ya bloquea temporalmente las cuentas tras varios intentos fallidos. El bloqueo temporal es distinto de
 una cuenta inactiva: se levanta solo al pasar el tiempo, sin que nadie intervenga. Solo afecta al acceso con
-contraseña: mientras dura, se puede entrar con Google ([ADR-N-0011](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)). En el piloto se mantienen los valores
+contraseña ([ADR-N-0011](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)). En el piloto se mantienen los valores
 actuales: 5 intentos y 15 minutos.
 
 ## Requerimientos
@@ -30,7 +30,7 @@ actuales: 5 intentos y 15 minutos.
 | R4 | Pasado el tiempo del bloqueo, la persona puede volver a entrar sin que nadie intervenga. |
 | R5 | Un acceso correcto antes de llegar al límite vuelve a contar los intentos desde cero. |
 | R6 | El administrador puede levantar el bloqueo antes de tiempo (E01-HU13). |
-| R7 | Mientras dura el bloqueo, la persona puede entrar con Google (E01-HU11). |
+| R7 | *Movido a [E09-HU01](../E09-acceso-con-google/E09-HU01-entrar-con-google.md) (R7): el bloqueo temporal no impide entrar con Google.* |
 | R8 | También levantan el bloqueo: fijar una contraseña nueva con el enlace de recuperación (E01-HU04), que el administrador restablezca o fije la contraseña de la cuenta (E01-HU15) y que se reactive la cuenta (E01-HU13). |
 
 ## Reglas de negocio
@@ -41,7 +41,7 @@ actuales: 5 intentos y 15 minutos.
 | RN2 | Solo cuentan los intentos con contraseña. |
 | RN3 | El mensaje de bloqueo temporal revela que el correo tiene cuenta; se acepta como excepción a E01-HU01 R3 ([ADR-N-0011](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)). |
 | RN4 | El recuento de los intentos fallidos y del bloqueo funciona como hasta ahora en la plataforma: no se define ninguna regla nueva (ventana de tiempo, prórroga del bloqueo...). |
-| RN5 | Riesgo aceptado: quien conozca el correo de otra persona puede mantener bloqueado su acceso con contraseña repitiendo intentos fallidos. Mientras tanto, la persona puede entrar con Google y el administrador puede desbloquearla. |
+| RN5 | Riesgo aceptado: quien conozca el correo de otra persona puede mantener bloqueado su acceso con contraseña repitiendo intentos fallidos. Mientras tanto, el administrador puede desbloquearla. |
 
 ## Criterios de aceptación
 
@@ -77,9 +77,7 @@ actuales: 5 intentos y 15 minutos.
 
 ### CA6: Entrar con Google durante el bloqueo
 
-- **Dado** que mi cuenta está bloqueada temporalmente y tiene vinculada mi cuenta de Google
-- **Cuando** entro con Google
-- **Entonces** entro en la plataforma
+*Movido a [E09-HU01](../E09-acceso-con-google/E09-HU01-entrar-con-google.md) (CA7).*
 
 ### CA7: Recuperar la contraseña levanta el bloqueo
 
@@ -100,12 +98,13 @@ actuales: 5 intentos y 15 minutos.
 ## Decisiones relacionadas
 
 - [ADR-N-0011: Cuenta mínima sin desvincular Google y gestión de cuentas por el administrador y el profesor](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)
+- [ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)
 
 ## Dudas abiertas
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| ¿Se puede entrar con Google mientras la cuenta está bloqueada temporalmente? | Responsable de producto | Sí: el bloqueo solo afecta a la contraseña (R7, ADR-N-0010). |
+| ¿Se puede entrar con Google mientras la cuenta está bloqueada temporalmente? | Responsable de producto | Sí: el bloqueo solo afecta a la contraseña (ADR-N-0010). Se ha movido a E09-HU01 (R7). |
 | ¿Se mantienen 5 intentos y 15 minutos en el piloto? | Responsable de producto | Sí (R2). |
 | ¿Cómo se cuentan los intentos (ventana de tiempo, si el bloqueo se prorroga, qué pasa al caducar)? | Responsable de producto | Se mantiene el funcionamiento actual (RN4). |
 | ¿Recuperar, restablecer o fijar la contraseña levanta el bloqueo? | Responsable de producto | Sí (R8). |
@@ -120,3 +119,4 @@ actuales: 5 intentos y 15 minutos.
 | 2026-12-09 | Excepción aceptada: el mensaje de bloqueo revela que el correo tiene cuenta | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Perfil con los perfiles del PRD, según la plantilla | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Revisión de casos límite: recuperar, restablecer, fijar y reactivar levantan el bloqueo (R8); el recuento no cambia (RN4); riesgo aceptado de bloqueo por terceros (RN5); precedencia con cuenta inactiva o pendiente (R3) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Solo cuentas locales: entrar con Google durante el bloqueo se mueve a E09-HU01 (R7, RN5, CA6; ADR-N-0013) | Enric Miralles (redacción asistida por IA) |

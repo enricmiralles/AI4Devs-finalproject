@@ -27,7 +27,7 @@ apellidos. El administrador no puede editar su propia cuenta (RN6).
 | R2 | El listado se puede filtrar por situación, por perfil y por un texto que se busca en el correo, el nombre y los apellidos. |
 | R3 | El administrador puede corregir el nombre y los apellidos de una cuenta. Los dos son obligatorios y admiten hasta 200 caracteres cada uno. |
 | R4 | No se pide ni se guarda el teléfono. |
-| R5 | El administrador puede cambiar el correo de una cuenta, salvo si tiene una cuenta de Google vinculada. |
+| R5 | El administrador puede cambiar el correo de una cuenta. *La excepción de las cuentas con Google vinculado se ha movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (R4).* |
 | R6 | Si la instalación no exige confirmar el correo, el cambio se aplica enseguida y la persona entra con el correo nuevo. |
 | R7 | Si la instalación exige confirmar el correo, la cuenta queda pendiente de confirmar, recibe en el correo nuevo el mismo correo de confirmación que una cuenta nueva y no puede entrar hasta confirmarlo. |
 | R8 | El administrador puede reenviar el correo de confirmación a cualquier cuenta pendiente de confirmar el correo, sea nueva o por un cambio de correo. |
@@ -43,7 +43,7 @@ apellidos. El administrador no puede editar su propia cuenta (RN6).
 | RN1 | Solo el administrador ve el listado de todas las cuentas. El profesor solo verá a los alumnos de sus clases (E03). |
 | RN2 | De cada cuenta solo se guardan el correo, el nombre y los apellidos ([ADR-N-0011](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)). |
 | RN3 | La búsqueda por texto no distingue mayúsculas de minúsculas. |
-| RN4 | El correo de una cuenta con Google vinculado no se puede cambiar ([ADR-N-0011](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)). Una cuenta pendiente de confirmar el correo que ha entrado con Google queda vinculada (E01-HU11 R8) y tampoco puede cambiarlo. Desactivar una cuenta elimina su vinculación (E01-HU13), así que el correo de una cuenta inactiva sí se puede cambiar. |
+| RN4 | *Movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (R4): el correo de una cuenta con Google vinculado no se puede cambiar.* |
 | RN5 | El correo nuevo tiene que tener un formato válido, con las mismas reglas que al crear la cuenta (E01-HU06), y no puede ser el de otra cuenta, aunque difiera en mayúsculas o en espacios (E01-HU06 RN7). |
 | RN6 | El administrador no puede aplicar a su propia cuenta ninguna acción de gestión: editar sus datos, cambiar su correo, desactivarla, restablecer o fijar su contraseña, exigir su cambio ni reenviar la confirmación del correo. Solo puede cambiar su contraseña, desde «Mi cuenta» (E01-HU05). Excepción: puede darse y quitarse el perfil de profesor (E01-HU08, E01-HU09), porque en el piloto es la misma persona. |
 
@@ -81,21 +81,19 @@ apellidos. El administrador no puede editar su propia cuenta (RN6).
 
 ### CA6: Cambiar el correo
 
-- **Dado** que la instalación no exige confirmar el correo y una cuenta sin Google vinculado
+- **Dado** que la instalación no exige confirmar el correo
 - **Cuando** cambio su correo por uno que no tiene cuenta
 - **Entonces** el listado muestra el correo nuevo y la persona entra con él
 
 ### CA7: Cambiar el correo con confirmación
 
-- **Dado** que la instalación exige confirmar el correo y una cuenta sin Google vinculado
+- **Dado** que la instalación exige confirmar el correo
 - **Cuando** cambio su correo
 - **Entonces** la cuenta queda pendiente de confirmar, el correo nuevo recibe el correo de confirmación y la persona no puede entrar hasta confirmarlo
 
 ### CA8: Cuenta con Google vinculado
 
-- **Dado** una cuenta con una cuenta de Google vinculada
-- **Cuando** voy a cambiar su correo
-- **Entonces** no se me permite cambiarlo
+*Movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (CA10).*
 
 ### CA9: Correo de otra cuenta
 
@@ -154,14 +152,15 @@ apellidos. El administrador no puede editar su propia cuenta (RN6).
 
 - [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
 - [ADR-N-0011: Cuenta mínima sin desvincular Google y gestión de cuentas por el administrador y el profesor](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor)
+- [ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)
 
 ## Dudas abiertas
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| Si una persona cambia de correo, ¿el administrador puede cambiárselo, o se le crea una cuenta nueva? | Responsable de producto | Puede cambiarlo, salvo con Google vinculado; si la instalación exige confirmar el correo, hay que confirmarlo de nuevo (R5 a R7). |
+| Si una persona cambia de correo, ¿el administrador puede cambiárselo, o se le crea una cuenta nueva? | Responsable de producto | Puede cambiarlo; si la instalación exige confirmar el correo, hay que confirmarlo de nuevo (R5 a R7). |
 | ¿Se separa el cambio de correo en otra historia? ¿El correo nuevo puede ser el de otra cuenta? | Responsable de producto | Se mantiene una única historia. El correo nuevo no puede ser el de otra cuenta y sigue las reglas de formato del alta (RN5). |
-| Como ya no se puede desvincular Google, el correo de una cuenta con Google vinculado no se podrá cambiar nunca. ¿Se acepta, o el administrador puede quitar la vinculación con Google? | Responsable de producto | Se acepta: el correo de una cuenta vinculada no lo cambia nadie, tampoco el administrador (RN4). Solo desactivar la cuenta quita la vinculación. |
+| Como ya no se puede desvincular Google, el correo de una cuenta con Google vinculado no se podrá cambiar nunca. ¿Se acepta, o el administrador puede quitar la vinculación con Google? | Responsable de producto | Se acepta: el correo de una cuenta vinculada no lo cambia nadie, tampoco el administrador (RN4). Solo desactivar la cuenta quita la vinculación. Se ha movido a E09-HU04 (R3, R4). |
 | ¿Puede el administrador gestionar su propia cuenta (cambiar su correo, restablecer su contraseña...)? | Responsable de producto | No: solo cambia su contraseña desde «Mi cuenta» y puede darse el perfil de profesor (RN6). |
 | ¿Guardar una cuenta sin cambiar el correo vuelve a pedir la confirmación? | Responsable de producto | No: solo si el correo ha cambiado de verdad (R10). |
 | ¿Se avisa a la persona, o al correo anterior, de que se le ha cambiado el correo? | Responsable de producto | |
@@ -177,3 +176,4 @@ apellidos. El administrador no puede editar su propia cuenta (RN6).
 | 2026-12-09 | Situación «pendiente de confirmar el correo» y reenvío del correo de confirmación por el administrador | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Dudas resueltas: el correo de una cuenta vinculada no se cambia; lo que puede hacer el profesor se decide en E03 | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Revisión de casos límite: el administrador no gestiona su propia cuenta (RN6, CA11); nombre y apellidos obligatorios de hasta 200 caracteres (R3, CA16); cambiar el correo cierra las sesiones (R9, CA13), solo confirma si cambia de verdad (R10, CA12), falla de forma atómica (R11, CA15) e invalida los enlaces anteriores (R12, CA14); correo comparado sin mayúsculas (RN5) y vinculación de las cuentas pendientes (RN4) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Solo cuentas locales: la excepción de las cuentas con Google vinculado se mueve a E09-HU04 (R5, RN4, CA6 a CA8; ADR-N-0013) | Enric Miralles (redacción asistida por IA) |
