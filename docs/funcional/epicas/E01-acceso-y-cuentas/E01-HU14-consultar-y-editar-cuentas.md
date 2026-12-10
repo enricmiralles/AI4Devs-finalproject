@@ -40,12 +40,12 @@ apellidos. El administrador no puede editar su propia cuenta (RN6).
 
 | ID | Regla |
 |---|---|
-| RN1 | Solo el administrador ve el listado de todas las cuentas. El profesor solo verá a los alumnos de sus clases (E03). |
+| RN1 | Solo los administradores ven el listado de todas las cuentas, también las de los demás administradores. El profesor solo verá a los alumnos de sus clases (E03). |
 | RN2 | De cada cuenta solo se guardan el correo, el nombre y los apellidos ([ADR-N-0012](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)). |
 | RN3 | La búsqueda por texto no distingue mayúsculas de minúsculas ni palabras con o sin acento (buscar «nuria» encuentra «Núria», y al revés). |
 | RN4 | *Movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (R4): el correo de una cuenta con Google vinculado no se puede cambiar.* |
 | RN5 | El correo nuevo tiene que tener un formato válido, con las mismas reglas que al crear la cuenta (E01-HU06), y no puede ser el de otra cuenta, aunque difiera en mayúsculas o en espacios (E01-HU06 RN7). |
-| RN6 | El administrador no puede aplicar a su propia cuenta ninguna acción de gestión: editar sus datos, cambiar su correo, desactivarla, restablecer o fijar su contraseña, exigir su cambio ni reenviar la confirmación del correo. Solo puede cambiar su contraseña, desde «Mi cuenta» (E01-HU05). Excepción: puede darse y quitarse el perfil de profesor (E01-HU08, E01-HU09), porque en el piloto es la misma persona. |
+| RN6 | El administrador no puede aplicar a su propia cuenta ninguna acción de gestión: editar sus datos, cambiar su correo, desactivarla, restablecer o fijar su contraseña, exigir su cambio ni reenviar la confirmación del correo. Solo puede cambiar su contraseña, desde «Mi cuenta» (E01-HU05). Excepción: puede darse y quitarse el perfil de profesor (E01-HU08, E01-HU09), porque en el piloto es la misma persona. Tampoco puede quitarse el perfil de administrador (E01-HU18). Sí puede aplicar todas estas acciones a las cuentas de otros administradores ([ADR-N-0015](../../adr-negocio.md#adr-n-0015-varios-administradores)). |
 
 ## Criterios de aceptación
 
@@ -159,6 +159,7 @@ apellidos. El administrador no puede editar su propia cuenta (RN6).
 - [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
 - [ADR-N-0012: Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)
 - [ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)
+- [ADR-N-0015: Varios administradores](../../adr-negocio.md#adr-n-0015-varios-administradores)
 
 ## Dudas abiertas
 
@@ -185,3 +186,4 @@ apellidos. El administrador no puede editar su propia cuenta (RN6).
 | 2026-12-10 | Solo cuentas locales: la excepción de las cuentas con Google vinculado se mueve a E09-HU04 (R5, RN4, CA6 a CA8; ADR-N-0013) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Enlace a la decisión vigente (ADR-N-0012 sustituye a ADR-N-0011) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Duda resuelta: la búsqueda no distingue las palabras con o sin acento (RN3, CA17) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Varios administradores: el administrador gestiona las cuentas de otros administradores y no puede quitarse su perfil (RN1, RN6; ADR-N-0015) | Enric Miralles (redacción asistida por IA) |

@@ -29,6 +29,9 @@ Hasta entonces, el acceso con Google no se activa en ninguna instalación.
 
 - Nadie se registra por su cuenta. Los perfiles que se asignan son administrador y profesor; ser alumno no es un
   perfil, es tener una clase asignada (E03).
+- Puede haber varios administradores: un administrador da el perfil de administrador a cualquier cuenta que ya exista
+  (sea o no de un profesor o de un alumno) y se lo quita a otro administrador, también al inicial. No puede quitárselo
+  a sí mismo ni desactivar su propia cuenta ([ADR-N-0015](../../adr-negocio.md#adr-n-0015-varios-administradores)).
 - Iniciar y cerrar sesión con correo y contraseña, con bloqueo temporal del acceso con contraseña tras varios
   intentos fallidos.
 - Cambio obligatorio de contraseña en el siguiente acceso con contraseña para las cuentas que tienen esa marca.
@@ -39,10 +42,11 @@ Hasta entonces, el acceso con Google no se activa en ninguna instalación.
   cuentas son locales: tienen contraseña propia de la plataforma. Al crearla elige si es de un profesor; si el correo ya tiene cuenta, se le añade el perfil de profesor o, si no se ha elegido, se
   muestra una advertencia.
 - El administrador quita el perfil de profesor, desactiva (las cuentas no se eliminan: desactivar es darlas de baja),
-  reactiva, desbloquea, edita (también el correo), restablece o fija la contraseña, exige su cambio y reenvía el correo de confirmación. No puede hacer nada de esto
-  sobre su propia cuenta: solo cambiar su contraseña desde «Mi cuenta» y darse o quitarse el perfil de profesor.
+  reactiva, desbloquea, edita (también el correo), restablece o fija la contraseña, exige su cambio y reenvía el correo de confirmación. Puede hacerlo también con las cuentas de
+  otros administradores. No puede hacer nada de esto sobre su propia cuenta: solo cambiar su contraseña desde «Mi
+  cuenta» y darse o quitarse el perfil de profesor.
 - Las acciones que cambian cómo se entra (desactivar, restablecer o fijar la contraseña, exigir su cambio, cambiar el
-  correo y quitar el perfil de profesor) cierran al momento las sesiones abiertas de la cuenta; cambiar la contraseña
+  correo y quitar el perfil de profesor o de administrador) cierran al momento las sesiones abiertas de la cuenta; cambiar la contraseña
   cierra las demás sesiones. Recuperar, restablecer o fijar la contraseña y reactivar la cuenta levantan el bloqueo
   temporal. Los enlaces con código que quedan obsoletos dejan de ser válidos. Si una acción envía un correo y el
   correo no se puede enviar, la acción no se hace.
@@ -59,12 +63,13 @@ Hasta entonces, el acceso con Google no se activa en ninguna instalación.
 
 - Que alguien se registre por su cuenta, sea alumno o profesor.
 - Que el profesor invite, dé de baja, desactive o reactive alumnos: lo hará desde su clase (E03).
-- Dar o quitar el perfil de administrador: solo existe el administrador inicial de la instalación.
+- Dar el perfil de administrador al crear la cuenta (se da después, sobre la cuenta ya creada) y distintos niveles de
+  administrador.
 - Todo lo relativo al acceso con la cuenta de Google del centro: entrar con Google, el aviso a quien entra con Google
   sin cuenta, vincular la cuenta de Google desde «Mi cuenta» y las reglas de las cuentas de Google. Se ha movido a
   E09, la última épica en implementarse ([ADR-N-0013](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)).
 - Avisar al profesor o al administrador de un intento de acceso sin cuenta, o pedir acceso desde la plataforma.
-- Notificar a una persona cuando se le añade el perfil de profesor o una clase.
+- Notificar a una persona cuando se le añade o se le quita el perfil de profesor o de administrador, o una clase.
 - Que cada persona edite sus datos, cambie su correo, use la verificación en dos pasos o elimine su cuenta.
 - Eliminar cuentas: nadie puede hacerlo, se desactivan (E01-HU13).
 - Importar alumnos desde el centro o unirse a una clase con un código.
@@ -86,6 +91,7 @@ Hasta entonces, el acceso con Google no se activa en ninguna instalación.
 | [E01-HU14](E01-HU14-consultar-y-editar-cuentas.md) | Consultar y editar las cuentas | Alta | Pendiente de validar |
 | [E01-HU15](E01-HU15-restablecer-contrasena-o-exigir-cambio.md) | Restablecer o fijar la contraseña, o exigir su cambio | Media | Pendiente de validar |
 | [E01-HU17](E01-HU17-cuenta-pendiente-de-confirmar-el-correo.md) | Cuenta pendiente de confirmar el correo | Media | Pendiente de validar |
+| [E01-HU18](E01-HU18-dar-y-quitar-perfil-de-administrador.md) | Dar y quitar el perfil de administrador | Media | Pendiente de validar |
 
 E01-HU10 («Cuentas de los dominios de Google del centro») se eliminó al decidir que todas las cuentas tienen contraseña
 ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)): su único punto vigente, el mensaje del correo de invitación,
@@ -114,6 +120,7 @@ profesor, la cuenta inactiva separada del bloqueo temporal, quitar la opción de
 - [ADR-N-0007: El alumno no es un perfil](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)
 - [ADR-N-0012: Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas) (sustituye a [ADR-N-0011](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor))
 - [ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)
+- [ADR-N-0015: Varios administradores](../../adr-negocio.md#adr-n-0015-varios-administradores)
 
 ## Dudas abiertas
 

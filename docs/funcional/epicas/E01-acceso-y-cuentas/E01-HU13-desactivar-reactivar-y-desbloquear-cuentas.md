@@ -39,7 +39,7 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 
 | ID | Regla |
 |---|---|
-| RN1 | El administrador no puede desactivar su propia cuenta (E01-HU14 RN6). |
+| RN1 | El administrador no puede desactivar su propia cuenta (E01-HU14 RN6), pero sí la de otro administrador (E01-HU18, [ADR-N-0015](../../adr-negocio.md#adr-n-0015-varios-administradores)). |
 | RN2 | El bloqueo temporal y la cuenta inactiva son situaciones distintas: reactivar no es lo mismo que desbloquear. |
 | RN3 | No se avisa a la persona. |
 | RN4 | Reactiva una cuenta el administrador o, para sus alumnos, el profesor actual de su clase (E03), aunque la desactivación la hubiera hecho el administrador. |
@@ -119,6 +119,7 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 
 - [ADR-N-0012: Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)
 - [ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)
+- [ADR-N-0015: Varios administradores](../../adr-negocio.md#adr-n-0015-varios-administradores)
 
 ## Dudas abiertas
 
@@ -139,3 +140,4 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 | 2026-12-09 | Revisión de casos límite: la sesión se cierra al momento (R2); reactivar levanta el bloqueo (R3, CA9); desactivar elimina la vinculación con Google (R8, CA10); las cuentas no se eliminan (R9, CA11, sustituye a E01-HU16); quién reactiva (RN4); el administrador no gestiona su propia cuenta (RN1) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Solo cuentas locales: lo relativo a Google se mueve a E09-HU04 (R1, R3, R8, CA1, CA3, CA10; ADR-N-0013) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Enlace a la decisión vigente (ADR-N-0012 sustituye a ADR-N-0011) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Varios administradores: se puede desactivar la cuenta de otro administrador (RN1; ADR-N-0015) | Enric Miralles (redacción asistida por IA) |

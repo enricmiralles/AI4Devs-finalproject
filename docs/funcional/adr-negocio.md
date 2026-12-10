@@ -23,6 +23,7 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-N-0012](#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas) | Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas | 2026-12-09 | Aceptada |
 | [ADR-N-0013](#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse) | El acceso con Google pasa a una épica propia, la última en implementarse | 2026-12-10 | Aceptada |
 | [ADR-N-0014](#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos) | Catálogo precargado y ciclo de vida de sus verbos | 2026-12-10 | Aceptada |
+| [ADR-N-0015](#adr-n-0015-varios-administradores) | Varios administradores | 2026-12-10 | Aceptada |
 
 ## Decisiones
 
@@ -766,6 +767,75 @@ incluyen en su alcance.
 - Sustituye a: —
 - Ámbito: PRD, 4.1 y 6; E02 (E02-HU01 a E02-HU09); E04; E07
 - Relacionadas: ADR-N-0001, ADR-N-0004, ADR-N-0012
+
+## ADR-N-0015: Varios administradores
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-10
+- **Decisores:** Responsable de producto (Enric Miralles)
+
+### Contexto y planteamiento del problema
+
+Hasta ahora solo existía el administrador inicial de la instalación y nadie podía dar ni quitar el perfil de
+administrador (ADR-N-0011, del que parte ADR-N-0012). Si esa persona deja de estar disponible, pierde el acceso o
+cambia de puesto, nadie puede mantener las cuentas ni el catálogo, y al ampliar el piloto a una clase o a un centro la
+gestión recae en una sola persona.
+
+### Factores de decisión
+
+- Que la plataforma no dependa de una sola persona para mantener las cuentas y el catálogo.
+- Que nunca se pueda quedar sin ningún administrador por un error.
+- Coherencia con el resto de perfiles: el perfil de administrador es independiente del de profesor y de ser alumno
+  (ADR-N-0007).
+
+### Opciones consideradas
+
+1. Mantener un único administrador, el inicial de la instalación.
+2. Varios administradores: cualquier administrador da el perfil a otra cuenta y lo quita a otro administrador, sin
+   poder quitárselo a sí mismo ni desactivar su propia cuenta.
+3. Varios administradores, pero el administrador inicial no puede perder el perfil ni ser desactivado.
+
+### Resultado de la decisión
+
+Opción elegida: «varios administradores», porque reparte el mantenimiento de la plataforma sin riesgo de quedarse sin
+administrador: quien actúa no puede quitarse el perfil ni desactivarse, así que siempre queda al menos uno.
+
+- La instalación sigue creando el administrador inicial. A partir de ahí, cualquier administrador puede dar el perfil de
+  administrador a una cuenta que ya existe, sea o no de un profesor o de un alumno. No se da al crear la cuenta.
+- Un administrador puede quitar el perfil de administrador a otro administrador, también al inicial, que no tiene
+  ninguna protección especial.
+- Un administrador gestiona las cuentas de los demás administradores como cualquier otra: desactivarlas, reactivarlas,
+  desbloquearlas, editar sus datos y su correo, restablecer o fijar su contraseña, exigir su cambio, reenviar la
+  confirmación del correo y quitarles el perfil de profesor.
+- Un administrador no puede quitarse a sí mismo el perfil de administrador ni desactivar su propia cuenta. El resto de
+  reglas sobre su propia cuenta de ADR-N-0012 siguen vigentes: solo cambia su contraseña desde «Mi cuenta» y puede darse
+  o quitarse el perfil de profesor.
+- Quitar el perfil de administrador cierra al momento las sesiones abiertas de la cuenta; darlo se aplica en el
+  siguiente inicio de sesión. No se avisa a la persona en ningún caso.
+- El resto de ADR-N-0012 sigue vigente: esta decisión solo cambia el factor «solo existe un administrador y nadie puede
+  dar ni quitar ese perfil».
+
+#### Consecuencias
+
+- Bueno, porque la plataforma no depende de una sola persona.
+- Bueno, porque siempre queda al menos un administrador con acceso.
+- Bueno, porque un administrador que deja de serlo pierde el perfil sin perder su cuenta, sus clases ni sus resultados.
+- Malo, porque un administrador puede quitar el perfil o desactivar la cuenta de otro, incluido el inicial, sin que este
+  lo sepa: se confía en las personas a las que se da el perfil.
+- Neutral, porque el administrador sigue sin poder corregir sus propios datos, pero ahora puede hacerlo otro
+  administrador.
+
+#### Confirmación
+
+E01-HU18 recoge estas reglas en sus criterios de aceptación (CA1 a CA8); E01-HU13 RN1 y E01-HU14 RN6 las aplican a la
+desactivación y a la gestión de las cuentas de otros administradores.
+
+### Más información
+
+- Sustituye a: — (cambia la regla del administrador único, que venía de ADR-N-0011; ADR-N-0012 sigue vigente en todo lo
+  demás)
+- Ámbito: PRD, 4.1 y 4.2 (acceso y cuentas); E01 (E01-HU13, E01-HU14 y E01-HU18)
+- Relacionadas: ADR-N-0007, ADR-N-0011, ADR-N-0012
 
 ## Plantilla de una decisión
 

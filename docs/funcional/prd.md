@@ -4,7 +4,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.9 |
+| Versión | 0.10 |
 | Estado | Borrador |
 | Responsable de producto | Enric Miralles |
 | Última actualización | 2026-12-10 |
@@ -60,8 +60,12 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 ### 4.1 Incluido
 
 **Acceso y cuentas**
-- Nadie se registra por su cuenta. Los únicos perfiles son administrador (solo el inicial de la instalación) y
-  profesor, que asigna el administrador: ser alumno no es un perfil, es tener una clase asignada.
+- Nadie se registra por su cuenta. Los únicos perfiles son administrador y profesor, que asigna un administrador: ser
+  alumno no es un perfil, es tener una clase asignada.
+- Puede haber varios administradores. La instalación crea el administrador inicial y cualquier administrador puede dar
+  el perfil de administrador a una cuenta que ya existe, sea o no de un profesor o de un alumno, o quitárselo a otro
+  administrador, también al inicial. Nadie puede quitarse a sí mismo el perfil de administrador ni desactivar su propia
+  cuenta, así que siempre queda al menos un administrador.
 - El administrador crea las cuentas, con un correo de cualquier dominio, de una de estas dos formas:
   - **por invitación:** la plataforma genera una contraseña temporal al azar, la envía por correo y la persona tiene
     que cambiarla en su siguiente acceso;
@@ -73,17 +77,17 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
   cuenta, no se crea otra: si se ha elegido «profesor», se le añade el perfil a la cuenta existente; si no, o si ya era
   profesor, se muestra una advertencia y no cambia nada. El administrador también puede quitar el perfil de profesor.
 - El profesor da de alta a sus alumnos por invitación desde su clase, o añade a su clase a alguien que ya tiene cuenta.
-- No se avisa a nadie cuando a una cuenta existente se le añade el perfil de profesor o una clase.
+- No se avisa a nadie cuando a una cuenta existente se le añade el perfil de profesor o de administrador o una clase.
 - Quien olvida su contraseña la recupera por correo desde la página de inicio de sesión; no se envía otro correo
   mientras el anterior siga vigente. Si no puede recibir correos, el administrador le fija una contraseña nueva.
 - Tras varios intentos con una contraseña incorrecta, no se puede entrar con contraseña durante un tiempo. Además, el
   administrador (y el profesor, para sus alumnos) puede desactivar una cuenta: no se puede entrar hasta que se reactive.
   Los dos pueden reactivarla.
 - Las cuentas no se eliminan: dar de baja a alguien es desactivar su cuenta, que conserva sus datos, sus clases y sus
-  resultados. El administrador no puede gestionar su propia cuenta: solo cambia su contraseña desde «Mi cuenta» y puede
-  darse o quitarse el perfil de profesor.
+  resultados. Un administrador no puede gestionar su propia cuenta (solo cambia su contraseña desde «Mi cuenta» y puede
+  darse o quitarse el perfil de profesor), pero sí las de los demás administradores, como cualquier otra.
 - Las acciones que cambian cómo se entra en una cuenta (desactivarla, restablecer o fijar su contraseña, exigir su
-  cambio, cambiar su correo o quitarle el perfil de profesor) cierran al momento sus sesiones abiertas. La contraseña
+  cambio, cambiar su correo o quitarle el perfil de profesor o de administrador) cierran al momento sus sesiones abiertas. La contraseña
   exige al menos 6 caracteres y nada más.
 - En «Mi cuenta», cada persona solo puede cambiar su contraseña. El resto de la gestión de las cuentas la hace el
   administrador, que también puede cambiar el correo de una cuenta.
@@ -183,7 +187,6 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 - Notificar a una persona que ya tenía cuenta cuando se le añade el perfil de profesor o una clase.
 - Que cada persona edite sus datos, cambie su correo, desvincule su cuenta de Google o elimine su cuenta desde «Mi
   cuenta».
-- Dar o quitar el perfil de administrador: solo existe el administrador inicial de la instalación.
 - Eliminar cuentas: se desactivan.
 - Varios centros.
 - Que cada profesor tenga su propio catálogo de verbos.
@@ -274,3 +277,4 @@ historia.
 | 0.7 | 2026-12-10 | El acceso con Google sale de E01 y pasa a E09, la última épica en implementarse; hasta entonces solo hay cuentas locales, con los mismos perfiles | [ADR-N-0013](adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse) |
 | 0.8 | 2026-12-10 | Catálogo de verbos detallado al redactar las historias de E02: catálogo precargado sin imágenes, imagen opcional, infinitivo único, borrar solo los verbos sin uso, desactivar (las rondas empezadas lo conservan y las no empezadas lo pierden), modificar con recálculo de las notas y consulta del profesor | [ADR-N-0014](adr-negocio.md#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos) |
 | 0.9 | 2026-12-10 | Las búsquedas no distinguen las palabras con o sin acento; la corrección sí las distingue | — |
+| 0.10 | 2026-12-10 | Puede haber varios administradores: un administrador da el perfil a otra cuenta y lo quita a otros administradores, pero no a sí mismo, y no puede desactivar su propia cuenta | [ADR-N-0015](adr-negocio.md#adr-n-0015-varios-administradores) |
