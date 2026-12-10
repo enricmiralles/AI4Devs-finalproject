@@ -1,0 +1,105 @@
+# E05-HU04 — Nota de la prueba
+
+| Campo | Valor |
+|---|---|
+| Épica | [E05 — Corrección y puntuación](epica.md) |
+| Estado | Pendiente de validar |
+| Prioridad | Alta (prioridad 1 del plazo) |
+| Perfil | Alumno |
+| Validada por | — |
+
+## Historia
+
+**Como** alumno, **quiero** ver al terminar una prueba mi nota en porcentaje, **para** saber cómo voy antes de la
+prueba del aula.
+
+## Descripción
+
+Cada forma que hay que completar vale un punto y la nota es el porcentaje de puntos obtenidos sobre el total, de 0 a
+100. Los puntos de cada respuesta salen de la corrección (E05-HU01 a E05-HU03, y E05-HU05 a E05-HU07 si están
+disponibles), así que pueden ser fracciones de punto. La nota es orientativa y no tiene valor académico.
+
+Esta historia solo define cómo se calcula y se muestra la nota. Cómo se hace la prueba, qué verbos entran y dónde se
+guarda su resultado se resuelve en E07; la nota máxima de cada ronda, en E08.
+
+## Requerimientos
+
+| ID | Requerimiento |
+|---|---|
+| R1 | Cada respuesta que hay que completar vale como máximo un punto. La forma que se da como pista no cuenta: cada verbo de la prueba suma 3 puntos posibles. |
+| R2 | La nota es: puntos obtenidos ÷ puntos posibles × 100. |
+| R3 | Las respuestas en blanco cuentan en los puntos posibles y valen 0. |
+| R4 | La nota se muestra como un número entero, redondeado al más cercano (las medias, hacia arriba). |
+| R5 | Se guarda la nota exacta, sin redondear: es la que cuenta para comparar las pruebas (p. ej. la nota máxima de la ronda, E08) y para volver a corregirlas (E07). |
+
+## Reglas de negocio
+
+| ID | Regla |
+|---|---|
+| RN1 | La nota va de 0 a 100. |
+| RN2 | Solo se muestra 100 si la nota exacta es 100: una nota exacta por debajo de 100 se muestra, como mucho, como 99. Del mismo modo, solo se muestra 0 si no se ha obtenido ningún punto. |
+| RN3 | La nota es orientativa y no tiene valor académico. |
+| RN4 | Cuando una prueba se vuelve a corregir (E02-HU05 y E07), la nota se calcula con esta misma regla. |
+
+## Criterios de aceptación
+
+### CA1: Todo correcto
+
+- **Dado** una prueba de 3 verbos (9 puntos posibles)
+- **Cuando** acierto todas las respuestas
+- **Entonces** mi nota es 100
+
+### CA2: Nota con decimales
+
+- **Dado** una prueba de 3 verbos (9 puntos posibles)
+- **Cuando** obtengo 8,5 puntos (una forma de dos palabras con solo una de ellas)
+- **Entonces** veo la nota 94 (94,44 redondeado)
+
+### CA3: Respuestas en blanco
+
+- **Dado** una prueba de 2 verbos (6 puntos posibles)
+- **Cuando** acierto tres respuestas y dejo las otras tres en blanco
+- **Entonces** mi nota es 50
+
+### CA4: Casi todo correcto
+
+- **Dado** una prueba de 50 verbos (150 puntos posibles)
+- **Cuando** obtengo 149,5 puntos (99,67 %)
+- **Entonces** veo la nota 99, no 100
+
+### CA5: Casi nada correcto
+
+- **Dado** una prueba de 50 verbos (150 puntos posibles)
+- **Cuando** obtengo medio punto (0,33 %)
+- **Entonces** veo la nota 1, no 0
+
+### CA6: Nada correcto
+
+- **Dado** una prueba de 2 verbos
+- **Cuando** no acierto ninguna respuesta
+- **Entonces** mi nota es 0
+
+## Fuera de alcance
+
+- Qué verbos entran en la prueba y cómo se hace (E07).
+- La nota máxima de cada ronda y el historial (E08).
+- Ver el detalle de las pruebas ya hechas, respuesta a respuesta.
+- Notas con valor académico o con otra escala (sobre 10, letras...).
+
+## Decisiones relacionadas
+
+- [ADR-N-0002: Puntuación parcial de los errores leves de escritura](../../adr-negocio.md#adr-n-0002-puntuación-parcial-de-los-errores-leves-de-escritura)
+- [ADR-N-0019: Criterios de corrección: proporción de palabras, errores leves y corrección con IA](../../adr-negocio.md#adr-n-0019-criterios-de-corrección-proporción-de-palabras-errores-leves-y-corrección-con-ia)
+
+## Dudas abiertas
+
+| Duda | Responde | Respuesta |
+|---|---|---|
+| ¿Cómo se muestra una nota que no es un número entero? | Responsable de producto | Como un entero redondeado; se guarda la nota exacta (R4, R5). |
+| ¿Se puede ver 100 sin haberlo acertado todo, o 0 habiendo acertado algo, por el redondeo? | Responsable de producto | No (RN2). Pendiente de validar. |
+
+## Historial
+
+| Fecha | Cambio | Autor |
+|---|---|---|
+| 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |

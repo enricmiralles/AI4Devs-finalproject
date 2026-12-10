@@ -4,7 +4,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.12 |
+| Versión | 0.13 |
 | Estado | Borrador |
 | Responsable de producto | Enric Miralles |
 | Última actualización | 2026-12-10 |
@@ -181,17 +181,23 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 
 **Corrección y puntuación**
 - Cada forma que hay que completar vale un punto. La nota final es el porcentaje sobre el total.
+- No se tienen en cuenta las mayúsculas ni los espacios de sobra. Si la respuesta es otra forma del mismo verbo (p. ej.
+  el pasado en el lugar del participio), vale 0 y se indica qué forma se ha escrito.
 - Si una forma tiene dos palabras obligatorias y el alumno solo da una, puntúa en proporción a las que faltan (0,5 si
-  da 1 de 2). Si la forma tiene una sola palabra y el alumno da más de una, se descuenta en la misma proporción.
-- La traducción es correcta si coincide con cualquiera de las del catálogo, en castellano o en catalán.
+  da 1 de 2). Si da más palabras de las que pide la forma, se descuenta en la misma proporción. El orden de las
+  palabras no importa.
+- La traducción es correcta si coincide con cualquiera de las del catálogo, en castellano o en catalán. Se compara la
+  respuesta entera: varias traducciones a la vez no se dan por buenas.
 - La corrección distingue las palabras con acento de las que no lo llevan (p. ej. «reir» no es igual a «reír»). Las
   búsquedas de la plataforma (cuentas, catálogo...), en cambio, no distinguen los acentos.
-- Un error leve de escritura cuenta como parcialmente correcto, con un aviso que explica el error, y se descuenta una
-  parte de la nota. Son errores leves: una tecla de al lado, una letra que falta, una que sobra o dos letras cambiadas
-  de orden.
+- Un error leve de escritura cuenta como parcialmente correcto, con un aviso que explica el error, y la palabra vale la
+  mitad. Son errores leves: una tecla vecina, una letra que falta, una que sobra, dos letras cambiadas de orden y un
+  acento o una diéresis que falta, que sobra o equivocado. Se admite uno solo por palabra en las formas y uno solo en
+  toda la traducción.
+- La nota se muestra como un número entero redondeado.
 - **Condicional según el plazo:** solo para la traducción y solo cuando la respuesta no es correcta ni es un error leve
-  de escritura, un servicio de IA comprueba si es un sinónimo o una traducción a otro idioma que no está en el catálogo.
-  En ese caso, se da por correcta.
+  de escritura, un servicio de IA comprueba si es un sinónimo o una traducción del verbo en cualquier idioma salvo el
+  inglés. En ese caso, se da por correcta. Si la IA no responde, la traducción se corrige sin ella.
 - Si el administrador modifica las formas o las traducciones de un verbo, se vuelven a corregir las pruebas ya hechas
   con él y su nota puede subir o bajar.
 
@@ -262,7 +268,6 @@ informes.
 | Un piloto con un solo alumno | No permite concluir que la herramienta mejore el aprendizaje | El piloto valida que funciona; el efecto en el aprendizaje se mide al ampliar a una clase |
 
 **Pendiente de decidir**
-- Cuánto se descuenta por un error leve de escritura.
 - El porcentaje de alumnos que practican cada semana que se considerará un éxito al ampliar a una clase.
 
 ## 7. Épicas
@@ -301,3 +306,4 @@ historia.
 | 0.10 | 2026-12-10 | Puede haber varios administradores: un administrador da el perfil a otra cuenta y lo quita a otros administradores, pero no a sí mismo, y no puede desactivar su propia cuenta | [ADR-N-0015](adr-negocio.md#adr-n-0015-varios-administradores) |
 | 0.11 | 2026-12-10 | Clases detalladas al redactar las historias de E03: una sola clase activa por alumno (sin moverlo de una a otra sin su profesor), la baja conserva todo, reabrir y borrar clases, el profesor corrige el nombre y desactiva, reactiva y desbloquea a sus alumnos, y el administrador consulta todas las clases y las pasa a otro profesor | [ADR-N-0017](adr-negocio.md#adr-n-0017-pertenencia-a-las-clases-y-gestión-de-los-alumnos-por-el-profesor) |
 | 0.12 | 2026-12-10 | Rondas detalladas al redactar las historias de E04: nombre y fechas de día completo, máximo de la prueba opcional, partir de otra ronda, verbos nuevos, cambiar los verbos borra las pruebas con aviso y confirmación, borrar solo sin actividad y rondas sin verbos | [ADR-N-0018](adr-negocio.md#adr-n-0018-rondas-edición-borrado-y-rondas-sin-verbos) |
+| 0.13 | 2026-12-10 | Corrección y puntuación detalladas al redactar las historias de E05: un error leve vale la mitad, los acentos y la diéresis mal puestos son errores leves, regla de proporción para las palabras que faltan o sobran, nota redondeada a un entero y corrección con IA en cualquier idioma, sin recordar sus decisiones | [ADR-N-0019](adr-negocio.md#adr-n-0019-criterios-de-corrección-proporción-de-palabras-errores-leves-y-corrección-con-ia) |

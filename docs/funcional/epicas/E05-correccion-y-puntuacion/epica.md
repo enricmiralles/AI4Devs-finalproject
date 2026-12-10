@@ -42,8 +42,20 @@ Es el elemento diferencial del producto: distinguir un despiste de no saberse el
 
 ## Historias de usuario
 
-Pendientes de redactar. Las de errores leves de escritura y corrección con IA se marcarán con su prioridad del plazo,
-para poder sacarlas del alcance sin afectar al resto.
+| Historia | Título | Prioridad | Estado |
+|---|---|---|---|
+| [E05-HU01](E05-HU01-corregir-una-forma-del-verbo.md) | Corregir una forma del verbo | Alta (plazo 1) | Pendiente de validar |
+| [E05-HU02](E05-HU02-formas-con-dos-palabras-y-palabras-de-mas.md) | Formas con dos palabras y palabras de más | Alta (plazo 1) | Pendiente de validar |
+| [E05-HU03](E05-HU03-corregir-la-traduccion.md) | Corregir la traducción | Alta (plazo 1) | Pendiente de validar |
+| [E05-HU04](E05-HU04-nota-de-la-prueba.md) | Nota de la prueba | Alta (plazo 1) | Pendiente de validar |
+| [E05-HU05](E05-HU05-errores-leves-de-escritura.md) | Errores leves de escritura | Media (plazo 2) | Pendiente de validar |
+| [E05-HU06](E05-HU06-acentos-que-faltan-o-sobran.md) | Acentos que faltan o sobran | Media (plazo 2) | Pendiente de validar |
+| [E05-HU07](E05-HU07-traduccion-aceptada-por-la-ia.md) | Traducción aceptada por la IA | Baja (plazo 3, condicional) | Pendiente de validar |
+
+Orden de implementación propuesto: E05-HU01, E05-HU03, E05-HU02 y E05-HU04 (prioridad 1 del plazo, lo mínimo para el
+piloto); después E05-HU05 y E05-HU06 (prioridad 2) y, si hay plazo, E05-HU07 (prioridad 3). Las historias de prioridad 2
+y 3 se pueden sacar del alcance sin afectar al resto: sin ellas, esas respuestas valen 0. La corrección no tiene pantallas
+propias: cómo se presenta se valida del todo con la práctica (E06) y la prueba (E07).
 
 ## Decisiones relacionadas
 
@@ -51,9 +63,13 @@ para poder sacarlas del alcance sin afectar al resto.
 - [ADR-N-0002: Puntuación parcial de los errores leves de escritura](../../adr-negocio.md#adr-n-0002-puntuación-parcial-de-los-errores-leves-de-escritura)
 - [ADR-N-0005: Corrección por pasos con la IA como último recurso](../../adr-negocio.md#adr-n-0005-corrección-por-pasos-con-la-ia-como-último-recurso)
 - [ADR-N-0016: Los acentos en las búsquedas y en la corrección](../../adr-negocio.md#adr-n-0016-los-acentos-en-las-búsquedas-y-en-la-corrección)
+- [ADR-N-0019: Criterios de corrección: proporción de palabras, errores leves y corrección con IA](../../adr-negocio.md#adr-n-0019-criterios-de-corrección-proporción-de-palabras-errores-leves-y-corrección-con-ia)
 
 ## Dudas abiertas
 
-- Cuánto se descuenta por un error leve de escritura (pendiente en el PRD).
-- Si un acento que falta o que sobra cuenta como un error leve de escritura (prioridad 2 del plazo) o como una
-  respuesta incorrecta.
+Las dudas pendientes están en cada historia, en su apartado «Dudas abiertas». Las que tenía la épica se han resuelto
+así:
+
+- Un error leve de escritura vale la mitad: la palabra vale medio punto (E05-HU05).
+- Un acento que falta o que sobra cuenta como un error leve de escritura, con el mismo descuento (E05-HU06). Sin la
+  prioridad 2 del plazo, la respuesta es incorrecta.

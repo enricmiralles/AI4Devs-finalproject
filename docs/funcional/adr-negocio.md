@@ -27,6 +27,7 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-N-0016](#adr-n-0016-los-acentos-en-las-búsquedas-y-en-la-corrección) | Los acentos en las búsquedas y en la corrección | 2026-12-10 | Aceptada |
 | [ADR-N-0017](#adr-n-0017-pertenencia-a-las-clases-y-gestión-de-los-alumnos-por-el-profesor) | Pertenencia a las clases y gestión de los alumnos por el profesor | 2026-12-10 | Aceptada |
 | [ADR-N-0018](#adr-n-0018-rondas-edición-borrado-y-rondas-sin-verbos) | Rondas: edición, borrado y rondas sin verbos | 2026-12-10 | Aceptada |
+| [ADR-N-0019](#adr-n-0019-criterios-de-corrección-proporción-de-palabras-errores-leves-y-corrección-con-ia) | Criterios de corrección: proporción de palabras, errores leves y corrección con IA | 2026-12-10 | Aceptada |
 
 ## Decisiones
 
@@ -1033,6 +1034,96 @@ verbos).
 - Sustituye a: —
 - Ámbito: PRD, 4.1 (rondas); E04
 - Relacionadas: ADR-N-0004, ADR-N-0014, ADR-N-0017
+
+## ADR-N-0019: Criterios de corrección: proporción de palabras, errores leves y corrección con IA
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-10
+- **Decisores:** Responsable de producto (Enric Miralles)
+
+### Contexto y planteamiento del problema
+
+Al redactar las historias de E05 quedaban por concretar los criterios de corrección: cuánto se descuenta por un error
+leve de escritura (pendiente desde ADR-N-0002), si un acento mal puesto es un error leve o una respuesta incorrecta
+(pendiente desde ADR-N-0016), cómo se puntúan las palabras que faltan o sobran en una forma, cómo se muestra la nota y
+cómo se comporta la corrección con IA (ADR-N-0005).
+
+### Factores de decisión
+
+- Distinguir un despiste de no saberse el verbo, que es el elemento diferencial del producto.
+- No premiar que el alumno escriba varias respuestas a la vez para acertar alguna.
+- Reglas sencillas, que el alumno entienda al ver su corrección.
+- El coste y la disponibilidad del servicio de IA.
+
+### Opciones consideradas
+
+Para el descuento de un error leve:
+
+1. La palabra vale la mitad (0,5).
+2. La palabra vale 0,75.
+3. La palabra vale 0,25.
+
+Para un acento que falta, que sobra o equivocado:
+
+1. Error leve, con el mismo descuento.
+2. Siempre incorrecto.
+3. Error leve, con un descuento propio.
+
+Para las palabras de más en una forma:
+
+1. La misma regla de proporción que las que faltan.
+2. Si sobran palabras, la forma vale 0.
+
+Para la corrección con IA:
+
+1. Recordar su decisión para la misma respuesta del mismo verbo.
+2. Preguntarle cada vez.
+
+### Resultado de la decisión
+
+Opciones elegidas: «la mitad», «error leve con el mismo descuento», «la misma regla de proporción» y «preguntar cada
+vez», porque mantienen una única regla fácil de entender para todos los casos y distinguen el despiste de la confusión
+real. Los criterios quedan así:
+
+- **Mayúsculas y espacios.** No se tienen en cuenta las mayúsculas ni los espacios de sobra.
+- **Otra forma del mismo verbo.** Si la respuesta es exactamente otra forma del mismo verbo (p. ej. el pasado en el
+  lugar del participio), vale 0 y se indica qué forma se ha escrito, aunque se parezca a un error leve.
+- **Proporción de palabras.** Una forma vale las palabras acertadas (como máximo, las que pide) dividido por el mayor
+  entre las palabras que pide y las que escribe el alumno. Las dos alternativas de una forma cuentan como una sola
+  palabra. El orden de las palabras no importa y se pueden separar con espacios, barras o comas.
+- **Traducción.** Se compara la respuesta entera: si el alumno escribe varias traducciones, no coincide con ninguna y
+  vale 0.
+- **Errores leves de escritura.** Una tecla vecina (la de al lado en la misma fila o una de las dos que la tocan en la
+  fila de arriba o en la de abajo), una letra que falta, una que sobra o dos letras seguidas cambiadas de orden. La
+  palabra vale la mitad. Se admite uno solo por palabra en las formas y uno solo en toda la traducción.
+- **Acentos y diéresis.** Un acento o una diéresis que falta, que sobra o equivocado es un error leve, con el mismo
+  descuento, y cuenta como el único error leve admitido.
+- **Nota.** Se muestra como un número entero redondeado y se guarda la nota exacta.
+- **Corrección con IA.** Acepta un sinónimo o una traducción del verbo en cualquier idioma, salvo el inglés (el idioma
+  del verbo que se pregunta). Se le pregunta cada vez que hay que corregir, también al volver a corregir una prueba, sin
+  recordar sus decisiones. Si no responde, la traducción se corrige sin ella (vale 0), sin aviso. Solo se le envían el
+  verbo y la respuesta, nunca datos del alumno.
+
+#### Consecuencias
+
+- Bueno, porque un despiste o una falta de ortografía puntúa en parte, siempre con su aviso.
+- Bueno, porque escribir varias respuestas a la vez no sube la nota.
+- Malo, porque, al no recordar las decisiones de la IA, la misma respuesta puede corregirse distinto en dos momentos, y
+  cada corrección de una traducción dudosa tiene coste.
+- Malo, porque si la IA no responde, una traducción válida vale 0 y el alumno no sabe por qué.
+- Neutral, porque sin las prioridades 2 y 3 del plazo los errores leves, los acentos y los sinónimos valen 0.
+
+#### Confirmación
+
+Los criterios de aceptación de E05 recogen estas reglas; por ejemplo, E05-HU02 CA5 (palabras de más), E05-HU05 CA2
+(tecla de la fila de abajo), E05-HU05 CA10 (dos errores en la traducción), E05-HU06 CA4 (diéresis) y E05-HU07 CA7 (la IA
+no está disponible).
+
+### Más información
+
+- Sustituye a: —
+- Ámbito: PRD, 4.1 (corrección y puntuación) y 6 (pendiente de decidir); E05
+- Relacionadas: ADR-N-0001, ADR-N-0002, ADR-N-0005, ADR-N-0016
 
 ## Plantilla de una decisión
 
