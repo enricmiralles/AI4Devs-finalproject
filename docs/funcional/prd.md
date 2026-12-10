@@ -4,7 +4,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.13 |
+| Versión | 0.14 |
 | Estado | Borrador |
 | Responsable de producto | Enric Miralles |
 | Última actualización | 2026-12-10 |
@@ -165,7 +165,11 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 **Práctica (alumno)**
 - Se puede practicar con los verbos de cualquier ronda: las activas y las ya pasadas, tanto de la clase actual como de
   las anteriores.
-- El alumno elige el verbo y la forma que se le da como pista, y completa las demás.
+- Los verbos de una ronda se muestran como tarjetas, en orden alfabético, con la imagen, las tres formas y la
+  traducción a la vista.
+- El alumno elige la forma que se le da como pista (o «al azar») y la plataforma le propone los verbos de la ronda uno
+  tras otro, en orden alfabético, hasta que decide parar. Cada vez continúa por el verbo siguiente al último que
+  practicó en esa ronda. A las rondas de las clases anteriores se llega desde el historial.
 - La corrección es inmediata, con las mismas reglas que la prueba: se muestra la respuesta correcta y, si hay error,
   de qué tipo es.
 
@@ -246,7 +250,8 @@ informes.
   puede. Las imágenes son de uso libre.
 - Un verbo es nuevo en una ronda si no aparecía en ninguna ronda anterior de la misma clase.
 - Si los verbos nuevos de una ronda superan el máximo de la prueba, se elige al azar entre ellos.
-- Cuenta como una práctica cada verbo que el alumno completa y se le corrige en el modo práctica.
+- Cuenta como una práctica cada verbo que se le corrige al alumno en la práctica con al menos una forma respondida;
+  si lo repite, cuenta otra vez.
 - Cuando la pista es la traducción, se muestra la primera traducción del catálogo.
 - En una forma con dos alternativas opcionales, vale cualquiera de las dos, y dar las dos no resta.
 
@@ -307,3 +312,4 @@ historia.
 | 0.11 | 2026-12-10 | Clases detalladas al redactar las historias de E03: una sola clase activa por alumno (sin moverlo de una a otra sin su profesor), la baja conserva todo, reabrir y borrar clases, el profesor corrige el nombre y desactiva, reactiva y desbloquea a sus alumnos, y el administrador consulta todas las clases y las pasa a otro profesor | [ADR-N-0017](adr-negocio.md#adr-n-0017-pertenencia-a-las-clases-y-gestión-de-los-alumnos-por-el-profesor) |
 | 0.12 | 2026-12-10 | Rondas detalladas al redactar las historias de E04: nombre y fechas de día completo, máximo de la prueba opcional, partir de otra ronda, verbos nuevos, cambiar los verbos borra las pruebas con aviso y confirmación, borrar solo sin actividad y rondas sin verbos | [ADR-N-0018](adr-negocio.md#adr-n-0018-rondas-edición-borrado-y-rondas-sin-verbos) |
 | 0.13 | 2026-12-10 | Corrección y puntuación detalladas al redactar las historias de E05: un error leve vale la mitad, los acentos y la diéresis mal puestos son errores leves, regla de proporción para las palabras que faltan o sobran, nota redondeada a un entero y corrección con IA en cualquier idioma, sin recordar sus decisiones | [ADR-N-0019](adr-negocio.md#adr-n-0019-criterios-de-corrección-proporción-de-palabras-errores-leves-y-corrección-con-ia) |
+| 0.14 | 2026-12-10 | Práctica detallada al redactar las historias de E06: tarjetas con todo a la vista, verbos de la ronda en orden alfabético, la plataforma propone los verbos y el alumno solo elige la pista, continuar donde se dejó y qué cuenta como una práctica | [ADR-N-0020](adr-negocio.md#adr-n-0020-práctica-seguida-la-plataforma-propone-los-verbos-y-el-alumno-elige-la-pista) |

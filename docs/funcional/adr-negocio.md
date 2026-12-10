@@ -28,6 +28,7 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-N-0017](#adr-n-0017-pertenencia-a-las-clases-y-gestión-de-los-alumnos-por-el-profesor) | Pertenencia a las clases y gestión de los alumnos por el profesor | 2026-12-10 | Aceptada |
 | [ADR-N-0018](#adr-n-0018-rondas-edición-borrado-y-rondas-sin-verbos) | Rondas: edición, borrado y rondas sin verbos | 2026-12-10 | Aceptada |
 | [ADR-N-0019](#adr-n-0019-criterios-de-corrección-proporción-de-palabras-errores-leves-y-corrección-con-ia) | Criterios de corrección: proporción de palabras, errores leves y corrección con IA | 2026-12-10 | Aceptada |
+| [ADR-N-0020](#adr-n-0020-práctica-seguida-la-plataforma-propone-los-verbos-y-el-alumno-elige-la-pista) | Práctica seguida: la plataforma propone los verbos y el alumno elige la pista | 2026-12-10 | Aceptada |
 
 ## Decisiones
 
@@ -1124,6 +1125,106 @@ no está disponible).
 - Sustituye a: —
 - Ámbito: PRD, 4.1 (corrección y puntuación) y 6 (pendiente de decidir); E05
 - Relacionadas: ADR-N-0001, ADR-N-0002, ADR-N-0005, ADR-N-0016
+
+## ADR-N-0020: Práctica seguida: la plataforma propone los verbos y el alumno elige la pista
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-10
+- **Decisores:** Responsable de producto (Enric Miralles)
+
+### Contexto y planteamiento del problema
+
+El PRD decía que, en la práctica, el alumno elige el verbo y la forma que se le da como pista. Al redactar las
+historias de E06 había que concretar cómo se practica: si el alumno elige cada verbo o la plataforma se los propone, en
+qué orden, cuándo se elige la pista, qué cuenta como una práctica y cómo se presentan las tarjetas de los verbos.
+Además, ninguna historia fijaba en qué orden se muestran los verbos de una ronda, y a las rondas de las clases
+anteriores del alumno solo se llega desde el historial (E08), que se implementa después.
+
+### Factores de decisión
+
+- Que practicar sea rápido y sin interrupciones: responder un verbo tras otro, sin volver a la lista cada vez.
+- Que quien practica un rato cada vez acabe repasando todos los verbos de la ronda.
+- Que el número de prácticas refleje el estudio real, porque es el dato con el que el profesor decide si mantiene la
+  herramienta.
+- Guardar solo lo necesario: los alumnos son menores de edad.
+- El plazo de 6 semanas.
+
+### Opciones consideradas
+
+Para elegir los verbos de la práctica:
+
+1. El alumno elige cada verbo y su pista, y vuelve a la lista para elegir otro.
+2. El alumno elige el verbo y la pista, con una opción de pasar al siguiente verbo con una pista al azar.
+3. El alumno solo elige la pista (o «al azar») y la plataforma le propone los verbos de la ronda hasta que decide parar.
+
+Para el orden en que se proponen los verbos:
+
+1. Al azar, sin repetir ninguno hasta que han salido todos.
+2. Totalmente al azar.
+3. El orden de la ronda.
+
+Para el orden de los verbos de una ronda:
+
+1. Alfabético, por el infinitivo.
+2. Primero los verbos nuevos de la ronda y después los demás.
+3. El orden en que los añade el profesor.
+
+Para el verbo por el que se empieza cada práctica:
+
+1. El siguiente al último que se practicó en esa ronda, con la opción de empezar desde el principio.
+2. Siempre el primero.
+3. El alumno elige cada vez entre continuar o empezar desde el principio.
+
+Para qué cuenta como una práctica:
+
+1. Cada verbo corregido con al menos una forma respondida; cada repetición cuenta.
+2. Cualquier verbo corregido, aunque esté todo en blanco.
+3. Una vez por verbo y día.
+
+### Resultado de la decisión
+
+Opciones elegidas: «el alumno solo elige la pista», «el orden de la ronda», «alfabético», «el siguiente al último que se
+practicó» y «al menos una forma respondida», porque hacen la práctica rápida y continua, garantizan que se repasan todos
+los verbos aunque se practique a ratos y hacen que el número de prácticas refleje el estudio real. La práctica queda
+así:
+
+- **Tarjetas.** Los verbos de una ronda se muestran como tarjetas con la imagen, las tres formas y la traducción, todo a
+  la vista. Para comprobar si se los sabe, el alumno practica.
+- **Orden de los verbos.** Los verbos de una ronda se muestran y se practican en orden alfabético del infinitivo.
+- **Pista.** Al empezar, el alumno elige la forma que se le da como pista: infinitivo, pasado simple, participio,
+  traducción o «al azar» (una distinta en cada verbo). Vale para toda la práctica: para cambiarla, para y vuelve a
+  empezar.
+- **Verbos.** El alumno no elige los verbos: la plataforma se los propone uno tras otro, en el orden de la ronda, y al
+  llegar al último vuelve a empezar, hasta que el alumno decide parar. Al parar vuelve a la ronda, sin resumen ni nota.
+- **Continuación.** Cada práctica de una ronda continúa por el verbo siguiente al último que el alumno practicó en ella,
+  en cualquier dispositivo; si quiere, puede empezar desde el principio.
+- **Práctica.** Cuenta como una práctica de la ronda cada verbo que se corrige con al menos una forma respondida; si lo
+  deja todo en blanco, se corrige pero no cuenta. Cada repetición cuenta otra vez. Solo se guarda el alumno, la ronda, el
+  verbo y la fecha y la hora, no las respuestas.
+- **Clases anteriores.** Se puede practicar en las rondas de las clases anteriores del alumno, pero se llega a ellas
+  desde el historial (E08).
+
+#### Consecuencias
+
+- Bueno, porque el alumno practica seguido, sin volver a la lista después de cada verbo.
+- Bueno, porque quien practica un rato cada vez acaba repasando todos los verbos de la ronda.
+- Bueno, porque enviar un verbo en blanco para ver las respuestas no infla el número de prácticas.
+- Malo, porque el alumno no puede practicar un verbo concreto que le cuesta: tiene que esperar a que le toque.
+- Malo, porque, en orden alfabético, el alumno puede llegar a recordar las respuestas por la posición del verbo y no por
+  el verbo.
+- Neutral, porque hasta que se implemente E08 no se practica en las rondas de las clases anteriores.
+
+#### Confirmación
+
+Los criterios de aceptación de E06 recogen estas reglas; por ejemplo, E06-HU01 CA1 (orden alfabético), E06-HU02 CA6
+(vuelta a empezar), E06-HU02 CA9 (la pista no se cambia a mitad), E06-HU03 CA4 (todo en blanco) y E06-HU04 CA1
+(continuar donde se dejó).
+
+### Más información
+
+- Sustituye a: —
+- Ámbito: PRD, 4.1 (práctica) y 6 (supuestos); E06; orden de los verbos de una ronda que ve el alumno (E04-HU08)
+- Relacionadas: ADR-N-0018, ADR-N-0019
 
 ## Plantilla de una decisión
 
