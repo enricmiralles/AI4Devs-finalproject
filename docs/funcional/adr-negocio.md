@@ -22,6 +22,7 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-N-0011](#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor) | Cuenta mínima sin desvincular Google y gestión de cuentas por el administrador y el profesor | 2026-12-09 | Sustituida por ADR-N-0012 |
 | [ADR-N-0012](#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas) | Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas | 2026-12-09 | Aceptada |
 | [ADR-N-0013](#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse) | El acceso con Google pasa a una épica propia, la última en implementarse | 2026-12-10 | Aceptada |
+| [ADR-N-0014](#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos) | Catálogo precargado y ciclo de vida de sus verbos | 2026-12-10 | Aceptada |
 
 ## Decisiones
 
@@ -686,6 +687,85 @@ sitúa E09 la última en el orden de prioridad.
 - Ámbito: PRD, 4.1, 6 y 7; E01 (E01-HU01 a E01-HU07, E01-HU13 a E01-HU15 y E01-HU17; E01-HU11 y E01-HU12 pasan a
   E09); E09
 - Relacionadas: ADR-N-0009, ADR-N-0012
+
+## ADR-N-0014: Catálogo precargado y ciclo de vida de sus verbos
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-10
+- **Decisores:** Responsable de producto (Enric Miralles)
+
+### Contexto y planteamiento del problema
+
+El catálogo de verbos es único para toda la plataforma y los profesores lo usan para preparar las rondas de sus
+clases, que los alumnos practican, en las que hacen pruebas y que consultan en su historial. Al redactar las historias
+de E02 había que decidir cómo se carga el catálogo antes de la primera ronda y qué pasa con las rondas y las notas
+cuando el administrador retira o modifica un verbo que ya se está usando (duda abierta de E02).
+
+### Factores de decisión
+
+- El administrador tiene que tener el catálogo listo antes de la primera ronda, y el listado tiene más de un centenar
+  de verbos.
+- Lo que el alumno ya ha hecho (rondas empezadas, su historial) no debe cambiar por sorpresa.
+- Un error del catálogo no debe perjudicar ni favorecer al alumno de forma permanente.
+- Coherencia con las cuentas, que no se eliminan sino que se desactivan (ADR-N-0012).
+
+### Opciones consideradas
+
+1. Retirar un verbo solo impide añadirlo a rondas; todas las rondas que ya lo tienen lo conservan.
+2. No se puede retirar un verbo que está en alguna ronda.
+3. Retirar un verbo lo quita del catálogo y de todas sus rondas.
+4. Borrar solo los verbos que no están en ninguna ronda y desactivar el resto: las rondas empezadas lo conservan y las
+   no empezadas lo pierden.
+
+### Resultado de la decisión
+
+Opción elegida: «borrar solo los verbos que no están en ninguna ronda y desactivar el resto», porque permite limpiar
+los errores del catálogo sin alterar nunca lo que el alumno ya ha empezado a estudiar, y evita que un verbo retirado
+entre en rondas que aún no han empezado.
+
+- **Carga inicial.** Una instalación nueva trae el catálogo precargado con las tres formas de cada verbo (con las dos
+  palabras obligatorias y las alternativas ya indicadas) y sus traducciones en castellano y catalán, sin imágenes y
+  todos activos. La precarga solo se hace en una instalación nueva: no vuelve a hacerse ni sobrescribe los cambios del
+  administrador.
+- **Imagen.** Es opcional: un verbo sin imagen se puede usar en las rondas. No se guarda su autor ni su fuente; el
+  administrador es responsable de que sea de uso libre.
+- **Reglas del verbo.** No puede haber dos verbos con el mismo infinitivo. Una forma tiene como máximo dos palabras
+  (dos obligatorias o dos alternativas).
+- **Borrar.** Solo se puede borrar un verbo que no está en ninguna ronda (activa, pasada o no empezada, de cualquier
+  clase). El borrado es definitivo.
+- **Desactivar.** Un verbo que está en alguna ronda solo se puede desactivar. Un verbo desactivado no se puede añadir a
+  ninguna ronda. Las rondas que ya han empezado (activas o pasadas) no cambian: se sigue practicando, entra en la prueba
+  de las activas y se ve en el historial. Las rondas que todavía no han empezado lo pierden. Antes de desactivarlo se
+  muestran al administrador las clases y las rondas que lo incluyen. Se puede reactivar, pero no vuelve a las rondas de
+  las que salió.
+- **Modificar.** Un cambio se aplica en todas las rondas que incluyen el verbo, también las pasadas. Si cambian sus
+  formas o sus traducciones, se recalculan las notas de las pruebas ya hechas con él, en cualquier ronda; la nota puede
+  subir o bajar. Cambiar la imagen o el orden de las traducciones no recalcula nada. Para poder recalcular, se guardan
+  las respuestas de cada prueba (E07), aunque ver el detalle de las pruebas sigue fuera de alcance.
+- **Profesor.** Consulta el catálogo en solo lectura y solo ve los verbos activos.
+
+#### Consecuencias
+
+- Bueno, porque el catálogo está listo desde el primer día y el administrador solo tiene que revisarlo y añadir las
+  imágenes.
+- Bueno, porque las rondas empezadas nunca cambian al desactivar o borrar un verbo.
+- Bueno, porque corregir un error del catálogo corrige también las notas afectadas.
+- Malo, porque la mejor nota de un alumno puede bajar después de hecha la prueba, si el administrador corrige un error
+  que le favorecía.
+- Malo, porque una ronda que todavía no ha empezado puede perder verbos sin que se avise al profesor, que lo ve en la
+  ronda; qué pasa si se queda sin verbos se decide en E04.
+- Neutral, porque hay que guardar las respuestas de cada prueba (E07) para poder recalcular las notas.
+
+#### Confirmación
+
+Las historias E02-HU04 a E02-HU07 y E02-HU09 recogen estas reglas en sus criterios de aceptación; E04 y E07 las
+incluyen en su alcance.
+
+### Más información
+
+- Sustituye a: —
+- Ámbito: PRD, 4.1 y 6; E02 (E02-HU01 a E02-HU09); E04; E07
+- Relacionadas: ADR-N-0001, ADR-N-0004, ADR-N-0012
 
 ## Plantilla de una decisión
 

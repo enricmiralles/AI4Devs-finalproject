@@ -1,0 +1,118 @@
+# E02-HU06 — Desactivar y reactivar un verbo
+
+| Campo | Valor |
+|---|---|
+| Épica | [E02 — Catálogo de verbos](epica.md) |
+| Estado | Pendiente de validar |
+| Prioridad | Media |
+| Perfil | Administrador |
+| Validada por | — |
+
+## Historia
+
+**Como** administrador, **quiero** desactivar un verbo del catálogo, y reactivarlo si hace falta, **para** que no se
+use en rondas nuevas sin alterar las rondas que ya han empezado.
+
+## Descripción
+
+Un verbo que ya está en alguna ronda no se puede borrar (E02-HU07): se desactiva. Desactivarlo lo retira del uso futuro
+sin cambiar lo que ya ha ocurrido: las rondas que ya han empezado, activas o pasadas, lo conservan, y las que todavía
+no han empezado lo pierden
+([ADR-N-0014](../../adr-negocio.md#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos)). Como esto afecta a
+rondas que ha preparado un profesor, antes de desactivarlo se le muestra al administrador qué clases y rondas lo
+incluyen.
+
+## Requerimientos
+
+| ID | Requerimiento |
+|---|---|
+| R1 | El administrador puede desactivar un verbo activo y reactivar uno desactivado. |
+| R2 | Antes de desactivar un verbo, se muestran las clases y las rondas que lo incluyen, separadas en dos grupos: las rondas ya empezadas (que lo conservan) y las que todavía no han empezado (de las que se quitará). El administrador confirma o cancela. |
+| R3 | Si el verbo no está en ninguna ronda, solo se pide confirmación. |
+| R4 | Un verbo desactivado no se puede añadir a ninguna ronda, ni nueva ni ya existente, y no aparece en la consulta del catálogo del profesor (E02-HU08). |
+| R5 | Las rondas ya empezadas (activas o pasadas) que incluyen el verbo no cambian: se sigue practicando, entra en la prueba de las rondas activas y se ve en el historial. |
+| R6 | Al desactivar el verbo, se quita de la lista de verbos de las rondas que todavía no han empezado. |
+| R7 | Al reactivar un verbo, vuelve a poder añadirse a las rondas y a aparecer en la consulta del profesor. No vuelve a las rondas de las que se quitó al desactivarlo. |
+| R8 | En el catálogo del administrador, el verbo desactivado aparece con su situación (E02-HU01). |
+
+## Reglas de negocio
+
+| ID | Regla |
+|---|---|
+| RN1 | Una ronda ha empezado cuando ha llegado su fecha de inicio, aunque ya haya terminado. |
+| RN2 | No se avisa al profesor de que se ha desactivado un verbo ni de que se ha quitado de sus rondas: lo ve en la ronda. |
+| RN3 | Desactivar y reactivar un verbo no cambia ninguna nota ni ningún resultado ya guardado. |
+| RN4 | Solo el administrador desactiva y reactiva verbos. |
+
+## Criterios de aceptación
+
+### CA1: Verbo sin rondas
+
+- **Dado** un verbo activo que no está en ninguna ronda
+- **Cuando** lo desactivo y confirmo
+- **Entonces** el verbo aparece como desactivado en el catálogo
+
+### CA2: Aviso con las clases y las rondas
+
+- **Dado** un verbo que está en una ronda activa de una clase y en una ronda todavía no empezada de otra
+- **Cuando** pido desactivarlo
+- **Entonces** veo las dos clases y las dos rondas, con la activa entre las que lo conservan y la no empezada entre las que lo perderán, y se me pide confirmación
+
+### CA3: Cancelar
+
+- **Dado** que estoy viendo el aviso antes de desactivar un verbo
+- **Cuando** cancelo
+- **Entonces** el verbo sigue activo y ninguna ronda cambia
+
+### CA4: Ronda ya empezada
+
+- **Dado** un verbo que está en una ronda activa
+- **Cuando** lo desactivo
+- **Entonces** el verbo sigue en esa ronda: el alumno lo puede practicar y puede entrar en su prueba
+
+### CA5: Ronda pasada
+
+- **Dado** un verbo que estaba en una ronda que ya ha terminado
+- **Cuando** lo desactivo
+- **Entonces** el alumno sigue viendo el verbo en esa ronda de su historial y puede practicarlo
+
+### CA6: Ronda no empezada
+
+- **Dado** un verbo que está en una ronda que todavía no ha empezado
+- **Cuando** lo desactivo
+- **Entonces** el verbo deja de estar en la lista de verbos de esa ronda
+
+### CA7: No se puede añadir a una ronda
+
+- **Dado** un verbo desactivado
+- **Cuando** un profesor prepara una ronda
+- **Entonces** no puede añadir ese verbo, y no lo ve al consultar el catálogo
+
+### CA8: Reactivar
+
+- **Dado** un verbo desactivado que se quitó de una ronda no empezada al desactivarlo
+- **Cuando** lo reactivo
+- **Entonces** el verbo vuelve a estar activo y se puede añadir a las rondas, pero no vuelve por sí solo a la ronda de la que se quitó
+
+## Fuera de alcance
+
+- Qué pasa con una ronda que todavía no ha empezado y se queda sin verbos al desactivar los suyos (E04).
+- Avisar al profesor de los cambios en sus rondas.
+- Borrar un verbo (E02-HU07).
+
+## Decisiones relacionadas
+
+- [ADR-N-0014: Catálogo precargado y ciclo de vida de sus verbos](../../adr-negocio.md#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos)
+
+## Dudas abiertas
+
+| Duda | Responde | Respuesta |
+|---|---|---|
+| ¿Qué pasa con las rondas que ya incluyen un verbo cuando el administrador lo retira del catálogo? | Responsable de producto | Si está en alguna ronda no se puede borrar, solo desactivar. Las rondas ya empezadas lo conservan sin cambios y las que no han empezado lo pierden (R5, R6). |
+| ¿Se avisa al desactivar un verbo que está en rondas? | Responsable de producto | Sí: se muestran al administrador las clases y las rondas que lo incluyen (R2). |
+
+## Historial
+
+| Fecha | Cambio | Autor |
+|---|---|---|
+| 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |

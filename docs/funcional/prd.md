@@ -4,7 +4,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.7 |
+| Versión | 0.8 |
 | Estado | Borrador |
 | Responsable de producto | Enric Miralles |
 | Última actualización | 2026-12-10 |
@@ -109,12 +109,21 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 
 **Catálogo de verbos (administrador)**
 - Hay un único catálogo para toda la plataforma. Cada verbo tiene su infinitivo, su pasado simple, su participio, una
-  o varias traducciones válidas y una imagen de uso libre.
+  o varias traducciones válidas y, opcionalmente, una imagen de uso libre. No puede haber dos verbos con el mismo
+  infinitivo.
 - La primera traducción es la que se muestra como respuesta correcta, pero se acepta cualquiera de ellas. No se indica
   a qué idioma pertenece cada una.
 - Una forma puede tener dos palabras que hay que dar las dos (p. ej. *was / were*), o dos alternativas de las que vale
   cualquiera (p. ej. *learnt / learned*), marcadas como opcionales. Esto ya viene indicado en el catálogo.
-- Los profesores usan el catálogo, pero no lo modifican.
+- Una instalación nueva trae el catálogo precargado, con las formas y las traducciones en castellano y catalán y sin
+  imágenes, que añade el administrador.
+- El administrador da de alta, modifica, desactiva y borra verbos:
+  - una modificación se aplica en todas las rondas y, si cambia las formas o las traducciones, se recalculan las notas
+    de las pruebas ya hechas con ese verbo;
+  - un verbo desactivado no se puede añadir a las rondas; las rondas ya empezadas lo conservan y las que no han empezado
+    lo pierden;
+  - solo se puede borrar un verbo que no está en ninguna ronda.
+- Los profesores consultan el catálogo (solo los verbos activos), pero no lo modifican.
 
 **Clases (profesor)**
 - El profesor crea sus clases y decide qué alumnos tiene cada una.
@@ -156,6 +165,8 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 - **Condicional según el plazo:** solo para la traducción y solo cuando la respuesta no es correcta ni es un error leve
   de escritura, un servicio de IA comprueba si es un sinónimo o una traducción a otro idioma que no está en el catálogo.
   En ese caso, se da por correcta.
+- Si el administrador modifica las formas o las traducciones de un verbo, se vuelven a corregir las pruebas ya hechas
+  con él y su nota puede subir o bajar.
 
 **Seguimiento e historial**
 - Al entrar, el alumno va directamente a su clase activa. Desde ahí puede consultar las rondas pasadas y las clases
@@ -199,7 +210,8 @@ informes.
 
 **Supuestos**
 - Los alumnos tienen la cuenta de correo del centro y la usan para acceder.
-- El administrador carga el catálogo de verbos y sus imágenes antes de la primera ronda. Las imágenes son de uso libre.
+- El catálogo llega precargado y el administrador lo revisa antes de la primera ronda; las imágenes las añade cuando
+  puede. Las imágenes son de uso libre.
 - Un verbo es nuevo en una ronda si no aparecía en ninguna ronda anterior de la misma clase.
 - Si los verbos nuevos de una ronda superan el máximo de la prueba, se elige al azar entre ellos.
 - Cuenta como una práctica cada verbo que el alumno completa y se le corrige en el modo práctica.
@@ -258,3 +270,4 @@ historia.
 | 0.5 | 2026-12-09 | Revisión de coherencia de E01: «Mi cuenta» sin desvincular Google, el profesor reactiva a sus alumnos, el administrador fija contraseñas y reenvía la confirmación del correo, página de cuenta pendiente de activación, sin reenvíos mientras el enlace siga vigente, solo el administrador inicial, el correo de una cuenta con Google vinculado no se cambia | [ADR-N-0011](adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor) |
 | 0.6 | 2026-12-09 | Revisión de casos límite de E01: las cuentas no se eliminan (se desactivan), el administrador no gestiona su propia cuenta, acciones que cierran las sesiones, contraseña de al menos 6 caracteres y riesgos asumidos en las cuentas | [ADR-N-0012](adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas) |
 | 0.7 | 2026-12-10 | El acceso con Google sale de E01 y pasa a E09, la última épica en implementarse; hasta entonces solo hay cuentas locales, con los mismos perfiles | [ADR-N-0013](adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse) |
+| 0.8 | 2026-12-10 | Catálogo de verbos detallado al redactar las historias de E02: catálogo precargado sin imágenes, imagen opcional, infinitivo único, borrar solo los verbos sin uso, desactivar (las rondas empezadas lo conservan y las no empezadas lo pierden), modificar con recálculo de las notas y consulta del profesor | [ADR-N-0014](adr-negocio.md#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos) |
