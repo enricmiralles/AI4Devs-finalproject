@@ -4,7 +4,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.11 |
+| Versión | 0.12 |
 | Estado | Borrador |
 | Responsable de producto | Enric Miralles |
 | Última actualización | 2026-12-10 |
@@ -150,8 +150,17 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 - En cada clase, el profesor crea y edita rondas. Para cada ronda decide:
   - las fechas entre las que está activa;
   - la lista completa de verbos, que normalmente acumula los de las rondas anteriores pero no tiene por qué;
-  - el número máximo de verbos de la prueba.
-- Puede haber varias rondas activas a la vez.
+  - el número máximo de verbos de la prueba, que es opcional (sin él, entran todos).
+- Cada ronda tiene un nombre, que no se repite en su clase, y fechas de día completo, inicio y fin incluidos. Siempre
+  tiene al menos un verbo. Puede haber varias rondas activas a la vez, aunque se solapen.
+- El profesor puede crear una ronda partiendo de los verbos y del máximo de otra de su clase, y ve qué verbos son
+  nuevos en cada ronda.
+- El nombre, las fechas y el máximo se cambian siempre, sin perder nada. Si se cambian los verbos de una ronda que ya
+  tiene pruebas, se borran todas sus pruebas (las prácticas se conservan), con aviso y confirmación previos. Solo se
+  borra una ronda sin prácticas ni pruebas.
+- Una ronda que no ha empezado y se queda sin verbos porque se desactivan en el catálogo se conserva, marcada como sin
+  verbos, y no admite práctica ni prueba hasta que se le añada alguno.
+- El alumno ve las rondas ya empezadas de su clase activa y sus verbos.
 
 **Práctica (alumno)**
 - Se puede practicar con los verbos de cualquier ronda: las activas y las ya pasadas, tanto de la clase actual como de
@@ -291,3 +300,4 @@ historia.
 | 0.9 | 2026-12-10 | Las búsquedas no distinguen las palabras con o sin acento; la corrección sí las distingue | [ADR-N-0016](adr-negocio.md#adr-n-0016-los-acentos-en-las-búsquedas-y-en-la-corrección) |
 | 0.10 | 2026-12-10 | Puede haber varios administradores: un administrador da el perfil a otra cuenta y lo quita a otros administradores, pero no a sí mismo, y no puede desactivar su propia cuenta | [ADR-N-0015](adr-negocio.md#adr-n-0015-varios-administradores) |
 | 0.11 | 2026-12-10 | Clases detalladas al redactar las historias de E03: una sola clase activa por alumno (sin moverlo de una a otra sin su profesor), la baja conserva todo, reabrir y borrar clases, el profesor corrige el nombre y desactiva, reactiva y desbloquea a sus alumnos, y el administrador consulta todas las clases y las pasa a otro profesor | [ADR-N-0017](adr-negocio.md#adr-n-0017-pertenencia-a-las-clases-y-gestión-de-los-alumnos-por-el-profesor) |
+| 0.12 | 2026-12-10 | Rondas detalladas al redactar las historias de E04: nombre y fechas de día completo, máximo de la prueba opcional, partir de otra ronda, verbos nuevos, cambiar los verbos borra las pruebas con aviso y confirmación, borrar solo sin actividad y rondas sin verbos | [ADR-N-0018](adr-negocio.md#adr-n-0018-rondas-edición-borrado-y-rondas-sin-verbos) |

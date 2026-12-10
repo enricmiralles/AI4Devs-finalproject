@@ -1,0 +1,103 @@
+# E04-HU06 — Borrar una ronda sin actividad
+
+| Campo | Valor |
+|---|---|
+| Épica | [E04 — Rondas](epica.md) |
+| Estado | Pendiente de validar |
+| Prioridad | Baja |
+| Perfil | Profesor |
+| Validada por | — |
+
+## Historia
+
+**Como** profesor, **quiero** borrar una ronda que he creado por error y en la que nadie ha practicado ni hecho
+pruebas **para** que no aparezca en la clase ni confunda a mis alumnos.
+
+## Descripción
+
+Una ronda en la que ningún alumno ha hecho nada no contiene nada que conservar. Una ronda con actividad no se borra,
+para no perder el trabajo de los alumnos: si el profesor no la quiere, la deja como está o cambia sus fechas.
+
+## Requerimientos
+
+| ID | Requerimiento |
+|---|---|
+| R1 | El profesor borra una ronda de una clase suya activa en la que ningún alumno ha hecho prácticas ni pruebas, tras confirmarlo. |
+| R2 | La ronda desaparece de la lista de la clase y de lo que ven los alumnos, y su nombre queda libre para otra ronda de la clase. |
+| R3 | Si la ronda tiene alguna práctica o prueba, no se ofrece borrarla. |
+| R4 | Se puede borrar una ronda sea cual sea su situación (no empezada, activa o pasada), siempre que no tenga actividad. |
+
+## Reglas de negocio
+
+| ID | Regla |
+|---|---|
+| RN1 | Una ronda borrada no se puede recuperar. |
+| RN2 | Borrar una ronda cambia qué verbos son nuevos en las demás (E04-HU03, RN5). No se borra nada más. |
+| RN3 | Una clase que ha tenido alguna ronda, aunque se haya borrado, no se puede borrar (E03-HU10). |
+| RN4 | En una clase finalizada no se pueden borrar sus rondas (E03-HU08), ni en las clases de otros profesores. |
+| RN5 | Si se han borrado las pruebas de una ronda al cambiar sus verbos (E04-HU05), la ronda sigue teniendo las prácticas que hubiera y, por tanto, se puede borrar solo si no hay ninguna. |
+
+## Criterios de aceptación
+
+### CA1: Borrar una ronda sin actividad
+
+- **Dado** una ronda mía no empezada, sin prácticas ni pruebas
+- **Cuando** la borro y confirmo
+- **Entonces** desaparece de la lista de rondas de la clase
+
+### CA2: Ronda activa sin actividad
+
+- **Dado** una ronda activa en la que ningún alumno ha hecho nada
+- **Cuando** la borro y confirmo
+- **Entonces** desaparece de la lista de la clase y de lo que ven los alumnos
+
+### CA3: Ronda con prácticas
+
+- **Dado** una ronda en la que un alumno ha hecho una práctica
+- **Cuando** busco la opción de borrarla
+- **Entonces** no la tengo disponible
+
+### CA4: Ronda con pruebas
+
+- **Dado** una ronda con una prueba hecha
+- **Cuando** busco la opción de borrarla
+- **Entonces** no la tengo disponible
+
+### CA5: Cancelar
+
+- **Dado** que estoy borrando una ronda sin actividad
+- **Cuando** cancelo
+- **Entonces** la ronda sigue en la lista
+
+### CA6: Nombre libre
+
+- **Dado** una ronda «Semana 4» que acabo de borrar
+- **Cuando** creo otra ronda llamada «Semana 4» en la misma clase
+- **Entonces** se crea sin problema
+
+### CA7: La clase ya no se puede borrar
+
+- **Dado** una clase sin alumnos con una ronda que acabo de borrar
+- **Cuando** busco la opción de borrar la clase
+- **Entonces** no la tengo disponible, porque ha tenido rondas
+
+## Fuera de alcance
+
+- Borrar una ronda con prácticas o pruebas.
+- Borrar solo las pruebas de una ronda sin cambiar sus verbos.
+
+## Decisiones relacionadas
+
+- [ADR-N-0017: Pertenencia a las clases y gestión de los alumnos por el profesor](../../adr-negocio.md#adr-n-0017-pertenencia-a-las-clases-y-gestión-de-los-alumnos-por-el-profesor)
+
+## Dudas abiertas
+
+| Duda | Responde | Respuesta |
+|---|---|---|
+| ¿Se puede borrar una ronda que ya tiene prácticas o pruebas? | Responsable de producto | Solo si no tiene ninguna práctica ni prueba (R1, R3). |
+
+## Historial
+
+| Fecha | Cambio | Autor |
+|---|---|---|
+| 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |

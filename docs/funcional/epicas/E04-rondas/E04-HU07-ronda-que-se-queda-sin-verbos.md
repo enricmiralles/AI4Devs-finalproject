@@ -1,0 +1,106 @@
+# E04-HU07 — Ronda que se queda sin verbos
+
+| Campo | Valor |
+|---|---|
+| Épica | [E04 — Rondas](epica.md) |
+| Estado | Pendiente de validar |
+| Prioridad | Media |
+| Perfil | Profesor |
+| Validada por | — |
+
+## Historia
+
+**Como** profesor, **quiero** ver claramente qué ronda mía se ha quedado sin verbos porque el administrador los ha
+desactivado **para** añadirle otros antes de que mis alumnos la necesiten.
+
+## Descripción
+
+Cuando el administrador desactiva un verbo, este se quita de las rondas que todavía no han empezado (E02-HU06). Si una
+de esas rondas tenía solo verbos desactivados, se queda sin ninguno. La ronda no se borra ni se avisa al profesor: se
+marca como «sin verbos», y mientras siga así los alumnos no pueden practicar ni hacer pruebas en ella. Cuando el
+profesor le añade al menos un verbo, la ronda funciona con normalidad.
+
+## Requerimientos
+
+| ID | Requerimiento |
+|---|---|
+| R1 | Una ronda que se queda sin verbos sigue existiendo, con su nombre, fechas y máximo de la prueba. |
+| R2 | En la lista de rondas de la clase (E04-HU03), la ronda aparece marcada como «sin verbos», además de su situación por fechas. |
+| R3 | Mientras no tenga verbos, los alumnos no pueden practicar ni hacer pruebas en ella aunque haya llegado su fecha de inicio. |
+| R4 | El profesor le añade verbos como en E04-HU05. Como una ronda sin verbos no ha empezado nunca a admitir pruebas, no se le avisa de ninguna pérdida de datos. |
+| R5 | En cuanto la ronda tiene al menos un verbo, deja de estar marcada y, si está activa, se puede practicar y hacer pruebas en ella. |
+| R6 | El profesor puede también cambiar sus fechas o borrarla (E04-HU04, E04-HU06). |
+
+## Reglas de negocio
+
+| ID | Regla |
+|---|---|
+| RN1 | Una ronda solo se queda sin verbos por la desactivación de verbos del catálogo en una ronda que no había empezado. El profesor no puede dejar una ronda sin verbos (E04-HU01, E04-HU05). |
+| RN2 | No se avisa al profesor ni a los alumnos de que la ronda se ha quedado sin verbos. El profesor lo ve en la lista de su clase. |
+| RN3 | Si el administrador reactiva los verbos, no vuelven a la ronda (E02-HU06). |
+| RN4 | Una ronda que ya había empezado no se queda sin verbos: conserva los desactivados (E02-HU06). |
+
+## Criterios de aceptación
+
+### CA1: Ronda sin verbos
+
+- **Dado** una ronda mía que todavía no ha empezado y que tiene un único verbo
+- **Cuando** el administrador desactiva ese verbo
+- **Entonces** la ronda sigue en mi lista, marcada como «sin verbos»
+
+### CA2: Fecha de inicio con la ronda vacía
+
+- **Dado** una ronda sin verbos
+- **Cuando** llega su fecha de inicio
+- **Entonces** los alumnos no pueden practicar ni hacer pruebas en ella
+
+### CA3: Añadir verbos
+
+- **Dado** una ronda sin verbos
+- **Cuando** le añado un verbo activo
+- **Entonces** la ronda deja de estar marcada y, si está activa, los alumnos pueden practicar y hacer pruebas
+
+### CA4: Sin aviso de pérdida
+
+- **Dado** una ronda sin verbos
+- **Cuando** le añado verbos
+- **Entonces** se guarda sin aviso de borrado de pruebas
+
+### CA5: Ronda con algún verbo
+
+- **Dado** una ronda no empezada con tres verbos
+- **Cuando** el administrador desactiva uno
+- **Entonces** la ronda conserva dos verbos y no se marca como sin verbos
+
+### CA6: Ronda ya empezada
+
+- **Dado** una ronda activa con un único verbo
+- **Cuando** el administrador lo desactiva
+- **Entonces** la ronda conserva el verbo y los alumnos pueden seguir practicando y haciendo pruebas
+
+### CA7: Borrar la ronda vacía
+
+- **Dado** una ronda sin verbos
+- **Cuando** la borro y confirmo
+- **Entonces** desaparece de la lista
+
+## Fuera de alcance
+
+- Avisar al profesor de que sus rondas han perdido verbos.
+- Que los verbos desactivados vuelvan a la ronda al reactivarlos.
+
+## Decisiones relacionadas
+
+- [ADR-N-0014: Catálogo precargado y ciclo de vida de sus verbos](../../adr-negocio.md#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos)
+
+## Dudas abiertas
+
+| Duda | Responde | Respuesta |
+|---|---|---|
+| ¿Qué pasa con una ronda que todavía no ha empezado y se queda sin verbos porque el administrador los ha desactivado? | Responsable de producto | Se conserva y se marca como sin verbos; no admite práctica ni prueba hasta que se le añada alguno (R1 a R5). |
+
+## Historial
+
+| Fecha | Cambio | Autor |
+|---|---|---|
+| 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |

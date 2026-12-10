@@ -26,6 +26,7 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-N-0015](#adr-n-0015-varios-administradores) | Varios administradores | 2026-12-10 | Aceptada |
 | [ADR-N-0016](#adr-n-0016-los-acentos-en-las-búsquedas-y-en-la-corrección) | Los acentos en las búsquedas y en la corrección | 2026-12-10 | Aceptada |
 | [ADR-N-0017](#adr-n-0017-pertenencia-a-las-clases-y-gestión-de-los-alumnos-por-el-profesor) | Pertenencia a las clases y gestión de los alumnos por el profesor | 2026-12-10 | Aceptada |
+| [ADR-N-0018](#adr-n-0018-rondas-edición-borrado-y-rondas-sin-verbos) | Rondas: edición, borrado y rondas sin verbos | 2026-12-10 | Aceptada |
 
 ## Decisiones
 
@@ -967,6 +968,71 @@ una clase) y E03-HU13 CA1 (perfil de profesor con clases activas).
 - Sustituye a: —
 - Ámbito: PRD, 4.1 (acceso y cuentas, clases); E03; E01-HU09, E01-HU13 y E01-HU14
 - Relacionadas: ADR-N-0007, ADR-N-0012, ADR-N-0015
+
+## ADR-N-0018: Rondas: edición, borrado y rondas sin verbos
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-10
+- **Decisores:** Responsable de producto (Enric Miralles)
+
+### Contexto y planteamiento del problema
+
+Al redactar las historias de E04 quedaban por decidir qué puede hacer el profesor con una ronda que ya tiene prácticas o
+pruebas, si una ronda se puede borrar, cómo se definen sus fechas y qué pasa con una ronda que todavía no ha empezado y
+se queda sin verbos porque el administrador los ha desactivado (ADR-N-0014).
+
+### Factores de decisión
+
+- Las notas de las pruebas solo son comparables si se hicieron con los mismos verbos.
+- No se pierde el trabajo de los alumnos sin que el profesor lo sepa y lo confirme.
+- El profesor corrige sus errores (un nombre, una fecha, un verbo) sin depender del administrador.
+
+### Opciones consideradas
+
+1. Una ronda con actividad no se puede cambiar ni borrar.
+2. Una ronda con actividad se puede cambiar, pero cambiar sus verbos borra sus pruebas con aviso y confirmación; solo se
+   borra una ronda sin actividad.
+3. Todo se puede cambiar y borrar siempre, perdiendo los resultados.
+
+### Resultado de la decisión
+
+Opción elegida: «cambiar con aviso y borrar solo sin actividad», porque el profesor puede corregir y ajustar sus
+rondas, y no se pierde ningún resultado sin que lo confirme.
+
+- **Datos de la ronda.** Nombre libre, único en la clase; fechas de día completo, inicio y fin incluidos, con el fin no
+  anterior al inicio; varias rondas pueden solaparse y no hay duración mínima ni máxima. El máximo de verbos de la
+  prueba es opcional (sin él, entran todos). Una ronda tiene siempre al menos un verbo.
+- **Cambios.** El nombre, las fechas y el máximo se cambian siempre, sin aviso y sin perder nada. Cambiar los verbos
+  (añadir o quitar) de una ronda con pruebas borra todas sus pruebas, con aviso de cuántas y de cuántos alumnos, y solo
+  si el profesor confirma; las prácticas se conservan. Sin pruebas, se cambian sin aviso.
+- **Borrado.** Solo se borra una ronda sin prácticas ni pruebas. Una clase que ha tenido rondas, aunque se hayan
+  borrado, no se puede borrar.
+- **Rondas sin verbos.** Una ronda no empezada que se queda sin verbos por una desactivación se conserva, marcada
+  como sin verbos; no admite práctica ni prueba hasta que se le añada alguno. No se avisa al profesor.
+- **Ayudas.** El profesor puede partir de los verbos y del máximo de otra ronda de la clase (no de sus fechas), ver qué
+  verbos son nuevos en cada ronda (los que no están en ninguna ronda anterior, la que empieza antes) y buscar en el
+  catálogo sin distinguir acentos.
+- **Alumno.** Ve las rondas ya empezadas de su clase activa y sus verbos, no las no empezadas ni las sin verbos.
+
+#### Consecuencias
+
+- Bueno, porque el profesor corrige errores sin perder el trabajo de los alumnos por descuido.
+- Bueno, porque las notas guardadas de una ronda siempre corresponden a su lista actual de verbos.
+- Malo, porque un cambio de verbos borra las pruebas de todos los alumnos de la ronda, aunque se confirme.
+- Malo, porque el profesor no sabe que una ronda se ha quedado sin verbos hasta que la ve en su lista.
+- Neutral, porque cambiar las fechas o los verbos de una ronda cambia qué verbos son nuevos en las demás.
+
+#### Confirmación
+
+Los criterios de aceptación de E04 recogen estas reglas; por ejemplo, E04-HU05 CA2 (aviso de borrado de pruebas),
+E04-HU04 CA1 (cambio de nombre sin aviso), E04-HU06 CA3 (no se borra una ronda con prácticas) y E04-HU07 CA1 (ronda sin
+verbos).
+
+### Más información
+
+- Sustituye a: —
+- Ámbito: PRD, 4.1 (rondas); E04
+- Relacionadas: ADR-N-0004, ADR-N-0014, ADR-N-0017
 
 ## Plantilla de una decisión
 
