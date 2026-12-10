@@ -28,8 +28,8 @@ corregir: las tres formas de cada verbo, sus traducciones válidas y una imagen 
 - Una forma puede tener dos palabras que hay que dar las dos (p. ej. *was / were*), o dos alternativas de las que vale
   cualquiera (p. ej. *learnt / learned*), marcadas como opcionales. Como máximo, dos.
 - No puede haber dos verbos con el mismo infinitivo.
-- Una instalación nueva trae el catálogo precargado con las formas y las traducciones en castellano y catalán, sin
-  imágenes. La precarga no vuelve a hacerse ni sobrescribe los cambios del administrador.
+- Una instalación nueva trae el catálogo precargado con las formas y las traducciones en castellano y catalán (la
+  castellana primero; el administrador puede cambiar el orden), sin imágenes. La precarga no vuelve a hacerse ni sobrescribe los cambios del administrador.
 - El administrador consulta el catálogo, da de alta, modifica, desactiva, reactiva y borra verbos, y gestiona sus
   imágenes:
   - **Modificar** un verbo se aplica en todas las rondas que lo incluyen, también las pasadas. Si cambian sus formas o
