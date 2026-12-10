@@ -121,10 +121,11 @@ o de las que se le ha dado de baja) se abren desde el historial (E08), y sus tar
 |---|---|---|
 | ¿Las tarjetas muestran todo a la vista o se giran para descubrir las formas? | Responsable de producto | Todo a la vista (R2). Para comprobar si se los sabe, el alumno practica (E06-HU02). |
 | ¿En qué orden se muestran los verbos de la ronda? | Responsable de producto | En orden alfabético del infinitivo (R3), el mismo de la práctica (E06-HU02). |
-| ¿La tarjeta muestra solo la primera traducción o todas las del catálogo? | Responsable de producto | Pendiente de confirmar. Se propone la primera (R6), la misma que se muestra como pista y como respuesta correcta. |
+| ¿La tarjeta muestra solo la primera traducción o todas las del catálogo? | Responsable de producto | Solo la primera (R6), la misma que se muestra como pista y como respuesta correcta. |
 
 ## Historial
 
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Confirmado que la tarjeta muestra solo la primera traducción | Enric Miralles (redacción asistida por IA) |

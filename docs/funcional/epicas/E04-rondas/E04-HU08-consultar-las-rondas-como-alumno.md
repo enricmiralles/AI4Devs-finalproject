@@ -27,7 +27,7 @@ qué ronda practicar (E06) o hacer la prueba (E07).
 |---|---|
 | R1 | El alumno ve la lista de las rondas ya empezadas de su clase activa, de la más reciente a la más antigua, separando las activas de las pasadas. |
 | R2 | De cada ronda ve el nombre, la fecha de inicio y la de fin, y si está activa o pasada. |
-| R3 | Al abrir una ronda ve sus verbos, con su infinitivo, su pasado simple, su participio y su traducción. |
+| R3 | Al abrir una ronda ve sus verbos, en orden alfabético del infinitivo, con su infinitivo, su pasado simple, su participio y su traducción. |
 | R4 | No ve las rondas que todavía no han empezado ni las que están sin verbos (E04-HU07). |
 | R5 | No ve los verbos que el profesor quita de una ronda ni las pruebas borradas por un cambio de verbos (E04-HU05). |
 | R6 | Si no hay ninguna ronda empezada, se le indica que todavía no tiene rondas. |
@@ -54,9 +54,10 @@ qué ronda practicar (E06) o hacer la prueba (E07).
 
 ### CA2: Verbos de una ronda
 
-- **Dado** una ronda activa con tres verbos
+- **Dado** una ronda activa con los verbos *go*, *be* y *take*
 - **Cuando** el alumno la abre
-- **Entonces** ve los tres verbos con su infinitivo, pasado simple, participio y traducción
+- **Entonces** ve los tres verbos, en este orden: *be*, *go* y *take*, con su infinitivo, pasado simple, participio y
+  traducción
 
 ### CA3: Ronda pasada
 
@@ -115,6 +116,7 @@ qué ronda practicar (E06) o hacer la prueba (E07).
 
 - [ADR-N-0004: Selección de los verbos de la prueba](../../adr-negocio.md#adr-n-0004-selección-de-los-verbos-de-la-prueba)
 - [ADR-N-0007: El alumno no es un perfil](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)
+- [ADR-N-0020: Práctica seguida: la plataforma propone los verbos y el alumno elige la pista](../../adr-negocio.md#adr-n-0020-práctica-seguida-la-plataforma-propone-los-verbos-y-el-alumno-elige-la-pista)
 
 ## Dudas abiertas
 
@@ -128,3 +130,4 @@ qué ronda practicar (E06) o hacer la prueba (E07).
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Los verbos de la ronda se muestran en orden alfabético del infinitivo (R3, CA2), según ADR-N-0020 | Enric Miralles (redacción asistida por IA) |
