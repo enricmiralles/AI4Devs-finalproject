@@ -29,6 +29,7 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-N-0018](#adr-n-0018-rondas-edición-borrado-y-rondas-sin-verbos) | Rondas: edición, borrado y rondas sin verbos | 2026-12-10 | Aceptada |
 | [ADR-N-0019](#adr-n-0019-criterios-de-corrección-proporción-de-palabras-errores-leves-y-corrección-con-ia) | Criterios de corrección: proporción de palabras, errores leves y corrección con IA | 2026-12-10 | Aceptada |
 | [ADR-N-0020](#adr-n-0020-práctica-seguida-la-plataforma-propone-los-verbos-y-el-alumno-elige-la-pista) | Práctica seguida: la plataforma propone los verbos y el alumno elige la pista | 2026-12-10 | Aceptada |
+| [ADR-N-0021](#adr-n-0021-la-corrección-con-ia-pasa-a-una-épica-propia-e09-y-solo-actúa-sobre-lo-incorrecto) | La corrección con IA pasa a una épica propia (E09) y solo actúa sobre lo incorrecto | 2026-12-10 | Aceptada |
 
 ## Decisiones
 
@@ -1225,6 +1226,65 @@ Los criterios de aceptación de E06 recogen estas reglas; por ejemplo, E06-HU01 
 - Sustituye a: —
 - Ámbito: PRD, 4.1 (práctica) y 6 (supuestos); E06; orden de los verbos de una ronda que ve el alumno (E04-HU08)
 - Relacionadas: ADR-N-0018, ADR-N-0019
+
+## ADR-N-0021: La corrección con IA pasa a una épica propia (E09) y solo actúa sobre lo incorrecto
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-10
+- **Decisores:** Responsable de producto (Enric Miralles)
+
+### Contexto y planteamiento del problema
+
+La corrección con IA (traducción aceptada por la IA) era la última historia de E05, junto a la corrección con los datos
+existentes. Mezclarlas hacía que E05 dependiera de un servicio externo, con coste y que no siempre responde igual, aunque
+la IA es la parte menos prioritaria y condicional del plazo. Había que decidir dónde vive y cuándo interviene.
+
+### Factores de decisión
+
+- Que la corrección con los datos existentes (catálogo, errores leves de escritura y acentos) sea siempre determinista.
+- Limitar el coste y la dependencia del servicio de IA a lo que no se ha podido resolver sin él.
+- Poder sacar la IA del alcance sin tocar E05 (ADR-N-0005).
+
+### Opciones consideradas
+
+1. Mantener la corrección con IA dentro de E05.
+2. Separarla en una épica propia, que solo actúa cuando la corrección de E05 ha dado la respuesta por incorrecta.
+
+### Resultado de la decisión
+
+Opción elegida: «una épica propia que solo actúa sobre lo incorrecto», porque deja la corrección de E05 determinista y
+reduce las consultas a la IA a lo que el código no ha podido corregir.
+
+- La corrección con IA pasa a la nueva épica E09 — Corrección con IA. E05-HU07 pasa a E09-HU01 y queda «Pendiente de
+  revisar».
+- La IA solo se consulta si la traducción queda **incorrecta** tras la corrección de E05, es decir, sin error leve de
+  escritura ni de acento. Una respuesta correcta o parcialmente correcta no se consulta.
+- La IA solo puede cambiar una traducción incorrecta a correcta. Lo que se corrige con los datos existentes queda
+  determinista.
+- Sigue siendo solo para la traducción. Si la IA no responde, la traducción vale 0, como en E05.
+- El acceso con Google, que era E09 (ADR-N-0013), pasa a ser E10. Sigue siendo la última épica en implementarse y E09 va
+  antes. Sus reglas no cambian.
+- Los ADR anteriores no se modifican: donde ADR-N-0013 dice «E09» (Google) debe leerse «E10», y donde ADR-N-0019 dice
+  «E05-HU07», «E09-HU01».
+
+#### Consecuencias
+
+- Bueno, porque la corrección de E05 es determinista y se puede implementar y validar sin el servicio de IA.
+- Bueno, porque solo se paga la IA por lo que el código no ha podido corregir.
+- Bueno, porque la IA se puede sacar del plazo sin afectar a E05.
+- Malo, porque una traducción incorrecta puede corregirse distinto en dos momentos, al no recordarse lo que decidió la IA
+  (ya asumido en ADR-N-0019).
+- Neutral, porque cambia la numeración de las épicas y hay que leer los ADR anteriores con la equivalencia anterior.
+
+#### Confirmación
+
+E09-HU01 recoge estas reglas (R2 y RN6), y E05-HU03, E05-HU05 y E05-HU06 definen la corrección determinista previa.
+
+### Más información
+
+- Sustituye a: —
+- Ámbito: PRD, 7 (épicas) y 8; E05, E09 y E10
+- Relacionadas: ADR-N-0005, ADR-N-0013, ADR-N-0019
 
 ## Plantilla de una decisión
 

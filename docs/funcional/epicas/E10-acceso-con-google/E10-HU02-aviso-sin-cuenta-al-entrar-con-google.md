@@ -1,8 +1,8 @@
-# E09-HU02 — Aviso de cuenta inexistente al entrar con Google
+# E10-HU02 — Aviso de cuenta inexistente al entrar con Google
 
 | Campo | Valor |
 |---|---|
-| Épica | [E09 — Acceso con Google](epica.md) |
+| Épica | [E10 — Acceso con Google](epica.md) |
 | Estado | Pendiente de revisar |
 | Prioridad | Alta |
 | Perfil | Alumno, Profesor (todavía sin cuenta en la plataforma) |
@@ -34,7 +34,7 @@ cuenta y no guarda ninguna solicitud. Es la propia persona quien habla con su pr
 | RN1 | No se crea ninguna cuenta. |
 | RN2 | No se avisa a nadie: ni al profesor ni al administrador. |
 | RN3 | No se guarda ninguna solicitud de acceso. |
-| RN4 | Si la cuenta de Google es de un dominio no habilitado, se ve el mensaje de dominio no habilitado (E09-HU01 R4), no este. |
+| RN4 | Si la cuenta de Google es de un dominio no habilitado, se ve el mensaje de dominio no habilitado (E10-HU01 R4), no este. |
 
 ## Criterios de aceptación
 
@@ -95,3 +95,4 @@ cuenta y no guarda ninguna solicitud. Es la propia persona quien habla con su pr
 | 2026-12-09 | Con un dominio no habilitado se ve el mensaje de dominio no habilitado (RN4) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Movida de E01 (era E01-HU12) a E09, la última épica (ADR-N-0013). Pendiente de revisar | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Enlace a ADR-N-0012, que afecta a esta historia | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Renumerada: la épica E09 pasa a ser E10 (era E09-HU02) al crearse la nueva E09 de corrección con IA | Enric Miralles (redacción asistida por IA) |

@@ -14,7 +14,7 @@ sencillo para alumnos menores de edad que usan la cuenta de correo de su centro.
 
 Solo contempla **cuentas locales**: se entra con el correo y la contraseña de la plataforma, con los perfiles que ya
 hay (administrador y profesor). El acceso con la cuenta de Google del centro se ha movido a
-[E09 — Acceso con Google](../E09-acceso-con-google/epica.md), la última épica en implementarse ([ADR-N-0013](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)).
+[E10 — Acceso con Google](../E10-acceso-con-google/epica.md), la última épica en implementarse ([ADR-N-0013](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)).
 Hasta entonces, el acceso con Google no se activa en ninguna instalación.
 
 ## Perfiles implicados
@@ -67,7 +67,7 @@ Hasta entonces, el acceso con Google no se activa en ninguna instalación.
   administrador.
 - Todo lo relativo al acceso con la cuenta de Google del centro: entrar con Google, el aviso a quien entra con Google
   sin cuenta, vincular la cuenta de Google desde «Mi cuenta» y las reglas de las cuentas de Google. Se ha movido a
-  E09, la última épica en implementarse ([ADR-N-0013](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)).
+  E10, la última épica en implementarse ([ADR-N-0013](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)).
 - Avisar al profesor o al administrador de un intento de acceso sin cuenta, o pedir acceso desde la plataforma.
 - Notificar a una persona cuando se le añade o se le quita el perfil de profesor o de administrador, o una clase.
 - Que cada persona edite sus datos, cambie su correo, use la verificación en dos pasos o elimine su cuenta.
@@ -101,11 +101,11 @@ E01-HU16 («Eliminar una cuenta») se eliminó al decidir que las cuentas no se 
 vinculación con Google (E01-HU13). Su identificador no se reutiliza.
 
 E01-HU11 («Entrar con la cuenta de Google del centro») y E01-HU12 («Aviso de cuenta inexistente al entrar con Google»)
-se movieron a E09 al sacar de esta épica el acceso con Google ([ADR-N-0013](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)): ahora son
-[E09-HU01](../E09-acceso-con-google/E09-HU01-entrar-con-google.md) y
-[E09-HU02](../E09-acceso-con-google/E09-HU02-aviso-sin-cuenta-al-entrar-con-google.md). Lo relativo a Google de las
-demás historias pasó a [E09-HU03](../E09-acceso-con-google/E09-HU03-vincular-cuenta-de-google.md) (vincular la
-cuenta de Google, de E01-HU05) y a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md)
+se movieron a E10 al sacar de esta épica el acceso con Google ([ADR-N-0013](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)): ahora son
+[E10-HU01](../E10-acceso-con-google/E10-HU01-entrar-con-google.md) y
+[E10-HU02](../E10-acceso-con-google/E10-HU02-aviso-sin-cuenta-al-entrar-con-google.md). Lo relativo a Google de las
+demás historias pasó a [E10-HU03](../E10-acceso-con-google/E10-HU03-vincular-cuenta-de-google.md) (vincular la
+cuenta de Google, de E01-HU05) y a [E10-HU04](../E10-acceso-con-google/E10-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md)
 (las cuentas de Google en la gestión de cuentas). En cada historia, los requerimientos, las reglas y los criterios
 movidos conservan su identificador con una nota que indica adónde han ido. Los identificadores E01-HU11 y E01-HU12 no
 se reutilizan.

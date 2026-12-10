@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Estado | Borrador |
-| Prioridad | Alta (núcleo); la tolerancia a errores de escritura y la corrección con IA, según el plazo |
+| Prioridad | Alta (núcleo); la tolerancia a errores de escritura, según el plazo |
 | Responsable de negocio | Enric Miralles |
 | Última actualización | 2026-12-10 |
 
@@ -31,9 +31,8 @@ Es el elemento diferencial del producto: distinguir un despiste de no saberse el
 - Se muestra siempre la respuesta correcta y, si hay error, de qué tipo es.
 - **Prioridad 2 del plazo.** Un error leve de escritura (una tecla de al lado, una letra que falta o sobra, dos letras
   cambiadas de orden) cuenta como parcialmente correcto, con un aviso y un descuento.
-- **Prioridad 3 del plazo, condicional.** Solo para la traducción, y solo si la respuesta no es correcta ni es un error
-  leve de escritura, un servicio de IA comprueba si es un sinónimo o una traducción a otro idioma que no está en el
-  catálogo. En ese caso se da por correcta.
+- La corrección es determinista: solo usa los datos del catálogo y las reglas anteriores. La corrección con IA de las
+  traducciones incorrectas es la épica [E09](../E09-correccion-con-ia/epica.md).
 
 ### Fuera de alcance
 
@@ -50,12 +49,13 @@ Es el elemento diferencial del producto: distinguir un despiste de no saberse el
 | [E05-HU04](E05-HU04-nota-de-la-prueba.md) | Nota de la prueba | Alta (plazo 1) | Pendiente de validar |
 | [E05-HU05](E05-HU05-errores-leves-de-escritura.md) | Errores leves de escritura | Media (plazo 2) | Pendiente de validar |
 | [E05-HU06](E05-HU06-acentos-que-faltan-o-sobran.md) | Acentos que faltan o sobran | Media (plazo 2) | Pendiente de validar |
-| [E05-HU07](E05-HU07-traduccion-aceptada-por-la-ia.md) | Traducción aceptada por la IA | Baja (plazo 3, condicional) | Pendiente de validar |
 
 Orden de implementación propuesto: E05-HU01, E05-HU03, E05-HU02 y E05-HU04 (prioridad 1 del plazo, lo mínimo para el
-piloto); después E05-HU05 y E05-HU06 (prioridad 2) y, si hay plazo, E05-HU07 (prioridad 3). Las historias de prioridad 2
-y 3 se pueden sacar del alcance sin afectar al resto: sin ellas, esas respuestas valen 0. La corrección no tiene pantallas
+piloto); después E05-HU05 y E05-HU06 (prioridad 2). Las historias de prioridad 2 se pueden sacar del alcance sin afectar al resto: sin ellas, esas respuestas valen 0. La corrección no tiene pantallas
 propias: cómo se presenta se valida del todo con la práctica (E06) y la prueba (E07).
+
+E05-HU07 (traducción aceptada por la IA) se ha movido a [E09-HU01](../E09-correccion-con-ia/E09-HU01-traduccion-aceptada-por-la-ia.md);
+su identificador no se reutiliza.
 
 ## Decisiones relacionadas
 

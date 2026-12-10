@@ -30,7 +30,7 @@ correo activado.
 | R5 | El enlace del correo solo sirve una vez y caduca pasado un tiempo. |
 | R6 | Después de fijar la contraseña nueva, la persona entra con ella y la anterior deja de servir. |
 | R7 | El correo se envía en el idioma configurado en la instalación. |
-| R8 | *Movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (R1): aviso de que es la contraseña de la plataforma en las cuentas de Google.* |
+| R8 | *Movido a [E10-HU04](../E10-acceso-con-google/E10-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (R1): aviso de que es la contraseña de la plataforma en las cuentas de Google.* |
 | R9 | Si ya se ha enviado un enlace a ese correo y todavía no ha caducado, no se envía otro: se indica que ya se ha enviado y que en unos minutos se podrá pedir de nuevo. |
 | R10 | Un enlace deja de ser válido, además de al usarlo o al caducar, cuando se cambia la contraseña de la cuenta por otra vía (E01-HU03, E01-HU05, E01-HU15) o cuando se cambia su correo (E01-HU14). |
 | R11 | Al fijar la contraseña nueva se cierran al momento las demás sesiones que la cuenta tuviera abiertas y se levanta el bloqueo temporal, si lo hubiera (E01-HU02 R8). |
@@ -80,7 +80,7 @@ correo activado.
 
 ### CA6: Cuenta de Google
 
-*Movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (CA2).*
+*Movido a [E10-HU04](../E10-acceso-con-google/E10-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (CA2).*
 
 ### CA7: Enlace todavía vigente
 
@@ -121,7 +121,7 @@ correo activado.
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| Una cuenta de un dominio de Google del centro no tiene contraseña (E01-HU10, eliminada). Si pide restablecerla, ¿se le envía un correo que le recuerda entrar con Google, o no se envía nada? | Responsable de producto | Ya no hay cuentas sin contraseña (ADR-N-0009): recibe el correo de siempre. El aviso de las cuentas de Google se ha movido a E09-HU04 (R1). |
+| Una cuenta de un dominio de Google del centro no tiene contraseña (E01-HU10, eliminada). Si pide restablecerla, ¿se le envía un correo que le recuerda entrar con Google, o no se envía nada? | Responsable de producto | Ya no hay cuentas sin contraseña (ADR-N-0009): recibe el correo de siempre. El aviso de las cuentas de Google se ha movido a E10-HU04 (R1). |
 | Una cuenta pendiente de confirmar el correo, ¿puede recuperar la contraseña por sí misma? | Responsable de producto | No: queda en manos del administrador (RN5). |
 | El mensaje de «ya se ha enviado» distingue las cuentas que existen de las que no, ¿se acepta? | Responsable de producto | Sí, como excepción (RN6). |
 

@@ -31,7 +31,7 @@ dominio ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-toda
 | R5 | El correo se envía en el idioma configurado en la instalación. |
 | R6 | La cuenta nueva aparece en el listado de usuarios. |
 | R7 | Si la instalación exige confirmar el correo, la persona recibe también el correo de confirmación y no puede entrar, de ninguna forma, hasta confirmarlo. |
-| R8 | *Movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (R2): el correo de invitación de un dominio de Google habilitado indica que puede entrar con Google.* |
+| R8 | *Movido a [E10-HU04](../E10-acceso-con-google/E10-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (R2): el correo de invitación de un dominio de Google habilitado indica que puede entrar con Google.* |
 | R9 | El correo, el nombre y los apellidos admiten como máximo 200 caracteres cada uno. |
 | R10 | Si el correo de invitación no se puede enviar, la cuenta no se crea y el administrador ve un mensaje de error. |
 
@@ -43,8 +43,8 @@ dominio ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-toda
 | RN2 | La cuenta creada no tiene ningún perfil: será alumno cuando tenga una clase asignada ([ADR-N-0007](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)). |
 | RN3 | La invitación solo está disponible si la plataforma tiene el envío de correo activado. |
 | RN4 | El correo tiene que tener un formato válido y solo admite letras sin acentos, números y los signos habituales de una dirección de correo. |
-| RN5 | Se puede crear una cuenta con un correo de cualquier dominio. *Lo relativo a los dominios de Google se ha movido a E09-HU04 (RN1).* |
-| RN6 | *Movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (RN2): quien entra con Google no usa la contraseña temporal.* |
+| RN5 | Se puede crear una cuenta con un correo de cualquier dominio. *Lo relativo a los dominios de Google se ha movido a E10-HU04 (RN1).* |
+| RN6 | *Movido a [E10-HU04](../E10-acceso-con-google/E10-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (RN2): quien entra con Google no usa la contraseña temporal.* |
 | RN7 | El correo se compara sin espacios al principio ni al final y sin distinguir mayúsculas de minúsculas (también para saber si ya tiene cuenta), y se guarda en minúsculas. |
 | RN8 | Un correo con «+» (un alias) se admite. |
 | RN9 | Riesgo aceptado: la contraseña temporal no caduca y, si el correo se escribe mal, llega a otro buzón. Se acepta porque una cuenta nueva no contiene datos sensibles; si hace falta, el administrador restablece la contraseña (E01-HU15). |
@@ -83,11 +83,11 @@ dominio ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-toda
 
 ### CA6: Correo de un dominio de Google habilitado
 
-*Movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (CA6).*
+*Movido a [E10-HU04](../E10-acceso-con-google/E10-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (CA6).*
 
 ### CA7: Correo de otro dominio
 
-*Movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (CA7).*
+*Movido a [E10-HU04](../E10-acceso-con-google/E10-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (CA7).*
 
 ### CA8: Instalación que exige confirmar el correo
 

@@ -1,4 +1,4 @@
-# E09 — Acceso con Google
+# E10 — Acceso con Google
 
 | Campo | Valor |
 |---|---|
@@ -50,13 +50,13 @@ cambiar sus reglas: todas las cuentas siguen teniendo su contraseña de la plata
 
 | Historia | Título | Prioridad | Estado |
 |---|---|---|---|
-| [E09-HU01](E09-HU01-entrar-con-google.md) | Entrar con la cuenta de Google del centro | Alta | Pendiente de revisar |
-| [E09-HU02](E09-HU02-aviso-sin-cuenta-al-entrar-con-google.md) | Aviso de cuenta inexistente al entrar con Google | Alta | Pendiente de revisar |
-| [E09-HU03](E09-HU03-vincular-cuenta-de-google.md) | Vincular la cuenta de Google desde «Mi cuenta» | Alta | Pendiente de revisar |
-| [E09-HU04](E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) | Las cuentas de Google en la gestión de cuentas y contraseñas | Alta | Pendiente de revisar |
+| [E10-HU01](E10-HU01-entrar-con-google.md) | Entrar con la cuenta de Google del centro | Alta | Pendiente de revisar |
+| [E10-HU02](E10-HU02-aviso-sin-cuenta-al-entrar-con-google.md) | Aviso de cuenta inexistente al entrar con Google | Alta | Pendiente de revisar |
+| [E10-HU03](E10-HU03-vincular-cuenta-de-google.md) | Vincular la cuenta de Google desde «Mi cuenta» | Alta | Pendiente de revisar |
+| [E10-HU04](E10-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) | Las cuentas de Google en la gestión de cuentas y contraseñas | Alta | Pendiente de revisar |
 
 Todas las historias vienen de E01 ([ADR-N-0013](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)):
-E09-HU01 y E09-HU02 eran E01-HU11 y E01-HU12; E09-HU03 se separó de E01-HU05, y E09-HU04 reúne lo relativo a Google de
+E10-HU01 y E10-HU02 eran E01-HU11 y E01-HU12; E10-HU03 se separó de E01-HU05, y E10-HU04 reúne lo relativo a Google de
 E01-HU03, E01-HU04, E01-HU05, E01-HU06, E01-HU07, E01-HU13, E01-HU14 y E01-HU15. Cada requerimiento, regla o criterio
 indica de dónde procede. Están pendientes de revisar: antes de volver a validarlas hay que comprobar que siguen siendo
 coherentes con E01 tal como se haya implementado.

@@ -16,8 +16,8 @@ prueba del aula.
 ## Descripción
 
 Cada forma que hay que completar vale un punto y la nota es el porcentaje de puntos obtenidos sobre el total, de 0 a
-100. Los puntos de cada respuesta salen de la corrección (E05-HU01 a E05-HU03, y E05-HU05 a E05-HU07 si están
-disponibles), así que pueden ser fracciones de punto. La nota es orientativa y no tiene valor académico.
+100. Los puntos de cada respuesta salen de la corrección (E05-HU01 a E05-HU03, y E05-HU05 y E05-HU06 si están
+disponibles, y E09-HU01 si está disponible), así que pueden ser fracciones de punto. La nota es orientativa y no tiene valor académico.
 
 Esta historia solo define cómo se calcula y se muestra la nota. Cómo se hace la prueba, qué verbos entran y dónde se
 guarda su resultado se resuelve en E07; la nota máxima de cada ronda, en E08.

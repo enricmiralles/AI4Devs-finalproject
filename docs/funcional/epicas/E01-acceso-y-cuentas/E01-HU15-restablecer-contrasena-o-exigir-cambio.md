@@ -29,8 +29,8 @@ conocerla otra persona. El administrador no puede hacer nada de esto en su propi
 | R2 | Exigir el cambio: la cuenta queda con la marca de cambio obligatorio, sin cambiar la contraseña. |
 | R3 | Con cualquiera de las tres acciones se cierran al momento las sesiones abiertas de la cuenta. |
 | R4 | El correo se envía en el idioma configurado en la instalación. |
-| R5 | *Movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (R1): aviso de que es la contraseña de la plataforma en las cuentas de Google.* |
-| R6 | *Movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (R5): estas acciones no obligan a cambiar la contraseña a quien entra con Google.* |
+| R5 | *Movido a [E10-HU04](../E10-acceso-con-google/E10-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (R1): aviso de que es la contraseña de la plataforma en las cuentas de Google.* |
+| R6 | *Movido a [E10-HU04](../E10-acceso-con-google/E10-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (R5): estas acciones no obligan a cambiar la contraseña a quien entra con Google.* |
 | R7 | Fijar una contraseña nueva: el administrador la escribe dos veces y elige si la persona tiene que cambiarla en su siguiente acceso con contraseña. No se envía ningún correo y la contraseña anterior deja de servir. |
 | R8 | Restablecer y fijar una contraseña nueva levantan el bloqueo temporal de la cuenta, si lo tuviera (E01-HU02 R8). |
 | R9 | Si el correo de restablecimiento no se puede enviar, la contraseña no cambia y el administrador ve un mensaje de error. |
@@ -76,7 +76,7 @@ conocerla otra persona. El administrador no puede hacer nada de esto en su propi
 
 ### CA5: Cuenta de Google
 
-*Movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (CA4).*
+*Movido a [E10-HU04](../E10-acceso-con-google/E10-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (CA4).*
 
 ### CA6: Fijar una contraseña nueva
 

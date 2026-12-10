@@ -30,7 +30,7 @@ actuales: 5 intentos y 15 minutos.
 | R4 | Pasado el tiempo del bloqueo, la persona puede volver a entrar sin que nadie intervenga. |
 | R5 | Un acceso correcto antes de llegar al límite vuelve a contar los intentos desde cero. |
 | R6 | El administrador puede levantar el bloqueo antes de tiempo (E01-HU13). |
-| R7 | *Movido a [E09-HU01](../E09-acceso-con-google/E09-HU01-entrar-con-google.md) (R7): el bloqueo temporal no impide entrar con Google.* |
+| R7 | *Movido a [E10-HU01](../E10-acceso-con-google/E10-HU01-entrar-con-google.md) (R7): el bloqueo temporal no impide entrar con Google.* |
 | R8 | También levantan el bloqueo: fijar una contraseña nueva con el enlace de recuperación (E01-HU04), que el administrador restablezca o fije la contraseña de la cuenta (E01-HU15) y que se reactive la cuenta (E01-HU13). |
 
 ## Reglas de negocio
@@ -77,7 +77,7 @@ actuales: 5 intentos y 15 minutos.
 
 ### CA6: Entrar con Google durante el bloqueo
 
-*Movido a [E09-HU01](../E09-acceso-con-google/E09-HU01-entrar-con-google.md) (CA7).*
+*Movido a [E10-HU01](../E10-acceso-con-google/E10-HU01-entrar-con-google.md) (CA7).*
 
 ### CA7: Recuperar la contraseña levanta el bloqueo
 
@@ -104,7 +104,7 @@ actuales: 5 intentos y 15 minutos.
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| ¿Se puede entrar con Google mientras la cuenta está bloqueada temporalmente? | Responsable de producto | Sí: el bloqueo solo afecta a la contraseña (ADR-N-0010). Se ha movido a E09-HU01 (R7). |
+| ¿Se puede entrar con Google mientras la cuenta está bloqueada temporalmente? | Responsable de producto | Sí: el bloqueo solo afecta a la contraseña (ADR-N-0010). Se ha movido a E10-HU01 (R7). |
 | ¿Se mantienen 5 intentos y 15 minutos en el piloto? | Responsable de producto | Sí (R2). |
 | ¿Cómo se cuentan los intentos (ventana de tiempo, si el bloqueo se prorroga, qué pasa al caducar)? | Responsable de producto | Se mantiene el funcionamiento actual (RN4). |
 | ¿Recuperar, restablecer o fijar la contraseña levanta el bloqueo? | Responsable de producto | Sí (R8). |

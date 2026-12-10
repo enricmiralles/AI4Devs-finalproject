@@ -68,7 +68,7 @@ cualquier dominio ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-prop
 
 ### CA5: Correo de un dominio de Google habilitado
 
-*Movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (CA8).*
+*Movido a [E10-HU04](../E10-acceso-con-google/E10-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (CA8).*
 
 ### CA6: Fallo al enviar el correo de confirmación
 

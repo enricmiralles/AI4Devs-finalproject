@@ -1,8 +1,8 @@
-# E09-HU04 — Las cuentas de Google en la gestión de cuentas y contraseñas
+# E10-HU04 — Las cuentas de Google en la gestión de cuentas y contraseñas
 
 | Campo | Valor |
 |---|---|
-| Épica | [E09 — Acceso con Google](epica.md) |
+| Épica | [E10 — Acceso con Google](epica.md) |
 | Estado | Pendiente de revisar |
 | Prioridad | Alta |
 | Perfil | Administrador, Profesor, Alumno |
@@ -31,16 +31,16 @@ también las de Google.
 |---|---|
 | R1 | En una cuenta de Google se indica que se cambia la contraseña de acceso a la plataforma, no la de Google: en la pantalla del cambio obligatorio (E01-HU03), en el correo y en la página para fijar la contraseña nueva al recuperarla (E01-HU04), al cambiarla en «Mi cuenta» (E01-HU05) y en el correo de restablecimiento que envía el administrador (E01-HU15). *(De E01-HU03 R7, E01-HU04 R8, E01-HU05 R7 y E01-HU15 R5.)* |
 | R2 | Si el correo de una cuenta creada por invitación es de un dominio de Google habilitado, el correo de invitación indica además que puede entrar con su cuenta de Google del centro. *(De E01-HU06 R8.)* |
-| R3 | Desactivar una cuenta elimina su vinculación con la cuenta de Google, si la tenía. Si se reactiva, se vincula de nuevo cuando la persona entra con Google con el mismo correo (E09-HU01). *(De E01-HU13 R3 y R8.)* |
-| R4 | El administrador no puede cambiar el correo de una cuenta con Google vinculado. Tampoco el de una cuenta pendiente de confirmar el correo que ha entrado con Google, porque queda vinculada (E09-HU01 R8). Como desactivar elimina la vinculación (R3), el correo de una cuenta inactiva sí se puede cambiar. *(De E01-HU14 R5 y RN4.)* |
-| R5 | Restablecer o fijar la contraseña y exigir su cambio (E01-HU15) solo afectan al acceso con contraseña: quien entra con Google no tiene que cambiarla (E09-HU01 R7). *(De E01-HU15 R6.)* |
+| R3 | Desactivar una cuenta elimina su vinculación con la cuenta de Google, si la tenía. Si se reactiva, se vincula de nuevo cuando la persona entra con Google con el mismo correo (E10-HU01). *(De E01-HU13 R3 y R8.)* |
+| R4 | El administrador no puede cambiar el correo de una cuenta con Google vinculado. Tampoco el de una cuenta pendiente de confirmar el correo que ha entrado con Google, porque queda vinculada (E10-HU01 R8). Como desactivar elimina la vinculación (R3), el correo de una cuenta inactiva sí se puede cambiar. *(De E01-HU14 R5 y RN4.)* |
+| R5 | Restablecer o fijar la contraseña y exigir su cambio (E01-HU15) solo afectan al acceso con contraseña: quien entra con Google no tiene que cambiarla (E10-HU01 R7). *(De E01-HU15 R6.)* |
 
 ## Reglas de negocio
 
 | ID | Regla |
 |---|---|
 | RN1 | Se puede crear una cuenta con un correo de un dominio de Google habilitado, por invitación o con contraseña permanente: también tiene contraseña y, si es por invitación, marca de cambio obligatorio. Lo único que cambia es el mensaje del correo de invitación (R2). *(De E01-HU06 RN5.)* |
-| RN2 | Quien entra con Google no tiene que usar la contraseña temporal ni cambiarla (E01-HU03, E09-HU01). *(De E01-HU06 RN6.)* |
+| RN2 | Quien entra con Google no tiene que usar la contraseña temporal ni cambiarla (E01-HU03, E10-HU01). *(De E01-HU06 RN6.)* |
 | RN3 | Quien entra siempre con Google y no conoce su contraseña actual no puede cambiarla desde «Mi cuenta»: se la pide al administrador, que se la restablece o se la fija (E01-HU15). *(De E01-HU05 RN6.)* |
 
 ## Criterios de aceptación
@@ -149,3 +149,4 @@ también las de Google.
 |---|---|---|
 | 2026-12-09 | Creación de las reglas, como parte de E01-HU03, E01-HU04, E01-HU05, E01-HU06, E01-HU07, E01-HU13, E01-HU14 y E01-HU15 (ver su historial) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Se reúnen en esta historia al mover el acceso con Google a E09, la última épica (ADR-N-0013). Pendiente de revisar | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Renumerada: la épica E09 pasa a ser E10 (era E09-HU04) al crearse la nueva E09 de corrección con IA | Enric Miralles (redacción asistida por IA) |

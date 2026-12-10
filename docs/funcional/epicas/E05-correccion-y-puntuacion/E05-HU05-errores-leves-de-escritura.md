@@ -20,7 +20,7 @@ significa que el alumno no se sepa el verbo. En lugar de dar la respuesta por ma
 con un aviso que explica el error y un descuento
 ([ADR-N-0002](../../adr-negocio.md#adr-n-0002-puntuación-parcial-de-los-errores-leves-de-escritura)).
 
-Solo se comprueba si la respuesta no es correcta, después de compararla con el catálogo y antes de la corrección con IA
+Solo se comprueba si la respuesta no es correcta, después de compararla con el catálogo y antes de la corrección con IA (E09)
 ([ADR-N-0005](../../adr-negocio.md#adr-n-0005-corrección-por-pasos-con-la-ia-como-último-recurso)). Los acentos se
 tratan aparte (E05-HU06). Es de prioridad 2 del plazo: si no cabe, el resto de la corrección funciona igual y estas
 respuestas valen 0.

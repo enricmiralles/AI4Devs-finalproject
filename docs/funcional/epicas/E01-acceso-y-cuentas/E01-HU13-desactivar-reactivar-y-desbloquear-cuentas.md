@@ -32,7 +32,7 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 | R5 | El listado de usuarios indica si cada cuenta está activa, inactiva, bloqueada temporalmente o pendiente de confirmar el correo, y se puede filtrar por esa situación. Por defecto muestra todas las cuentas. |
 | R6 | Desactivar una cuenta no borra ningún dato. |
 | R7 | Si una cuenta inactiva está además bloqueada temporalmente o pendiente de confirmar el correo, el listado la muestra como inactiva. |
-| R8 | *Movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (R3): desactivar una cuenta elimina su vinculación con Google.* |
+| R8 | *Movido a [E10-HU04](../E10-acceso-con-google/E10-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (R3): desactivar una cuenta elimina su vinculación con Google.* |
 | R9 | Las cuentas no se pueden eliminar: la gestión de usuarios no ofrece esa opción. |
 
 ## Reglas de negocio
@@ -102,7 +102,7 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 
 ### CA10: Desactivar elimina la vinculación con Google
 
-*Movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (CA9).*
+*Movido a [E10-HU04](../E10-acceso-con-google/E10-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (CA9).*
 
 ### CA11: No se pueden eliminar cuentas
 
@@ -127,7 +127,7 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 | Duda | Responde | Respuesta |
 |---|---|---|
 | ¿Qué filtro muestra el listado por defecto (hoy, las cuentas activas)? | Responsable de producto | Todas las cuentas (R5). |
-| ¿Se pueden eliminar cuentas? ¿Qué pasa con las de quien ya no usa la plataforma? | Responsable de producto | No se eliminan: se desactivan (R9). Que desactivar elimine la vinculación con Google se ha movido a E09-HU04 (R3). |
+| ¿Se pueden eliminar cuentas? ¿Qué pasa con las de quien ya no usa la plataforma? | Responsable de producto | No se eliminan: se desactivan (R9). Que desactivar elimine la vinculación con Google se ha movido a E10-HU04 (R3). |
 | ¿Reactivar una cuenta con el bloqueo temporal vigente lo conserva? | Responsable de producto | No: reactivar lo levanta (R3). |
 | ¿Quién puede reactivar una cuenta que desactivó el administrador? | Responsable de producto | El administrador y el profesor actual de la clase del alumno (RN4). |
 

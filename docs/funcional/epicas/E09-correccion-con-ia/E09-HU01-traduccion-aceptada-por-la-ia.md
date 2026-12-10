@@ -1,9 +1,9 @@
-# E05-HU07 — Traducción aceptada por la IA
+# E09-HU01 — Traducción aceptada por la IA
 
 | Campo | Valor |
 |---|---|
-| Épica | [E05 — Corrección y puntuación](epica.md) |
-| Estado | Pendiente de validar |
+| Épica | [E09 — Corrección con IA](epica.md) |
+| Estado | Pendiente de revisar |
 | Prioridad | Baja (prioridad 3 del plazo, condicional) |
 | Perfil | Alumno |
 | Validada por | — |
@@ -15,23 +15,26 @@ idioma) se dé por buena, **para** que no se me penalice por usar una palabra co
 
 ## Descripción
 
-El catálogo no puede recoger todos los sinónimos de cada verbo. Cuando la traducción del alumno no es correcta ni es un
-error leve, un servicio de IA comprueba si es un sinónimo o una traducción del verbo a otro idioma; si lo es, se da por
-correcta. Es el último paso de la corrección, solo para la traducción, para limitar su coste
-([ADR-N-0005](../../adr-negocio.md#adr-n-0005-corrección-por-pasos-con-la-ia-como-último-recurso)).
+El catálogo no puede recoger todos los sinónimos de cada verbo. La corrección determinista (E05: catálogo, errores
+leves de escritura y acentos) se hace siempre primero y no depende de la IA. Solo si, con ella, la traducción queda
+**incorrecta** (no es correcta ni parcialmente correcta por un error leve), un servicio de IA comprueba si es un
+sinónimo o una traducción del verbo a otro idioma; si lo es, se da por correcta. Es el último paso de la corrección,
+solo para la traducción, para limitar su coste
+([ADR-N-0005](../../adr-negocio.md#adr-n-0005-corrección-por-pasos-con-la-ia-como-último-recurso)). Así solo se
+consulta la IA por lo que la corrección con los datos existentes no ha podido resolver.
 
-Es de prioridad 3 del plazo y condicional: si no cabe, se corrige sin IA (E05-HU03, E05-HU05 y E05-HU06) y el resto de
-la corrección no cambia.
+Es de prioridad 3 del plazo y condicional: si no cabe, la corrección de E05 funciona igual (esas traducciones valen 0).
+La IA nunca cambia el resultado de una respuesta que ya es correcta o parcialmente correcta.
 
 ## Requerimientos
 
 | ID | Requerimiento |
 |---|---|
 | R1 | Solo se consulta la IA para la traducción, nunca para las formas en inglés. |
-| R2 | Solo se consulta si la traducción no es correcta (E05-HU03) ni es un error leve de escritura o de acento (E05-HU05 y E05-HU06), y no está en blanco. |
+| R2 | Solo se consulta si la corrección de E05 ha dado la traducción por incorrecta: no es correcta (E05-HU03) ni un error leve de escritura o de acento (E05-HU05 y E05-HU06), y no está en blanco. Una traducción correcta o parcialmente correcta no se consulta. |
 | R3 | La IA comprueba si la respuesta es un sinónimo de las traducciones del verbo o una traducción del verbo en cualquier idioma, salvo el inglés. |
 | R4 | Si la IA la acepta, la traducción es correcta y vale 1 punto. Se muestra un aviso («Aceptada como sinónimo» o «Aceptada como traducción en otro idioma») y la primera traducción del catálogo. |
-| R5 | Si la IA no la acepta, la traducción es incorrecta y vale 0, como en E05-HU03. |
+| R5 | Si la IA no la acepta, la traducción sigue siendo incorrecta y vale 0, como en E05-HU03. |
 | R6 | Si el servicio de IA no responde a tiempo o no está disponible, la traducción se corrige como si no hubiera IA (vale 0) y no se muestra ningún aviso. |
 | R7 | Se consulta la IA cada vez que hay que corregir, también cuando se vuelve a corregir una prueba porque el administrador ha modificado el verbo (E02-HU05 y E07). |
 
@@ -44,6 +47,7 @@ la corrección no cambia.
 | RN3 | Lo que acepta la IA no se añade al catálogo. |
 | RN4 | Como no se recuerda lo que decidió la IA, la misma respuesta puede corregirse de forma distinta en dos momentos. Es un riesgo asumido. |
 | RN5 | El criterio es el mismo en la práctica y en la prueba. |
+| RN6 | La IA solo puede cambiar una traducción incorrecta a correcta. Todo lo que se corrige con datos existentes (catálogo, errores leves de escritura y acentos) es determinista: da siempre el mismo resultado y no depende de la IA. |
 
 ## Criterios de aceptación
 
@@ -115,6 +119,7 @@ la corrección no cambia.
 | ¿En qué idiomas se acepta la traducción? | Responsable de producto | En cualquiera (R3). Se excluye el inglés, porque es el idioma del verbo que se pregunta. |
 | Si la IA no responde, ¿qué pasa? | Responsable de producto | Se corrige sin IA (vale 0), sin aviso (R6). |
 | ¿Se recuerda lo que decidió la IA para la misma respuesta? | Responsable de producto | No: se consulta cada vez, también al volver a corregir (R7, RN4). |
+| ¿La IA también interviene cuando una forma en inglés es incorrecta? | Responsable de producto | Pendiente de confirmar: se mantiene lo decidido hasta ahora, solo la traducción (R1). |
 | ¿Cuánto tiempo se espera a la IA antes de corregir sin ella? | Responsable de producto | Se fija en el diseño; el alumno no debe notar una espera larga. |
 
 ## Historial
@@ -122,3 +127,4 @@ la corrección no cambia.
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Movida de E05 (era E05-HU07) a E09, la nueva épica de corrección con IA. La IA solo actúa cuando la corrección de E05 da la traducción por incorrecta (R2, RN6). Pendiente de revisar | Enric Miralles (redacción asistida por IA) |

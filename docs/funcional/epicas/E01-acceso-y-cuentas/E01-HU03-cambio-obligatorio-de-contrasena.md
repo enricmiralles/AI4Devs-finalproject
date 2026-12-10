@@ -18,7 +18,7 @@ una contraseña nueva al entrar **para** que solo yo conozca mi contraseña.
 La plataforma ya lo permite. Una cuenta puede tener una marca que obliga a cambiar la contraseña en el siguiente
 acceso. La plataforma solo mira si la cuenta tiene la marca, no cómo se creó: hoy la llevan por defecto las cuentas
 creadas por invitación, pero es un criterio que puede cambiar sin afectar a esta historia. Qué pasa con la marca al entrar
-con Google lo define E09-HU01.
+con Google lo define E10-HU01.
 
 ## Requerimientos
 
@@ -29,8 +29,8 @@ con Google lo define E09-HU01.
 | R3 | La contraseña nueva tiene que tener al menos 6 caracteres. No se exige nada más (mayúsculas, números, símbolos...). |
 | R4 | Al cambiarla, se quita la marca y la persona sigue a la plataforma. |
 | R5 | Si la cuenta no tiene la marca, no se pide nada. |
-| R6 | *Movido a [E09-HU01](../E09-acceso-con-google/E09-HU01-entrar-con-google.md) (R7): al entrar con Google no se pide el cambio y la marca se conserva.* |
-| R7 | *Movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (R1): aviso de que es la contraseña de la plataforma en las cuentas de Google.* |
+| R6 | *Movido a [E10-HU01](../E10-acceso-con-google/E10-HU01-entrar-con-google.md) (R7): al entrar con Google no se pide el cambio y la marca se conserva.* |
+| R7 | *Movido a [E10-HU04](../E10-acceso-con-google/E10-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (R1): aviso de que es la contraseña de la plataforma en las cuentas de Google.* |
 | R8 | Al cambiar la contraseña se cierran al momento las demás sesiones que la cuenta tuviera abiertas. |
 
 ## Reglas de negocio
@@ -74,11 +74,11 @@ con Google lo define E09-HU01.
 
 ### CA6: Entrar con Google con la marca
 
-*Movido a [E09-HU01](../E09-acceso-con-google/E09-HU01-entrar-con-google.md) (CA6).*
+*Movido a [E10-HU01](../E10-acceso-con-google/E10-HU01-entrar-con-google.md) (CA6).*
 
 ### CA7: Aviso en una cuenta de Google
 
-*Movido a [E09-HU04](../E09-acceso-con-google/E09-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (CA1).*
+*Movido a [E10-HU04](../E10-acceso-con-google/E10-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (CA1).*
 
 ### CA8: Otras sesiones abiertas
 
@@ -102,7 +102,7 @@ con Google lo define E09-HU01.
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| Si una cuenta con la marca entra con Google, ¿se le pide igualmente que cambie la contraseña? | Responsable de producto | No: solo se pide al entrar con contraseña (ADR-N-0009). Se ha movido a E09-HU01 (R7). |
+| Si una cuenta con la marca entra con Google, ¿se le pide igualmente que cambie la contraseña? | Responsable de producto | No: solo se pide al entrar con contraseña (ADR-N-0009). Se ha movido a E10-HU01 (R7). |
 | ¿Qué requisitos tiene la contraseña nueva? | Responsable de producto | Al menos 6 caracteres y nada más (R3). |
 
 ## Historial

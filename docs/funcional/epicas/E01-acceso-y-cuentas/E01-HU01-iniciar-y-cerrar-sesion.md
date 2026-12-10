@@ -124,7 +124,7 @@ persona después de entrar lo definen las demás épicas (por ejemplo, el alumno
 
 - Registrarse por cuenta propia.
 - Recuperar la contraseña olvidada (E01-HU04).
-- Entrar con la cuenta de Google del centro: se ha movido a E09, la última épica en implementarse.
+- Entrar con la cuenta de Google del centro: se ha movido a E10, la última épica en implementarse.
 - La pantalla a la que se llega después de entrar (E03, E08).
 
 ## Decisiones relacionadas

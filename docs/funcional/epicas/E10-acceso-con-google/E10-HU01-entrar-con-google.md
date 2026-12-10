@@ -1,8 +1,8 @@
-# E09-HU01 — Entrar con la cuenta de Google del centro
+# E10-HU01 — Entrar con la cuenta de Google del centro
 
 | Campo | Valor |
 |---|---|
-| Épica | [E09 — Acceso con Google](epica.md) |
+| Épica | [E10 — Acceso con Google](epica.md) |
 | Estado | Pendiente de revisar |
 | Prioridad | Alta |
 | Perfil | Administrador, Profesor, Alumno |
@@ -28,7 +28,7 @@ acceso con Google se activará en el piloto cuando se implemente esta épica, la
 | R3 | Si la cuenta de Google ya está vinculada a una cuenta de la plataforma, la persona entra en ella. |
 | R4 | Si la instalación tiene dominios habilitados, solo se puede entrar con cuentas de Google de esos dominios; con otra, la persona no entra y ve un mensaje que se lo indica. Este mensaje se muestra antes que cualquier otro: también si la cuenta está inactiva o pendiente de confirmar el correo. |
 | R5 | Una cuenta inactiva no puede entrar con Google y ve el mensaje de cuenta inactiva. |
-| R6 | Si la cuenta de Google no corresponde a ninguna cuenta de la plataforma, se aplica E09-HU02. |
+| R6 | Si la cuenta de Google no corresponde a ninguna cuenta de la plataforma, se aplica E10-HU02. |
 | R7 | Entrar con Google no pide la contraseña ni su cambio obligatorio, aunque la cuenta tenga la marca (E01-HU03), que se conserva hasta que se cambia la contraseña, y el bloqueo temporal de la contraseña no lo impide (E01-HU02). |
 | R8 | Si la instalación exige confirmar el correo, una cuenta que todavía no lo ha confirmado no puede entrar con Google y va a la página de cuenta pendiente de activación (E01-HU17). Si la cuenta no estaba vinculada, queda vinculada igualmente. |
 | R9 | Una entrada con Google que se rechaza porque la cuenta está inactiva o porque el dominio no está habilitado no vincula la cuenta. |
@@ -42,7 +42,7 @@ acceso con Google se activará en el piloto cuando se implemente esta épica, la
 | RN3 | Sin acceso con Google activado, la página de inicio de sesión no lo ofrece. |
 | RN4 | La verificación del correo que hace Google no cuenta como correo confirmado de la cuenta (E01-HU17): la cuenta pendiente que entra con Google queda vinculada, pero sigue pendiente hasta que se confirma el correo. |
 | RN5 | Una cuenta con un correo con «+» (un alias) no podrá entrar con Google. |
-| RN6 | Como la vinculación no se puede deshacer desde «Mi cuenta» (E09-HU03), solo la quita desactivar la cuenta (E09-HU04). |
+| RN6 | Como la vinculación no se puede deshacer desde «Mi cuenta» (E10-HU03), solo la quita desactivar la cuenta (E10-HU04). |
 | RN7 | Mientras dura el bloqueo temporal de la contraseña, aunque otra persona lo mantenga repitiendo intentos fallidos (E01-HU02 RN5), se puede entrar con Google. |
 
 ## Criterios de aceptación
@@ -110,7 +110,7 @@ acceso con Google se activará en el piloto cuando se implemente esta épica, la
 ## Fuera de alcance
 
 - Otros proveedores de acceso.
-- Qué ve quien entra con Google sin cuenta (E09-HU02).
+- Qué ve quien entra con Google sin cuenta (E10-HU02).
 
 ## Decisiones relacionadas
 
@@ -124,7 +124,7 @@ acceso con Google se activará en el piloto cuando se implemente esta épica, la
 |---|---|---|
 | Texto del mensaje de dominio no habilitado (propuesta: «Solo se puede entrar con la cuenta de Google del centro.»). | Responsable de producto | |
 | Una cuenta con el correo sin confirmar, ¿puede entrar con Google? | Responsable de producto | No, si la instalación exige confirmar el correo (R8). |
-| Si alguien entra con una cuenta de Google de un dominio no habilitado y sin cuenta en la plataforma, ¿qué mensaje ve, el de R4 o el de E09-HU02 (antes E01-HU12)? | Responsable de producto | El de dominio no habilitado, que se muestra antes que cualquier otro (R4). |
+| Si alguien entra con una cuenta de Google de un dominio no habilitado y sin cuenta en la plataforma, ¿qué mensaje ve, el de R4 o el de E10-HU02 (antes E01-HU12)? | Responsable de producto | El de dominio no habilitado, que se muestra antes que cualquier otro (R4). |
 | ¿La verificación de Google cuenta como correo confirmado? ¿Se vincula una cuenta cuya entrada se rechaza? | Responsable de producto | No cuenta como confirmación. Si se rechaza por cuenta inactiva o dominio no habilitado, no se vincula; si la cuenta está pendiente de confirmar, sí queda vinculada (R8, R9, RN4). |
 | ¿Qué ve quien cancela el acceso en Google, o entra con una cuenta de Google cuyo correo Google no ha verificado (RN2)? ¿Los subdominios cuentan como dominio habilitado? ¿Qué pasa con las cuentas ya vinculadas de un dominio que se retira de la lista? | Responsable de producto | |
 
@@ -140,3 +140,4 @@ acceso con Google se activará en el piloto cuando se implemente esta épica, la
 | 2026-12-09 | Revisión de casos límite: la verificación de Google no confirma el correo; la entrada rechazada por cuenta inactiva o dominio no habilitado no vincula y la de una cuenta pendiente sí (R8, R9, RN4, CA8); el dominio no habilitado prevalece sobre cualquier otro mensaje (R4, CA9); alias «+» (RN5) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Movida de E01 (era E01-HU11) a E09, la última épica (ADR-N-0013). Incorpora lo relativo a Google de E01-HU02 (RN7), E01-HU03 (R7, CA6) y E01-HU17 (CA10). Pendiente de revisar | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Enlace a la decisión vigente (ADR-N-0012 sustituye a ADR-N-0011) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Renumerada: la épica E09 pasa a ser E10 (era E09-HU01) al crearse la nueva E09 de corrección con IA | Enric Miralles (redacción asistida por IA) |

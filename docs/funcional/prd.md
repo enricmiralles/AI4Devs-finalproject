@@ -5,6 +5,7 @@
 | Campo | Valor |
 |---|---|
 | Versión | 0.14 |
+| 0.15 | 2026-12-10 | La corrección con IA sale de E05 y pasa a la nueva E09, que solo actúa cuando la corrección con los datos existentes da la traducción por incorrecta; el acceso con Google pasa de E09 a E10 | [ADR-N-0021](adr-negocio.md#adr-n-0021-la-corrección-con-ia-pasa-a-una-épica-propia-e09-y-solo-actúa-sobre-lo-incorrecto) |
 | Estado | Borrador |
 | Responsable de producto | Enric Miralles |
 | Última actualización | 2026-12-10 |
@@ -286,11 +287,12 @@ Las épicas se agrupan por capacidades del producto. El detalle y sus historias 
 | [E02 — Catálogo de verbos](epicas/E02-catalogo-de-verbos/epica.md) | El contenido común | 1 |
 | [E03 — Clases](epicas/E03-clases/epica.md) | Organizar a los alumnos | 1 |
 | [E04 — Rondas](epicas/E04-rondas/epica.md) | Planificar el estudio | 1 |
-| [E05 — Corrección y puntuación](epicas/E05-correccion-y-puntuacion/epica.md) | Decidir si una respuesta es correcta y cuánto vale | 1; errores de escritura, 2; IA, 3 |
+| [E05 — Corrección y puntuación](epicas/E05-correccion-y-puntuacion/epica.md) | Decidir si una respuesta es correcta y cuánto vale | 1; errores de escritura, 2 |
 | [E06 — Práctica](epicas/E06-practica/epica.md) | Estudiar sin nota | 1 |
 | [E07 — Prueba](epicas/E07-prueba/epica.md) | Autoevaluarse | 1 |
 | [E08 — Seguimiento e historial](epicas/E08-seguimiento-e-historial/epica.md) | Ver el progreso | 1 |
-| [E09 — Acceso con Google](epicas/E09-acceso-con-google/epica.md) | Entrar con la cuenta de Google del centro | 4 (la última) |
+| [E09 — Corrección con IA](epicas/E09-correccion-con-ia/epica.md) | Aceptar traducciones válidas que el catálogo no recoge, solo cuando la corrección ha dado incorrecto | 3 |
+| [E10 — Acceso con Google](epicas/E10-acceso-con-google/epica.md) | Entrar con la cuenta de Google del centro | 4 (la última) |
 
 El idioma (castellano y catalán) y el uso en el móvil, la tableta y el ordenador no son una épica: los cumple cada
 historia.

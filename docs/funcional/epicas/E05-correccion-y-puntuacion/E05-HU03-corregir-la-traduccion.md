@@ -41,7 +41,7 @@ la respuesta entera y no se aplica la proporción de las palabras de E05-HU02.
 | RN1 | No se indica ni se tiene en cuenta a qué idioma pertenece cada traducción ([ADR-N-0001](../../adr-negocio.md#adr-n-0001-traducción-válida-en-cualquier-idioma-de-la-plataforma)). |
 | RN2 | La corrección distingue los acentos: «reir» no es igual a «reír» ([ADR-N-0016](../../adr-negocio.md#adr-n-0016-los-acentos-en-las-búsquedas-y-en-la-corrección)). Un acento que falta o que sobra puede puntuar en parte (E05-HU06). |
 | RN3 | El criterio es el mismo en la práctica y en la prueba. |
-| RN4 | Una traducción que no está en el catálogo solo se puede dar por buena con la corrección con IA (E05-HU07). |
+| RN4 | Una traducción que no está en el catálogo solo se puede dar por buena con la corrección con IA (E09-HU01). |
 
 ## Criterios de aceptación
 
@@ -91,7 +91,7 @@ la respuesta entera y no se aplica la proporción de las palabras de E05-HU02.
 
 - Distinguir las traducciones por idioma.
 - Puntuar en parte una traducción con un error leve o un acento de menos o de más (E05-HU05 y E05-HU06).
-- Aceptar sinónimos o traducciones que no están en el catálogo (E05-HU07).
+- Aceptar sinónimos o traducciones que no están en el catálogo (E09-HU01).
 
 ## Decisiones relacionadas
 
