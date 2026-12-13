@@ -43,6 +43,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
             {
                 Email = email,
                 Nombre = "Laura",
+                Apellidos = "Gil",
                 EnviarCredencialesPorCorreo = true,
             });
             await alta.LeerAsync<CrearUsuarioResultadoDTO>();
@@ -54,15 +55,17 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
             Assert.Contains(password, char.IsDigit);
             Assert.Contains(password, c => !char.IsLetterOrDigit(c));
 
-            // La cuenta nace con el correo confirmado (la contraseña solo llega a ese buzón) y con el cambio pendiente.
+            // La instalación exige confirmar el correo: la cuenta nace sin confirmar y con el cambio pendiente, y la persona recibe
+            // también el correo de confirmación (E01-HU06 R7).
             using (var scope = factory.Services.CreateScope())
             {
                 var cuenta = (await scope.ServiceProvider.GetRequiredService<UserManager<UsuarioDominio>>().FindByEmailAsync(email))!;
-                Assert.True(cuenta.EmailConfirmed);
+                Assert.False(cuenta.EmailConfirmed);
                 Assert.True(cuenta.DebeCambiarPassword);
             }
 
             using var cliente = factory.CrearCliente();
+            Assert.Equal(HttpStatusCode.OK, (await cliente.GetAsync(factory.Correo.UltimoEnlaceDeConfirmacion(email))).StatusCode);
             string pagina = await IrAlCambioObligatorioAsync(cliente, email, password);
 
             // Todavía no hay sesión: hasta cambiarla no se usa la plataforma (E01-HU03). Repetir la contraseña recibida se admite
@@ -82,6 +85,8 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
             var respuesta = await admin.PostAsJsonAsync("/api/usuarios", new CrearUsuarioRequest
             {
                 Email = TestApp.EmailUnico("ambas"),
+                Nombre = "Ana",
+                Apellidos = "Gil",
                 Password = TestApp.PasswordPorDefecto,
                 EnviarCredencialesPorCorreo = true,
             });
@@ -149,6 +154,8 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
             var alta = await admin.PostAsJsonAsync("/api/usuarios", new CrearUsuarioRequest
             {
                 Email = TestApp.EmailUnico("sinenvioalta"),
+                Nombre = "Ana",
+                Apellidos = "Gil",
                 EnviarCredencialesPorCorreo = true,
             });
             Assert.Equal("UsuarioEnvioCorreoNoDisponible", (await alta.LeerPeticionInvalidaAsync()).CodigoError);

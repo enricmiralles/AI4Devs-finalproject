@@ -70,14 +70,17 @@ namespace IrregularVerbs.DTO.Usuarios
         [EmailAddress(ErrorMessageResourceName = nameof(Err.Error_Email), ErrorMessageResourceType = typeof(Err))]
         // El correo es el nombre de usuario: sin acentos ni otros caracteres que Identity no admite (NombreUsuario).
         [RegularExpression(IrregularVerbs.Shared.NombreUsuario.Patron, ErrorMessageResourceName = nameof(Err.Error_SinAcentos), ErrorMessageResourceType = typeof(Err))]
+        [MaxLength(200, ErrorMessageResourceName = nameof(Err.Error_MaxLength), ErrorMessageResourceType = typeof(Err))]
         public string Email { get; set; } = string.Empty;
 
         [Display(Name = nameof(Res.UsuariosNombreEtiqueta), ResourceType = typeof(Res))]
+        [Required(ErrorMessageResourceName = nameof(Err.Error_Required), ErrorMessageResourceType = typeof(Err))]
         [MaxLength(200, ErrorMessageResourceName = nameof(Err.Error_MaxLength), ErrorMessageResourceType = typeof(Err))]
         public string Nombre { get; set; } = string.Empty;
 
         [Display(Name = nameof(Res.UsuariosApellidosEtiqueta), ResourceType = typeof(Res))]
-        [MaxLength(500, ErrorMessageResourceName = nameof(Err.Error_MaxLength), ErrorMessageResourceType = typeof(Err))]
+        [Required(ErrorMessageResourceName = nameof(Err.Error_Required), ErrorMessageResourceType = typeof(Err))]
+        [MaxLength(200, ErrorMessageResourceName = nameof(Err.Error_MaxLength), ErrorMessageResourceType = typeof(Err))]
         public string? Apellidos { get; set; }
 
         /// <summary>

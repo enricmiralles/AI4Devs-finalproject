@@ -7,6 +7,7 @@ using IrregularVerbs.Shared;
 using IrregularVerbs.Shared.Exceptions;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using UsuarioDominio = IrregularVerbs.Domain.Usuario.Usuario;
 using ValidadorEmail = IrregularVerbs.Domain.Usuario.ValidadorEmail;
@@ -37,6 +38,7 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
 
     public class CrearUsuarioCommandHandler : IRequestHandler<CrearUsuarioCommand, CrearUsuarioResultadoDTO>
     {
+        private const int LongitudMaximaDatos = 200;
         private const int LongitudMinimaPassword = 6;
         private const int LongitudMaximaPassword = 100;
 
@@ -45,25 +47,53 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
         private readonly GeneradorPassword generadorPassword;
         private readonly ICorreoCredenciales correoCredenciales;
         private readonly TimeProvider timeProvider;
+        private readonly IEmailSender<UsuarioDominio> emailSender;
+        private readonly IDireccionPublica direccionPublica;
+        private readonly ILogger<CrearUsuarioCommandHandler> logger;
 
         public CrearUsuarioCommandHandler(
             UserManager<UsuarioDominio> userManager,
             IOptions<AutenticacionSettings> autenticacionSettings,
             GeneradorPassword generadorPassword,
             ICorreoCredenciales correoCredenciales,
-            TimeProvider timeProvider)
+            TimeProvider timeProvider,
+            IEmailSender<UsuarioDominio> emailSender,
+            IDireccionPublica direccionPublica,
+            ILogger<CrearUsuarioCommandHandler> logger)
         {
             this.userManager = userManager;
             this.autenticacionSettings = autenticacionSettings.Value;
             this.generadorPassword = generadorPassword;
             this.correoCredenciales = correoCredenciales;
             this.timeProvider = timeProvider;
+            this.emailSender = emailSender;
+            this.direccionPublica = direccionPublica;
+            this.logger = logger;
         }
 
         public async Task<CrearUsuarioResultadoDTO> Handle(CrearUsuarioCommand request, CancellationToken cancellationToken)
         {
             CrearUsuarioRequest datos = request.Datos;
-            string email = (datos.Email ?? string.Empty).Trim();
+            // E01-HU06 RN7: el correo se compara y se guarda sin espacios y en minúsculas.
+            string email = (datos.Email ?? string.Empty).Trim().ToLowerInvariant();
+            string nombre = (datos.Nombre ?? string.Empty).Trim();
+            string apellidos = (datos.Apellidos ?? string.Empty).Trim();
+
+            // Las mismas reglas que los atributos del DTO: la API se puede llamar sin el formulario.
+            if (nombre.Length == 0)
+            {
+                throw new ValidationException("UsuarioNombreObligatorio", string.Empty, null);
+            }
+
+            if (apellidos.Length == 0)
+            {
+                throw new ValidationException("UsuarioApellidosObligatorios", string.Empty, null);
+            }
+
+            if (email.Length > LongitudMaximaDatos || nombre.Length > LongitudMaximaDatos || apellidos.Length > LongitudMaximaDatos)
+            {
+                throw new ValidationException("UsuarioDatoDemasiadoLargo", string.Empty, null);
+            }
 
             if (!ValidadorEmail.EsValido(email))
             {
@@ -83,16 +113,16 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
                 throw new ValidationException("UsuarioEmailEnUso", string.Empty, null);
             }
 
-            var usuario = new UsuarioDominio(email, email, this.timeProvider.GetLocalNow().DateTime, (datos.Nombre ?? string.Empty).Trim(),
-                string.IsNullOrWhiteSpace(datos.Apellidos) ? null : datos.Apellidos.Trim());
+            var usuario = new UsuarioDominio(email, email, this.timeProvider.GetLocalNow().DateTime, nombre, apellidos);
 
-            // Contraseña enviada por correo: aleatoria, con el cambio obligatorio en el primer inicio de sesión. El email se
-            // da por confirmado, porque la contraseña solo llega a ese buzón: quien entra con ella demuestra que es suyo.
+            // Invitación: contraseña aleatoria, con el cambio obligatorio en el primer inicio de sesión. Si la instalación no
+            // exige confirmar el correo se da por confirmado, porque la contraseña solo llega a ese buzón; si lo exige, la
+            // cuenta queda sin confirmar y la persona recibe también el correo de confirmación (E01-HU06 R7).
             string? password = datos.Password;
             if (datos.EnviarCredencialesPorCorreo)
             {
                 password = this.generadorPassword.Generar();
-                usuario.EmailConfirmed = true;
+                usuario.EmailConfirmed = !this.autenticacionSettings.ExigeConfirmarEmail;
             }
 
             if (datos.ExigirCambioPassword || datos.EnviarCredencialesPorCorreo)
@@ -110,14 +140,35 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
                 throw new ValidationException("UsuarioNoCreado", string.Join(Environment.NewLine, resultado.Errors.Select(e => e.Description)), null);
             }
 
-            // Se envía dentro de la transacción: si el correo falla, la cuenta no llega a crearse.
+            // Los correos se envían dentro de la transacción: si alguno falla, la cuenta no llega a crearse (R10).
             if (datos.EnviarCredencialesPorCorreo)
             {
-                await this.correoCredenciales.EnviarCuentaCreadaAsync(
-                    email, NombrePersona.Mostrar(usuario.Nombre, usuario.Apellidos, email), password!, cancellationToken);
+                await this.EnviarAsync(email, () => this.correoCredenciales.EnviarCuentaCreadaAsync(
+                    email, NombrePersona.Mostrar(usuario.Nombre, usuario.Apellidos, email), password!, cancellationToken));
+
+                if (this.autenticacionSettings.ExigeConfirmarEmail)
+                {
+                    string enlace = await EnlaceConfirmacionCorreo.ConstruirAsync(this.userManager, this.direccionPublica, usuario);
+                    await this.EnviarAsync(email, () => this.emailSender.SendConfirmationLinkAsync(
+                        usuario, email, System.Text.Encodings.Web.HtmlEncoder.Default.Encode(enlace)));
+                }
             }
 
             return new CrearUsuarioResultadoDTO { IdUsuario = usuario.Id };
+        }
+
+        /// <summary>Un fallo al enviar un correo se registra y llega a la persona como un error entendible; sin detalle técnico.</summary>
+        private async Task EnviarAsync(string email, Func<Task> envio)
+        {
+            try
+            {
+                await envio();
+            }
+            catch (Exception ex)
+            {
+                this.logger.LogError(ex, "No se pudo enviar el correo de alta de la cuenta {Email}", email);
+                throw new ValidationException("UsuarioCorreoNoEnviado", string.Empty, null);
+            }
         }
 
         private void ValidarPassword(CrearUsuarioRequest datos)

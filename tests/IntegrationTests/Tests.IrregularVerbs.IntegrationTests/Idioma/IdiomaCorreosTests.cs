@@ -1,3 +1,4 @@
+using DireccionPublica = global::IrregularVerbs.Application.Interfaces.IDireccionPublica;
 using System.Globalization;
 using System.Net;
 using IrregularVerbs.Application.Interfaces;
@@ -37,8 +38,8 @@ namespace Tests.IrregularVerbs.IntegrationTests.Idioma
             var cliente = new ClienteDeCorreoQueCaptura();
             var localizer = factory.Services.GetRequiredService<IStringLocalizer<RecursosApp>>();
             var configuracion = factory.Services.GetRequiredService<IConfiguration>();
-            var sender = new CorreoCredenciales(cliente, localizer, new HttpContextAccessor(), configuracion);
-            string url = $"{configuracion["Server:BaseURL"]!.TrimEnd('/')}/Account/Login";
+            var sender = new CorreoCredenciales(cliente, localizer, factory.Services.GetRequiredService<DireccionPublica>());
+            string url = $"{factory.Services.GetRequiredService<DireccionPublica>().Base.TrimEnd('/')}/Account/Login";
 
             using (CulturaActiva("ca"))
             {

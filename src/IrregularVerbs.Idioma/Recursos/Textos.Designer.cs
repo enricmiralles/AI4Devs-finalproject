@@ -1501,15 +1501,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Generar una contraseña aleatoria y enviarla por correo electrónico.
-        /// </summary>
-        public static string UsuariosEnviarPorCorreoEtiqueta {
-            get {
-                return ResourceManager.GetString("UsuariosEnviarPorCorreoEtiqueta", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Busca una cadena traducida similar a Activo.
         /// </summary>
         public static string UsuariosEstadoActivo {
@@ -1849,6 +1840,60 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string RecuperacionEnlaceVigente {
             get {
                 return ResourceManager.GetString("RecuperacionEnlaceVigente", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a El nombre es obligatorio..
+        /// </summary>
+        public static string UsuarioNombreObligatorio {
+            get {
+                return ResourceManager.GetString("UsuarioNombreObligatorio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Los apellidos son obligatorios..
+        /// </summary>
+        public static string UsuarioApellidosObligatorios {
+            get {
+                return ResourceManager.GetString("UsuarioApellidosObligatorios", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a El correo, el nombre y los apellidos no pueden tener más de 200 caracteres..
+        /// </summary>
+        public static string UsuarioDatoDemasiadoLargo {
+            get {
+                return ResourceManager.GetString("UsuarioDatoDemasiadoLargo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a No se ha podido enviar el correo electrónico a la persona, así que la cuenta no se ha creado. Inténtalo de nuevo..
+        /// </summary>
+        public static string UsuarioCorreoNoEnviado {
+            get {
+                return ResourceManager.GetString("UsuarioCorreoNoEnviado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Por invitación: enviar una contraseña temporal por correo electrónico.
+        /// </summary>
+        public static string UsuariosAltaInvitacionEtiqueta {
+            get {
+                return ResourceManager.GetString("UsuariosAltaInvitacionEtiqueta", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Con contraseña permanente: la escribo yo.
+        /// </summary>
+        public static string UsuariosAltaPermanenteEtiqueta {
+            get {
+                return ResourceManager.GetString("UsuariosAltaPermanenteEtiqueta", resourceCulture);
             }
         }
     }

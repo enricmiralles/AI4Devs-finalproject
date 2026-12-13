@@ -206,10 +206,15 @@ else
 
                     @if (Datos.UsuariosLocales && Datos.EnvioCorreoDisponible)
                     {
+                        @* Forma de alta (E01-HU06): la invitación solo se ofrece con envío de correo; sin él solo hay contraseña escrita. *@
                         <div class="col-12">
                             <div class="form-check">
-                                <InputCheckbox @bind-Value="formulario.EnviarCredencialesPorCorreo" @bind-Value:after="AlCambiarEnvioPorCorreo" id="nuevoEnviarPorCorreo" class="form-check-input" />
-                                <label class="form-check-label" for="nuevoEnviarPorCorreo">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEnviarPorCorreoEtiqueta)]</label>
+                                <input type="radio" name="formaAlta" id="nuevoAltaInvitacion" class="form-check-input" checked="@formulario.EnviarCredencialesPorCorreo" @onchange="() => CambiarFormaAlta(true)" />
+                                <label class="form-check-label" for="nuevoAltaInvitacion">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosAltaInvitacionEtiqueta)]</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="radio" name="formaAlta" id="nuevoAltaPermanente" class="form-check-input" checked="@(!formulario.EnviarCredencialesPorCorreo)" @onchange="() => CambiarFormaAlta(false)" />
+                                <label class="form-check-label" for="nuevoAltaPermanente">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosAltaPermanenteEtiqueta)]</label>
                             </div>
                             @if (formulario.EnviarCredencialesPorCorreo)
                             {
@@ -403,7 +408,8 @@ else
 
     private void AbrirModalNuevo()
     {
-        formulario = new CrearUsuarioRequest();
+        // La invitación es la forma habitual de alta: está marcada si la plataforma puede enviar correo.
+        formulario = new CrearUsuarioRequest { EnviarCredencialesPorCorreo = Datos is { UsuariosLocales: true, EnvioCorreoDisponible: true } };
         mensajeModal = null;
         mensajeExito = null;
         mensajeError = null;
@@ -451,6 +457,12 @@ else
         }
 
         ocupado = false;
+    }
+
+    private void CambiarFormaAlta(bool invitacion)
+    {
+        formulario.EnviarCredencialesPorCorreo = invitacion;
+        AlCambiarEnvioPorCorreo();
     }
 
     /// <summary>Con el envío por correo los campos de contraseña desaparecen: se vacían para que no bloqueen la validación.</summary>

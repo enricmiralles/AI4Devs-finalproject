@@ -358,9 +358,6 @@
   <data name="CambioPasswordExplicacion" xml:space="preserve">
     <value>Antes de continuar tienes que cambiar tu contraseña. Si la has recibido por correo electrónico o te la ha dado el administrador, elige ahora una propia.</value>
   </data>
-  <data name="UsuariosEnviarPorCorreoEtiqueta" xml:space="preserve">
-    <value>Generar una contraseña aleatoria y enviarla por correo electrónico</value>
-  </data>
   <data name="UsuariosEnviarPorCorreoAyuda" xml:space="preserve">
     <value>La persona recibirá un correo con su usuario y una contraseña generada automáticamente, y tendrá que cambiarla en su primer inicio de sesión.</value>
   </data>
@@ -714,5 +711,23 @@
   </data>
   <data name="RecuperacionEnlaceVigente" xml:space="preserve">
     <value>Ya te hemos enviado un enlace para restablecer la contraseña. Revisa tu correo: en unos minutos podrás pedir otro.</value>
+  </data>
+  <data name="UsuarioNombreObligatorio" xml:space="preserve">
+    <value>El nombre es obligatorio.</value>
+  </data>
+  <data name="UsuarioApellidosObligatorios" xml:space="preserve">
+    <value>Los apellidos son obligatorios.</value>
+  </data>
+  <data name="UsuarioDatoDemasiadoLargo" xml:space="preserve">
+    <value>El correo, el nombre y los apellidos no pueden tener más de 200 caracteres.</value>
+  </data>
+  <data name="UsuarioCorreoNoEnviado" xml:space="preserve">
+    <value>No se ha podido enviar el correo electrónico a la persona, así que la cuenta no se ha creado. Inténtalo de nuevo.</value>
+  </data>
+  <data name="UsuariosAltaInvitacionEtiqueta" xml:space="preserve">
+    <value>Por invitación: enviar una contraseña temporal por correo electrónico</value>
+  </data>
+  <data name="UsuariosAltaPermanenteEtiqueta" xml:space="preserve">
+    <value>Con contraseña permanente: la escribo yo</value>
   </data>
 </root>

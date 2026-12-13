@@ -166,7 +166,16 @@ contraseña inicial si hay usuarios locales), editar el nombre y los apellidos (
   `IRepositoryUsuario` solo tiene lo que no ofrece `UserManager` (`Get` por nombre de usuario y `ListarParaAdministracion`);
   altas, modificaciones y borrados usan `UserManager`. Los commands están en `IrregularVerbs.Application/AdministracionUsuarios`.
 - Las contraseñas enviadas por correo (alta y restablecimiento) las genera `GeneradorPassword` y las envía `ICorreoCredenciales`
-  (solo con proveedor de correo real; los tests usan `factory.Correo` y `UltimaPasswordEnviada`).
+  (solo con proveedor de correo real; los tests usan `factory.Correo`, `UltimaPasswordEnviada` y `FallarEnviosA`).
+- **Alta de cuentas** (`CrearUsuarioCommand`, E01-HU06): correo, nombre y apellidos obligatorios, de 200 caracteres como máximo
+  (DTO y command, que repite las reglas con `ValidationException`); el correo se recorta y se guarda en minúsculas; un correo que
+  ya tiene cuenta (también inactiva) da `UsuarioEmailEnUso` sin cambiar nada ni enviar nada. La forma de alta se elige en el modal:
+  **invitación** (contraseña aleatoria enviada por correo, marca de cambio obligatorio, solo con proveedor de correo real) o
+  contraseña escrita. Con la invitación, si la instalación exige confirmar el correo (`ExigeConfirmarEmail`) la cuenta queda sin
+  confirmar y se envía también el correo de confirmación, con el enlace construido con `IDireccionPublica`
+  (`EnlaceConfirmacionCorreo`, ADR-T-0006); sin esa exigencia queda confirmada. Los envíos van dentro de la transacción y un
+  fallo se registra y sale como `UsuarioCorreoNoEnviado`: la cuenta no se crea. El enlace al inicio de sesión del correo de
+  credenciales también usa `IDireccionPublica`.
 - Las páginas a las que se llega tras demostrar ser titular de la cuenta ("Confirma tu correo", "Cambia tu contraseña") usan un
   token cifrado de 30 minutos que hereda de `TokenCuenta`, con un propósito distinto por página.
 
