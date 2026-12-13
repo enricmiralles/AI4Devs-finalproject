@@ -31,7 +31,7 @@ la cuenta de Google se ha movido a E10-HU03.
 | R5 | «Mi cuenta» no ofrece editar el nombre, los apellidos ni el teléfono, cambiar el correo, la verificación en dos pasos ni descargar o eliminar los propios datos o la cuenta. |
 | R6 | La plataforma no guarda el teléfono de nadie. |
 | R7 | *Movido a [E10-HU04](../E10-acceso-con-google/E10-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (R1): aviso de que es la contraseña de la plataforma en las cuentas de Google.* |
-| R8 | Al cambiar la contraseña se cierran al momento las demás sesiones abiertas de la cuenta; la sesión desde la que se cambia sigue abierta. |
+| R8 | Al cambiar la contraseña se cierran las demás sesiones abiertas de la cuenta, como mucho en el minuto siguiente; la sesión desde la que se cambia sigue abierta. |
 
 ## Reglas de negocio
 
@@ -97,7 +97,7 @@ la cuenta de Google se ha movido a E10-HU03.
 
 - **Dado** que tengo una sesión abierta en otro dispositivo
 - **Cuando** cambio la contraseña en «Mi cuenta»
-- **Entonces** la sesión del otro dispositivo se cierra al momento y la sesión actual sigue abierta
+- **Entonces** la sesión del otro dispositivo se cierra, como mucho en el minuto siguiente, y la sesión actual sigue abierta
 
 ## Fuera de alcance
 
@@ -130,3 +130,4 @@ la cuenta de Google se ha movido a E10-HU03.
 | 2026-12-09 | Revisión de casos límite: contraseña de 6 caracteres (RN3), vincular solo con dominios habilitados (R3, CA10), cierre de las demás sesiones (R8, CA11), quien no conoce su contraseña la pide al administrador (RN6), sin eliminación de cuentas (RN2) y el administrador cambia su contraseña aquí (RN7) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Solo cuentas locales: «Mi cuenta» solo cambia la contraseña; vincular Google se separa en E09-HU03 y el aviso de las cuentas de Google pasa a E09-HU04 (ADR-N-0013) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Enlace a la decisión vigente (ADR-N-0012 sustituye a ADR-N-0011) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-13 | El cierre de las demás sesiones pasa de «al momento» a «como mucho en el minuto siguiente» (R8, CA11), para reflejar lo implementado y alinearlo con la spec de OpenSpec | Enric Miralles (redacción asistida por IA) |
