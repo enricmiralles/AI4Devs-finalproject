@@ -3,10 +3,10 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E01 — Acceso y cuentas](epica.md) |
-| Estado | Pendiente de validar |
+| Estado | Validada |
 | Prioridad | Alta |
 | Perfil | Administrador, Profesor, Alumno |
-| Validada por | — |
+| Validada por | Enric Miralles (2026-12-13) |
 
 ## Historia
 
