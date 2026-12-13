@@ -63,7 +63,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Idioma
             var cliente = new ClienteDeCorreoQueCaptura();
             var localizer = factory.Services.GetRequiredService<IStringLocalizer<RecursosApp>>();
             var sender = new IdentityEmailSender(cliente, localizer);
-            var usuario = new UsuarioDominio("a@ejemplo.es", "a@ejemplo.es", DateTime.UtcNow, "", null, "");
+            var usuario = new UsuarioDominio("a@ejemplo.es", "a@ejemplo.es", DateTime.UtcNow, "", null);
 
             using (CulturaActiva("ca"))
             {

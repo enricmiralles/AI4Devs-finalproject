@@ -84,7 +84,7 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
             }
 
             var usuario = new UsuarioDominio(email, email, this.timeProvider.GetLocalNow().DateTime, (datos.Nombre ?? string.Empty).Trim(),
-                string.IsNullOrWhiteSpace(datos.Apellidos) ? null : datos.Apellidos.Trim(), string.Empty);
+                string.IsNullOrWhiteSpace(datos.Apellidos) ? null : datos.Apellidos.Trim());
 
             // Contraseña enviada por correo: aleatoria, con el cambio obligatorio en el primer inicio de sesión. El email se
             // da por confirmado, porque la contraseña solo llega a ese buzón: quien entra con ella demuestra que es suyo.

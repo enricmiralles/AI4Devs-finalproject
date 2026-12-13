@@ -8,7 +8,6 @@ namespace IrregularVerbs.Application.Usuario.IRepositories
         string? Email,
         string Nombre,
         string? Apellidos,
-        string? Telefono,
         DateTime FechaAlta,
         bool EmailConfirmado,
         DateTimeOffset? BloqueoHasta,

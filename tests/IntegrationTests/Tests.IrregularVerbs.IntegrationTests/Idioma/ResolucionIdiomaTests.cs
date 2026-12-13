@@ -75,7 +75,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Idioma
 
             // Los valores esperados se leen del recurso en catalán, no se escriben en el test.
             Assert.Contains(TextoDelRecurso("ca", "GestionCuentaTitulo"), gestion);
-            Assert.Contains(TextoDelRecurso("ca", "ManageDosFactores"), gestion);
+            Assert.Contains(TextoDelRecurso("ca", "GestionCuentaSubtitulo"), gestion);
             Assert.Contains(TextoDelRecurso("ca", "NoEncontradaMensaje"), noEncontrada);
             Assert.DoesNotContain(TextoDelRecurso("es", "NoEncontradaMensaje"), noEncontrada);
         }

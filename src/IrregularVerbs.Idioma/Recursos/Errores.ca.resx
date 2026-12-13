@@ -141,9 +141,6 @@
   <data name="Error_Email" xml:space="preserve">
     <value>{0} no és una adreça de correu electrònic vàlida.</value>
   </data>
-  <data name="Error_Phone" xml:space="preserve">
-    <value>{0} no és un número de telèfon vàlid.</value>
-  </data>
   <data name="Error_SinAcentos" xml:space="preserve">
     <value>{0} no pot tenir accents ni altres caràcters especials: només lletres sense accents, dígits i els caràcters - . _ @ +.</value>
   </data>

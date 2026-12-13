@@ -29,6 +29,13 @@ namespace IrregularVerbs.Application.Usuario.Auth.ManagePassword
                 return new ChangePasswordResult(true, false, result.Errors.Select(e => e.Description).ToArray());
             }
 
+            // E01-HU05 RN5: cambiar la contraseña quita la marca de cambio obligatorio, si la cuenta la tenía.
+            if (user.DebeCambiarPassword)
+            {
+                user.PasswordCambiada();
+                await userManager.UpdateAsync(user);
+            }
+
             await signInManager.RefreshSignInAsync(user);
             return new ChangePasswordResult(true, true, []);
         }

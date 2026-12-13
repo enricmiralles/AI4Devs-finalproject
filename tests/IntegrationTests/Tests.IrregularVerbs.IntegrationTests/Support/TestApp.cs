@@ -66,7 +66,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Support
             using var scope = factory.Services.CreateScope();
             var userManager = scope.ServiceProvider.GetRequiredService<UserManager<UsuarioDominio>>();
 
-            var usuario = new UsuarioDominio(email, email, DateTime.UtcNow, nombre, null, "")
+            var usuario = new UsuarioDominio(email, email, DateTime.UtcNow, nombre, null)
             {
                 EmailConfirmed = emailConfirmado,
             };

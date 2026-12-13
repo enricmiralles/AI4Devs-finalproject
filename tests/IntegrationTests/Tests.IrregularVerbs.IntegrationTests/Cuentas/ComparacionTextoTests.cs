@@ -90,7 +90,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Cuentas
 
             using var scope = factory.Services.CreateScope();
             var userManager = scope.ServiceProvider.GetRequiredService<UserManager<UsuarioDominio>>();
-            var duplicada = new UsuarioDominio($"otro-{sufijo}", $"JOSE.{sufijo}@Centro.es", DateTime.UtcNow, "", null, "");
+            var duplicada = new UsuarioDominio($"otro-{sufijo}", $"JOSE.{sufijo}@Centro.es", DateTime.UtcNow, "", null);
 
             var resultado = await userManager.CreateAsync(duplicada, TestApp.PasswordPorDefecto);
 

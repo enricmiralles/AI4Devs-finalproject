@@ -154,9 +154,6 @@
   <data name="BotonConfirmarEliminar" xml:space="preserve">
     <value>Confirma l&apos;eliminació</value>
   </data>
-  <data name="CuentaEmailEnUso" xml:space="preserve">
-    <value>Ja existeix un altre compte amb aquest email.</value>
-  </data>
   <data name="MenuAdministracion" xml:space="preserve">
     <value>Administració</value>
   </data>
@@ -458,37 +455,10 @@
     <value>Ho sentim, el contingut que cerques no existeix.</value>
   </data>
   <data name="GestionCuentaTitulo" xml:space="preserve">
-    <value>Gestiona el teu compte</value>
+    <value>El meu compte</value>
   </data>
   <data name="GestionCuentaSubtitulo" xml:space="preserve">
-    <value>Canvia la configuració del teu compte</value>
-  </data>
-  <data name="ManagePerfil" xml:space="preserve">
-    <value>Perfil</value>
-  </data>
-  <data name="ManageCorreo" xml:space="preserve">
-    <value>Correu electrònic</value>
-  </data>
-  <data name="ManagePassword" xml:space="preserve">
-    <value>Contrasenya</value>
-  </data>
-  <data name="ManageLoginsExternos" xml:space="preserve">
-    <value>Inicis de sessió externs</value>
-  </data>
-  <data name="ManageDosFactores" xml:space="preserve">
-    <value>Verificació en dos passos</value>
-  </data>
-  <data name="ManageDatosPersonales" xml:space="preserve">
-    <value>Dades personals</value>
-  </data>
-  <data name="CodigosRecuperacionTitulo" xml:space="preserve">
-    <value>Codis de recuperació</value>
-  </data>
-  <data name="CodigosRecuperacionGuardar" xml:space="preserve">
-    <value>Desa aquests codis en un lloc segur.</value>
-  </data>
-  <data name="CodigosRecuperacionAviso" xml:space="preserve">
-    <value>Si perds el dispositiu i no tens els codis de recuperació, perdràs l'accés al teu compte.</value>
+    <value>Canvia la teva contrasenya</value>
   </data>
   <data name="LoginExternoSinProveedores" xml:space="preserve">
     <value>No hi ha serveis d'autenticació externs configurats.</value>
@@ -613,9 +583,6 @@
   <data name="LogClienteDireccionObligatoria" xml:space="preserve">
     <value>La direcció de la pàgina és obligatòria.</value>
   </data>
-  <data name="UsuariosTelefonoEtiqueta" xml:space="preserve">
-    <value>Telèfon</value>
-  </data>
   <data name="UsuariosEditar" xml:space="preserve">
     <value>Editar</value>
   </data>
@@ -633,9 +600,6 @@
   </data>
   <data name="UsuarioNoPuedeEliminarseASiMismo" xml:space="preserve">
     <value>No pots eliminar el teu propi compte.</value>
-  </data>
-  <data name="UsuarioTelefonoInvalido" xml:space="preserve">
-    <value>El telèfon no és vàlid.</value>
   </data>
   <data name="UsuarioDatosLongitud" xml:space="preserve">
     <value>El nom o els cognoms són massa llargs.</value>

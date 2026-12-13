@@ -88,15 +88,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Añadir aplicación de autenticación.
-        /// </summary>
-        public static string AddAuthenticatorApp {
-            get {
-                return ResourceManager.GetString("AddAuthenticatorApp", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Busca una cadena traducida similar a y.
         /// </summary>
         public static string And {
@@ -115,74 +106,11 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Aplicación de autenticación.
-        /// </summary>
-        public static string AuthenticatorApp {
-            get {
-                return ResourceManager.GetString("AuthenticatorApp", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Tu aplicación de autenticación ha sido verificada..
-        /// </summary>
-        public static string AuthenticatorAppVerified {
-            get {
-                return ResourceManager.GetString("AuthenticatorAppVerified", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Busca una cadena traducida similar a Código del autenticador.
         /// </summary>
         public static string AuthenticatorCode {
             get {
                 return ResourceManager.GetString("AuthenticatorCode", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a La clave de tu aplicación de autenticación se ha restablecido, deberás configurar tu aplicación de autenticación con la nueva clave..
-        /// </summary>
-        public static string AuthenticatorKeyResetMessage {
-            get {
-                return ResourceManager.GetString("AuthenticatorKeyResetMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Para usar una aplicación de autenticación sigue estos pasos:.
-        /// </summary>
-        public static string AuthenticatorSteps {
-            get {
-                return ResourceManager.GetString("AuthenticatorSteps", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a antes de poder iniciar sesión con un código de recuperación..
-        /// </summary>
-        public static string BeforeLoginWithRecoveryCodeSuffix {
-            get {
-                return ResourceManager.GetString("BeforeLoginWithRecoveryCodeSuffix", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a El navegador actual ha sido olvidado. Cuando inicies sesión de nuevo desde este navegador se te pedirá tu código 2FA..
-        /// </summary>
-        public static string BrowserForgotten {
-            get {
-                return ResourceManager.GetString("BrowserForgotten", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Cambiar correo electrónico.
-        /// </summary>
-        public static string ChangeEmail {
-            get {
-                return ResourceManager.GetString("ChangeEmail", resourceCulture);
             }
         }
         
@@ -213,15 +141,6 @@ namespace IrregularVerbs.Idioma.Recursos {
             }
         }
         
-        /// <summary>
-        ///   Busca una cadena traducida similar a Elige tu nombre de usuario..
-        /// </summary>
-        public static string ChooseYourUsername {
-            get {
-                return ResourceManager.GetString("ChooseYourUsername", resourceCulture);
-            }
-        }
-        
         
         /// <summary>
         ///   Busca una cadena traducida similar a haz clic aquí para iniciar sesión.
@@ -238,24 +157,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string Code {
             get {
                 return ResourceManager.GetString("Code", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Configurar aplicación de autenticación.
-        /// </summary>
-        public static string ConfigureAuthenticatorApp {
-            get {
-                return ResourceManager.GetString("ConfigureAuthenticatorApp", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Enlace de confirmación para cambiar el correo electrónico enviado. Revisa tu correo electrónico..
-        /// </summary>
-        public static string ConfirmationLinkSent {
-            get {
-                return ResourceManager.GetString("ConfirmationLinkSent", resourceCulture);
             }
         }
         
@@ -314,33 +215,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Eliminar datos y cerrar mi cuenta.
-        /// </summary>
-        public static string DeleteDataAndCloseAccount {
-            get {
-                return ResourceManager.GetString("DeleteDataAndCloseAccount", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Eliminar datos personales.
-        /// </summary>
-        public static string DeletePersonalData {
-            get {
-                return ResourceManager.GetString("DeletePersonalData", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Eliminar estos datos eliminará permanentemente tu cuenta y no se podrá recuperar..
-        /// </summary>
-        public static string DeletePersonalDataWarning {
-            get {
-                return ResourceManager.GetString("DeletePersonalDataWarning", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Busca una cadena traducida similar a Deshabilitar 2FA.
         /// </summary>
         public static string Disable2fa {
@@ -350,101 +224,11 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Deshabilitar 2FA no cambia las claves utilizadas en las aplicaciones de autenticación. Si deseas cambiar la clave utilizada en una aplicación de autenticación deberías.
-        /// </summary>
-        public static string Disable2faKeysNote {
-            get {
-                return ResourceManager.GetString("Disable2faKeysNote", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Esta acción solo deshabilita 2FA..
-        /// </summary>
-        public static string Disable2faOnlyDisables {
-            get {
-                return ResourceManager.GetString("Disable2faOnlyDisables", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Deshabilitar la autenticación de dos factores (2FA).
-        /// </summary>
-        public static string Disable2faTitle {
-            get {
-                return ResourceManager.GetString("Disable2faTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Descargar.
-        /// </summary>
-        public static string Download {
-            get {
-                return ResourceManager.GetString("Download", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Google Authenticator para.
-        /// </summary>
-        public static string DownloadAuthenticatorGoogle {
-            get {
-                return ResourceManager.GetString("DownloadAuthenticatorGoogle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Descarga una aplicación de autenticación de dos factores como Microsoft Authenticator para.
-        /// </summary>
-        public static string DownloadAuthenticatorMicrosoft {
-            get {
-                return ResourceManager.GetString("DownloadAuthenticatorMicrosoft", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Busca una cadena traducida similar a Correo electrónico.
         /// </summary>
         public static string Email {
             get {
                 return ResourceManager.GetString("Email", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Tu correo electrónico no ha cambiado..
-        /// </summary>
-        public static string EmailUnchanged {
-            get {
-                return ResourceManager.GetString("EmailUnchanged", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Introduce un nuevo correo electrónico.
-        /// </summary>
-        public static string EnterANewEmail {
-            get {
-                return ResourceManager.GetString("EnterANewEmail", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Una vez que hayas escaneado el código QR o introducido la clave anterior, tu aplicación de autenticación de dos factores te proporcionará un código único. Introduce el código en el cuadro de confirmación de abajo..
-        /// </summary>
-        public static string EnterCodeInstructions {
-            get {
-                return ResourceManager.GetString("EnterCodeInstructions", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Introduce el código.
-        /// </summary>
-        public static string EnterTheCode {
-            get {
-                return ResourceManager.GetString("EnterTheCode", resourceCulture);
             }
         }
         
@@ -472,24 +256,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string EnterYourEmail {
             get {
                 return ResourceManager.GetString("EnterYourEmail", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Introduce tu correo electrónico.
-        /// </summary>
-        public static string EnterYourEmailPlaceholder {
-            get {
-                return ResourceManager.GetString("EnterYourEmailPlaceholder", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Introduce tu número de teléfono.
-        /// </summary>
-        public static string EnterYourPhoneNumber {
-            get {
-                return ResourceManager.GetString("EnterYourPhoneNumber", resourceCulture);
             }
         }
         
@@ -547,15 +313,6 @@ namespace IrregularVerbs.Idioma.Recursos {
             }
         }
         
-        /// <summary>
-        ///   Busca una cadena traducida similar a Error: No se pudo establecer el número de teléfono..
-        /// </summary>
-        public static string ErrorFailedToSetPhone {
-            get {
-                return ResourceManager.GetString("ErrorFailedToSetPhone", resourceCulture);
-            }
-        }
-        
         
         /// <summary>
         ///   Busca una cadena traducida similar a Error del proveedor externo: {0}.
@@ -563,15 +320,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string ErrorFromExternalProvider {
             get {
                 return ResourceManager.GetString("ErrorFromExternalProvider", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Error: Contraseña incorrecta..
-        /// </summary>
-        public static string ErrorIncorrectPassword {
-            get {
-                return ResourceManager.GetString("ErrorIncorrectPassword", resourceCulture);
             }
         }
         
@@ -639,15 +387,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Error: El código de verificación no es válido..
-        /// </summary>
-        public static string ErrorVerificationCodeInvalid {
-            get {
-                return ResourceManager.GetString("ErrorVerificationCodeInvalid", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Busca una cadena traducida similar a Error: {0}.
         /// </summary>
         public static string ErrorWithDetail {
@@ -677,15 +416,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Olvidar este navegador.
-        /// </summary>
-        public static string ForgetThisBrowser {
-            get {
-                return ResourceManager.GetString("ForgetThisBrowser", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Busca una cadena traducida similar a Confirmación de contraseña olvidada.
         /// </summary>
         public static string ForgotPasswordConfirmation {
@@ -700,51 +430,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string ForgotYourPassword {
             get {
                 return ResourceManager.GetString("ForgotYourPassword", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a generar un nuevo conjunto de códigos de recuperación.
-        /// </summary>
-        public static string GenerateNewRecoveryCodesLink {
-            get {
-                return ResourceManager.GetString("GenerateNewRecoveryCodesLink", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Generar códigos de recuperación.
-        /// </summary>
-        public static string GenerateRecoveryCodesButton {
-            get {
-                return ResourceManager.GetString("GenerateRecoveryCodesButton", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Generar nuevos códigos de recuperación no cambia las claves utilizadas en las aplicaciones de autenticación. Si deseas cambiar la clave utilizada en una aplicación de autenticación deberías.
-        /// </summary>
-        public static string GenerateRecoveryCodesKeysNote {
-            get {
-                return ResourceManager.GetString("GenerateRecoveryCodesKeysNote", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Generar códigos de recuperación de autenticación de dos factores (2FA).
-        /// </summary>
-        public static string GenerateRecoveryCodesTitle {
-            get {
-                return ResourceManager.GetString("GenerateRecoveryCodesTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a en tu aplicación de autenticación de dos factores. Los espacios y las mayúsculas no importan..
-        /// </summary>
-        public static string IntoAuthenticatorSpacesNote {
-            get {
-                return ResourceManager.GetString("IntoAuthenticatorSpacesNote", resourceCulture);
             }
         }
         
@@ -830,15 +515,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Si pierdes tu dispositivo y no tienes los códigos de recuperación perderás el acceso a tu cuenta..
-        /// </summary>
-        public static string LoseDeviceWarning {
-            get {
-                return ResourceManager.GetString("LoseDeviceWarning", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Busca una cadena traducida similar a Gestionar correo electrónico.
         /// </summary>
         public static string ManageEmail {
@@ -853,15 +529,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string ManageExternalLogins {
             get {
                 return ResourceManager.GetString("ManageExternalLogins", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Debes aceptar la política antes de poder habilitar la autenticación de dos factores..
-        /// </summary>
-        public static string MustAcceptPolicy {
-            get {
-                return ResourceManager.GetString("MustAcceptPolicy", resourceCulture);
             }
         }
         
@@ -884,15 +551,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Has generado nuevos códigos de recuperación..
-        /// </summary>
-        public static string NewRecoveryCodesGenerated {
-            get {
-                return ResourceManager.GetString("NewRecoveryCodesGenerated", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Busca una cadena traducida similar a ¿No tienes acceso a tu dispositivo autenticador? Puedes.
         /// </summary>
         public static string NoAccessToAuthenticator {
@@ -910,33 +568,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string NoLocalPasswordInfo {
             get {
                 return ResourceManager.GetString("NoLocalPasswordInfo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a No te quedan códigos de recuperación..
-        /// </summary>
-        public static string NoRecoveryCodesLeft {
-            get {
-                return ResourceManager.GetString("NoRecoveryCodesLeft", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Te queda 1 código de recuperación..
-        /// </summary>
-        public static string OneRecoveryCodeLeft {
-            get {
-                return ResourceManager.GetString("OneRecoveryCodeLeft", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a o.
-        /// </summary>
-        public static string Or {
-            get {
-                return ResourceManager.GetString("Or", resourceCulture);
             }
         }
         
@@ -977,24 +608,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Datos personales.
-        /// </summary>
-        public static string PersonalData {
-            get {
-                return ResourceManager.GetString("PersonalData", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Tu cuenta contiene datos personales que nos has proporcionado. Esta página te permite descargar o eliminar esos datos..
-        /// </summary>
-        public static string PersonalDataIntro {
-            get {
-                return ResourceManager.GetString("PersonalDataIntro", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Busca una cadena traducida similar a Número de teléfono.
         /// </summary>
         public static string PhoneNumber {
@@ -1023,38 +636,11 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a No se ha aceptado la política de privacidad y cookies..
-        /// </summary>
-        public static string PrivacyPolicyNotAccepted {
-            get {
-                return ResourceManager.GetString("PrivacyPolicyNotAccepted", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Busca una cadena traducida similar a Perfil.
         /// </summary>
         public static string Profile {
             get {
                 return ResourceManager.GetString("Profile", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Tu perfil ha sido actualizado.
-        /// </summary>
-        public static string ProfileUpdated {
-            get {
-                return ResourceManager.GetString("ProfileUpdated", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Guarda estos códigos en un lugar seguro..
-        /// </summary>
-        public static string PutCodesInSafePlace {
-            get {
-                return ResourceManager.GetString("PutCodesInSafePlace", resourceCulture);
             }
         }
         
@@ -1073,15 +659,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string RecoveryCodeLoginIntro {
             get {
                 return ResourceManager.GetString("RecoveryCodeLoginIntro", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Te quedan {0} códigos de recuperación..
-        /// </summary>
-        public static string RecoveryCodesLeft {
-            get {
-                return ResourceManager.GetString("RecoveryCodesLeft", resourceCulture);
             }
         }
         
@@ -1186,51 +763,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Restablecer aplicación de autenticación.
-        /// </summary>
-        public static string ResetAuthenticatorApp {
-            get {
-                return ResourceManager.GetString("ResetAuthenticatorApp", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Restablecer la clave del autenticador.
-        /// </summary>
-        public static string ResetAuthenticatorKey {
-            get {
-                return ResourceManager.GetString("ResetAuthenticatorKey", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a restablecer tus claves de autenticación..
-        /// </summary>
-        public static string ResetAuthenticatorKeysLink {
-            get {
-                return ResourceManager.GetString("ResetAuthenticatorKeysLink", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Este proceso deshabilita 2FA hasta que verifiques tu aplicación de autenticación. Si no completas la configuración de la aplicación de autenticación podrías perder el acceso a tu cuenta..
-        /// </summary>
-        public static string ResetAuthenticatorNote {
-            get {
-                return ResourceManager.GetString("ResetAuthenticatorNote", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Si restableces la clave del autenticador, tu aplicación de autenticación no funcionará hasta que la vuelvas a configurar..
-        /// </summary>
-        public static string ResetAuthenticatorWarning {
-            get {
-                return ResourceManager.GetString("ResetAuthenticatorWarning", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Busca una cadena traducida similar a Restablecer contraseña.
         /// </summary>
         public static string ResetPassword {
@@ -1249,15 +781,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Restablecer códigos de recuperación.
-        /// </summary>
-        public static string ResetRecoveryCodes {
-            get {
-                return ResourceManager.GetString("ResetRecoveryCodes", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Busca una cadena traducida similar a Restablece tu contraseña..
         /// </summary>
         public static string ResetYourPassword {
@@ -1267,47 +790,11 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Guardar.
-        /// </summary>
-        public static string Save {
-            get {
-                return ResourceManager.GetString("Save", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Escanea el código QR o introduce esta clave.
-        /// </summary>
-        public static string ScanQrOrEnterKey {
-            get {
-                return ResourceManager.GetString("ScanQrOrEnterKey", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Enviar correo de verificación.
-        /// </summary>
-        public static string SendVerificationEmail {
-            get {
-                return ResourceManager.GetString("SendVerificationEmail", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Busca una cadena traducida similar a Establecer contraseña.
         /// </summary>
         public static string SetPassword {
             get {
                 return ResourceManager.GetString("SetPassword", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Configurar aplicación de autenticación.
-        /// </summary>
-        public static string SetUpAuthenticatorApp {
-            get {
-                return ResourceManager.GetString("SetUpAuthenticatorApp", resourceCulture);
             }
         }
         
@@ -1344,24 +831,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string TwoFactorAuthentication {
             get {
                 return ResourceManager.GetString("TwoFactorAuthentication", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Autenticación de dos factores (2FA).
-        /// </summary>
-        public static string TwoFactorAuthentication2fa {
-            get {
-                return ResourceManager.GetString("TwoFactorAuthentication2fa", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a 2FA se ha deshabilitado. Puedes volver a habilitarlo cuando configures una aplicación de autenticación..
-        /// </summary>
-        public static string TwoFactorDisabledMessage {
-            get {
-                return ResourceManager.GetString("TwoFactorDisabledMessage", resourceCulture);
             }
         }
         
@@ -1420,56 +889,11 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Código de verificación.
-        /// </summary>
-        public static string VerificationCode {
-            get {
-                return ResourceManager.GetString("VerificationCode", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Busca una cadena traducida similar a Correo de verificación enviado. Revisa tu correo electrónico..
         /// </summary>
         public static string VerificationEmailSent {
             get {
                 return ResourceManager.GetString("VerificationEmailSent", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Verificar.
-        /// </summary>
-        public static string Verify {
-            get {
-                return ResourceManager.GetString("Verify", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Puedes.
-        /// </summary>
-        public static string YouCanPrefix {
-            get {
-                return ResourceManager.GetString("YouCanPrefix", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Debes.
-        /// </summary>
-        public static string YouMustPrefix {
-            get {
-                return ResourceManager.GetString("YouMustPrefix", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Deberías.
-        /// </summary>
-        public static string YouShouldPrefix {
-            get {
-                return ResourceManager.GetString("YouShouldPrefix", resourceCulture);
             }
         }
     }

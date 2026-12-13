@@ -34,7 +34,6 @@ namespace IrregularVerbs.Infrastructure.Persistence.Repositories.Usuario
                     u.Email,
                     u.Nombre,
                     u.Apellidos,
-                    u.PhoneNumber,
                     u.CreationDate,
                     u.EmailConfirmed,
                     u.LockoutEnd,
@@ -57,7 +56,7 @@ namespace IrregularVerbs.Infrastructure.Persistence.Repositories.Usuario
 
             return cuentas
                 .Select(c => new UsuarioParaAdministracion(
-                    c.Id, c.Email, c.Nombre, c.Apellidos, c.PhoneNumber, c.CreationDate, c.EmailConfirmed, c.LockoutEnd, c.TienePassword,
+                    c.Id, c.Email, c.Nombre, c.Apellidos, c.CreationDate, c.EmailConfirmed, c.LockoutEnd, c.TienePassword,
                     c.DebeCambiarPassword, proveedores[c.Id].OrderBy(p => p).ToList(), roles[c.Id].OrderBy(r => r).ToList()))
                 .ToList();
         }

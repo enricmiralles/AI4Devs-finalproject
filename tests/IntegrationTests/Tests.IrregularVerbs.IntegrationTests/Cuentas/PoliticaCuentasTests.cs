@@ -1,6 +1,5 @@
 using System.Net;
 using System.Security.Claims;
-using IrregularVerbs.Application.Usuario.Auth.ManageEmail;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -117,28 +116,6 @@ namespace Tests.IrregularVerbs.IntegrationTests.Cuentas
         }
 
         [Fact]
-        public async Task Solicitar_el_cambio_a_un_email_que_ya_es_de_otra_cuenta_se_rechaza_sin_distinguir_mayusculas_y_mantiene_el_actual()
-        {
-            string emailActual = TestApp.EmailUnico("actual");
-            string emailOcupado = TestApp.EmailUnico("ocupado");
-            int id = await factory.CrearCuentaAsync(emailActual);
-            await factory.CrearCuentaAsync(emailOcupado);
-
-            using var scope = factory.Services.CreateScope();
-            var mediator = scope.ServiceProvider.GetRequiredService<IMediator>();
-            var usuario = new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.NameIdentifier, id.ToString())], "Prueba"));
-
-            var resultado = await mediator.Send(new ChangeEmailRequestCommand(usuario, emailOcupado.ToUpperInvariant()));
-
-            Assert.True(resultado.UserFound);
-            Assert.True(resultado.EmailInUse);
-            Assert.False(resultado.Unchanged);
-
-            var userManager = scope.ServiceProvider.GetRequiredService<UserManager<UsuarioDominio>>();
-            Assert.Equal(emailActual, (await userManager.FindByIdAsync(id.ToString()))!.Email);
-        }
-
-        [Fact]
         public async Task La_unicidad_de_email_tambien_se_aplica_al_crear_cuentas_directamente()
         {
             string email = TestApp.EmailUnico("duplicada");
@@ -147,7 +124,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Cuentas
             // Mismo email con otro nombre de usuario: lo rechaza RequireUniqueEmail, no la unicidad del nombre de usuario.
             using var scope = factory.Services.CreateScope();
             var userManager = scope.ServiceProvider.GetRequiredService<UserManager<UsuarioDominio>>();
-            var duplicada = new UsuarioDominio("otro-usuario", email.ToUpperInvariant(), DateTime.UtcNow, "", null, "");
+            var duplicada = new UsuarioDominio("otro-usuario", email.ToUpperInvariant(), DateTime.UtcNow, "", null);
 
             var resultado = await userManager.CreateAsync(duplicada, TestApp.PasswordPorDefecto);
 
@@ -163,8 +140,8 @@ namespace Tests.IrregularVerbs.IntegrationTests.Cuentas
             var userManager = scope.ServiceProvider.GetRequiredService<UserManager<UsuarioDominio>>();
             string email = TestApp.EmailUnico("corta");
 
-            var corta = await userManager.CreateAsync(new UsuarioDominio(email, email, DateTime.UtcNow, "", null, ""), "abcde");
-            var minima = await userManager.CreateAsync(new UsuarioDominio($"min-{email}", $"min-{email}", DateTime.UtcNow, "", null, ""), "abcdef");
+            var corta = await userManager.CreateAsync(new UsuarioDominio(email, email, DateTime.UtcNow, "", null), "abcde");
+            var minima = await userManager.CreateAsync(new UsuarioDominio($"min-{email}", $"min-{email}", DateTime.UtcNow, "", null), "abcdef");
 
             Assert.Contains(corta.Errors, e => e.Code == "PasswordTooShort");
             Assert.True(minima.Succeeded);

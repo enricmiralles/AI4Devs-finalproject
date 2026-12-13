@@ -154,9 +154,6 @@
   <data name="BotonConfirmarEliminar" xml:space="preserve">
     <value>Confirmar eliminación</value>
   </data>
-  <data name="CuentaEmailEnUso" xml:space="preserve">
-    <value>Ya existe otra cuenta con ese email.</value>
-  </data>
   <data name="MenuAdministracion" xml:space="preserve">
     <value>Administración</value>
   </data>
@@ -458,37 +455,10 @@
     <value>Lo sentimos, el contenido que buscas no existe.</value>
   </data>
   <data name="GestionCuentaTitulo" xml:space="preserve">
-    <value>Gestiona tu cuenta</value>
+    <value>Mi cuenta</value>
   </data>
   <data name="GestionCuentaSubtitulo" xml:space="preserve">
-    <value>Cambia la configuración de tu cuenta</value>
-  </data>
-  <data name="ManagePerfil" xml:space="preserve">
-    <value>Perfil</value>
-  </data>
-  <data name="ManageCorreo" xml:space="preserve">
-    <value>Correo electrónico</value>
-  </data>
-  <data name="ManagePassword" xml:space="preserve">
-    <value>Contraseña</value>
-  </data>
-  <data name="ManageLoginsExternos" xml:space="preserve">
-    <value>Inicios de sesión externos</value>
-  </data>
-  <data name="ManageDosFactores" xml:space="preserve">
-    <value>Verificación en dos pasos</value>
-  </data>
-  <data name="ManageDatosPersonales" xml:space="preserve">
-    <value>Datos personales</value>
-  </data>
-  <data name="CodigosRecuperacionTitulo" xml:space="preserve">
-    <value>Códigos de recuperación</value>
-  </data>
-  <data name="CodigosRecuperacionGuardar" xml:space="preserve">
-    <value>Guarda estos códigos en un lugar seguro.</value>
-  </data>
-  <data name="CodigosRecuperacionAviso" xml:space="preserve">
-    <value>Si pierdes tu dispositivo y no tienes los códigos de recuperación, perderás el acceso a tu cuenta.</value>
+    <value>Cambia tu contraseña</value>
   </data>
   <data name="LoginExternoSinProveedores" xml:space="preserve">
     <value>No hay servicios de autenticación externos configurados.</value>
@@ -613,9 +583,6 @@
   <data name="LogClienteDireccionObligatoria" xml:space="preserve">
     <value>La dirección de la página es obligatoria.</value>
   </data>
-  <data name="UsuariosTelefonoEtiqueta" xml:space="preserve">
-    <value>Teléfono</value>
-  </data>
   <data name="UsuariosEditar" xml:space="preserve">
     <value>Editar</value>
   </data>
@@ -633,9 +600,6 @@
   </data>
   <data name="UsuarioNoPuedeEliminarseASiMismo" xml:space="preserve">
     <value>No puedes eliminar tu propia cuenta.</value>
-  </data>
-  <data name="UsuarioTelefonoInvalido" xml:space="preserve">
-    <value>El teléfono no es válido.</value>
   </data>
   <data name="UsuarioDatosLongitud" xml:space="preserve">
     <value>El nombre o los apellidos son demasiado largos.</value>

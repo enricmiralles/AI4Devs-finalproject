@@ -39,8 +39,6 @@ namespace IrregularVerbs.DTO.Usuarios
 
         public string? Apellidos { get; set; }
 
-        public string? Telefono { get; set; }
-
         public DateTime FechaAlta { get; set; }
 
         public bool EmailConfirmado { get; set; }
@@ -120,10 +118,6 @@ namespace IrregularVerbs.DTO.Usuarios
         [Display(Name = nameof(Res.UsuariosApellidosEtiqueta), ResourceType = typeof(Res))]
         [MaxLength(500, ErrorMessageResourceName = nameof(Err.Error_MaxLength), ErrorMessageResourceType = typeof(Err))]
         public string? Apellidos { get; set; }
-
-        [Display(Name = nameof(Res.UsuariosTelefonoEtiqueta), ResourceType = typeof(Res))]
-        [Phone(ErrorMessageResourceName = nameof(Err.Error_Phone), ErrorMessageResourceType = typeof(Err))]
-        public string? Telefono { get; set; }
     }
 
     public class CrearUsuarioResultadoDTO

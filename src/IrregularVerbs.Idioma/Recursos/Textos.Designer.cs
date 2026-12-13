@@ -448,33 +448,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Si pierdes tu dispositivo y no tienes los códigos de recuperación, perderás el acceso a tu cuenta..
-        /// </summary>
-        public static string CodigosRecuperacionAviso {
-            get {
-                return ResourceManager.GetString("CodigosRecuperacionAviso", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Guarda estos códigos en un lugar seguro..
-        /// </summary>
-        public static string CodigosRecuperacionGuardar {
-            get {
-                return ResourceManager.GetString("CodigosRecuperacionGuardar", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Códigos de recuperación.
-        /// </summary>
-        public static string CodigosRecuperacionTitulo {
-            get {
-                return ResourceManager.GetString("CodigosRecuperacionTitulo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Busca una cadena traducida similar a Acciones.
         /// </summary>
         public static string ColumnaAcciones {
@@ -696,15 +669,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string CorreoSinConfirmarYaConfirmado {
             get {
                 return ResourceManager.GetString("CorreoSinConfirmarYaConfirmado", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Ya existe otra cuenta con ese email..
-        /// </summary>
-        public static string CuentaEmailEnUso {
-            get {
-                return ResourceManager.GetString("CuentaEmailEnUso", resourceCulture);
             }
         }
         
@@ -939,60 +903,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string LoginExternoTitulo {
             get {
                 return ResourceManager.GetString("LoginExternoTitulo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Correo electrónico.
-        /// </summary>
-        public static string ManageCorreo {
-            get {
-                return ResourceManager.GetString("ManageCorreo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Datos personales.
-        /// </summary>
-        public static string ManageDatosPersonales {
-            get {
-                return ResourceManager.GetString("ManageDatosPersonales", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Verificación en dos pasos.
-        /// </summary>
-        public static string ManageDosFactores {
-            get {
-                return ResourceManager.GetString("ManageDosFactores", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Inicios de sesión externos.
-        /// </summary>
-        public static string ManageLoginsExternos {
-            get {
-                return ResourceManager.GetString("ManageLoginsExternos", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Contraseña.
-        /// </summary>
-        public static string ManagePassword {
-            get {
-                return ResourceManager.GetString("ManagePassword", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Perfil.
-        /// </summary>
-        public static string ManagePerfil {
-            get {
-                return ResourceManager.GetString("ManagePerfil", resourceCulture);
             }
         }
         
@@ -1826,15 +1736,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Teléfono.
-        /// </summary>
-        public static string UsuariosTelefonoEtiqueta {
-            get {
-                return ResourceManager.GetString("UsuariosTelefonoEtiqueta", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Busca una cadena traducida similar a Editar.
         /// </summary>
         public static string UsuariosEditar {
@@ -1885,15 +1786,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string UsuarioNoPuedeEliminarseASiMismo {
             get {
                 return ResourceManager.GetString("UsuarioNoPuedeEliminarseASiMismo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a El teléfono no es válido..
-        /// </summary>
-        public static string UsuarioTelefonoInvalido {
-            get {
-                return ResourceManager.GetString("UsuarioTelefonoInvalido", resourceCulture);
             }
         }
         

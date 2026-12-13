@@ -155,11 +155,11 @@ fuera, `/swagger-info` solo muestra el documento `public` (controllers o accione
 ## Administración de usuarios y roles
 
 **Usuarios.** `/usuarios` (solo Administrador) y `UsuariosController` (`/api/usuarios`) listan las cuentas y permiten crear (con
-contraseña inicial si hay usuarios locales), editar datos personales (`EditarUsuarioCommand`), bloquear, desbloquear, eliminar
+contraseña inicial si hay usuarios locales), editar el nombre y los apellidos (`EditarUsuarioCommand`; la plataforma no guarda el teléfono, E01-HU05), bloquear, desbloquear, eliminar
 (`EliminarUsuarioCommand`), exigir el cambio de contraseña (`Usuario.DebeCambiarPassword`) y restablecerla.
 - Bloquear conserva la cuenta; eliminar la borra con sus roles, claims, logins y tokens de Identity (en cascada). El
   Administrador no puede bloquearse ni eliminarse a sí mismo.
-- Antes de borrar una cuenta (también la propia, desde "Datos personales"), `Usuario.PrepararBorrado` registra
+- Antes de borrar una cuenta (solo la borra el Administrador: «Mi cuenta» no ofrece eliminar la propia), `Usuario.PrepararBorrado` registra
   `UsuarioEliminadoEvent` (se publica antes del `DELETE`). Hoy no hay handler: un agregado con relación real con la cuenta lo
   atenderá para rechazar el borrado con su propia clave.
 - El listado se filtra en la página por estado ("Activos" por defecto, "Bloqueados", "Todos"), rol y texto.
@@ -200,7 +200,7 @@ alguna rechaza, deja los roles intactos. Los cambios se aplican en el siguiente 
 | `LogPerformance` | `Success`/`Errors` → `Enabled` y `SaveContent` | correctas sin contenido; errores con contenido |
 | `SignalR:Enabled` | Registra SignalR y el hub `/IrregularVerbsHub` | `true` |
 | `LogsCliente:PeticionesPorMinuto` | Límite de `/api/logs-cliente` (ver [frontend.md](frontend.md)) | `60` |
-| `Version` | Versiones admitidas del cliente WebAssembly (ver [api-cliente.md](api-cliente.md)) | `[ "20261202" ]` |
+| `Version` | Versiones admitidas del cliente WebAssembly (ver [api-cliente.md](api-cliente.md)) | `[ "20261213" ]` |
 
 **Correo.** `IEmailClient` (en `IrregularVerbs.Application/Interfaces`, implementado en `IrregularVerbs.Infrastructure/Mail`)
 depende de `EmailProvider:Provider`; con `None` no se envía nada:

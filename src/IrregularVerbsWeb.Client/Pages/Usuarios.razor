@@ -286,13 +286,6 @@ else
                         <ValidationMessage For="() => formularioEdicion.Apellidos" class="text-danger" />
                     </div>
                 </div>
-                <div class="col-12">
-                    <div class="form-floating">
-                        <InputText @bind-Value="formularioEdicion.Telefono" id="editarTelefono" type="tel" class="form-control" autocomplete="off" placeholder="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosTelefonoEtiqueta)]" />
-                        <label for="editarTelefono">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosTelefonoEtiqueta)]</label>
-                        <ValidationMessage For="() => formularioEdicion.Telefono" class="text-danger" />
-                    </div>
-                </div>
             </div>
         </EditForm>
     </ChildContent>
@@ -473,7 +466,7 @@ else
 
     private void AbrirModalEdicion(UsuarioAdministracionDTO usuario)
     {
-        formularioEdicion = new EditarUsuarioRequest { Nombre = usuario.Nombre, Apellidos = usuario.Apellidos, Telefono = usuario.Telefono };
+        formularioEdicion = new EditarUsuarioRequest { Nombre = usuario.Nombre, Apellidos = usuario.Apellidos };
         mensajeModalEdicion = null;
         mensajeExito = null;
         mensajeError = null;

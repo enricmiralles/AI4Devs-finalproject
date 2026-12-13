@@ -1,7 +1,6 @@
 using System.Security.Claims;
 using IrregularVerbs.Application.Usuario.Auth.Login;
 using IrregularVerbs.Application.Usuario.Auth.ManageExternalLogins;
-using IrregularVerbs.Application.Usuario.Auth.ManagePersonalData;
 using IrregularVerbsWeb.Components.Account;
 using IrregularVerbsWeb.Components.Account.Pages;
 using IrregularVerbsWeb.Components.Account.Pages.Manage;
@@ -75,20 +74,6 @@ internal static class IdentityComponentsEndpointRouteBuilderExtensions
             var userId = context.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             var properties = await mediator.Send(new BuildExternalLoginChallengePropertiesQuery(provider, redirectUrl, userId));
             return TypedResults.Challenge(properties, [provider]);
-        });
-
-        manageGroup.MapPost("/DownloadPersonalData", async (
-            HttpContext context,
-            [FromServices] IMediator mediator) =>
-        {
-            var fileBytes = await mediator.Send(new GetPersonalDataExportQuery(context.User));
-            if (fileBytes is null)
-            {
-                return Results.NotFound();
-            }
-
-            context.Response.Headers.TryAdd("Content-Disposition", "attachment; filename=PersonalData.json");
-            return TypedResults.File(fileBytes, contentType: "application/json", fileDownloadName: "PersonalData.json");
         });
 
         return accountGroup;

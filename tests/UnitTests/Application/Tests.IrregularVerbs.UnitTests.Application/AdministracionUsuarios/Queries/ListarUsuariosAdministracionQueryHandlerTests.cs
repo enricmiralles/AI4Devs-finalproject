@@ -40,8 +40,8 @@ namespace Tests.IrregularVerbs.UnitTests.Application.AdministracionUsuarios.Quer
             var usuarios = Substitute.For<IRepositoryUsuario>();
             usuarios.ListarParaAdministracion(Arg.Any<CancellationToken>()).Returns(
             [
-                new UsuarioParaAdministracion(1, "a@x.es", "Ana", null, null, DateTime.UtcNow, true, null, true, false, [], [nameof(Rol.Administrador)]),
-                new UsuarioParaAdministracion(2, "b@x.es", "Bea", "Gil", "600123123", DateTime.UtcNow, true, null, true, false, [], []),
+                new UsuarioParaAdministracion(1, "a@x.es", "Ana", null, DateTime.UtcNow, true, null, true, false, [], [nameof(Rol.Administrador)]),
+                new UsuarioParaAdministracion(2, "b@x.es", "Bea", "Gil", DateTime.UtcNow, true, null, true, false, [], []),
             ]);
 
             AdministracionUsuariosDTO dto = await Handler(usuarios).Handle(new ListarUsuariosAdministracionQuery(), CancellationToken.None);
@@ -58,14 +58,14 @@ namespace Tests.IrregularVerbs.UnitTests.Application.AdministracionUsuarios.Quer
             var usuarios = Substitute.For<IRepositoryUsuario>();
             usuarios.ListarParaAdministracion(Arg.Any<CancellationToken>()).Returns(
             [
-                new UsuarioParaAdministracion(2, "b@x.es", "Bea", "Gil", "600123123", DateTime.UtcNow, true, null, true, false, [], []),
-                new UsuarioParaAdministracion(3, "c@x.es", "", null, null, DateTime.UtcNow, true, null, true, false, [], []),
+                new UsuarioParaAdministracion(2, "b@x.es", "Bea", "Gil", DateTime.UtcNow, true, null, true, false, [], []),
+                new UsuarioParaAdministracion(3, "c@x.es", "", null, DateTime.UtcNow, true, null, true, false, [], []),
             ]);
 
             AdministracionUsuariosDTO dto = await Handler(usuarios).Handle(new ListarUsuariosAdministracionQuery(), CancellationToken.None);
 
-            Assert.Equal(("Bea Gil", "Bea", "Gil", "600123123"), (dto.Usuarios[0].NombreCompleto, dto.Usuarios[0].Nombre, dto.Usuarios[0].Apellidos, dto.Usuarios[0].Telefono));
-            Assert.Equal(("c@x.es", "", null, null), (dto.Usuarios[1].NombreCompleto, dto.Usuarios[1].Nombre, dto.Usuarios[1].Apellidos, dto.Usuarios[1].Telefono));
+            Assert.Equal(("Bea Gil", "Bea", "Gil"), (dto.Usuarios[0].NombreCompleto, dto.Usuarios[0].Nombre, dto.Usuarios[0].Apellidos));
+            Assert.Equal(("c@x.es", "", null), (dto.Usuarios[1].NombreCompleto, dto.Usuarios[1].Nombre, dto.Usuarios[1].Apellidos));
         }
     }
 }

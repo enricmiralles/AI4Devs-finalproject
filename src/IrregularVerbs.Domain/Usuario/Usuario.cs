@@ -19,16 +19,12 @@ namespace IrregularVerbs.Domain.Usuario
             
         }
 
-        public Usuario(string userName, string email, DateTime creationDate, string nombre, string? apellidos,
-            string telefono) : base(userName)
+        public Usuario(string userName, string email, DateTime creationDate, string nombre, string? apellidos) : base(userName)
         {
             base.Email = email;
             this.CreationDate = creationDate;
             this.Nombre = nombre;
             this.Apellidos = apellidos;
-
-            this.PhoneNumber = telefono;
-            
         }
 
         public DateTime CreationDate { get; private set; }
@@ -100,12 +96,6 @@ namespace IrregularVerbs.Domain.Usuario
         {
             this.AddDomainEvent(new Events.UsuarioEliminadoEvent(this.Id, this.UserName));
         }
-
-        // public string? PhoneNumber { get; private set; }
-
-        
-
-       
 
         public IReadOnlyList<DomainEvent> Events => this.eventsList;
 

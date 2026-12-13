@@ -11,7 +11,7 @@ namespace Tests.IrregularVerbs.UnitTests.Application.AdministracionUsuarios.Comm
         private readonly UserManager<UsuarioDominio> userManager = Substitute.For<UserManager<UsuarioDominio>>(
             Substitute.For<IUserStore<UsuarioDominio>>(), null, null, null, null, null, null, null, null);
 
-        private readonly UsuarioDominio cuenta = new("ana@ejemplo.es", "ana@ejemplo.es", DateTime.UtcNow, "Ana", "Pérez", "") { Id = 5 };
+        private readonly UsuarioDominio cuenta = new("ana@ejemplo.es", "ana@ejemplo.es", DateTime.UtcNow, "Ana", "Pérez") { Id = 5 };
 
         public EditarUsuarioCommandTests()
         {
@@ -30,34 +30,30 @@ namespace Tests.IrregularVerbs.UnitTests.Application.AdministracionUsuarios.Comm
         }
 
         [Fact]
-        public async Task Guarda_nombre_apellidos_y_telefono()
+        public async Task Guarda_nombre_y_apellidos()
         {
-            await Ejecutar(5, new EditarUsuarioRequest { Nombre = " Anna ", Apellidos = " Puig ", Telefono = " 600 123 123 " });
+            await Ejecutar(5, new EditarUsuarioRequest { Nombre = " Anna ", Apellidos = " Puig " });
 
-            Assert.Equal(("Anna", "Puig", "600 123 123"), (this.cuenta.Nombre, this.cuenta.Apellidos, this.cuenta.PhoneNumber));
+            Assert.Equal(("Anna", "Puig"), (this.cuenta.Nombre, this.cuenta.Apellidos));
             Assert.Equal("ana@ejemplo.es", this.cuenta.Email);
             await this.userManager.Received(1).UpdateAsync(this.cuenta);
         }
 
         [Fact]
-        public async Task Los_campos_vacios_quitan_apellidos_y_telefono()
+        public async Task Los_apellidos_vacios_se_quitan()
         {
-            this.cuenta.PhoneNumber = "600123123";
-
-            await Ejecutar(5, new EditarUsuarioRequest { Nombre = "Ana", Apellidos = " ", Telefono = "" });
+            await Ejecutar(5, new EditarUsuarioRequest { Nombre = "Ana", Apellidos = " " });
 
             Assert.Null(this.cuenta.Apellidos);
-            Assert.Null(this.cuenta.PhoneNumber);
         }
 
+        // E01-HU05 R6: la edición no toca el teléfono, que la plataforma no guarda.
         [Fact]
-        public async Task Rechaza_un_telefono_no_valido_sin_guardar()
+        public async Task La_edicion_no_guarda_ningun_telefono()
         {
-            AssertClave("UsuarioTelefonoInvalido", await Assert.ThrowsAsync<ValidationException>(
-                () => Ejecutar(5, new EditarUsuarioRequest { Nombre = "Ana", Telefono = "no es un teléfono" })));
+            await Ejecutar(5, new EditarUsuarioRequest { Nombre = "Ana" });
 
-            Assert.Equal("Ana", this.cuenta.Nombre);
-            await this.userManager.DidNotReceive().UpdateAsync(Arg.Any<UsuarioDominio>());
+            Assert.Null(this.cuenta.PhoneNumber);
         }
 
         [Fact]

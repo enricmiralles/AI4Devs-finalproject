@@ -140,14 +140,5 @@ namespace IrregularVerbs.Idioma.Recursos {
                 return ResourceManager.GetString("Error_Email", resourceCulture);
             }
         }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a {0} no es un número de teléfono válido..
-        /// </summary>
-        public static string Error_Phone {
-            get {
-                return ResourceManager.GetString("Error_Phone", resourceCulture);
-            }
-        }
     }
 }

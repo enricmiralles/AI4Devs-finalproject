@@ -121,7 +121,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
             using (var scope = factory.Services.CreateScope())
             {
                 var userManager = scope.ServiceProvider.GetRequiredService<UserManager<UsuarioDominio>>();
-                var cuenta = new UsuarioDominio(email, email, DateTime.UtcNow, "", null, "") { EmailConfirmed = true };
+                var cuenta = new UsuarioDominio(email, email, DateTime.UtcNow, "", null) { EmailConfirmed = true };
                 Assert.True((await userManager.CreateAsync(cuenta)).Succeeded);
                 id = cuenta.Id;
             }

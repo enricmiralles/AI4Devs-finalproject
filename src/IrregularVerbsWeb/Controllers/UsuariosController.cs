@@ -67,15 +67,14 @@ public class UsuariosController : BaseAPIController
     public async Task<RespuestaApi<CrearUsuarioResultadoDTO>> Crear([FromBody] CrearUsuarioRequest request, CancellationToken cancellationToken)
         => this.Respuesta(await this.mediator.Send(new CrearUsuarioCommand(request ?? new CrearUsuarioRequest()), cancellationToken));
 
-    /// <summary>Modifica los datos personales de la cuenta: nombre, apellidos y teléfono.</summary>
+    /// <summary>Modifica los datos personales de la cuenta: nombre y apellidos.</summary>
     /// <remarks>Requiere el rol Administrador. El email, la contraseña, el bloqueo y los roles tienen sus propias operaciones.</remarks>
     /// <param name="idUsuario">Identificador de la cuenta.</param>
     /// <param name="request">Datos personales de la cuenta.</param>
     /// <param name="cancellationToken">Token de cancelación de la petición.</param>
     /// <response code="200">Cuenta modificada. Sin datos.</response>
     /// <response code="400">
-    /// Cuenta inexistente (<c>UsuarioNoEncontrado</c>), nombre o apellidos demasiado largos (<c>UsuarioDatosLongitud</c>), teléfono no válido
-    /// (<c>UsuarioTelefonoInvalido</c>) o Identity no puede guardar el cambio (<c>UsuarioNoActualizado</c>).
+    /// Cuenta inexistente (<c>UsuarioNoEncontrado</c>), nombre o apellidos demasiado largos (<c>UsuarioDatosLongitud</c>), o Identity no puede guardar el cambio (<c>UsuarioNoActualizado</c>).
     /// </response>
     /// <response code="401">No hay sesión: ni cookie de Identity ni token Bearer válidos.</response>
     /// <response code="403">La cuenta no tiene el rol Administrador.</response>

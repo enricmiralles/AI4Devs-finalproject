@@ -43,7 +43,7 @@ namespace IrregularVerbs.Application.Usuario.Auth.Registration
                 return new RegisterUserResult(false, [localizer[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuarioEmailConAcentos)].Value], false);
             }
 
-            IrregularVerbs.Domain.Usuario.Usuario user = new IrregularVerbs.Domain.Usuario.Usuario(request.Email, request.Email, timeProvider.GetLocalNow().DateTime, "", "", "");
+            IrregularVerbs.Domain.Usuario.Usuario user = new IrregularVerbs.Domain.Usuario.Usuario(request.Email, request.Email, timeProvider.GetLocalNow().DateTime, "", "");
             await userStore.SetUserNameAsync(user, request.Email, cancellationToken);
             var emailStore = (IUserEmailStore<IrregularVerbs.Domain.Usuario.Usuario>)userStore;
             await emailStore.SetEmailAsync(user, request.Email, cancellationToken);
