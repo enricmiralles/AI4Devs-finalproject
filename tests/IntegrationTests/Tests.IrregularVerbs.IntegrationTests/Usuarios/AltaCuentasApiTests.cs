@@ -3,14 +3,22 @@ using System.Net.Http.Json;
 using IrregularVerbs.DTO.Usuarios;
 using IrregularVerbs.Shared;
 using Microsoft.AspNetCore.Identity;
+using IrregularVerbs.Application.Interfaces;
+using IrregularVerbsWeb.Infrastructure.AuthMail;
+using IrregularVerbs.Infrastructure.AuthMail;
+using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Tests.IrregularVerbs.IntegrationTests.Support;
 using DireccionPublica = global::IrregularVerbs.Application.Interfaces.IDireccionPublica;
 using UsuarioDominio = IrregularVerbs.Domain.Usuario.Usuario;
 
 namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
 {
-    /// <summary>E01-HU06: el Administrador crea una cuenta por invitación (<c>POST /api/usuarios</c>). La factoría exige confirmar el correo.</summary>
+    /// <summary>
+    /// E01-HU06 y E01-HU07: el Administrador crea una cuenta por invitación o con contraseña permanente (<c>POST /api/usuarios</c>).
+    /// La factoría exige confirmar el correo.
+    /// </summary>
     [Collection(IntegrationCollection.Name)]
     [Trait("Category", "Integration")]
     public class AltaCuentasApiTests(IrregularVerbsWebFactory factory)
@@ -190,6 +198,148 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
             var error = await respuesta.LeerPeticionInvalidaAsync();
             Assert.Equal("UsuarioCorreoNoEnviado", error.CodigoError);
             Assert.DoesNotContain("Fallo simulado", error.Mensaje ?? string.Empty);
+            Assert.Null(await EnListadoAsync(admin, email));
+            Assert.Null(await LeerCuentaAsync(email, (_, c) => Task.FromResult(c)));
+        }
+
+        private static CrearUsuarioRequest Permanente(string email, string password = "Permanente1", string? confirmar = null) => new()
+        {
+            Email = email,
+            Nombre = "Marta",
+            Apellidos = "Gil",
+            Password = password,
+            ConfirmarPassword = confirmar ?? password,
+        };
+
+        private static Task<HttpResponseMessage> IniciarSesionAsync(HttpClient cliente, string email, string password) =>
+            cliente.EnviarFormularioAsync("/Account/Login", new Dictionary<string, string>
+            {
+                ["Input.Email"] = email, ["Input.Password"] = password, ["Input.RememberMe"] = "false",
+            });
+
+        // E01-HU07 CA1, R2, R4, RN4
+        [Fact]
+        public async Task Una_contrasena_permanente_crea_la_cuenta_sin_perfiles_y_sin_enviar_la_contrasena()
+        {
+            using var admin = await NuevoAdministradorAsync();
+            string email = TestApp.EmailUnico("permanente");
+
+            var respuesta = await admin.PostAsJsonAsync("/api/usuarios", Permanente(email));
+
+            Assert.Equal(HttpStatusCode.OK, respuesta.StatusCode);
+            var cuenta = await EnListadoAsync(admin, email);
+            Assert.NotNull(cuenta);
+            Assert.Empty(cuenta.Roles);
+            Assert.False(cuenta.DebeCambiarPassword);
+            Assert.DoesNotContain(factory.Correo.EnviadosA(email), c => c.Tipo == CorreoDePrueba.CuentaCreada);
+            Assert.DoesNotContain(factory.Correo.EnviadosA(email), c => c.Contenido.Contains("Permanente1"));
+        }
+
+        // E01-HU07 R2, R3, CA2: con la confirmación obligatoria recibe el correo de confirmación y, confirmado, entra sin cambiarla.
+        [Fact]
+        public async Task Con_contrasena_permanente_se_confirma_el_correo_y_se_entra_sin_que_se_pida_cambiarla()
+        {
+            using var admin = await NuevoAdministradorAsync();
+            string email = TestApp.EmailUnico("permanente.entra");
+            await admin.PostAsJsonAsync("/api/usuarios", Permanente(email));
+            using var cliente = factory.CrearCliente();
+
+            var antes = await IniciarSesionAsync(cliente, email, "Permanente1");
+            Assert.Contains("Account/CorreoSinConfirmar", antes.Headers.Location!.OriginalString);
+
+            Assert.Equal(HttpStatusCode.OK, (await cliente.GetAsync(factory.Correo.UltimoEnlaceDeConfirmacion(email))).StatusCode);
+            var despues = await IniciarSesionAsync(cliente, email, "Permanente1");
+
+            Assert.DoesNotContain("Account/", despues.Headers.Location!.OriginalString);
+            Assert.Equal(HttpStatusCode.OK, (await cliente.GetAsync("/api/mi-cuenta")).StatusCode);
+        }
+
+        // E01-HU07 RN2, CA3
+        [Theory]
+        [InlineData("abcde", "UsuarioPasswordLongitud")]
+        [InlineData("", "UsuarioPasswordObligatoria")]
+        public async Task Una_contrasena_permanente_demasiado_corta_o_vacia_no_crea_la_cuenta(string password, string clave)
+        {
+            using var admin = await NuevoAdministradorAsync();
+            string email = TestApp.EmailUnico("permanente.corta");
+
+            var respuesta = await admin.PostAsJsonAsync("/api/usuarios", Permanente(email, password));
+
+            Assert.Equal(clave, (await respuesta.LeerPeticionInvalidaAsync()).CodigoError);
+            Assert.Null(await EnListadoAsync(admin, email));
+        }
+
+        // E01-HU07 RN3, CA4
+        [Fact]
+        public async Task Con_contrasena_permanente_un_correo_existente_conserva_su_contrasena()
+        {
+            using var admin = await NuevoAdministradorAsync();
+            string email = TestApp.EmailUnico("permanente.existe");
+            await factory.CrearCuentaAsync(email);
+
+            var respuesta = await admin.PostAsJsonAsync("/api/usuarios", Permanente(email));
+
+            Assert.Equal("UsuarioEmailEnUso", (await respuesta.LeerPeticionInvalidaAsync()).CodigoError);
+            using var otro = factory.CrearCliente();
+            Assert.True(await otro.IntentarIniciarSesionAsync(email, TestApp.PasswordPorDefecto));
+            Assert.False(await factory.CrearCliente().IntentarIniciarSesionAsync(email, "Permanente1"));
+        }
+
+        // E01-HU07 R5, RN6: los mismos datos obligatorios y el mismo tratamiento del correo.
+        [Fact]
+        public async Task Con_contrasena_permanente_se_aplican_los_datos_obligatorios_y_el_correo_en_minusculas()
+        {
+            using var admin = await NuevoAdministradorAsync();
+            string sufijo = Guid.NewGuid().ToString("N");
+
+            var sinApellidos = Permanente($"sinap.{sufijo}@centro.org");
+            sinApellidos.Apellidos = null;
+            Assert.Equal("UsuarioApellidosObligatorios", (await (await admin.PostAsJsonAsync("/api/usuarios", sinApellidos)).LeerPeticionInvalidaAsync()).CodigoError);
+
+            var alta = await admin.PostAsJsonAsync("/api/usuarios", Permanente($" Perm.{sufijo}@Centro.org "));
+            Assert.Equal(HttpStatusCode.OK, alta.StatusCode);
+            Assert.NotNull(await EnListadoAsync(admin, $"perm.{sufijo}@centro.org"));
+        }
+
+        // E01-HU07 RN5, CA1: sin proveedor de correo (y sin confirmación obligatoria) se puede crear con contraseña permanente.
+        [Fact]
+        public async Task Sin_envio_de_correo_se_puede_crear_una_cuenta_con_contrasena_permanente()
+        {
+            using var app = factory.WithWebHostBuilder(b =>
+            {
+                b.UseSetting("Autenticacion:RequiereConfirmarEmail", "false");
+                b.ConfigureTestServices(services =>
+                {
+                    services.RemoveAll<ICorreoCredenciales>();
+                    services.AddScoped<ICorreoCredenciales, CorreoCredencialesNoDisponible>();
+                    services.RemoveAll<IEmailSender<UsuarioDominio>>();
+                    services.AddScoped<IEmailSender<UsuarioDominio>, IdentityNoOpEmailSender>();
+                });
+            });
+            string admin = TestApp.EmailUnico("admin-sincorreo");
+            await factory.CrearCuentaAsync(admin, roles: nameof(Rol.Administrador));
+            using var cliente = app.CrearCliente();
+            Assert.True(await cliente.IntentarIniciarSesionAsync(admin));
+            string email = TestApp.EmailUnico("permanente.sincorreo");
+
+            var respuesta = await cliente.PostAsJsonAsync("/api/usuarios", Permanente(email));
+
+            Assert.Equal(HttpStatusCode.OK, respuesta.StatusCode);
+            using var nuevo = app.CrearCliente();
+            Assert.True(await nuevo.IntentarIniciarSesionAsync(email, "Permanente1"));
+        }
+
+        // E01-HU07 R2, CA6
+        [Fact]
+        public async Task Si_la_confirmacion_de_una_contrasena_permanente_no_se_puede_enviar_la_cuenta_no_se_crea()
+        {
+            using var admin = await NuevoAdministradorAsync();
+            string email = TestApp.EmailUnico("permanente.falla");
+            factory.Correo.FallarEnviosA(email);
+
+            var respuesta = await admin.PostAsJsonAsync("/api/usuarios", Permanente(email));
+
+            Assert.Equal("UsuarioCorreoNoEnviado", (await respuesta.LeerPeticionInvalidaAsync()).CodigoError);
             Assert.Null(await EnListadoAsync(admin, email));
             Assert.Null(await LeerCuentaAsync(email, (_, c) => Task.FromResult(c)));
         }

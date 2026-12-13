@@ -101,9 +101,6 @@ namespace IrregularVerbs.DTO.Usuarios
         [JsonIgnore]
         public string? ConfirmarPassword { get; set; }
 
-        /// <summary>Exigir que la persona cambie la contraseña inicial en su primer inicio de sesión.</summary>
-        public bool ExigirCambioPassword { get; set; }
-
         /// <summary>
         /// En lugar de escribir la contraseña, generar una aleatoria y enviarla por correo a la persona, que tendrá que
         /// cambiarla en su primer inicio de sesión. Requiere usuarios locales y un proveedor de correo real.

@@ -1546,15 +1546,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Exigir que cambie la contraseña en su primer inicio de sesión.
-        /// </summary>
-        public static string UsuariosExigirCambioEtiqueta {
-            get {
-                return ResourceManager.GetString("UsuariosExigirCambioEtiqueta", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Busca una cadena traducida similar a Exigir cambio de contraseña.
         /// </summary>
         public static string UsuariosExigirCambioPassword {

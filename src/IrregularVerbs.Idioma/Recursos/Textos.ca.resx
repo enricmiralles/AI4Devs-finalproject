@@ -214,9 +214,6 @@
   <data name="UsuariosConfirmarPasswordEtiqueta" xml:space="preserve">
     <value>Confirmar la contrasenya</value>
   </data>
-  <data name="UsuariosExigirCambioEtiqueta" xml:space="preserve">
-    <value>Exigir que canviï la contrasenya en el primer inici de sessió</value>
-  </data>
   <data name="UsuariosSinPasswordAviso" xml:space="preserve">
     <value>La plataforma no admet usuari i contrasenya: el compte es crea sense contrasenya. La persona entrarà amb Microsoft o Google amb aquest correu electrònic, i el compte es vincularà automàticament.</value>
   </data>

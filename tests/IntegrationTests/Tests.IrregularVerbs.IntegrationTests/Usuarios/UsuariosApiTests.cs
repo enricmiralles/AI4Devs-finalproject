@@ -31,7 +31,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
             return await factory.IniciarSesionAsync(email);
         }
 
-        private static Task<HttpResponseMessage> CrearAsync(HttpClient admin, string email, string? password = TestApp.PasswordPorDefecto, bool exigirCambio = false)
+        private static Task<HttpResponseMessage> CrearAsync(HttpClient admin, string email, string? password = TestApp.PasswordPorDefecto)
         {
             return admin.PostAsJsonAsync("/api/usuarios", new CrearUsuarioRequest
             {
@@ -39,7 +39,6 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
                 Nombre = "Ana",
                 Apellidos = "Pérez",
                 Password = password,
-                ExigirCambioPassword = exigirCambio,
             });
         }
 
@@ -205,20 +204,6 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
             using var otro = factory.CrearCliente();
             Assert.False(await otro.IntentarIniciarSesionAsync(email, TestApp.PasswordPorDefecto));
             Assert.True(await otro.IntentarIniciarSesionAsync(email, nueva));
-        }
-
-        [Fact]
-        public async Task El_alta_puede_exigir_el_cambio_de_la_contrasena_inicial()
-        {
-            using var admin = await NuevoAdministradorAsync();
-            string email = TestApp.EmailUnico("altacambio");
-            await (await CrearAsync(admin, email, exigirCambio: true)).LeerAsync<CrearUsuarioResultadoDTO>();
-            await ConfirmarEmailAsync(email);
-
-            using var cliente = factory.CrearCliente();
-            var login = await IniciarSesionAsync(cliente, email, TestApp.PasswordPorDefecto);
-
-            Assert.Contains("Account/CambioPasswordObligatorio", login.Headers.Location?.OriginalString);
         }
 
         [Fact]

@@ -239,12 +239,6 @@ else
                             <ValidationMessage For="() => formulario.ConfirmarPassword" class="text-danger" />
                             </div>
                         </div>
-                        <div class="col-12">
-                            <div class="form-check">
-                                <InputCheckbox @bind-Value="formulario.ExigirCambioPassword" id="nuevoExigirCambio" class="form-check-input" />
-                                <label class="form-check-label" for="nuevoExigirCambio">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosExigirCambioEtiqueta)]</label>
-                            </div>
-                        </div>
                     }
                     else if (!Datos.UsuariosLocales)
                     {
@@ -435,7 +429,6 @@ else
         if (!escribePassword)
         {
             formulario.Password = null;
-            formulario.ExigirCambioPassword = false;
         }
 
         formulario.EnviarCredencialesPorCorreo = enviarPorCorreo;
@@ -472,7 +465,6 @@ else
         {
             formulario.Password = null;
             formulario.ConfirmarPassword = null;
-            formulario.ExigirCambioPassword = false;
         }
     }
 

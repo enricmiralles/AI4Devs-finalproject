@@ -171,5 +171,77 @@ namespace Tests.IrregularVerbs.UnitTests.Application.AdministracionUsuarios.Comm
 
             await AssertClave("UsuarioCorreoNoEnviado", Crear(Invitacion(), exigeConfirmar: true));
         }
+
+        private static CrearUsuarioRequest Permanente(string? password = "Permanente1") => new()
+        {
+            Email = "marta@centro.org",
+            Nombre = "Marta",
+            Apellidos = "Gil",
+            Password = password,
+        };
+
+        // E01-HU07 R3, RN4, CA1: la contraseña permanente no lleva la marca ni envía ninguna contraseña por correo.
+        [Fact]
+        public async Task La_contrasena_permanente_no_lleva_la_marca_ni_envia_credenciales_ni_perfiles()
+        {
+            await this.Crear(Permanente());
+
+            Assert.False(this.creada!.DebeCambiarPassword);
+            await this.userManager.Received(1).CreateAsync(this.creada, "Permanente1");
+            await this.correoCredenciales.DidNotReceiveWithAnyArgs().EnviarCuentaCreadaAsync(default!, default!, default!, default);
+            await this.userManager.DidNotReceiveWithAnyArgs().AddToRoleAsync(default!, default!);
+        }
+
+        // E01-HU07 R2: sin confirmación obligatoria no se envía ningún correo.
+        [Fact]
+        public async Task La_contrasena_permanente_sin_confirmacion_obligatoria_no_envia_ningun_correo()
+        {
+            await this.Crear(Permanente(), exigeConfirmar: false);
+
+            await this.emailSender.DidNotReceiveWithAnyArgs().SendConfirmationLinkAsync(default!, default!, default!);
+        }
+
+        // E01-HU07 R2, CA6
+        [Fact]
+        public async Task La_contrasena_permanente_con_confirmacion_obligatoria_envia_la_confirmacion_sin_la_contrasena()
+        {
+            await this.Crear(Permanente(), exigeConfirmar: true);
+
+            Assert.False(this.creada!.EmailConfirmed);
+            await this.emailSender.Received(1).SendConfirmationLinkAsync(this.creada, "marta@centro.org",
+                Arg.Is<string>(e => e.StartsWith("https://plataforma.example/Account/ConfirmEmail") && !e.Contains("Permanente1")));
+        }
+
+        [Fact]
+        public async Task Si_la_confirmacion_de_una_contrasena_permanente_no_se_puede_enviar_se_rechaza()
+        {
+            this.emailSender.SendConfirmationLinkAsync(Arg.Any<UsuarioDominio>(), Arg.Any<string>(), Arg.Any<string>())
+                .Returns(Task.FromException(new InvalidOperationException("detalle técnico")));
+
+            await AssertClave("UsuarioCorreoNoEnviado", Crear(Permanente(), exigeConfirmar: true));
+        }
+
+        // E01-HU07 RN2, CA3
+        [Theory]
+        [InlineData(null, "UsuarioPasswordObligatoria")]
+        [InlineData("", "UsuarioPasswordObligatoria")]
+        [InlineData("abcde", "UsuarioPasswordLongitud")]
+        public async Task La_contrasena_permanente_es_obligatoria_y_de_al_menos_6_caracteres(string? password, string clave)
+        {
+            await AssertClave(clave, Crear(Permanente(password)));
+
+            await this.userManager.DidNotReceiveWithAnyArgs().CreateAsync(default!, default!);
+        }
+
+        // E01-HU07 RN3, CA4
+        [Fact]
+        public async Task Con_contrasena_permanente_un_correo_existente_no_cambia_la_cuenta()
+        {
+            this.userManager.FindByEmailAsync("marta@centro.org").Returns(new UsuarioDominio { Id = 1 });
+
+            await AssertClave("UsuarioEmailEnUso", Crear(Permanente()));
+
+            await this.userManager.DidNotReceiveWithAnyArgs().CreateAsync(default!, default!);
+        }
     }
 }

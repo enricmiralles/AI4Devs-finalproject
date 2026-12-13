@@ -31,7 +31,7 @@ usuario (AGENTS.md).
 ## 4. Comprobación de conjunto
 
 - [x] 4.1 Suites completas: `dotnet test IrregularVerbs.slnx --filter "Category!=Integration&Category!=E2E"` y `dotnet test tests/IntegrationTests/Tests.IrregularVerbs.IntegrationTests` en verde (incluidos `CambioPasswordObligatorioTests`, `RevocacionSesionTests`, `UsuariosApiTests`).
-- [ ] 4.2 E2E: comprobar que ningún test de `tests/E2E` usa las páginas retiradas; si alguno lo hace, adaptarlo. Verificación: `docker compose -f docker-compose.tests.yml up -d --build --wait` y `dotnet test tests/E2E/Tests.IrregularVerbs.E2E` en verde.
+- [x] 4.2 E2E: comprobar que ningún test de `tests/E2E` usa las páginas retiradas; si alguno lo hace, adaptarlo. Verificación: `docker compose -f docker-compose.tests.yml up -d --build --wait` y `dotnet test tests/E2E/Tests.IrregularVerbs.E2E` en verde.
 
 ## Workflow follow-up
 

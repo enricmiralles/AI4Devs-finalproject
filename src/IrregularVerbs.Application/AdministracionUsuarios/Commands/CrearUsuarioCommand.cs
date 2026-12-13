@@ -125,7 +125,9 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
                 usuario.EmailConfirmed = !this.autenticacionSettings.ExigeConfirmarEmail;
             }
 
-            if (datos.ExigirCambioPassword || datos.EnviarCredencialesPorCorreo)
+            // Solo la invitación obliga a cambiar la contraseña. La contraseña permanente escrita por el Administrador no lleva la
+            // marca (E01-HU07 R3).
+            if (datos.EnviarCredencialesPorCorreo)
             {
                 usuario.ExigirCambioPassword();
             }
@@ -145,13 +147,15 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
             {
                 await this.EnviarAsync(email, () => this.correoCredenciales.EnviarCuentaCreadaAsync(
                     email, NombrePersona.Mostrar(usuario.Nombre, usuario.Apellidos, email), password!, cancellationToken));
+            }
 
-                if (this.autenticacionSettings.ExigeConfirmarEmail)
-                {
-                    string enlace = await EnlaceConfirmacionCorreo.ConstruirAsync(this.userManager, this.direccionPublica, usuario);
-                    await this.EnviarAsync(email, () => this.emailSender.SendConfirmationLinkAsync(
-                        usuario, email, System.Text.Encodings.Web.HtmlEncoder.Default.Encode(enlace)));
-                }
+            // Si la instalación exige confirmar el correo y la cuenta nace sin confirmar (invitación o contraseña permanente),
+            // la persona recibe el correo de confirmación, sin la contraseña (E01-HU06 R7, E01-HU07 R2).
+            if (this.autenticacionSettings.ExigeConfirmarEmail && !usuario.EmailConfirmed)
+            {
+                string enlace = await EnlaceConfirmacionCorreo.ConstruirAsync(this.userManager, this.direccionPublica, usuario);
+                await this.EnviarAsync(email, () => this.emailSender.SendConfirmationLinkAsync(
+                    usuario, email, System.Text.Encodings.Web.HtmlEncoder.Default.Encode(enlace)));
             }
 
             return new CrearUsuarioResultadoDTO { IdUsuario = usuario.Id };
@@ -176,7 +180,7 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
             if (!this.autenticacionSettings.LocalUsers)
             {
                 // Sin usuarios locales la cuenta no tiene contraseña: entra con un proveedor externo.
-                if (!string.IsNullOrEmpty(datos.Password) || datos.ExigirCambioPassword || datos.EnviarCredencialesPorCorreo)
+                if (!string.IsNullOrEmpty(datos.Password) || datos.EnviarCredencialesPorCorreo)
                 {
                     throw new ValidationException("UsuarioPasswordNoAdmitida", string.Empty, null);
                 }

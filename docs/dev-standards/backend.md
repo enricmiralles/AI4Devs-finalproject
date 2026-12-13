@@ -171,9 +171,11 @@ contraseña inicial si hay usuarios locales), editar el nombre y los apellidos (
   (DTO y command, que repite las reglas con `ValidationException`); el correo se recorta y se guarda en minúsculas; un correo que
   ya tiene cuenta (también inactiva) da `UsuarioEmailEnUso` sin cambiar nada ni enviar nada. La forma de alta se elige en el modal:
   **invitación** (contraseña aleatoria enviada por correo, marca de cambio obligatorio, solo con proveedor de correo real) o
-  contraseña escrita. Con la invitación, si la instalación exige confirmar el correo (`ExigeConfirmarEmail`) la cuenta queda sin
-  confirmar y se envía también el correo de confirmación, con el enlace construido con `IDireccionPublica`
-  (`EnlaceConfirmacionCorreo`, ADR-T-0006); sin esa exigencia queda confirmada. Los envíos van dentro de la transacción y un
+  **contraseña permanente** (E01-HU07: la escribe el Administrador dos veces, de 6 a 100 caracteres, sin marca de cambio y sin
+  enviarla por correo; no depende del proveedor de correo). No hay otra forma: exigir el cambio a una cuenta existente se hace
+  desde el listado. Si la instalación exige confirmar el correo (`ExigeConfirmarEmail`), la cuenta nace sin confirmar y se envía
+  el correo de confirmación, con el enlace construido con `IDireccionPublica` (`EnlaceConfirmacionCorreo`, ADR-T-0006), en
+  cualquiera de las dos formas; sin esa exigencia, la invitación queda confirmada (la contraseña solo llega a ese buzón). Los envíos van dentro de la transacción y un
   fallo se registra y sale como `UsuarioCorreoNoEnviado`: la cuenta no se crea. El enlace al inicio de sesión del correo de
   credenciales también usa `IDireccionPublica`.
 - Las páginas a las que se llega tras demostrar ser titular de la cuenta ("Confirma tu correo", "Cambia tu contraseña") usan un
