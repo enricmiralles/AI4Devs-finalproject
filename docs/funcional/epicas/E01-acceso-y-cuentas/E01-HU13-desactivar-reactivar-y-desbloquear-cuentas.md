@@ -26,7 +26,7 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 | ID | Requerimiento |
 |---|---|
 | R1 | El administrador puede desactivar una cuenta. Desde ese momento no se puede entrar con ella. Con la contraseña correcta se ve el mensaje de cuenta inactiva; con una incorrecta, el de acceso no válido, sin referencia al estado de la cuenta (E01-HU01 RN6). |
-| R2 | Si la persona tenía la sesión abierta, se cierra al momento. |
+| R2 | Si la persona tenía la sesión abierta, se cierra como mucho en el minuto siguiente. |
 | R3 | El administrador puede reactivar una cuenta inactiva. La persona vuelve a entrar con su contraseña y conserva sus datos, sus cursos y sus resultados. Reactivar levanta también el bloqueo temporal que hubiera. |
 | R4 | El administrador puede desbloquear una cuenta bloqueada temporalmente, sin esperar a que pase el tiempo. *El profesor también puede, para los alumnos de sus cursos activos ([E03-HU07](../E03-cursos/E03-HU07-desactivar-reactivar-y-desbloquear-a-un-alumno.md)).* |
 | R5 | El listado de usuarios indica si cada cuenta está activa, inactiva, bloqueada temporalmente o pendiente de confirmar el correo, y se puede filtrar por esa situación. Por defecto muestra todas las cuentas. |
@@ -56,7 +56,7 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 
 - **Dado** que la persona tiene la sesión abierta
 - **Cuando** desactivo su cuenta
-- **Entonces** su sesión se cierra al momento y ya no puede volver a entrar
+- **Entonces** su sesión se cierra como mucho en el minuto siguiente y ya no puede volver a entrar
 
 ### CA3: Reactivar una cuenta
 
@@ -143,3 +143,4 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 | 2026-12-10 | Varios administradores: se puede desactivar la cuenta de otro administrador (RN1; ADR-N-0015) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Nota en R4: el profesor también desbloquea a los alumnos de sus cursos activos (E03-HU07, ADR-N-0017) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-13 | El mensaje de cuenta inactiva solo se muestra con la contraseña correcta (R1, CA1; E01-HU01 RN6, ADR-N-0024) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-13 | El cierre de la sesión abierta pasa de «al momento» a «como mucho en el minuto siguiente» (R2, CA2), como en E01-HU03, E01-HU04 y E01-HU18 | Enric Miralles (redacción asistida por IA) |
