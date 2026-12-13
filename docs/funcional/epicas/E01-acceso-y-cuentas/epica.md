@@ -79,7 +79,7 @@ Hasta entonces, el acceso con Google no se activa en ninguna instalación.
 | Historia | Título | Prioridad | Estado |
 |---|---|---|---|
 | [E01-HU01](E01-HU01-iniciar-y-cerrar-sesion.md) | Iniciar y cerrar sesión con correo y contraseña | Alta | Validada |
-| [E01-HU02](E01-HU02-bloqueo-temporal-por-intentos-fallidos.md) | Bloqueo temporal por intentos fallidos | Alta | Pendiente de validar |
+| [E01-HU02](E01-HU02-bloqueo-temporal-por-intentos-fallidos.md) | Bloqueo temporal por intentos fallidos | Alta | Validada |
 | [E01-HU03](E01-HU03-cambio-obligatorio-de-contrasena.md) | Cambio obligatorio de contraseña | Alta | Pendiente de validar |
 | [E01-HU04](E01-HU04-recuperar-contrasena-olvidada.md) | Recuperar la contraseña olvidada | Alta | Pendiente de validar |
 | [E01-HU05](E01-HU05-mi-cuenta.md) | Mi cuenta: cambiar la contraseña | Alta | Pendiente de validar |

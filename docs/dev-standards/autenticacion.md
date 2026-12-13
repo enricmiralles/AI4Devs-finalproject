@@ -58,6 +58,11 @@ seguridad (cambio de contraseña, 2FA, quitar un login externo...) cierra sus se
   también usado por `SecurityStampValidatorOptions` en `Program.cs`). Cada revalidación consulta la BD.
 - **Access tokens ya emitidos: hasta que caducan** (JWT validados sin consultar la BD).
 
+Restablecer la contraseña también **levanta el bloqueo temporal** de la cuenta y reinicia su recuento de intentos (E01-HU02, R8),
+para que la persona entre enseguida con la nueva: lo hacen el Administrador (`RestablecerPasswordUsuarioCommand`) y el enlace de
+recuperación (`ResetPasswordCommand`, solo si la contraseña nueva se acepta). Todos usan `LevantarBloqueo.AplicarAsync`
+(`IrregularVerbs.Application/Usuario`), igual que `DesbloquearUsuarioCommand`.
+
 **Páginas con sesión sin caché.** `UseSinCachePaginasAutenticadas` (`IrregularVerbsWeb/Infrastructure`, justo después de
 `UseAuthentication`) añade `Cache-Control: no-store` a las respuestas HTML de una persona con sesión, para que tras cerrar la
 sesión el botón Atrás no muestre una pantalla protegida desde la caché del navegador. No afecta a las anónimas, a la API ni a
@@ -116,7 +121,11 @@ seed) no ven pantalla; uno con `ConsentType.Explicit` o `Systematic` pasa por `/
 - `UserRegistration`: si las personas pueden darse de alta por sí mismas. Por defecto `false`
   ([ADR-T-0004](adr-tecnico.md#adr-t-0004-alta-de-cuentas-sin-autorregistro-con-la-autenticación-existente)): las cuentas las crea
   el Administrador. La factoría de integración lo fuerza a `true` para probar el registro (ver [tests.md](tests.md)).
-- `Bloqueo:IntentosMaximos` y `Bloqueo:MinutosBloqueo`: bloqueo temporal por intentos fallidos.
+- `Bloqueo:IntentosMaximos` y `Bloqueo:MinutosBloqueo`: bloqueo temporal por intentos fallidos (5 y 15 por defecto). El intento
+  que lo activa muestra el acceso no válido, como cualquier contraseña incorrecta; el mensaje de bloqueo solo se ve con la
+  contraseña correcta (ADR-N-0024). Lo levantan el paso del tiempo, el desbloqueo del Administrador o una contraseña nueva.
+  Todo flujo nuevo que fije la contraseña de otra persona o reactive su cuenta (E01-HU04, E01-HU13, E01-HU15) MUST llamar a
+  `LevantarBloqueo.AplicarAsync` tras el cambio.
 
 "Hay proveedor de correo real" significa que el `IEmailSender<Usuario>` registrado no es `INoOpEmailSender` (mismo criterio que la
 comprobación de arranque). Las páginas de Identity son estáticas en el servidor, así que lo comprueban inyectando ese servicio y

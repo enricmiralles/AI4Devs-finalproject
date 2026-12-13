@@ -74,6 +74,9 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
             CuentaAdministrada.Comprobar(await this.userManager.UpdateAsync(cuenta));
             CuentaAdministrada.Comprobar(await this.userManager.UpdateSecurityStampAsync(cuenta));
 
+            // Con una contraseña nueva la persona debe poder entrar enseguida, aunque la cuenta estuviera bloqueada (E01-HU02, R8).
+            CuentaAdministrada.Comprobar(await LevantarBloqueo.AplicarAsync(this.userManager, cuenta));
+
             // Dentro de la transacción: si el correo falla, la contraseña anterior se conserva.
             await this.correoCredenciales.EnviarPasswordRestablecidaAsync(
                 email, NombrePersona.Mostrar(cuenta.Nombre, cuenta.Apellidos, email), password, cancellationToken);

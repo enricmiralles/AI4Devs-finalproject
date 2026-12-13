@@ -3,10 +3,10 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E01 — Acceso y cuentas](epica.md) |
-| Estado | Pendiente de validar |
+| Estado | Validada |
 | Prioridad | Alta |
 | Perfil | Administrador, Profesor, Alumno |
-| Validada por | — |
+| Validada por | Enric Miralles (2026-12-13) |
 
 ## Historia
 
@@ -130,3 +130,4 @@ actuales: 5 intentos y 15 minutos.
 | 2026-12-10 | Solo cuentas locales: entrar con Google durante el bloqueo se mueve a E09-HU01 (R7, RN5, CA6; ADR-N-0013) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Enlace a la decisión vigente (ADR-N-0012 sustituye a ADR-N-0011) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-13 | El mensaje de bloqueo temporal solo se muestra con la contraseña correcta; con una incorrecta, acceso no válido, también en el intento que activa el bloqueo (R3, RN3, CA1, nuevo CA2b; E01-HU01 RN6, ADR-N-0024) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-13 | Pasa a Validada | Enric Miralles (redacción asistida por IA) |
