@@ -3,10 +3,10 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E01 — Acceso y cuentas](epica.md) |
-| Estado | Pendiente de validar |
+| Estado | Validada |
 | Prioridad | Alta |
 | Perfil | Administrador, Profesor, Alumno |
-| Validada por | — |
+| Validada por | Enric Miralles (2026-12-13) |
 
 ## Historia
 
@@ -52,7 +52,8 @@ con Google lo define E10-HU01.
 
 - **Dado** que se me está pidiendo una contraseña nueva
 - **Cuando** intento ir a otra pantalla de la plataforma
-- **Entonces** vuelvo a la pantalla de cambio de contraseña
+- **Entonces** no puedo usarla, porque todavía no he entrado: se me pide iniciar sesión y, al volver a entrar con mi
+  contraseña, vuelvo a la pantalla de cambio de contraseña
 
 ### CA3: Contraseña que no cumple los requisitos
 
@@ -116,3 +117,5 @@ con Google lo define E10-HU01.
 | 2026-12-09 | Revisión de casos límite: la contraseña exige 6 caracteres y nada más; al cambiarla se cierran las demás sesiones (R8, CA8) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Solo cuentas locales: lo relativo a Google se mueve a E09-HU01 (R6, CA6) y E09-HU04 (R7, CA7) (ADR-N-0013) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Enlace a ADR-N-0012, que afecta a esta historia | Enric Miralles (redacción asistida por IA) |
+| 2026-12-13 | Pasa a Validada | Enric Miralles (redacción asistida por IA) |
+| 2026-12-13 | CA2 precisado (nueva validación): mientras se pide el cambio no se ha entrado, así que otra pantalla pide iniciar sesión y, al volver a entrar, se vuelve a la de cambio | Enric Miralles (redacción asistida por IA) |
