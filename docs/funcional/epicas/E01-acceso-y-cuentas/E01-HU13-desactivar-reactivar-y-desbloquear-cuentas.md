@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E01 — Acceso y cuentas](epica.md) |
-| Estado | Pendiente de validar |
+| Estado | Validada |
 | Prioridad | Alta |
 | Perfil | Administrador |
 | Validada por | — |
@@ -144,3 +144,4 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 | 2026-12-10 | Nota en R4: el profesor también desbloquea a los alumnos de sus cursos activos (E03-HU07, ADR-N-0017) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-13 | El mensaje de cuenta inactiva solo se muestra con la contraseña correcta (R1, CA1; E01-HU01 RN6, ADR-N-0024) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-13 | El cierre de la sesión abierta pasa de «al momento» a «como mucho en el minuto siguiente» (R2, CA2), como en E01-HU03, E01-HU04 y E01-HU18 | Enric Miralles (redacción asistida por IA) |
+| 2026-12-13 | Validada | Enric Miralles |
