@@ -1,4 +1,5 @@
 using IrregularVerbs.Application.Behaviours.Authorization;
+using IrregularVerbs.Application.Usuario;
 using IrregularVerbs.Shared;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
@@ -34,8 +35,7 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
         {
             UsuarioDominio cuenta = await CuentaAdministrada.ObtenerAsync(this.userManager, request.IdUsuario);
 
-            CuentaAdministrada.Comprobar(await this.userManager.SetLockoutEndDateAsync(cuenta, null));
-            CuentaAdministrada.Comprobar(await this.userManager.ResetAccessFailedCountAsync(cuenta));
+            CuentaAdministrada.Comprobar(await LevantarBloqueo.AplicarAsync(this.userManager, cuenta));
 
             return Unit.Value;
         }

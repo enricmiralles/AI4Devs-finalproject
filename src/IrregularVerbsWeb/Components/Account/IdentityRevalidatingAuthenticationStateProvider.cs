@@ -57,7 +57,8 @@ internal sealed class IdentityRevalidatingAuthenticationStateProvider    : Reval
     private async Task<bool> ValidateSecurityStampAsync(UserManager<IrregularVerbs.Domain.Usuario.Usuario> userManager, ClaimsPrincipal principal)
     {
         var user = await userManager.GetUserAsync(principal);
-        if (user is null)
+        // Una cuenta inactiva (Usuario.Activa) pierde también la sesión del circuito.
+        if (user is not { Activa: true })
         {
             return false;
         }

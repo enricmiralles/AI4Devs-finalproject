@@ -23,6 +23,13 @@ namespace IrregularVerbs.Application.Usuario.Auth.PasswordRecovery
             }
 
             var result = await userManager.ResetPasswordAsync(user, request.Code, request.Password);
+
+            // Solo con una contraseña nueva válida (si no, el bloqueo se mantiene): la persona entra enseguida (E01-HU02, R8).
+            if (result.Succeeded)
+            {
+                result = await LevantarBloqueo.AplicarAsync(userManager, user);
+            }
+
             return new ResetPasswordResult(true, result.Succeeded, result.Errors.Select(e => e.Description).ToArray());
         }
     }

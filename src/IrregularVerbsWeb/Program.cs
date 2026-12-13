@@ -230,7 +230,8 @@ builder.Services.AddIdentityCore<IrregularVerbs.Domain.Usuario.Usuario>(options 
     })
     .AddRoles<IdentityRole<int>>()
     .AddEntityFrameworkStores<DbContext>()
-    .AddSignInManager()
+    // Rechaza las cuentas inactivas (Usuario.Activa) en el acceso, la revalidación de la cookie y los refresh tokens.
+    .AddSignInManager<IrregularVerbsWeb.InfrastructureWeb.SignInManagerPlataforma>()
     //Clase que permite personalizar los claims que se incluyen en la cookie, y wasm.
     .AddClaimsPrincipalFactory<CustomClaimsPrincipalFactory>()
     // Errores de Identity traducidos (es/ca) en lugar de en inglés.
@@ -740,6 +741,8 @@ app.UseRequestLocalization(options =>
 app.UseDisponibilidadPaginasCuenta(autenticacionSettings, hayProveedorCorreo);
 
 app.UseAuthentication();
+// Las páginas de una persona con sesión no se guardan en la caché del navegador (cerrar sesión + Atrás, E01-HU01).
+app.UseSinCachePaginasAutenticadas();
 app.UseAuthorization();
 
 // Después de la autorización: la política de ClientLogsController cuenta por usuario cuando hay sesión.

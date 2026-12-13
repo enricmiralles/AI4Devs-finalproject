@@ -1950,5 +1950,14 @@ namespace IrregularVerbs.Idioma.Recursos {
                 return ResourceManager.GetString("UsuariosFiltroTodos", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Tu cuenta está inactiva y no puede iniciar sesión. Si crees que es un error, contacta con tu centro..
+        /// </summary>
+        public static string LoginCuentaInactiva {
+            get {
+                return ResourceManager.GetString("LoginCuentaInactiva", resourceCulture);
+            }
+        }
     }
 }

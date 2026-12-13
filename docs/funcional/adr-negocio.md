@@ -20,7 +20,7 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-N-0009](#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella) | Contraseña propia en todas las cuentas y acceso con Google independiente de ella | 2026-12-09 | Aceptada |
 | [ADR-N-0010](#adr-n-0010-cuenta-mínima-bloqueo-temporal-de-la-contraseña-y-desactivación-de-cuentas) | Cuenta mínima, bloqueo temporal de la contraseña y desactivación de cuentas | 2026-12-09 | Sustituida por ADR-N-0011 |
 | [ADR-N-0011](#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor) | Cuenta mínima sin desvincular Google y gestión de cuentas por el administrador y el profesor | 2026-12-09 | Sustituida por ADR-N-0012 |
-| [ADR-N-0012](#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas) | Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas | 2026-12-09 | Aceptada |
+| [ADR-N-0012](#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas) | Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas | 2026-12-09 | Sustituida por ADR-N-0024 |
 | [ADR-N-0013](#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse) | El acceso con Google pasa a una épica propia, la última en implementarse | 2026-12-10 | Aceptada |
 | [ADR-N-0014](#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos) | Catálogo precargado y ciclo de vida de sus verbos | 2026-12-10 | Aceptada |
 | [ADR-N-0015](#adr-n-0015-varios-administradores) | Varios administradores | 2026-12-10 | Aceptada |
@@ -32,6 +32,7 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-N-0021](#adr-n-0021-la-corrección-con-ia-pasa-a-una-épica-propia-e09-y-solo-actúa-sobre-lo-incorrecto) | La corrección con IA pasa a una épica propia (E09) y solo actúa sobre lo incorrecto | 2026-12-10 | Aceptada |
 | [ADR-N-0022](#adr-n-0022-la-prueba-se-responde-verbo-a-verbo-con-detalle-de-errores-al-terminar-y-se-descarta-si-no-se-envía-a-tiempo) | La prueba se responde verbo a verbo, con detalle de errores al terminar, y se descarta si no se envía a tiempo | 2026-12-10 | Aceptada |
 | [ADR-N-0023](#adr-n-0023-seguimiento-e-historial-vistas-del-alumno-y-del-profesor) | Seguimiento e historial: vistas del alumno y del profesor | 2026-12-10 | Aceptada |
+| [ADR-N-0024](#adr-n-0024-los-mensajes-que-impiden-entrar-solo-se-muestran-con-la-contraseña-correcta) | Los mensajes que impiden entrar solo se muestran con la contraseña correcta | 2026-12-13 | Aceptada |
 
 ## Decisiones
 
@@ -527,7 +528,7 @@ Opción elegida: «sustituir ADR-N-0010», porque los cambios afectan a lo que p
 
 ## ADR-N-0012: Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas
 
-- **Estado:** Aceptada
+- **Estado:** Sustituida por ADR-N-0024
 - **Fecha:** 2026-12-09
 - **Decisores:** Responsable de producto (Enric Miralles)
 
@@ -1263,6 +1264,48 @@ ronda?» y a «¿cuánto estudia este alumno?» con el mismo dato.
 - Sustituye a: —
 - Ámbito: PRD, 4.1 (seguimiento e historial), 7 y 8; E08
 - Relacionadas: ADR-N-0007, ADR-N-0017, ADR-N-0020, ADR-N-0022
+
+## ADR-N-0024: Los mensajes que impiden entrar solo se muestran con la contraseña correcta
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-13
+- **Decisores:** Responsable de producto (Enric Miralles)
+
+### Contexto y planteamiento del problema
+
+ADR-N-0012 fijó que, cuando varias situaciones impiden entrar con contraseña, se muestra el mensaje de la primera, y que
+la cuenta inactiva lo muestra sea cual sea la contraseña. Así, quien escribe una contraseña incorrecta ve que la cuenta
+está inactiva. Al validar E01-HU01 se decidió que no debe ser así.
+
+### Opciones consideradas
+
+1. Mantener lo decidido en ADR-N-0012: la cuenta inactiva muestra su mensaje con cualquier contraseña.
+2. Mostrar los mensajes de situación solo con la contraseña correcta; con una incorrecta, siempre el de acceso no válido.
+
+### Resultado de la decisión
+
+Opción elegida: «mostrar los mensajes de situación solo con la contraseña correcta», porque con una contraseña
+incorrecta no se detalla nada de la cuenta.
+
+- Con una contraseña incorrecta, el mensaje es siempre el de acceso no válido, sin detallar si la cuenta está inactiva,
+  pendiente de confirmar el correo o con bloqueo temporal.
+- Con la contraseña correcta y varias situaciones a la vez, se muestra solo el mensaje de la primera de esta lista:
+  1) cuenta inactiva; 2) cuenta pendiente de confirmar el correo; 3) bloqueo temporal.
+- Sustituye solo este punto («Entrar», primer apartado) de ADR-N-0012: el resto de sus reglas sigue vigente.
+
+#### Consecuencias de la decisión
+
+- Bueno, porque quien no conoce la contraseña no averigua el estado de la cuenta.
+- Neutral, porque el intento fallido que activa el bloqueo temporal muestra el acceso no válido; el bloqueo se ve en el
+  intento siguiente con la contraseña correcta.
+- Neutral, porque los mensajes de bloqueo temporal y de cuenta inactiva siguen revelando que el correo tiene cuenta, pero
+  solo a quien escribe la contraseña correcta.
+
+### Más información
+
+- Sustituye a: ADR-N-0012 (solo el punto indicado)
+- Ámbito: E01 (E01-HU01, E01-HU02, E01-HU13)
+- Relacionadas: ADR-N-0012
 
 ## Plantilla de una decisión
 

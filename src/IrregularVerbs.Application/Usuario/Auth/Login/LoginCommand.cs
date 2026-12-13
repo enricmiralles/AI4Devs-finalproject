@@ -11,6 +11,10 @@ namespace IrregularVerbs.Application.Usuario.Auth.Login
     [SinReglasAcceso("Flujo de cuenta anterior a la sesión: lo llaman las páginas de Identity antes de que exista la sesión.")]
     public sealed record LoginCommand(string Email, string Password, bool RememberMe) : ICommand<LoginResult>;
 
+    /// <param name="CuentaInactiva">
+    /// La contraseña es correcta pero la cuenta está inactiva (<see cref="Domain.Usuario.Usuario.Activa"/>): no entra y se le
+    /// dice que está inactiva. Con una contraseña incorrecta nunca se informa (RN6 de E01-HU01).
+    /// </param>
     /// <param name="TokenCorreoSinConfirmar">
     /// Si la contraseña es correcta pero la cuenta todavía no ha confirmado su email, token para la página
     /// "Confirma tu correo electrónico" (<see cref="Registration.TokenCorreoSinConfirmar"/>).
@@ -20,7 +24,8 @@ namespace IrregularVerbs.Application.Usuario.Auth.Login
     /// (<see cref="Registration.TokenCambioPassword"/>). La sesión no se inicia hasta elegir una contraseña nueva.
     /// </param>
     public sealed record LoginResult(
-        bool Succeeded, bool RequiresTwoFactor, bool IsLockedOut, string? TokenCorreoSinConfirmar = null, string? TokenCambioPassword = null);
+        bool Succeeded, bool RequiresTwoFactor, bool IsLockedOut, string? TokenCorreoSinConfirmar = null, string? TokenCambioPassword = null,
+        bool CuentaInactiva = false);
 
     public sealed class LoginHandler(
         SignInManager<Domain.Usuario.Usuario> signInManager,
@@ -30,69 +35,62 @@ namespace IrregularVerbs.Application.Usuario.Auth.Login
         IOptions<AutenticacionSettings> autenticacionSettings)
         : IRequestHandler<LoginCommand, LoginResult>
     {
+        private static readonly LoginResult AccesoNoValido = new(false, false, false);
+
         public async Task<LoginResult> Handle(LoginCommand request, CancellationToken cancellationToken)
         {
             // Sin usuarios locales (Autenticacion:LocalUsers = false) no se acepta usuario y contraseña.
             if (!autenticacionSettings.Value.LocalUsers)
             {
-                return new LoginResult(false, false, false);
+                return AccesoNoValido;
             }
 
-            // Cambio de contraseña exigido por el Administrador: se comprueba la contraseña sin iniciar la sesión.
-            var cuenta = await userManager.FindByNameAsync(request.Email);
-            if (cuenta is { DebeCambiarPassword: true })
+            // El correo se compara sin espacios al principio ni al final (R9); Identity ya ignora las mayúsculas.
+            var cuenta = await userManager.FindByNameAsync(request.Email.Trim());
+            if (cuenta is null)
             {
-                var comprobacion = await signInManager.CheckPasswordSignInAsync(cuenta, request.Password, lockoutOnFailure: true);
+                return AccesoNoValido;
+            }
 
-                if (comprobacion.Succeeded)
+            // RN6: lo que impide entrar (inactiva, sin confirmar, bloqueo) solo se muestra con la contraseña correcta. Con una
+            // incorrecta, siempre el acceso no válido; el intento cuenta para el bloqueo salvo que la cuenta ya esté bloqueada.
+            if (!await userManager.CheckPasswordAsync(cuenta, request.Password))
+            {
+                if (!await userManager.IsLockedOutAsync(cuenta))
                 {
-                    return new LoginResult(false, false, false, TokenCambioPassword: tokenCambioPassword.Emitir(await userManager.GetUserIdAsync(cuenta)));
+                    await userManager.AccessFailedAsync(cuenta);
                 }
 
-                if (!comprobacion.IsNotAllowed)
-                {
-                    return new LoginResult(false, false, comprobacion.IsLockedOut);
-                }
+                return AccesoNoValido;
             }
 
-            // Los intentos fallidos cuentan para el bloqueo temporal de la cuenta (Autenticacion:Bloqueo).
-            var result = await signInManager.PasswordSignInAsync(
-                request.Email, request.Password, request.RememberMe, lockoutOnFailure: true);
-
-            if (result.IsNotAllowed)
+            // Con la contraseña correcta y varias situaciones a la vez, solo la primera: inactiva, sin confirmar, bloqueada.
+            if (!cuenta.Activa)
             {
-                return await TratarNoPermitidoAsync(request);
+                return new LoginResult(false, false, false, CuentaInactiva: true);
             }
 
-            return new LoginResult(result.Succeeded, result.RequiresTwoFactor, result.IsLockedOut);
-        }
-
-        /// <summary>
-        /// Identity rechaza la cuenta sin confirmar antes de comprobar la contraseña. Para no revelar qué cuentas existen, solo
-        /// se lleva a la página de confirmación si la contraseña es correcta; si no, el intento cuenta como fallido.
-        /// </summary>
-        private async Task<LoginResult> TratarNoPermitidoAsync(LoginCommand request)
-        {
-            var user = await userManager.FindByNameAsync(request.Email);
-            if (user is null || await userManager.IsEmailConfirmedAsync(user))
+            if (autenticacionSettings.Value.ExigeConfirmarEmail && !await userManager.IsEmailConfirmedAsync(cuenta))
             {
-                return new LoginResult(false, false, false);
+                return new LoginResult(false, false, false, tokenCorreoSinConfirmar.Emitir(await userManager.GetUserIdAsync(cuenta)));
             }
 
-            if (await userManager.IsLockedOutAsync(user))
+            if (await userManager.IsLockedOutAsync(cuenta))
             {
                 return new LoginResult(false, false, true);
             }
 
-            if (await userManager.CheckPasswordAsync(user, request.Password))
+            // Cambio de contraseña exigido por el Administrador: la contraseña es correcta, pero la sesión no se inicia.
+            if (cuenta.DebeCambiarPassword)
             {
-                await userManager.ResetAccessFailedCountAsync(user);
-                return new LoginResult(false, false, false, tokenCorreoSinConfirmar.Emitir(await userManager.GetUserIdAsync(user)));
+                await userManager.ResetAccessFailedCountAsync(cuenta);
+                return new LoginResult(false, false, false, TokenCambioPassword: tokenCambioPassword.Emitir(await userManager.GetUserIdAsync(cuenta)));
             }
 
-            await userManager.AccessFailedAsync(user);
+            // Inicia la sesión (o pide el segundo factor). Reinicia el recuento de intentos fallidos al acertar.
+            var result = await signInManager.PasswordSignInAsync(cuenta, request.Password, request.RememberMe, lockoutOnFailure: true);
 
-            return new LoginResult(false, false, await userManager.IsLockedOutAsync(user));
+            return new LoginResult(result.Succeeded, result.RequiresTwoFactor, result.IsLockedOut);
         }
     }
 }

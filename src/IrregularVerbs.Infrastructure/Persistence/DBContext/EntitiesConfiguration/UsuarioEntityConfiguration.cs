@@ -24,6 +24,8 @@ namespace IrregularVerbs.Infrastructure.Persistence.DBContext.EntitiesConfigurat
                 .IsRequired(true);
             entityConfiguration.Property(u => u.Nombre).HasMaxLength(200).IsRequired(false);
             entityConfiguration.Property(u => u.Apellidos).HasMaxLength(500).IsRequired(false);
+            // Las cuentas existentes siguen entrando: la migración las deja activas.
+            entityConfiguration.Property(u => u.Activa).HasDefaultValue(true).IsRequired(true);
             
 
            
