@@ -45,7 +45,7 @@ apellidos. El administrador no puede editar su propia cuenta (RN6).
 | RN3 | La búsqueda por texto no distingue mayúsculas de minúsculas ni palabras con o sin acento (buscar «nuria» encuentra «Núria», y al revés). |
 | RN4 | *Movido a [E10-HU04](../E10-acceso-con-google/E10-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (R4): el correo de una cuenta con Google vinculado no se puede cambiar.* |
 | RN5 | El correo nuevo tiene que tener un formato válido, con las mismas reglas que al crear la cuenta (E01-HU06), y no puede ser el de otra cuenta, aunque difiera en mayúsculas o en espacios (E01-HU06 RN7). |
-| RN6 | El administrador no puede aplicar a su propia cuenta ninguna acción de gestión: editar sus datos, cambiar su correo, desactivarla, restablecer o fijar su contraseña, exigir su cambio ni reenviar la confirmación del correo. Solo puede cambiar su contraseña, desde «Mi cuenta» (E01-HU05). Excepción: puede darse y quitarse el perfil de profesor (E01-HU08, E01-HU09), porque en el piloto es la misma persona. Tampoco puede quitarse el perfil de administrador (E01-HU18). Sí puede aplicar todas estas acciones a las cuentas de otros administradores ([ADR-N-0015](../../adr-negocio.md#adr-n-0015-varios-administradores)). |
+| RN6 | El administrador no puede aplicar a su propia cuenta ninguna acción de gestión: editar sus datos, cambiar su correo, desactivarla, restablecer o fijar su contraseña, exigir su cambio ni reenviar la confirmación del correo. Solo puede cambiar su contraseña, desde «Mi cuenta» (E01-HU05). Excepción: puede darse y quitarse el perfil de profesor (E01-HU09), porque en el piloto es la misma persona. Tampoco puede quitarse el perfil de administrador (E01-HU18). Sí puede aplicar todas estas acciones a las cuentas de otros administradores ([ADR-N-0015](../../adr-negocio.md#adr-n-0015-varios-administradores)). |
 
 ## Criterios de aceptación
 
@@ -190,3 +190,4 @@ apellidos. El administrador no puede editar su propia cuenta (RN6).
 | 2026-12-10 | Duda resuelta: la búsqueda no distingue las palabras con o sin acento (RN3, CA17) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Varios administradores: el administrador gestiona las cuentas de otros administradores y no puede quitarse su perfil (RN1, RN6; ADR-N-0015) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Nota en RN1 con lo que el profesor consulta y edita de sus alumnos, resuelto en E03-HU04 y E03-HU06 (ADR-N-0017) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-13 | RN6: darse el perfil de profesor pasa a E01-HU09 (antes E01-HU08) | Enric Miralles (redacción asistida por IA) |

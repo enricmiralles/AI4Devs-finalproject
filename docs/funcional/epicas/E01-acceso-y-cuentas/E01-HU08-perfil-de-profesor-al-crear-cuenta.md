@@ -1,4 +1,4 @@
-# E01-HU08 — Dar el perfil de profesor al crear una cuenta
+# E01-HU08 — Elegir los perfiles al crear una cuenta
 
 | Campo | Valor |
 |---|---|
@@ -10,25 +10,28 @@
 
 ## Historia
 
-**Como** administrador, **quiero** indicar al crear una cuenta que es de un profesor, también si la persona ya tiene
-cuenta, **para** que pueda gestionar sus cursos sin tener dos cuentas.
+**Como** administrador, **quiero** indicar al crear una cuenta si es de un profesor, de un administrador o de los dos
+**para** que la persona tenga desde el principio las opciones que le corresponden.
 
 ## Descripción
 
-El perfil de profesor es nuevo. El administrador lo da al crear la cuenta, sea por invitación (E01-HU06) o con
-contraseña permanente (E01-HU07). Si la persona ya tiene cuenta (por ejemplo, un alumno, o el propio administrador en
-el piloto), no se crea otra: se le añade el perfil a la que ya tiene.
+Los perfiles de profesor y de administrador se pueden elegir al crear la cuenta, sea por invitación (E01-HU06) o con
+contraseña permanente (E01-HU07). Si no se elige ninguno, la cuenta se crea sin perfiles, como hasta ahora. Esta
+historia solo crea cuentas nuevas: si el correo ya tiene cuenta, se avisa y no se cambia nada. Los perfiles de una
+cuenta que ya existe se cambian desde el listado de usuarios (E01-HU09 para el de profesor, E01-HU18 para el de
+administrador).
 
 ## Requerimientos
 
 | ID | Requerimiento |
 |---|---|
-| R1 | Al crear una cuenta, el administrador puede indicar que es de un profesor. |
-| R2 | Con un correo sin cuenta, se crea la cuenta con el perfil de profesor, por invitación o con contraseña permanente. |
-| R3 | Con un correo que ya tiene cuenta sin perfil de profesor, se añade el perfil a esa cuenta. No cambian su nombre, sus apellidos, su contraseña ni su marca de cambio obligatorio, y no se envía ningún correo. |
-| R4 | En el caso de R3, el administrador ve un mensaje que indica que se ha añadido el perfil a una cuenta existente. |
-| R5 | Si la cuenta ya tenía el perfil de profesor, se muestra una advertencia y no cambia nada. |
-| R6 | El listado de usuarios muestra qué cuentas tienen el perfil de profesor. |
+| R1 | Al crear una cuenta, el administrador puede elegir el perfil de profesor, el de administrador, los dos o ninguno. |
+| R2 | Con un correo sin cuenta, se crea la cuenta con los perfiles elegidos, por invitación o con contraseña permanente. |
+| R3 | *Eliminado (2026-12-13): ya no se añade el perfil a una cuenta existente desde el alta; se aplica R7.* |
+| R4 | *Eliminado (2026-12-13): consecuencia de eliminar R3.* |
+| R5 | *Eliminado (2026-12-13): se aplica R7, tenga o no la cuenta los perfiles elegidos.* |
+| R6 | El listado de usuarios muestra qué cuentas tienen el perfil de profesor y se puede filtrar por él (E01-HU14). |
+| R7 | Si el correo ya tiene cuenta, se elija o no algún perfil, se muestra una advertencia, no se crea otra cuenta, la existente no cambia y no se envía ningún correo (E01-HU06 RN1, E01-HU07 RN3). Para cambiar sus perfiles se usa el listado (E01-HU09, E01-HU18). |
 
 ## Reglas de negocio
 
@@ -36,45 +39,67 @@ el piloto), no se crea otra: se le añade el perfil a la que ya tiene.
 |---|---|
 | RN1 | No se avisa a la persona de que se le ha añadido el perfil ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)). |
 | RN2 | Un profesor puede ser también alumno: el perfil no cambia sus cursos como alumno ([ADR-N-0007](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)). |
-| RN3 | El nuevo perfil se aplica la próxima vez que la persona inicia sesión; volver a abrir la plataforma con «recordarme» también es una sesión nueva (E01-HU01 R10). No se cierran las sesiones abiertas. |
-| RN4 | Solo el administrador da el perfil de profesor. |
-| RN5 | El administrador puede darse a sí mismo el perfil de profesor, porque en el piloto es la misma persona: es la excepción a que no pueda gestionar su propia cuenta (E01-HU14 RN6). |
+| RN3 | *Eliminado (2026-12-13): una cuenta nueva no tiene sesiones abiertas. Al cambiar los perfiles de una cuenta existente se cierran sus sesiones (E01-HU09 R3, E01-HU18 R4).* |
+| RN4 | Solo el administrador elige los perfiles al crear una cuenta. |
+| RN5 | *Movida a [E01-HU09](E01-HU09-quitar-perfil-de-profesor.md) (RN4): el administrador se da a sí mismo el perfil de profesor desde el listado, no desde el alta.* |
+| RN6 | La forma de alta no cambia por los perfiles elegidos: la invitación solo está disponible si la plataforma tiene el envío de correo activado (E01-HU06 RN3). |
+| RN7 | Los perfiles no cambian cuándo puede entrar la persona: una cuenta pendiente de confirmar el correo no entra hasta confirmarlo, tenga los perfiles que tenga (E01-HU17). |
 
 ## Criterios de aceptación
 
 ### CA1: Cuenta nueva de profesor
 
 - **Dado** un correo que no tiene cuenta
-- **Cuando** creo una cuenta con ese correo indicando que es de un profesor
+- **Cuando** creo una cuenta con ese correo eligiendo el perfil de profesor
 - **Entonces** se crea la cuenta con el perfil de profesor y el listado lo muestra
 
-### CA2: Cuenta existente que pasa a ser de profesor
+### CA2: Correo que ya tiene cuenta
 
-- **Dado** un correo que ya tiene cuenta sin perfil de profesor
-- **Cuando** creo una cuenta con ese correo indicando que es de un profesor, con otro nombre y otra contraseña
-- **Entonces** veo que se ha añadido el perfil a la cuenta existente, la cuenta conserva su nombre y su contraseña, y no se envía ningún correo
+- **Dado** un correo que ya tiene cuenta
+- **Cuando** creo una cuenta con ese correo eligiendo el perfil de profesor, el de administrador o los dos
+- **Entonces** veo una advertencia de que ya existe una cuenta con ese correo, no se crea otra, la existente conserva sus datos, su contraseña y sus perfiles, y no se envía ningún correo
 
 ### CA3: Ya era profesor
 
-- **Dado** un correo cuya cuenta ya tiene el perfil de profesor
-- **Cuando** creo una cuenta con ese correo indicando que es de un profesor
-- **Entonces** veo una advertencia de que ya es profesor y no cambia nada
+*Eliminado (2026-12-13): queda cubierto por CA2.*
 
-### CA4: El perfil se aplica en el siguiente acceso
+### CA4: El perfil se aplica en el primer acceso
 
-- **Dado** que a mi cuenta se le acaba de añadir el perfil de profesor
-- **Cuando** vuelvo a iniciar sesión
-- **Entonces** tengo las opciones de profesor y conservo mis cursos como alumno
+- **Dado** una cuenta creada con el perfil de profesor
+- **Cuando** la persona entra por primera vez
+- **Entonces** tiene las opciones de profesor
 
 ### CA5: El administrador se da el perfil de profesor
 
-- **Dado** que soy administrador y no tengo el perfil de profesor
-- **Cuando** creo una cuenta con mi propio correo indicando que es de un profesor
-- **Entonces** veo que se ha añadido el perfil a mi cuenta y la próxima vez que inicie sesión tengo las opciones de profesor
+*Movido a [E01-HU09](E01-HU09-quitar-perfil-de-profesor.md) (CA6).*
+
+### CA6: Cuenta nueva de administrador
+
+- **Dado** un correo que no tiene cuenta
+- **Cuando** creo una cuenta con ese correo eligiendo el perfil de administrador
+- **Entonces** se crea la cuenta con el perfil de administrador y el listado lo muestra
+
+### CA7: Cuenta nueva sin perfiles
+
+- **Dado** un correo que no tiene cuenta
+- **Cuando** creo una cuenta con ese correo sin elegir ningún perfil
+- **Entonces** se crea la cuenta sin perfiles, como indican E01-HU06 y E01-HU07
+
+### CA8: Cuenta de profesor pendiente de confirmar el correo
+
+- **Dado** que la instalación exige confirmar el correo
+- **Cuando** creo una cuenta eligiendo el perfil de profesor y la persona intenta entrar sin haber confirmado el correo
+- **Entonces** no puede entrar hasta confirmarlo, como cualquier otra cuenta
+
+### CA9: Filtrar por profesores
+
+- **Dado** que hay cuentas con y sin el perfil de profesor
+- **Cuando** filtro el listado por el perfil de profesor
+- **Entonces** solo veo las cuentas que lo tienen
 
 ## Fuera de alcance
 
-- Quitar el perfil de profesor (E01-HU09).
+- Cambiar los perfiles de una cuenta que ya existe: el de profesor (E01-HU09) y el de administrador (E01-HU18).
 - Lo que puede hacer un profesor (E03, E04, E08).
 
 ## Decisiones relacionadas
@@ -97,3 +122,4 @@ el piloto), no se crea otra: se le añade el perfil a la que ya tiene.
 | 2026-12-09 | Enlace a la decisión vigente (ADR-N-0009 sustituye a ADR-N-0006) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-09 | Revisión de casos límite: el administrador puede darse a sí mismo el perfil de profesor (RN5, CA5) y «recordarme» es una sesión nueva (RN3) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Enlace a ADR-N-0012, que afecta a esta historia | Enric Miralles (redacción asistida por IA) |
+| 2026-12-13 | Los perfiles de profesor y de administrador se eligen al crear la cuenta (R1, CA6, CA7); un correo con cuenta siempre da advertencia y no cambia nada (R7, CA2; se eliminan R3, R4, R5 y CA3); el administrador se da el perfil de profesor desde el listado (RN5 y CA5 movidos a E01-HU09); se elimina RN3; la invitación sigue exigiendo el envío de correo (RN6); los perfiles no cambian cuándo se puede entrar (RN7, CA8); filtro por profesores (R6, CA9) | Enric Miralles (redacción asistida por IA) |

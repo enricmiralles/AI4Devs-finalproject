@@ -35,8 +35,8 @@ cualquier dominio ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-prop
 |---|---|
 | RN1 | El administrador comunica la contraseña a la persona por su cuenta. |
 | RN2 | La contraseña tiene que tener al menos 6 caracteres. No se exige nada más. |
-| RN3 | Si el correo ya tiene cuenta, se aplica lo mismo que en la invitación: advertencia y no cambia nada, salvo que se haya elegido el perfil de profesor (E01-HU08). |
-| RN4 | La cuenta creada no tiene ningún perfil, salvo que se elija el de profesor ([ADR-N-0007](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)). |
+| RN3 | Si el correo ya tiene cuenta, se aplica lo mismo que en la invitación: advertencia y no cambia nada, se hayan elegido o no perfiles (E01-HU08). |
+| RN4 | La cuenta creada no tiene ningún perfil, salvo los que se elijan al crearla (E01-HU08; [ADR-N-0007](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)). |
 | RN5 | Esta forma de alta no depende de que la plataforma tenga el envío de correo activado. La instalación solo puede exigir confirmar el correo si tiene el envío activado (E01-HU17). |
 | RN6 | El correo se trata como en la invitación: sin espacios ni mayúsculas, y se admite un correo con «+» (E01-HU06 RN7, RN8). |
 
@@ -63,7 +63,7 @@ cualquier dominio ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-prop
 ### CA4: Correo que ya tiene cuenta
 
 - **Dado** un correo que ya tiene cuenta
-- **Cuando** intento crear una cuenta con contraseña permanente con él, sin elegir el perfil de profesor
+- **Cuando** intento crear una cuenta con contraseña permanente con él, elija o no algún perfil
 - **Entonces** veo una advertencia, no se crea otra cuenta y la existente conserva su contraseña
 
 ### CA5: Correo de un dominio de Google habilitado
@@ -106,3 +106,4 @@ cualquier dominio ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-prop
 | 2026-12-10 | Solo cuentas locales: lo relativo a los dominios de Google se mueve a E09-HU04 (CA5, RN6; ADR-N-0013) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Enlace a ADR-N-0012, que afecta a esta historia | Enric Miralles (redacción asistida por IA) |
 | 2026-12-13 | Pasa a Implementada | Enric Miralles (redacción asistida por IA) |
+| 2026-12-13 | Nueva validación: un correo que ya tiene cuenta da la advertencia aunque se elijan perfiles (RN3, CA4) y los perfiles se eligen al crear la cuenta (RN4; E01-HU08) | Enric Miralles (redacción asistida por IA) |
