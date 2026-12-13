@@ -430,15 +430,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a La contraseña nueva tiene que ser distinta de la actual..
-        /// </summary>
-        public static string CambioPasswordIgualALaActual {
-            get {
-                return ResourceManager.GetString("CambioPasswordIgualALaActual", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Busca una cadena traducida similar a Cambia tu contraseña.
         /// </summary>
         public static string CambioPasswordTitulo {

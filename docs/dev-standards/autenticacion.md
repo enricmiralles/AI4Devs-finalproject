@@ -147,6 +147,22 @@ respeta al entrar: desactivar y reactivar es de E01-HU13 (`Usuario.Desactivar`/`
   obligatorio de contraseña y, si no, la sesión (o 2FA). Una situación nueva que impida entrar MUST respetar esta regla y su lugar
   en la lista.
 
+**Cambio obligatorio de contraseña.** (E01-HU03) `Usuario.DebeCambiarPassword` marca las cuentas que deben cambiarla; lo ponen la
+alta por invitación, el restablecimiento y la orden del Administrador, y solo se quita cambiando la contraseña.
+- Con la contraseña correcta, `LoginHandler` no inicia la sesión: devuelve un `TokenCambioPassword` (30 minutos) y `Login.razor`
+  lleva a `/Account/CambioPasswordObligatorio?t=...`. Hasta cambiarla no hay sesión, así que ninguna pantalla protegida se
+  puede usar (pide iniciar sesión) y al volver a entrar con contraseña se vuelve a pedir el cambio. Con Google no se pide
+  (E10-HU01).
+- La contraseña nueva solo exige 6 caracteres (`RequiredLength` de Identity y `SetPasswordInputModel`) escritos dos veces
+  igual; **no** se exige que sea distinta de la actual ni de la temporal. Si no cumple, se muestra el motivo y la marca se
+  conserva.
+- `CambiarPasswordObligatorioHandler` y `ValidarTokenCambioPasswordQuery` tratan como token no válido una cuenta sin la marca o
+  que ya no puede entrar (inactiva, sin confirmar si se exige, o bloqueada), antes de tocar la contraseña
+  (`CambioPasswordObligatorio.PuedeCambiarAsync`). La página muestra «enlace no válido» y vuelve al inicio de sesión, que da el
+  mensaje que corresponde por el orden de "Cuenta inactiva y orden de los mensajes de acceso".
+- Al cambiarla, `ResetPasswordAsync` renueva el sello de seguridad: se cierran las demás sesiones según "Revocación de
+  sesiones" (refresh tokens al instante, cookies en ≤ 1 minuto).
+
 **Doble factor (2FA).** `/Account/Manage` permite activar una app de autenticación (TOTP), generar códigos de recuperación y
 desactivarla. `EnableAuthenticator.razor` muestra la clave y un QR del URI `otpauth://` generado en el servidor como SVG
 (`Net.Codecrete.QrCodeGenerator`, sin JS).
