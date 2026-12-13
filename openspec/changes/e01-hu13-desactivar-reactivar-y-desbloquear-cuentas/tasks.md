@@ -35,10 +35,9 @@ usuario (AGENTS.md). Todos los commands y queries de `AdministracionUsuarios` ll
 
 ## 6. Documentación y comprobación de conjunto
 
-- [ ] 6.1 Docs: `backend.md` ("Administración de usuarios y roles": desactivar/reactivar, sin bloqueo indefinido ni eliminación, sin `UsuarioEliminadoEvent`; "Trazabilidad de usuario" si cita el borrado) y `autenticacion.md` ("Revocación de sesiones" y "Cuenta inactiva": ya no es «solo al entrar»). Verificación: revisión del diff con el usuario.
+- [ ] 6.1 Docs: `backend.md` ("Administración de usuarios y roles": desactivar/reactivar, sin bloqueo indefinido (enlazar ADR-T-0007) ni eliminación, sin `UsuarioEliminadoEvent`; "Trazabilidad de usuario" si cita el borrado) y `autenticacion.md` ("Revocación de sesiones" y "Cuenta inactiva": ya no es «solo al entrar»). Verificación: revisión del diff con el usuario.
 - [ ] 6.2 Suites completas: `dotnet test IrregularVerbs.slnx --filter "Category!=Integration&Category!=E2E"` y `dotnet test tests/IntegrationTests/Tests.IrregularVerbs.IntegrationTests` en verde.
 
 ## Workflow follow-up
 
-- Propuesta de ADR técnico pendiente de decisión del usuario: sustitución del bloqueo indefinido por la cuenta inactiva (design, decisión 4).
 - Al cerrar la unidad de trabajo: `openspec-archive-change`, PR y `adversarial-reviewer` (AGENTS.md → Reglas de proceso).

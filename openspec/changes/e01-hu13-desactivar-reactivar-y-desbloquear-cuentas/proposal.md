@@ -19,7 +19,7 @@ la historia prohíbe. Esta historia separa las dos situaciones y hace de la desa
 - El administrador sigue pudiendo **desbloquear** una cuenta bloqueada temporalmente (R4), ahora como acción distinta de
   reactivar (RN2).
 - **BREAKING**: desaparece el bloqueo indefinido del administrador («Bloquear»); su papel lo cumple «Desactivar». Las cuentas
-  que hoy estén bloqueadas así pasan a inactivas.
+  que hoy estén bloqueadas así pasan a inactivas (ADR-T-0007).
 - **BREAKING**: desaparece la opción de **eliminar** cuentas (R9, CA11), en la pantalla y en la API.
 - El listado muestra la **situación** de cada cuenta (activa, inactiva, bloqueada temporalmente o pendiente de confirmar el
   correo), con «inactiva» por encima de las demás (R5, R7); se filtra por situación y por defecto muestra todas (CA6, CA7).

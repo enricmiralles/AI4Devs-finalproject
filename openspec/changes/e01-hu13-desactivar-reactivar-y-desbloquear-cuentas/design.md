@@ -53,12 +53,13 @@ con «todas» por defecto; retirar el bloqueo indefinido y la eliminación.
    inactivas antes). Con ello desaparece `AnyoBloqueoIndefinido` de la query.
    - Alternativa descartada: conservar «Bloquear» junto a «Desactivar» — dos acciones casi iguales, contrario a RN2 y a R5,
      que no contempla esa situación.
-   - **Propuesta de ADR técnico** (a decidir por el usuario): «El bloqueo indefinido del administrador se sustituye por la
-     cuenta inactiva», relacionado con ADR-T-0005.
+   - Registrada en [ADR-T-0007](../../../docs/dev-standards/adr-tecnico.md#adr-t-0007-el-bloqueo-indefinido-del-administrador-se-sustituye-por-la-cuenta-inactiva)
+     (confirmada por el usuario el 2026-12-13).
 5. **Retirar la eliminación.** Se borran `EliminarUsuarioCommand`, `DELETE /api/usuarios/{id}`, `IUsuariosService.EliminarAsync`,
    el botón con su confirmación, sus textos y `EliminarUsuarioCommandTests`. También `Usuario.PrepararBorrado` y
    `UsuarioEliminadoEvent`, que solo servían a ese borrado; backend.md deja de describirlos.
    - Alternativa descartada: conservar el command sin exponerlo — código muerto que contradice R9.
+   - Confirmada por el usuario el 2026-12-13.
 6. **Situación calculada en el servidor.** Nuevo enum `SituacionCuenta` en `IrregularVerbs.DTO/Usuarios` (`Activa`, `Inactiva`,
    `BloqueadaTemporalmente`, `PendienteConfirmarCorreo`) y propiedad `UsuarioAdministracionDTO.Situacion`. La query la calcula
    con el mismo orden que el inicio de sesión (autenticacion.md): inactiva → pendiente de confirmar → bloqueada → activa.
@@ -66,7 +67,7 @@ con «todas» por defecto; retirar el bloqueo indefinido y la eliminación.
    exigencia no impide entrar. `UsuarioParaAdministracion` añade `Activa`. Se conservan `BloqueadoHasta` (para mostrar hasta
    cuándo) y `DebeCambiarPassword` (insignia informativa, no es una situación); `Bloqueado` se sustituye por `Situacion`.
    - El orden entre «pendiente de confirmar» y «bloqueada» no lo fija la historia (solo R7 para «inactiva»); se toma el del
-     inicio de sesión. Si negocio quiere otro, se indica en la historia.
+     inicio de sesión, igual que el criterio de «pendiente de confirmar». Confirmado por el usuario el 2026-12-13.
 7. **Listado.** `Usuarios.razor` muestra una insignia por situación (más la de cambio obligatorio de contraseña), el filtro
    «Todas» (por defecto), «Activas», «Inactivas», «Bloqueadas temporalmente» y «Pendientes de confirmar el correo», y por fila:
    «Desactivar» (activa y no propia) o «Reactivar» (inactiva), y «Desbloquear» solo si está bloqueada temporalmente. Sin
