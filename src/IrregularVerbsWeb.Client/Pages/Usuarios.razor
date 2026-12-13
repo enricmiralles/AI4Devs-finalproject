@@ -204,6 +204,18 @@ else
                         </div>
                     </div>
 
+                    @* Perfiles de la cuenta (E01-HU08): una casilla por rol del catálogo; sin ninguna, la cuenta nace sin perfiles. *@
+                    <div class="col-12">
+                        <label class="form-label">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosPerfilesEtiqueta)]</label>
+                        @foreach (var rol in Datos.RolesDisponibles)
+                        {
+                            <div class="form-check">
+                                <input type="checkbox" id="@($"nuevoRol{rol}")" class="form-check-input" checked="@formulario.Roles.Contains(rol)" @onchange="e => CambiarRolNuevo(rol, (bool)e.Value!)" />
+                                <label class="form-check-label" for="@($"nuevoRol{rol}")">@L.Texto(rol)</label>
+                            </div>
+                        }
+                    </div>
+
                     @if (Datos.UsuariosLocales && Datos.EnvioCorreoDisponible)
                     {
                         @* Forma de alta (E01-HU06): la invitación solo se ofrece con envío de correo; sin él solo hay contraseña escrita. *@
@@ -450,6 +462,18 @@ else
         }
 
         ocupado = false;
+    }
+
+    private void CambiarRolNuevo(string rol, bool marcado)
+    {
+        if (marcado && !formulario.Roles.Contains(rol))
+        {
+            formulario.Roles.Add(rol);
+        }
+        else if (!marcado)
+        {
+            formulario.Roles.Remove(rol);
+        }
     }
 
     private void CambiarFormaAlta(bool invitacion)

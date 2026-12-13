@@ -11,8 +11,9 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
 {
     /// <summary>
     /// Fija el conjunto de roles de una cuenta: asigna los que no tenía y retira los que ya no figuran. Todas las
-    /// reglas se comprueban antes de escribir nada, así que un rechazo deja la cuenta como estaba. Los cambios se
-    /// aplican en el siguiente inicio de sesión o renovación de token de la persona.
+    /// reglas se comprueban antes de escribir nada, así que un rechazo deja la cuenta como estaba. Si cambia algún
+    /// rol se renueva el sello de seguridad: las sesiones de la cuenta se cierran (ver "Revocación de sesiones") y la
+    /// persona tiene los roles nuevos al volver a entrar.
     /// </summary>
     [AuthorizeActions(Rol.Administrador)]
     public class ActualizarRolesUsuarioCommand : IRequest<RolesUsuarioDTO>
@@ -30,8 +31,6 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
 
     public class ActualizarRolesUsuarioCommandHandler : IRequestHandler<ActualizarRolesUsuarioCommand, RolesUsuarioDTO>
     {
-        private static readonly IReadOnlyList<string> RolesConocidos = RolesPlataforma.Todos;
-
         private readonly UserManager<UsuarioDominio> userManager;
         private readonly ICurrentUser currentUser;
 
@@ -48,22 +47,7 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
             UsuarioDominio cuenta = await CuentaAdministrada.ObtenerAsync(this.userManager, request.IdUsuario);
 
             // Cada rol pedido se lleva a su nombre canónico (sin distinguir mayúsculas); uno desconocido rechaza todo.
-            var deseados = new List<string>();
-
-            foreach (string rol in request.Roles ?? [])
-            {
-                string? conocido = RolesConocidos.FirstOrDefault(r => string.Equals(r, rol?.Trim(), StringComparison.OrdinalIgnoreCase));
-
-                if (conocido == null)
-                {
-                    throw new ValidationException("RolDesconocido", string.Empty, null);
-                }
-
-                if (!deseados.Contains(conocido))
-                {
-                    deseados.Add(conocido);
-                }
-            }
+            List<string> deseados = RolesSolicitados.Normalizar(request.Roles);
 
             IList<string> actuales = await this.userManager.GetRolesAsync(cuenta);
 
@@ -84,6 +68,12 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
             if (aAsignar.Count > 0)
             {
                 CuentaAdministrada.Comprobar(await this.userManager.AddToRolesAsync(cuenta, aAsignar));
+            }
+
+            // E01-HU09 R3: un cambio de roles cierra las sesiones de la cuenta; sin cambios no se toca nada.
+            if (aRetirar.Count > 0 || aAsignar.Count > 0)
+            {
+                CuentaAdministrada.Comprobar(await this.userManager.UpdateSecurityStampAsync(cuenta));
             }
 
             return new RolesUsuarioDTO { Roles = deseados.OrderBy(r => r, StringComparer.Ordinal).ToList() };

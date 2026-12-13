@@ -173,7 +173,10 @@ contraseña inicial si hay usuarios locales), editar el nombre y los apellidos (
   **invitación** (contraseña aleatoria enviada por correo, marca de cambio obligatorio, solo con proveedor de correo real) o
   **contraseña permanente** (E01-HU07: la escribe el Administrador dos veces, de 6 a 100 caracteres, sin marca de cambio y sin
   enviarla por correo; no depende del proveedor de correo). No hay otra forma: exigir el cambio a una cuenta existente se hace
-  desde el listado. Si la instalación exige confirmar el correo (`ExigeConfirmarEmail`), la cuenta nace sin confirmar y se envía
+  desde el listado. En ambas formas el Administrador puede elegir los perfiles de la cuenta (E01-HU08: `CrearUsuarioRequest.Roles`,
+  una casilla por rol de `RolesDisponibles`; ninguno por defecto): `CrearUsuarioCommand` los normaliza con `RolesSolicitados`
+  (rol desconocido → `RolDesconocido` antes de crear nada) y los asigna tras crear la cuenta, en la misma transacción; un correo
+  con cuenta sigue dando `UsuarioEmailEnUso` sin tocar sus roles. Si la instalación exige confirmar el correo (`ExigeConfirmarEmail`), la cuenta nace sin confirmar y se envía
   el correo de confirmación, con el enlace construido con `IDireccionPublica` (`EnlaceConfirmacionCorreo`, ADR-T-0006), en
   cualquiera de las dos formas; sin esa exigencia, la invitación queda confirmada (la contraseña solo llega a ese buzón). Los envíos van dentro de la transacción y un
   fallo se registra y sale como `UsuarioCorreoNoEnviado`: la cuenta no se crea. El enlace al inicio de sesión del correo de
@@ -181,10 +184,10 @@ contraseña inicial si hay usuarios locales), editar el nombre y los apellidos (
 - Las páginas a las que se llega tras demostrar ser titular de la cuenta ("Confirma tu correo", "Cambia tu contraseña") usan un
   token cifrado de 30 minutos que hereda de `TokenCuenta`, con un propósito distinto por página.
 
-**Roles.** El catálogo es el enum `IrregularVerbs.Shared.Rol` (hoy solo `Administrador`). Se gestionan solo desde `/usuarios`: el
+**Roles.** El catálogo es el enum `IrregularVerbs.Shared.Rol` (`Administrador` y `Profesor`; en la interfaz se llaman «perfiles»). Se gestionan solo desde `/usuarios`: el
 botón "Roles" abre `RolesUsuarioModal` (sobre `ModalBootstrap`) con un switch por rol y guarda el conjunto final con
 `PUT /api/usuarios/{idUsuario}/roles` (`ActualizarRolesUsuarioCommand`), que comprueba todas las reglas antes de escribir y, si
-alguna rechaza, deja los roles intactos. Los cambios se aplican en el siguiente inicio de sesión o renovación de token.
+alguna rechaza, deja los roles intactos. Si cambia algún rol (E01-HU09), el command renueva el sello de seguridad y cierra las sesiones de la cuenta (ver "Revocación de sesiones" en [autenticacion.md](autenticacion.md)); sin cambios no toca nada. Vale también para la cuenta propia.
 - Quien opera no puede retirarse el rol Administrador (`RolAdministradorPropio`; el switch sale desactivado), así que siempre
   queda un administrador. Un rol desconocido rechaza todo el conjunto (`RolDesconocido`).
 - **Añadir un rol:** un valor en `Rol` (su nombre es el del rol de Identity) y la clave `Rol<Nombre>` en `Textos.resx`,

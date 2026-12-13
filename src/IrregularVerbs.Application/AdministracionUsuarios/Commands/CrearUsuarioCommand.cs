@@ -108,6 +108,9 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
 
             this.ValidarPassword(datos);
 
+            // E01-HU08: un perfil desconocido rechaza el alta antes de crear nada.
+            List<string> roles = RolesSolicitados.Normalizar(datos.Roles);
+
             if (await this.userManager.FindByEmailAsync(email) != null || await this.userManager.FindByNameAsync(email) != null)
             {
                 throw new ValidationException("UsuarioEmailEnUso", string.Empty, null);
@@ -140,6 +143,12 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
             {
                 // Las reglas de contraseña de Identity: la clave da el contexto y el detalle va como texto alternativo.
                 throw new ValidationException("UsuarioNoCreado", string.Join(Environment.NewLine, resultado.Errors.Select(e => e.Description)), null);
+            }
+
+            // Los perfiles elegidos se asignan en la misma transacción: si falla algo, no queda la cuenta (E01-HU08 R1).
+            if (roles.Count > 0)
+            {
+                CuentaAdministrada.Comprobar(await this.userManager.AddToRolesAsync(usuario, roles));
             }
 
             // Los correos se envían dentro de la transacción: si alguno falla, la cuenta no llega a crearse (R10).

@@ -106,6 +106,12 @@ namespace IrregularVerbs.DTO.Usuarios
         /// cambiarla en su primer inicio de sesión. Requiere usuarios locales y un proveedor de correo real.
         /// </summary>
         public bool EnviarCredencialesPorCorreo { get; set; }
+
+        /// <summary>
+        /// Perfiles (roles) con los que se crea la cuenta (E01-HU08). Opcional: vacía, la cuenta nace sin perfiles.
+        /// </summary>
+        [Display(Name = nameof(Res.UsuariosPerfilesEtiqueta), ResourceType = typeof(Res))]
+        public List<string> Roles { get; set; } = new();
     }
 
     /// <summary>Petición de <c>PUT /api/usuarios/{idUsuario}</c>: datos personales de la cuenta que edita el Administrador.</summary>

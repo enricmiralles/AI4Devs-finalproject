@@ -1,0 +1,85 @@
+# perfiles-de-cuenta Specification
+
+## Purpose
+
+Define los perfiles que puede tener una cuenta (profesor y administrador; ser alumno no es un perfil) y cómo los muestra y
+filtra el listado de usuarios. Origen: E01-HU08; E01-HU09 y E01-HU18 añadirán el cambio de perfiles de una cuenta existente.
+
+## Requirements
+
+### Requirement: Catálogo de perfiles
+Una cuenta SHALL poder tener el perfil de profesor, el de administrador, los dos o ninguno. Ser alumno SHALL NOT ser un
+perfil: depende de tener un curso asignado (E01-HU08 RN2). Un perfil no cambia los cursos que la cuenta tenga como alumno.
+
+#### Scenario: RN2 Profesor que también es alumno
+- **GIVEN** una cuenta con el perfil de profesor
+- **WHEN** se consulta en el listado de usuarios
+- **THEN** aparece como profesor, y tener ese perfil no le impide ser alumno de un curso
+
+### Requirement: Perfil de profesor en el listado
+El listado de usuarios SHALL mostrar qué cuentas tienen el perfil de profesor y SHALL permitir filtrar por él, igual que por
+el de administrador (E01-HU08 R6).
+
+#### Scenario: CA9 Filtrar por profesores
+- **GIVEN** que hay cuentas con y sin el perfil de profesor
+- **WHEN** el administrador filtra el listado por el perfil de profesor
+- **THEN** solo ve las cuentas que lo tienen
+
+### Requirement: Cambio de perfiles de una cuenta existente
+Desde el listado de usuarios, el administrador SHALL abrir la ventana de perfiles de una cuenta y darle o quitarle el perfil
+de profesor (E01-HU09 R1). El listado SHALL NOT ofrecer otra forma de cambiar los perfiles. La cuenta SHALL conservar sus
+datos, su contraseña, su marca de cambio obligatorio y sus cursos como alumno (R2), SHALL NOT avisarse a la persona (R4) y el
+listado SHALL mostrar al momento los perfiles nuevos (R5).
+
+#### Scenario: CA1 Quitar el perfil
+- **GIVEN** una cuenta con el perfil de profesor
+- **WHEN** el administrador le quita el perfil
+- **THEN** el listado ya no la muestra como profesor y la cuenta sigue existiendo
+
+#### Scenario: CA5 Dar el perfil a una cuenta existente
+- **GIVEN** una cuenta sin el perfil de profesor que tiene la sesión abierta
+- **WHEN** el administrador le da el perfil de profesor
+- **THEN** el listado la muestra como profesor, su sesión se cierra como mucho en el minuto siguiente y, al volver a entrar, tiene las opciones de profesor y conserva su nombre, su contraseña y sus cursos como alumno
+
+### Requirement: Cierre de sesiones al cambiar los perfiles
+Si al guardar los perfiles de una cuenta cambia alguno, la plataforma SHALL cerrar las sesiones que la cuenta tuviera
+abiertas como mucho en el minuto siguiente, y al volver a iniciar sesión la persona SHALL tener los perfiles nuevos (E01-HU09
+R3). Si se guarda sin ningún cambio, SHALL NOT cerrarse ninguna sesión.
+
+#### Scenario: CA2 Efecto en la persona
+- **GIVEN** una cuenta a la que le han quitado el perfil de profesor
+- **WHEN** la persona vuelve a iniciar sesión
+- **THEN** entra con su contraseña, ya no tiene las opciones de profesor y conserva sus cursos como alumno
+
+#### Scenario: CA4 Sesión abierta
+- **GIVEN** una persona con la sesión abierta y el perfil de profesor
+- **WHEN** el administrador le quita el perfil
+- **THEN** su sesión se cierra como mucho en el minuto siguiente y, al volver a entrar, ya no tiene las opciones de profesor
+
+#### Scenario: CA7 Guardar sin cambios
+- **GIVEN** una cuenta con la sesión abierta
+- **WHEN** el administrador abre sus perfiles y guarda sin cambiar ninguno
+- **THEN** no cambia nada y su sesión sigue abierta
+
+### Requirement: Perfil de profesor del propio administrador
+El administrador SHALL poder darse y quitarse a sí mismo el perfil de profesor, y como cualquier cambio de perfiles SHALL
+cerrar su propia sesión (E01-HU09 RN4). Dar o quitar el perfil de profesor SHALL NOT afectar al perfil de administrador (RN3).
+
+#### Scenario: CA3 Administrador que también es profesor
+- **GIVEN** un administrador con el perfil de profesor
+- **WHEN** se quita el perfil de profesor
+- **THEN** sigue siendo administrador, aunque su sesión se cierra como mucho en el minuto siguiente y tiene que volver a iniciarla
+
+#### Scenario: CA6 El administrador se da el perfil de profesor
+- **GIVEN** un administrador sin el perfil de profesor
+- **WHEN** se da el perfil de profesor desde el listado
+- **THEN** su sesión se cierra como mucho en el minuto siguiente y, al volver a entrar, tiene las opciones de profesor
+
+### Requirement: Perfiles de cuentas inactivas o pendientes
+Los perfiles de una cuenta inactiva o pendiente de confirmar el correo SHALL poder cambiarse como los de cualquier otra; la
+cuenta SHALL seguir sin poder entrar hasta que se reactive o confirme el correo (E01-HU09 RN5).
+
+#### Scenario: CA8 Cuenta inactiva
+- **GIVEN** una cuenta inactiva sin el perfil de profesor
+- **WHEN** el administrador le da el perfil de profesor
+- **THEN** el listado la muestra como profesor, pero la persona no puede entrar hasta que se reactive la cuenta

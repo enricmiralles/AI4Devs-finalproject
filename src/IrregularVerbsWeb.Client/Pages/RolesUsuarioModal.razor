@@ -2,8 +2,8 @@
 @inject IStringLocalizer<RecursosApp> L
 
 @*
-    Modal de gestión de los roles de una cuenta (solo Administrador): un switch por rol disponible, con los roles que ya
-    tiene la cuenta marcados. Al guardar envía el conjunto final; si el servidor rechaza algún cambio, muestra el error
+    Modal de gestión de los perfiles (roles) de una cuenta (solo Administrador) y única acción de perfiles del listado
+    (E01-HU09): un switch por rol disponible, con los que ya tiene la cuenta marcados. Un cambio cierra sus sesiones. Al guardar envía el conjunto final; si el servidor rechaza algún cambio, muestra el error
     traducido y el modal sigue abierto. En la cuenta propia el rol Administrador se muestra marcado y desactivado.
 *@
 <ModalBootstrap Visible="Usuario is not null" Titulo="@(Usuario is null ? string.Empty : L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RolesModalTitulo), Usuario.NombreCompleto].Value)" OnCerrar="CerrarAsync">
