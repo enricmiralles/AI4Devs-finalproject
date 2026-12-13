@@ -23,6 +23,7 @@ namespace Tests.IrregularVerbs.UnitTests.Application.AdministracionUsuarios.Comm
             this.currentUser.GetUserId(Arg.Any<CancellationToken>()).Returns(IdPropio);
             this.userManager.AddToRolesAsync(Arg.Any<UsuarioDominio>(), Arg.Any<IEnumerable<string>>()).Returns(IdentityResult.Success);
             this.userManager.RemoveFromRolesAsync(Arg.Any<UsuarioDominio>(), Arg.Any<IEnumerable<string>>()).Returns(IdentityResult.Success);
+            this.userManager.UpdateSecurityStampAsync(Arg.Any<UsuarioDominio>()).Returns(IdentityResult.Success);
         }
 
         private UsuarioDominio Cuenta(int id, params string[] roles)
@@ -78,6 +79,7 @@ namespace Tests.IrregularVerbs.UnitTests.Application.AdministracionUsuarios.Comm
 
             Assert.Equal([nameof(Rol.Administrador)], resultado.Roles);
             await this.AssertSinEscrituras();
+            await this.userManager.DidNotReceive().UpdateSecurityStampAsync(Arg.Any<UsuarioDominio>());
         }
 
         [Fact]
@@ -158,6 +160,53 @@ namespace Tests.IrregularVerbs.UnitTests.Application.AdministracionUsuarios.Comm
 
             Assert.Empty(resultado.Roles);
             await this.userManager.Received(1).RemoveFromRolesAsync(cuenta, Arg.Is<IEnumerable<string>>(r => r.SequenceEqual(new[] { nameof(Rol.Administrador) })));
+        }
+
+        // E01-HU09 CA5, CA6
+        [Fact]
+        public async Task DarElPerfilProfesor_RenuevaElSello()
+        {
+            UsuarioDominio cuenta = Cuenta(IdOtro);
+
+            await this.Ejecutar(IdOtro, nameof(Rol.Profesor));
+
+            await this.userManager.Received(1).UpdateSecurityStampAsync(cuenta);
+        }
+
+        // E01-HU09 CA1, CA3
+        [Fact]
+        public async Task QuitarElPerfilProfesor_RenuevaElSello()
+        {
+            UsuarioDominio cuenta = Cuenta(IdOtro, nameof(Rol.Profesor));
+
+            await this.Ejecutar(IdOtro);
+
+            await this.userManager.Received(1).UpdateSecurityStampAsync(cuenta);
+        }
+
+        // E01-HU09 CA3, RN4: el administrador se quita el perfil de profesor y conserva el de administrador
+        [Fact]
+        public async Task ElAdministradorSeQuitaProfesor_RenuevaSuSelloYConservaAdministrador()
+        {
+            UsuarioDominio cuenta = Cuenta(IdPropio, nameof(Rol.Administrador), nameof(Rol.Profesor));
+
+            RolesUsuarioDTO resultado = await this.Ejecutar(IdPropio, nameof(Rol.Administrador));
+
+            Assert.Equal([nameof(Rol.Administrador)], resultado.Roles);
+            await this.userManager.Received(1).UpdateSecurityStampAsync(cuenta);
+        }
+
+        // E01-HU09: quitarse Administrador sigue rechazado sin escribir nada
+        [Fact]
+        public async Task QuitarseAdministrador_SigueRechazadoSinTocarElSello()
+        {
+            Cuenta(IdPropio, nameof(Rol.Administrador));
+
+            var ex = await Assert.ThrowsAsync<ValidationException>(() => this.Ejecutar(IdPropio));
+
+            AssertClave("RolAdministradorPropio", ex);
+            await this.AssertSinEscrituras();
+            await this.userManager.DidNotReceive().UpdateSecurityStampAsync(Arg.Any<UsuarioDominio>());
         }
     }
 }

@@ -17,6 +17,7 @@ namespace IrregularVerbs.Shared
     public enum Rol
     {
         Administrador,
+        Profesor,
     }
 
     /// <summary>Nombres de los roles del catálogo <see cref="Rol"/>.</summary>

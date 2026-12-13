@@ -15,7 +15,7 @@ temporalmente **para** controlar quién puede entrar en la plataforma.
 
 ## Descripción
 
-Hay dos situaciones que impiden entrar ([ADR-N-0012](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)):
+Hay dos situaciones que impiden entrar:
 el bloqueo temporal por intentos fallidos (E01-HU02), que solo impide entrar con contraseña y se levanta solo, y la cuenta inactiva, que no puede entrar
 hasta que se reactiva. La plataforma ya permite bloquear y desbloquear cuentas; esta historia separa las dos
 situaciones. El profesor podrá desactivar y reactivar a sus alumnos desde su curso (E03). Las cuentas no se eliminan:
@@ -117,11 +117,9 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 
 ## Decisiones relacionadas
 
-- [ADR-N-0012: Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)
 - [ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)
 - [ADR-N-0015: Varios administradores](../../adr-negocio.md#adr-n-0015-varios-administradores)
 - [ADR-N-0017: Pertenencia a las clases y gestión de los alumnos por el profesor](../../adr-negocio.md#adr-n-0017-pertenencia-a-las-clases-y-gestión-de-los-alumnos-por-el-profesor)
-- [ADR-N-0024: Los mensajes que impiden entrar solo se muestran con la contraseña correcta](../../adr-negocio.md#adr-n-0024-los-mensajes-que-impiden-entrar-solo-se-muestran-con-la-contraseña-correcta)
 
 ## Dudas abiertas
 

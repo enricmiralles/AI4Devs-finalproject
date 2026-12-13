@@ -106,7 +106,6 @@ de prácticas, de pruebas y las notas de cada alumno se consultan en el seguimie
 
 ## Decisiones relacionadas
 
-- [ADR-N-0004: Selección de los verbos de la prueba](../../adr-negocio.md#adr-n-0004-selección-de-los-verbos-de-la-prueba)
 
 ## Dudas abiertas
 

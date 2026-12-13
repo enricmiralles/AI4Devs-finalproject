@@ -41,11 +41,11 @@ apellidos. El administrador no puede editar su propia cuenta (RN6).
 | ID | Regla |
 |---|---|
 | RN1 | Solo los administradores ven el listado de todas las cuentas, también las de los demás administradores. El profesor solo verá a los alumnos de sus cursos (E03). *Resuelto en [E03-HU04](../E03-cursos/E03-HU04-consultar-los-alumnos-de-mi-curso.md): ve el nombre, los apellidos, el correo y la situación de la cuenta de los alumnos de sus cursos, y corrige el nombre y los apellidos de los de sus cursos activos ([E03-HU06](../E03-cursos/E03-HU06-corregir-el-nombre-de-un-alumno.md)).* |
-| RN2 | De cada cuenta solo se guardan el correo, el nombre y los apellidos ([ADR-N-0012](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)). |
+| RN2 | De cada cuenta solo se guardan el correo, el nombre y los apellidos. |
 | RN3 | La búsqueda por texto no distingue mayúsculas de minúsculas ni palabras con o sin acento (buscar «nuria» encuentra «Núria», y al revés). |
 | RN4 | *Movido a [E10-HU04](../E10-acceso-con-google/E10-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (R4): el correo de una cuenta con Google vinculado no se puede cambiar.* |
 | RN5 | El correo nuevo tiene que tener un formato válido, con las mismas reglas que al crear la cuenta (E01-HU06), y no puede ser el de otra cuenta, aunque difiera en mayúsculas o en espacios (E01-HU06 RN7). |
-| RN6 | El administrador no puede aplicar a su propia cuenta ninguna acción de gestión: editar sus datos, cambiar su correo, desactivarla, restablecer o fijar su contraseña, exigir su cambio ni reenviar la confirmación del correo. Solo puede cambiar su contraseña, desde «Mi cuenta» (E01-HU05). Excepción: puede darse y quitarse el perfil de profesor (E01-HU08, E01-HU09), porque en el piloto es la misma persona. Tampoco puede quitarse el perfil de administrador (E01-HU18). Sí puede aplicar todas estas acciones a las cuentas de otros administradores ([ADR-N-0015](../../adr-negocio.md#adr-n-0015-varios-administradores)). |
+| RN6 | El administrador no puede aplicar a su propia cuenta ninguna acción de gestión: editar sus datos, cambiar su correo, desactivarla, restablecer o fijar su contraseña, exigir su cambio ni reenviar la confirmación del correo. Solo puede cambiar su contraseña, desde «Mi cuenta» (E01-HU05). Excepción: puede darse y quitarse el perfil de profesor (E01-HU09), porque en el piloto es la misma persona. Tampoco puede quitarse el perfil de administrador (E01-HU18). Sí puede aplicar todas estas acciones a las cuentas de otros administradores ([ADR-N-0015](../../adr-negocio.md#adr-n-0015-varios-administradores)). |
 
 ## Criterios de aceptación
 
@@ -157,7 +157,6 @@ apellidos. El administrador no puede editar su propia cuenta (RN6).
 ## Decisiones relacionadas
 
 - [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
-- [ADR-N-0012: Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)
 - [ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)
 - [ADR-N-0015: Varios administradores](../../adr-negocio.md#adr-n-0015-varios-administradores)
 - [ADR-N-0016: Los acentos en las búsquedas y en la corrección](../../adr-negocio.md#adr-n-0016-los-acentos-en-las-búsquedas-y-en-la-corrección)
@@ -190,3 +189,4 @@ apellidos. El administrador no puede editar su propia cuenta (RN6).
 | 2026-12-10 | Duda resuelta: la búsqueda no distingue las palabras con o sin acento (RN3, CA17) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Varios administradores: el administrador gestiona las cuentas de otros administradores y no puede quitarse su perfil (RN1, RN6; ADR-N-0015) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Nota en RN1 con lo que el profesor consulta y edita de sus alumnos, resuelto en E03-HU04 y E03-HU06 (ADR-N-0017) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-13 | RN6: darse el perfil de profesor pasa a E01-HU09 (antes E01-HU08) | Enric Miralles (redacción asistida por IA) |

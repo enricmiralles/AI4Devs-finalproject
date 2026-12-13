@@ -316,8 +316,14 @@
   <data name="RolAdministrador" xml:space="preserve">
     <value>Administrador</value>
   </data>
+  <data name="UsuariosPerfilesEtiqueta" xml:space="preserve">
+    <value>Perfils</value>
+  </data>
+  <data name="RolProfesor" xml:space="preserve">
+    <value>Professor</value>
+  </data>
   <data name="UsuariosRoles" xml:space="preserve">
-    <value>Rols</value>
+    <value>Perfils</value>
   </data>
   <data name="UsuariosSinRoles" xml:space="preserve">
     <value>Sense rol</value>
@@ -332,16 +338,16 @@
     <value>Sense rol</value>
   </data>
   <data name="RolesModalTitulo" xml:space="preserve">
-    <value>Rols de {0}</value>
+    <value>Perfils de {0}</value>
   </data>
   <data name="RolesModalAviso" xml:space="preserve">
-    <value>Els canvis s&apos;apliquen la propera vegada que la persona iniciï sessió o renovi la sessió.</value>
+    <value>Si canvies algun perfil, les seves sessions obertes es tancaran com a molt en un minut i haurà de tornar a iniciar sessió.</value>
   </data>
   <data name="RolesAdministradorPropioAyuda" xml:space="preserve">
     <value>No et pots retirar a tu mateix el rol d&apos;administrador.</value>
   </data>
   <data name="UsuariosRolesGuardados" xml:space="preserve">
-    <value>Rols actualitzats.</value>
+    <value>Perfils actualitzats.</value>
   </data>
   <data name="UsuarioSinPasswordLocal" xml:space="preserve">
     <value>Aquest compte no té una contrasenya que es pugui canviar.</value>

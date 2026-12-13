@@ -104,7 +104,6 @@ nada ni se avisa de pérdidas: los resultados ya guardados se conservan. Cambiar
 
 ## Decisiones relacionadas
 
-- [ADR-N-0004: Selección de los verbos de la prueba](../../adr-negocio.md#adr-n-0004-selección-de-los-verbos-de-la-prueba)
 
 ## Dudas abiertas
 

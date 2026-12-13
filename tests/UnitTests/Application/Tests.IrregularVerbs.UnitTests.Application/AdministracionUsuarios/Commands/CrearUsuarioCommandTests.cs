@@ -243,5 +243,53 @@ namespace Tests.IrregularVerbs.UnitTests.Application.AdministracionUsuarios.Comm
 
             await this.userManager.DidNotReceiveWithAnyArgs().CreateAsync(default!, default!);
         }
+
+        // E01-HU08 CA7
+        [Fact]
+        public async Task Sin_perfiles_no_se_asigna_ningun_rol()
+        {
+            await this.Crear(Invitacion());
+
+            await this.userManager.DidNotReceiveWithAnyArgs().AddToRolesAsync(default!, default!);
+        }
+
+        // E01-HU08 CA1, CA6, R1
+        [Fact]
+        public async Task Con_perfiles_se_asignan_en_su_nombre_canonico_y_sin_duplicados()
+        {
+            this.userManager.AddToRolesAsync(Arg.Any<UsuarioDominio>(), Arg.Any<IEnumerable<string>>()).Returns(IdentityResult.Success);
+            var datos = Invitacion();
+            datos.Roles = ["profesor", "Administrador", "PROFESOR"];
+
+            await this.Crear(datos);
+
+            await this.userManager.Received(1).AddToRolesAsync(this.creada!, Arg.Is<IEnumerable<string>>(r => r.SequenceEqual(new[] { "Profesor", "Administrador" })));
+        }
+
+        // E01-HU08: un rol desconocido rechaza el alta antes de crear nada
+        [Fact]
+        public async Task Un_perfil_desconocido_rechaza_el_alta_sin_crear_la_cuenta()
+        {
+            var datos = Invitacion();
+            datos.Roles = ["Inventado"];
+
+            await AssertClave("RolDesconocido", Crear(datos));
+
+            await this.userManager.DidNotReceiveWithAnyArgs().CreateAsync(default!, default!);
+        }
+
+        // E01-HU08 CA2, R7
+        [Fact]
+        public async Task Un_correo_existente_con_perfiles_no_crea_ni_asigna_nada()
+        {
+            this.userManager.FindByEmailAsync("marta@centro.org").Returns(new UsuarioDominio { Id = 1 });
+            var datos = Invitacion();
+            datos.Roles = ["Profesor"];
+
+            await AssertClave("UsuarioEmailEnUso", Crear(datos));
+
+            await this.userManager.DidNotReceiveWithAnyArgs().CreateAsync(default!, default!);
+            await this.userManager.DidNotReceiveWithAnyArgs().AddToRolesAsync(default!, default!);
+        }
     }
 }

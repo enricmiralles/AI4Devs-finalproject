@@ -316,8 +316,14 @@
   <data name="RolAdministrador" xml:space="preserve">
     <value>Administrador</value>
   </data>
+  <data name="UsuariosPerfilesEtiqueta" xml:space="preserve">
+    <value>Perfiles</value>
+  </data>
+  <data name="RolProfesor" xml:space="preserve">
+    <value>Profesor</value>
+  </data>
   <data name="UsuariosRoles" xml:space="preserve">
-    <value>Roles</value>
+    <value>Perfiles</value>
   </data>
   <data name="UsuariosSinRoles" xml:space="preserve">
     <value>Sin rol</value>
@@ -332,16 +338,16 @@
     <value>Sin rol</value>
   </data>
   <data name="RolesModalTitulo" xml:space="preserve">
-    <value>Roles de {0}</value>
+    <value>Perfiles de {0}</value>
   </data>
   <data name="RolesModalAviso" xml:space="preserve">
-    <value>Los cambios se aplican la próxima vez que la persona inicie sesión o renueve su sesión.</value>
+    <value>Si cambias algún perfil, sus sesiones abiertas se cerrarán como mucho en un minuto y tendrá que volver a iniciar sesión.</value>
   </data>
   <data name="RolesAdministradorPropioAyuda" xml:space="preserve">
     <value>No puedes retirarte a ti mismo el rol de administrador.</value>
   </data>
   <data name="UsuariosRolesGuardados" xml:space="preserve">
-    <value>Roles actualizados.</value>
+    <value>Perfiles actualizados.</value>
   </data>
   <data name="UsuarioSinPasswordLocal" xml:space="preserve">
     <value>Esta cuenta no tiene una contraseña que se pueda cambiar.</value>

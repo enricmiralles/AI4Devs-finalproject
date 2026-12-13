@@ -25,7 +25,7 @@ profesor (E03-HU12). Los cursos finalizados se conservan.
 |---|---|
 | R1 | Si la cuenta tiene algún curso activo, no se le puede quitar el perfil de profesor: el administrador ve un mensaje con la lista de esos cursos y el perfil no cambia. |
 | R2 | Si solo tiene cursos finalizados, el perfil se quita como indica E01-HU09. Sus cursos finalizados se conservan con sus alumnos y sus resultados. |
-| R3 | La persona deja de ver sus cursos finalizados mientras no tenga el perfil de profesor. Si se le vuelve a dar (E01-HU08), los recupera. |
+| R3 | La persona deja de ver sus cursos finalizados mientras no tenga el perfil de profesor. Si se le vuelve a dar (E01-HU09), los recupera. |
 | R4 | El administrador puede pasar a otro profesor los cursos finalizados de quien ya no es profesor (E03-HU12), y sigue viéndolos en la consulta de todos los cursos (E03-HU11). |
 
 ## Reglas de negocio
@@ -73,7 +73,6 @@ profesor (E03-HU12). Los cursos finalizados se conservan.
 
 ## Decisiones relacionadas
 
-- [ADR-N-0012: Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)
 - [ADR-N-0017: Pertenencia a las clases y gestión de los alumnos por el profesor](../../adr-negocio.md#adr-n-0017-pertenencia-a-las-clases-y-gestión-de-los-alumnos-por-el-profesor)
 
 ## Dudas abiertas
@@ -89,3 +88,4 @@ profesor (E03-HU12). Los cursos finalizados se conservan.
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Duda resuelta: se puede desactivar la cuenta de un profesor con cursos activos (RN2; ADR-N-0017) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-13 | R3: volver a dar el perfil de profesor a una cuenta existente es de E01-HU09 (antes E01-HU08) | Enric Miralles (redacción asistida por IA) |

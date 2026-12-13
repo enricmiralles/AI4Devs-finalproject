@@ -343,5 +343,133 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
             Assert.Null(await EnListadoAsync(admin, email));
             Assert.Null(await LeerCuentaAsync(email, (_, c) => Task.FromResult(c)));
         }
+
+        // E01-HU08: elección de perfiles en el alta
+        private static CrearUsuarioRequest PermanenteConRoles(string email, params string[] roles)
+        {
+            var datos = Permanente(email);
+            datos.Roles = roles.ToList();
+
+            return datos;
+        }
+
+        private async Task<List<string>> RolesEnListadoAsync(HttpClient admin, string email) =>
+            (await EnListadoAsync(admin, email))!.Roles.OrderBy(r => r, StringComparer.Ordinal).ToList();
+
+        // CA1, CA9
+        [Fact]
+        public async Task Con_el_perfil_profesor_la_cuenta_sale_con_ese_rol_en_el_listado()
+        {
+            using var admin = await NuevoAdministradorAsync();
+            string email = TestApp.EmailUnico("profesor");
+
+            Assert.Equal(HttpStatusCode.OK, (await admin.PostAsJsonAsync("/api/usuarios", PermanenteConRoles(email, nameof(Rol.Profesor)))).StatusCode);
+
+            Assert.Equal([nameof(Rol.Profesor)], await RolesEnListadoAsync(admin, email));
+            var datos = await (await admin.GetAsync("/api/usuarios")).LeerAsync<AdministracionUsuariosDTO>();
+            Assert.Contains(nameof(Rol.Profesor), datos.RolesDisponibles);
+        }
+
+        // CA6
+        [Fact]
+        public async Task Con_el_perfil_administrador_la_cuenta_sale_con_ese_rol()
+        {
+            using var admin = await NuevoAdministradorAsync();
+            string email = TestApp.EmailUnico("otroadmin");
+
+            await admin.PostAsJsonAsync("/api/usuarios", PermanenteConRoles(email, nameof(Rol.Administrador)));
+
+            Assert.Equal([nameof(Rol.Administrador)], await RolesEnListadoAsync(admin, email));
+        }
+
+        // CA7
+        [Fact]
+        public async Task Sin_perfiles_la_cuenta_nace_sin_roles()
+        {
+            using var admin = await NuevoAdministradorAsync();
+            string email = TestApp.EmailUnico("sinperfiles");
+
+            await admin.PostAsJsonAsync("/api/usuarios", PermanenteConRoles(email));
+
+            Assert.Empty(await RolesEnListadoAsync(admin, email));
+        }
+
+        // R1
+        [Fact]
+        public async Task Con_los_dos_perfiles_la_cuenta_los_tiene_a_la_vez()
+        {
+            using var admin = await NuevoAdministradorAsync();
+            string email = TestApp.EmailUnico("losdos");
+
+            await admin.PostAsJsonAsync("/api/usuarios", PermanenteConRoles(email, nameof(Rol.Profesor), nameof(Rol.Administrador)));
+
+            Assert.Equal([nameof(Rol.Administrador), nameof(Rol.Profesor)], await RolesEnListadoAsync(admin, email));
+        }
+
+        // La invitación también asigna los perfiles elegidos
+        [Fact]
+        public async Task La_invitacion_con_perfiles_los_asigna()
+        {
+            using var admin = await NuevoAdministradorAsync();
+            string email = TestApp.EmailUnico("invitada.profesor");
+            var datos = Invitacion(email);
+            datos.Roles = [nameof(Rol.Profesor)];
+
+            await admin.PostAsJsonAsync("/api/usuarios", datos);
+
+            Assert.Equal([nameof(Rol.Profesor)], await RolesEnListadoAsync(admin, email));
+        }
+
+        // CA2, R7
+        [Fact]
+        public async Task Un_correo_con_cuenta_no_cambia_nada_aunque_se_elijan_perfiles()
+        {
+            using var admin = await NuevoAdministradorAsync();
+            string email = TestApp.EmailUnico("existente.perfiles");
+            await factory.CrearCuentaAsync(email, nombre: "Original", roles: nameof(Rol.Administrador));
+            int enviadosAntes = factory.Correo.EnviadosA(email).Count();
+
+            var respuesta = await admin.PostAsJsonAsync("/api/usuarios", PermanenteConRoles(email, nameof(Rol.Profesor)));
+
+            Assert.Equal(HttpStatusCode.BadRequest, respuesta.StatusCode);
+            Assert.Equal("UsuarioEmailEnUso", (await respuesta.LeerPeticionInvalidaAsync()).CodigoError);
+            Assert.Equal([nameof(Rol.Administrador)], await RolesEnListadoAsync(admin, email));
+            Assert.Equal("Original", (await EnListadoAsync(admin, email))!.NombreCompleto);
+            Assert.Equal(enviadosAntes, factory.Correo.EnviadosA(email).Count());
+            Assert.True(await factory.CrearCliente().IntentarIniciarSesionAsync(email));
+        }
+
+        // Rol desconocido
+        [Fact]
+        public async Task Un_perfil_desconocido_rechaza_el_alta_sin_crear_la_cuenta()
+        {
+            using var admin = await NuevoAdministradorAsync();
+            string email = TestApp.EmailUnico("rolmalo");
+
+            var respuesta = await admin.PostAsJsonAsync("/api/usuarios", PermanenteConRoles(email, "Inventado"));
+
+            Assert.Equal(HttpStatusCode.BadRequest, respuesta.StatusCode);
+            Assert.Equal("RolDesconocido", (await respuesta.LeerPeticionInvalidaAsync()).CodigoError);
+            Assert.Null(await EnListadoAsync(admin, email));
+        }
+
+        // CA4, CA8
+        [Fact]
+        public async Task La_cuenta_de_profesor_no_entra_sin_confirmar_y_despues_tiene_el_rol_en_su_sesion()
+        {
+            using var admin = await NuevoAdministradorAsync();
+            string email = TestApp.EmailUnico("profesor.entra");
+            await admin.PostAsJsonAsync("/api/usuarios", PermanenteConRoles(email, nameof(Rol.Profesor)));
+            using var cliente = factory.CrearCliente();
+
+            var antes = await IniciarSesionAsync(cliente, email, "Permanente1");
+            Assert.Contains("Account/CorreoSinConfirmar", antes.Headers.Location!.OriginalString);
+
+            await cliente.GetAsync(factory.Correo.UltimoEnlaceDeConfirmacion(email));
+            await IniciarSesionAsync(cliente, email, "Permanente1");
+
+            var miCuenta = await (await cliente.GetAsync("/api/mi-cuenta")).LeerAsync<MiCuentaDTO>();
+            Assert.Contains(nameof(Rol.Profesor), miCuenta.Roles);
+        }
     }
 }

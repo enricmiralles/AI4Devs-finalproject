@@ -78,15 +78,15 @@ Hasta entonces, el acceso con Google no se activa en ninguna instalación.
 
 | Historia | Título | Prioridad | Estado |
 |---|---|---|---|
-| [E01-HU01](E01-HU01-iniciar-y-cerrar-sesion.md) | Iniciar y cerrar sesión con correo y contraseña | Alta | Validada |
-| [E01-HU02](E01-HU02-bloqueo-temporal-por-intentos-fallidos.md) | Bloqueo temporal por intentos fallidos | Alta | Validada |
-| [E01-HU03](E01-HU03-cambio-obligatorio-de-contrasena.md) | Cambio obligatorio de contraseña | Alta | Validada |
-| [E01-HU04](E01-HU04-recuperar-contrasena-olvidada.md) | Recuperar la contraseña olvidada | Alta | Pendiente de validar |
-| [E01-HU05](E01-HU05-mi-cuenta.md) | Mi cuenta: cambiar la contraseña | Alta | Pendiente de validar |
-| [E01-HU06](E01-HU06-crear-cuenta-por-invitacion.md) | Crear una cuenta por invitación | Alta | Pendiente de validar |
-| [E01-HU07](E01-HU07-crear-cuenta-con-contrasena-permanente.md) | Crear una cuenta con contraseña permanente | Media | Pendiente de validar |
-| [E01-HU08](E01-HU08-perfil-de-profesor-al-crear-cuenta.md) | Dar el perfil de profesor al crear una cuenta | Alta | Pendiente de validar |
-| [E01-HU09](E01-HU09-quitar-perfil-de-profesor.md) | Quitar el perfil de profesor | Media | Pendiente de validar |
+| [E01-HU01](E01-HU01-iniciar-y-cerrar-sesion.md) | Iniciar y cerrar sesión con correo y contraseña | Alta | Implementada |
+| [E01-HU02](E01-HU02-bloqueo-temporal-por-intentos-fallidos.md) | Bloqueo temporal por intentos fallidos | Alta | Implementada |
+| [E01-HU03](E01-HU03-cambio-obligatorio-de-contrasena.md) | Cambio obligatorio de contraseña | Alta | Implementada |
+| [E01-HU04](E01-HU04-recuperar-contrasena-olvidada.md) | Recuperar la contraseña olvidada | Alta | Implementada |
+| [E01-HU05](E01-HU05-mi-cuenta.md) | Mi cuenta: cambiar la contraseña | Alta | Implementada |
+| [E01-HU06](E01-HU06-crear-cuenta-por-invitacion.md) | Crear una cuenta por invitación | Alta | Implementada |
+| [E01-HU07](E01-HU07-crear-cuenta-con-contrasena-permanente.md) | Crear una cuenta con contraseña permanente | Media | Implementada |
+| [E01-HU08](E01-HU08-perfil-de-profesor-al-crear-cuenta.md) | Elegir los perfiles al crear una cuenta | Alta | Validada |
+| [E01-HU09](E01-HU09-quitar-perfil-de-profesor.md) | Dar y quitar el perfil de profesor | Media | Validada |
 | [E01-HU13](E01-HU13-desactivar-reactivar-y-desbloquear-cuentas.md) | Desactivar, reactivar y desbloquear cuentas | Alta | Pendiente de validar |
 | [E01-HU14](E01-HU14-consultar-y-editar-cuentas.md) | Consultar y editar las cuentas | Alta | Pendiente de validar |
 | [E01-HU15](E01-HU15-restablecer-contrasena-o-exigir-cambio.md) | Restablecer o fijar la contraseña, o exigir su cambio | Media | Pendiente de validar |
@@ -118,7 +118,6 @@ profesor, la cuenta inactiva separada del bloqueo temporal, quitar la opción de
 
 - [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella) (sustituye a [ADR-N-0006](../../adr-negocio.md#adr-n-0006-alta-de-cuentas-por-invitación-o-con-contraseña-permanente))
 - [ADR-N-0007: El alumno no es un perfil](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)
-- [ADR-N-0012: Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas) (sustituye a [ADR-N-0011](../../adr-negocio.md#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor))
 - [ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)
 - [ADR-N-0015: Varios administradores](../../adr-negocio.md#adr-n-0015-varios-administradores)
 

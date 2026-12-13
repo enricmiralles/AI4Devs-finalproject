@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E01 — Acceso y cuentas](epica.md) |
-| Estado | Validada |
+| Estado | Implementada |
 | Prioridad | Alta |
 | Perfil | Administrador, Profesor, Alumno |
 | Validada por | Enric Miralles (2026-12-13) |
@@ -38,7 +38,7 @@ la cuenta de Google se ha movido a E10-HU03.
 | ID | Regla |
 |---|---|
 | RN1 | Todas las cuentas tienen contraseña ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)). |
-| RN2 | El nombre, los apellidos y el resto de la gestión de la cuenta, incluido desactivarla, los hace el administrador (E01-HU13, E01-HU14) ([ADR-N-0012](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)). |
+| RN2 | El nombre, los apellidos y el resto de la gestión de la cuenta, incluido desactivarla, los hace el administrador (E01-HU13, E01-HU14). |
 | RN3 | La contraseña nueva tiene que tener al menos 6 caracteres. No se exige nada más. |
 | RN4 | *Movido a [E10-HU03](../E10-acceso-con-google/E10-HU03-vincular-cuenta-de-google.md) (RN1): solo se vinculan cuentas de Google de los dominios habilitados.* |
 | RN5 | Cambiar la contraseña quita la marca de cambio obligatorio, si la cuenta la tenía (E01-HU03). |
@@ -107,14 +107,13 @@ la cuenta de Google se ha movido a E10-HU03.
 ## Decisiones relacionadas
 
 - [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
-- [ADR-N-0012: Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)
 - [ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)
 
 ## Dudas abiertas
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| ¿Se puede vincular una cuenta de Google con un correo distinto del de la cuenta de la plataforma? | Responsable de producto | No: se muestra un error (ADR-N-0010). Se ha movido a E10-HU03 (R2). |
+| ¿Se puede vincular una cuenta de Google con un correo distinto del de la cuenta de la plataforma? | Responsable de producto | No: se muestra un error. Se ha movido a E10-HU03 (R2). |
 | Una cuenta sin contraseña (de un dominio de Google del centro), ¿puede crearse una contraseña desde «Mi cuenta»? | Responsable de producto | Ya no hay cuentas sin contraseña (ADR-N-0009). |
 | Quien entra siempre con Google y no conoce su contraseña actual, ¿cómo la cambia? | Responsable de producto | Se la pide al administrador. Se ha movido a E10-HU04 (RN3). |
 
@@ -131,3 +130,4 @@ la cuenta de Google se ha movido a E10-HU03.
 | 2026-12-10 | Solo cuentas locales: «Mi cuenta» solo cambia la contraseña; vincular Google se separa en E09-HU03 y el aviso de las cuentas de Google pasa a E09-HU04 (ADR-N-0013) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Enlace a la decisión vigente (ADR-N-0012 sustituye a ADR-N-0011) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-13 | El cierre de las demás sesiones pasa de «al momento» a «como mucho en el minuto siguiente» (R8, CA11), para reflejar lo implementado y alinearlo con la spec de OpenSpec | Enric Miralles (redacción asistida por IA) |
+| 2026-12-13 | Pasa a Implementada | Enric Miralles (redacción asistida por IA) |

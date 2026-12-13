@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E01 — Acceso y cuentas](epica.md) |
-| Estado | Validada |
+| Estado | Implementada |
 | Prioridad | Alta |
 | Perfil | Administrador, Profesor, Alumno |
 | Validada por | Enric Miralles (2026-12-13) |
@@ -17,7 +17,7 @@ de varios intentos con una contraseña incorrecta **para** que nadie pueda entra
 
 La plataforma ya bloquea temporalmente las cuentas tras varios intentos fallidos. El bloqueo temporal es distinto de
 una cuenta inactiva: se levanta solo al pasar el tiempo, sin que nadie intervenga. Solo afecta al acceso con
-contraseña ([ADR-N-0012](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)). En el piloto se mantienen los valores
+contraseña. En el piloto se mantienen los valores
 actuales: 5 intentos y 15 minutos.
 
 ## Requerimientos
@@ -37,9 +37,9 @@ actuales: 5 intentos y 15 minutos.
 
 | ID | Regla |
 |---|---|
-| RN1 | El bloqueo temporal y la cuenta inactiva son situaciones distintas: el primero se levanta solo; la segunda, solo cuando se reactiva la cuenta ([ADR-N-0012](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)). |
+| RN1 | El bloqueo temporal y la cuenta inactiva son situaciones distintas: el primero se levanta solo; la segunda, solo cuando se reactiva la cuenta. |
 | RN2 | Solo cuentan los intentos con contraseña. |
-| RN3 | El mensaje de bloqueo temporal revela que el correo tiene cuenta, pero solo a quien escribe la contraseña correcta; se acepta como excepción a E01-HU01 R3 ([ADR-N-0024](../../adr-negocio.md#adr-n-0024-los-mensajes-que-impiden-entrar-solo-se-muestran-con-la-contraseña-correcta)). |
+| RN3 | El mensaje de bloqueo temporal revela que el correo tiene cuenta, pero solo a quien escribe la contraseña correcta; se acepta como excepción a E01-HU01 R3. |
 | RN4 | El recuento de los intentos fallidos y del bloqueo funciona como hasta ahora en la plataforma: no se define ninguna regla nueva (ventana de tiempo, prórroga del bloqueo...). |
 | RN5 | Riesgo aceptado: quien conozca el correo de otra persona puede mantener bloqueado su acceso con contraseña repitiendo intentos fallidos. Mientras tanto, el administrador puede desbloquearla. |
 
@@ -104,15 +104,13 @@ actuales: 5 intentos y 15 minutos.
 
 ## Decisiones relacionadas
 
-- [ADR-N-0012: Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)
 - [ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)
-- [ADR-N-0024: Los mensajes que impiden entrar solo se muestran con la contraseña correcta](../../adr-negocio.md#adr-n-0024-los-mensajes-que-impiden-entrar-solo-se-muestran-con-la-contraseña-correcta)
 
 ## Dudas abiertas
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| ¿Se puede entrar con Google mientras la cuenta está bloqueada temporalmente? | Responsable de producto | Sí: el bloqueo solo afecta a la contraseña (ADR-N-0010). Se ha movido a E10-HU01 (R7). |
+| ¿Se puede entrar con Google mientras la cuenta está bloqueada temporalmente? | Responsable de producto | Sí: el bloqueo solo afecta a la contraseña. Se ha movido a E10-HU01 (R7). |
 | ¿Se mantienen 5 intentos y 15 minutos en el piloto? | Responsable de producto | Sí (R2). |
 | ¿Cómo se cuentan los intentos (ventana de tiempo, si el bloqueo se prorroga, qué pasa al caducar)? | Responsable de producto | Se mantiene el funcionamiento actual (RN4). |
 | ¿Recuperar, restablecer o fijar la contraseña levanta el bloqueo? | Responsable de producto | Sí (R8). |
@@ -131,3 +129,4 @@ actuales: 5 intentos y 15 minutos.
 | 2026-12-10 | Enlace a la decisión vigente (ADR-N-0012 sustituye a ADR-N-0011) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-13 | El mensaje de bloqueo temporal solo se muestra con la contraseña correcta; con una incorrecta, acceso no válido, también en el intento que activa el bloqueo (R3, RN3, CA1, nuevo CA2b; E01-HU01 RN6, ADR-N-0024) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-13 | Pasa a Validada | Enric Miralles (redacción asistida por IA) |
+| 2026-12-13 | Pasa a Implementada | Enric Miralles (redacción asistida por IA) |

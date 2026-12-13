@@ -55,7 +55,6 @@ práctica y a la prueba se valida del todo con E06 y E07, y las notas y práctic
 
 ## Decisiones relacionadas
 
-- [ADR-N-0004: Selección de los verbos de la prueba](../../adr-negocio.md#adr-n-0004-selección-de-los-verbos-de-la-prueba)
 - [ADR-N-0014: Catálogo precargado y ciclo de vida de sus verbos](../../adr-negocio.md#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos)
 - [ADR-N-0018: Rondas: edición, borrado y rondas sin verbos](../../adr-negocio.md#adr-n-0018-rondas-edición-borrado-y-rondas-sin-verbos)
 

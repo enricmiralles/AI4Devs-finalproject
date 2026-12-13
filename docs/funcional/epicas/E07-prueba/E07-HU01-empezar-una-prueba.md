@@ -45,7 +45,7 @@ se corrige en E07-HU03.
 | RN1 | Solo se puede empezar una prueba en una ronda activa (entre su fecha de inicio y la de fin, ambas incluidas) del curso activo del alumno. |
 | RN2 | No se puede hacer una prueba en las rondas pasadas, en las que no han empezado, en las que no tienen verbos (E04-HU07) ni en las de un curso finalizado (E03-HU08). En las pasadas se sigue pudiendo practicar (E06). |
 | RN3 | Un verbo es nuevo en una ronda si no aparecía en ninguna ronda anterior del mismo curso (E04-HU03). |
-| RN4 | La selección de los verbos es distinta en cada prueba cuando hay parte aleatoria ([ADR-N-0004](../../adr-negocio.md#adr-n-0004-selección-de-los-verbos-de-la-prueba)): no se fija por ronda ni por alumno. |
+| RN4 | La selección de los verbos es distinta en cada prueba cuando hay parte aleatoria: no se fija por ronda ni por alumno. |
 | RN5 | El alumno no elige los verbos ni la pista. |
 | RN6 | Los verbos desactivados que conserva una ronda ya empezada también pueden entrar en la prueba (E02-HU06). |
 | RN7 | Se puede hacer tantas pruebas como se quiera y sin límite de tiempo. |
@@ -129,7 +129,6 @@ se corrige en E07-HU03.
 
 ## Decisiones relacionadas
 
-- [ADR-N-0004: Selección de los verbos de la prueba](../../adr-negocio.md#adr-n-0004-selección-de-los-verbos-de-la-prueba)
 - [ADR-N-0014: Catálogo precargado y ciclo de vida de sus verbos](../../adr-negocio.md#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos)
 
 ## Dudas abiertas

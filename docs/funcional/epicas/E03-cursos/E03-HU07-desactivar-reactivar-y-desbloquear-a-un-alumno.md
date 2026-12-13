@@ -17,8 +17,7 @@ falta, **para** decidir si puede entrar en la plataforma sin perder lo que ya ha
 
 Desactivar una cuenta impide entrar con ella hasta que se reactiva (E01-HU13). El profesor puede hacerlo con sus
 alumnos, por ejemplo si sospecha que otra persona usa la cuenta. También puede reactivar a un alumno de su curso cuya
-cuenta desactivó el administrador o que añadió ya inactiva (E03-HU03 R6)
-([ADR-N-0012](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)).
+cuenta desactivó el administrador o que añadió ya inactiva (E03-HU03 R6).
 Desactivar no es dar de baja del curso (E03-HU05): el alumno sigue en él. Además, si un alumno se queda bloqueado
 temporalmente por intentos fallidos (E01-HU02), el profesor lo puede desbloquear sin esperar a que pase el tiempo.
 
@@ -91,7 +90,6 @@ temporalmente por intentos fallidos (E01-HU02), el profesor lo puede desbloquear
 
 ## Decisiones relacionadas
 
-- [ADR-N-0012: Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)
 - [ADR-N-0017: Pertenencia a las clases y gestión de los alumnos por el profesor](../../adr-negocio.md#adr-n-0017-pertenencia-a-las-clases-y-gestión-de-los-alumnos-por-el-profesor)
 
 ## Dudas abiertas

@@ -46,7 +46,7 @@ el log: los roles salen solo de la asignación de roles de la cuenta.
   el dominio. Los claims deben ser pocos y pequeños (identificadores): viajan en la cookie y en cada token.
 - No hay catálogo de claims ni pantalla para gestionarlos: cada proyecto decide cuáles usa.
 
-**Revocación de sesiones.** Bloquear una cuenta, exigir el cambio de contraseña, restablecerla y todo lo que renueva el sello de
+**Revocación de sesiones.** Bloquear una cuenta, exigir el cambio de contraseña, restablecerla, cambiarle los roles (solo si cambia alguno) y todo lo que renueva el sello de
 seguridad (cambio de contraseña, 2FA, quitar un login externo...) cierra sus sesiones:
 - **Cuenta inactiva** (`Usuario.Activa = false`, ver "Cuenta inactiva y orden de los mensajes de acceso"): mismo efecto que un
   bloqueo, pero sin renovar el sello; la rechaza `SignInManagerPlataforma`, de modo que la cookie cae en la siguiente
@@ -123,7 +123,7 @@ seed) no ven pantalla; uno con `ConsentType.Explicit` o `Systematic` pasa por `/
   el Administrador. La factoría de integración lo fuerza a `true` para probar el registro (ver [tests.md](tests.md)).
 - `Bloqueo:IntentosMaximos` y `Bloqueo:MinutosBloqueo`: bloqueo temporal por intentos fallidos (5 y 15 por defecto). El intento
   que lo activa muestra el acceso no válido, como cualquier contraseña incorrecta; el mensaje de bloqueo solo se ve con la
-  contraseña correcta (ADR-N-0024). Lo levantan el paso del tiempo, el desbloqueo del Administrador o una contraseña nueva.
+  contraseña correcta (E01-HU01 RN6). Lo levantan el paso del tiempo, el desbloqueo del Administrador o una contraseña nueva.
   Todo flujo nuevo que fije la contraseña de otra persona o reactive su cuenta (E01-HU04, E01-HU13, E01-HU15) MUST llamar a
   `LevantarBloqueo.AplicarAsync` tras el cambio.
 - `RecuperacionPassword:MinutosEnlace`: minutos que vale el enlace de recuperación de contraseña (30 por defecto; el arranque

@@ -31,7 +31,7 @@ namespace Tests.IrregularVerbs.UnitTests.Application.AdministracionUsuarios.Quer
 
             AdministracionUsuariosDTO dto = await Handler(usuarios).Handle(new ListarUsuariosAdministracionQuery(), CancellationToken.None);
 
-            Assert.Equal([nameof(Rol.Administrador)], dto.RolesDisponibles);
+            Assert.Equal([nameof(Rol.Administrador), nameof(Rol.Profesor)], dto.RolesDisponibles);
         }
 
         [Fact]

@@ -44,6 +44,18 @@
                 "/src": "${workspaceFolder}/src"
             },
             "justMyCode": true
+        },
+        {
+            // Web en local (SDK de .NET, sin contenedor web) con hot reload y PostgreSQL en Docker (servicio db, localhost:15432).
+            // La tarea "local: dotnet watch" levanta la BD y ejecuta `dotnet watch run`; aquí se engancha el depurador al proceso
+            // local por nombre (el PID cambia en cada reinicio). Si un cambio obliga a reiniciar la app, el depurador se
+            // desconecta: se vuelve a enganchar con F5. Sin depurador basta con ejecutar la tarea.
+            "name": "Local: IrregularVerbs hot reload (dotnet watch) + BD Docker",
+            "type": "coreclr",
+            "request": "attach",
+            "processName": "IrregularVerbsWeb",
+            "preLaunchTask": "local: dotnet watch",
+            "justMyCode": true
         }
     ]
 }

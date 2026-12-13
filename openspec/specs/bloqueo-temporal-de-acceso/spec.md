@@ -24,7 +24,7 @@ reglas nuevas (ventana de tiempo, prórroga...) (RN4).
 ### Requirement: Mensajes durante el bloqueo
 Mientras dura el bloqueo, la persona SHALL NOT entrar con contraseña aunque escriba la correcta, y con la correcta SHALL
 ver un mensaje que indica que la cuenta está bloqueada temporalmente y que lo intente más tarde. Con una contraseña
-incorrecta SHALL ver siempre el mensaje de acceso no válido, sin referencia al bloqueo (R3, RN3, ADR-N-0024).
+incorrecta SHALL ver siempre el mensaje de acceso no válido, sin referencia al bloqueo (R3, RN3; E01-HU01 RN6).
 
 #### Scenario: CA2 Contraseña correcta durante el bloqueo
 - **WHEN** una persona con la cuenta bloqueada temporalmente inicia sesión con la contraseña correcta

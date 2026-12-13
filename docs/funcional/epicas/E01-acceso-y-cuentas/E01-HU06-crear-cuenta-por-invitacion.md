@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E01 — Acceso y cuentas](epica.md) |
-| Estado | Validada |
+| Estado | Implementada |
 | Prioridad | Alta |
 | Perfil | Administrador |
 | Validada por | Enric Miralles (2026-12-13) |
@@ -17,7 +17,7 @@ contraseña temporal y la cambie al entrar, sin que yo tenga que inventarla ni c
 
 Es la forma habitual de crear una cuenta. La plataforma ya permite crear cuentas con la contraseña enviada por correo;
 esta historia fija cómo funciona la invitación. El profesor usará la misma invitación para dar de alta a sus alumnos
-desde su curso (E03). Que la cuenta sea de un profesor se decide al crearla (E01-HU08). Vale para un correo de cualquier
+desde su curso (E03). Los perfiles de profesor y de administrador se eligen al crearla (E01-HU08). Vale para un correo de cualquier
 dominio ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)).
 
 ## Requerimientos
@@ -39,8 +39,8 @@ dominio ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-toda
 
 | ID | Regla |
 |---|---|
-| RN1 | Si el correo ya tiene cuenta (también si está inactiva: para devolverle el acceso se reactiva, E01-HU13) y no se ha elegido el perfil de profesor, se muestra una advertencia, no se crea otra cuenta, no cambia nada y no se envía ningún correo. |
-| RN2 | La cuenta creada no tiene ningún perfil: será alumno cuando tenga un curso asignado ([ADR-N-0007](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)). |
+| RN1 | Si el correo ya tiene cuenta (también si está inactiva: para devolverle el acceso se reactiva, E01-HU13), se hayan elegido o no perfiles (E01-HU08), se muestra una advertencia, no se crea otra cuenta, no cambia nada y no se envía ningún correo. |
+| RN2 | La cuenta creada no tiene ningún perfil, salvo los que se elijan al crearla (E01-HU08): será alumno cuando tenga un curso asignado ([ADR-N-0007](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)). |
 | RN3 | La invitación solo está disponible si la plataforma tiene el envío de correo activado. |
 | RN4 | El correo tiene que tener un formato válido y solo admite letras sin acentos, números y los signos habituales de una dirección de correo. |
 | RN5 | Se puede crear una cuenta con un correo de cualquier dominio. *Lo relativo a los dominios de Google se ha movido a E10-HU04 (RN1).* |
@@ -66,7 +66,7 @@ dominio ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-toda
 ### CA3: Correo que ya tiene cuenta
 
 - **Dado** un correo que ya tiene cuenta
-- **Cuando** intento crear una cuenta por invitación con él, sin elegir el perfil de profesor
+- **Cuando** intento crear una cuenta por invitación con él, elija o no algún perfil
 - **Entonces** veo una advertencia de que ya existe una cuenta con ese correo, no se crea otra, la existente no cambia y no se envía ningún correo
 
 ### CA4: Datos incompletos o no válidos
@@ -122,7 +122,6 @@ dominio ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-toda
 
 - [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
 - [ADR-N-0007: El alumno no es un perfil](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)
-- [ADR-N-0012: Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)
 - [ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)
 
 ## Dudas abiertas
@@ -143,3 +142,5 @@ dominio ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-toda
 | 2026-12-10 | Solo cuentas locales: el correo de invitación de los dominios de Google se mueve a E09-HU04 (R8, RN5, RN6, RN8, CA6, CA7; ADR-N-0013) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Enlace a ADR-N-0012, que afecta a esta historia | Enric Miralles (redacción asistida por IA) |
 | 2026-12-13 | Si el correo de confirmación no se puede enviar, la cuenta tampoco se crea (R10, CA11), como en E01-HU07 (R2, CA6) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-13 | Pasa a Implementada | Enric Miralles (redacción asistida por IA) |
+| 2026-12-13 | Nueva validación: un correo que ya tiene cuenta da la advertencia aunque se elijan perfiles (RN1, CA3) y los perfiles se eligen al crear la cuenta (descripción, RN2; E01-HU08) | Enric Miralles (redacción asistida por IA) |
