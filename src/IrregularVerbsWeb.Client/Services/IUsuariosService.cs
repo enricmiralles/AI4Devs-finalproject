@@ -12,9 +12,9 @@ public interface IUsuariosService
 
     Task<RespuestaApi> EditarAsync(int idUsuario, EditarUsuarioRequest datos);
 
-    Task<RespuestaApi> EliminarAsync(int idUsuario);
+    Task<RespuestaApi> DesactivarAsync(int idUsuario);
 
-    Task<RespuestaApi> BloquearAsync(int idUsuario);
+    Task<RespuestaApi> ReactivarAsync(int idUsuario);
 
     Task<RespuestaApi> DesbloquearAsync(int idUsuario);
 

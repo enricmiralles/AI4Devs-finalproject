@@ -53,8 +53,8 @@ namespace IrregularVerbs.Domain.Usuario
 
         /// <summary>
         /// Una cuenta inactiva no puede entrar (ni con contraseña ni con una sesión «recordarme» o un refresh token). Es un
-        /// estado propio, distinto del bloqueo de Identity (<c>LockoutEnd</c>). Desactivar y reactivar es de E01-HU13: aquí solo
-        /// se respeta el estado al entrar.
+        /// estado propio, distinto del bloqueo de Identity (<c>LockoutEnd</c>). Lo cambian el Administrador al desactivar y
+        /// reactivar la cuenta (E01-HU13) y se respeta al entrar y al revalidar la sesión.
         /// </summary>
         public bool Activa { get; private set; } = true;
 
@@ -86,15 +86,6 @@ namespace IrregularVerbs.Domain.Usuario
         {
             this.Nombre = (nombre ?? string.Empty).Trim();
             this.Apellidos = string.IsNullOrWhiteSpace(apellidos) ? null : apellidos.Trim();
-        }
-
-        /// <summary>
-        /// Se va a borrar la cuenta (la borra el Administrador o la propia persona). Otros agregados pueden rechazar el borrado
-        /// al guardar atendiendo <see cref="Events.UsuarioEliminadoEvent"/>.
-        /// </summary>
-        public void PrepararBorrado()
-        {
-            this.AddDomainEvent(new Events.UsuarioEliminadoEvent(this.Id, this.UserName));
         }
 
         public IReadOnlyList<DomainEvent> Events => this.eventsList;

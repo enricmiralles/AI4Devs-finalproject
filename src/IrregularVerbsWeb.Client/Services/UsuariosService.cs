@@ -21,9 +21,9 @@ public sealed class UsuariosService : ApiServiceBase, IUsuariosService
 
     public Task<RespuestaApi> EditarAsync(int idUsuario, EditarUsuarioRequest datos) => this.PutAsync($"usuarios/{idUsuario}", datos);
 
-    public Task<RespuestaApi> EliminarAsync(int idUsuario) => this.DeleteAsync($"usuarios/{idUsuario}");
+    public Task<RespuestaApi> DesactivarAsync(int idUsuario) => this.PostAsync($"usuarios/{idUsuario}/desactivacion");
 
-    public Task<RespuestaApi> BloquearAsync(int idUsuario) => this.PostAsync($"usuarios/{idUsuario}/bloqueo");
+    public Task<RespuestaApi> ReactivarAsync(int idUsuario) => this.DeleteAsync($"usuarios/{idUsuario}/desactivacion");
 
     public Task<RespuestaApi> DesbloquearAsync(int idUsuario) => this.DeleteAsync($"usuarios/{idUsuario}/bloqueo");
 

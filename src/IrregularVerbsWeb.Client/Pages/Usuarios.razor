@@ -34,9 +34,11 @@
     </div>
     <div class="col-md-3">
         <select class="form-select" aria-label="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosFiltroEstado)]" @bind="filtroEstado">
-            <option value="@FiltroActivos">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosFiltroActivos)]</option>
-            <option value="@FiltroBloqueados">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosFiltroBloqueados)]</option>
             <option value="@FiltroTodos">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosFiltroTodos)]</option>
+            <option value="@nameof(SituacionCuenta.Activa)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosFiltroActivos)]</option>
+            <option value="@nameof(SituacionCuenta.Inactiva)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosFiltroInactivos)]</option>
+            <option value="@nameof(SituacionCuenta.BloqueadaTemporalmente)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosFiltroBloqueados)]</option>
+            <option value="@nameof(SituacionCuenta.PendienteConfirmarCorreo)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosFiltroPendientes)]</option>
         </select>
     </div>
     <div class="col-md-3">
@@ -90,23 +92,26 @@ else
                         </td>
                         <td>@usuario.Email</td>
                         <td>
-                            @if (usuario.Bloqueado)
+                            @switch (usuario.Situacion)
                             {
-                                <span class="badge text-bg-danger me-1">
-                                    @(usuario.BloqueadoHasta is { } hasta ? L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEstadoBloqueadoHasta), hasta.ToLocalTime().ToString("g")] : L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEstadoBloqueado)])
-                                </span>
-                            }
-                            @if (!usuario.EmailConfirmado)
-                            {
-                                <span class="badge text-bg-warning me-1">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEstadoCorreoSinConfirmar)]</span>
+                                case SituacionCuenta.Inactiva:
+                                    <span class="badge text-bg-secondary me-1">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEstadoInactiva)]</span>
+                                    break;
+                                case SituacionCuenta.BloqueadaTemporalmente:
+                                    <span class="badge text-bg-danger me-1">
+                                        @(usuario.BloqueadoHasta is { } hasta ? L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEstadoBloqueadoHasta), hasta.ToLocalTime().ToString("g")] : L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEstadoBloqueadaTemporalmente)])
+                                    </span>
+                                    break;
+                                case SituacionCuenta.PendienteConfirmarCorreo:
+                                    <span class="badge text-bg-warning me-1">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEstadoPendienteConfirmar)]</span>
+                                    break;
+                                default:
+                                    <span class="badge text-bg-success me-1">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEstadoActivo)]</span>
+                                    break;
                             }
                             @if (usuario.DebeCambiarPassword)
                             {
                                 <span class="badge text-bg-info me-1">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEstadoDebeCambiarPassword)]</span>
-                            }
-                            @if (!usuario.Bloqueado && usuario.EmailConfirmado && !usuario.DebeCambiarPassword)
-                            {
-                                <span class="badge text-bg-success">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEstadoActivo)]</span>
                             }
                         </td>
                         <td>@Acceso(usuario)</td>
@@ -120,13 +125,18 @@ else
                         <td class="text-nowrap">
                             <button type="button" class="btn btn-outline-primary btn-sm me-1" disabled="@ocupado" @onclick="() => AbrirModalEdicion(usuario)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEditar)]</button>
                             <button type="button" class="btn btn-outline-primary btn-sm me-1" disabled="@ocupado" @onclick="() => usuarioRoles = usuario">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosRoles)]</button>
-                            @if (usuario.Bloqueado)
+                            @if (usuario.Situacion == SituacionCuenta.BloqueadaTemporalmente)
                             {
                                 <button type="button" class="btn btn-outline-success btn-sm me-1" disabled="@ocupado" @onclick="() => DesbloquearAsync(usuario.IdUsuario)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosDesbloquear)]</button>
                             }
+                            @if (usuario.Situacion == SituacionCuenta.Inactiva)
+                            {
+                                <button type="button" class="btn btn-outline-success btn-sm me-1" disabled="@ocupado" @onclick="() => ReactivarAsync(usuario.IdUsuario)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosReactivar)]</button>
+                            }
                             else if (!usuario.EsCuentaPropia)
                             {
-                                <button type="button" class="btn btn-outline-danger btn-sm me-1" disabled="@ocupado" @onclick="() => BloquearAsync(usuario.IdUsuario)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosBloquear)]</button>
+                                @* Desactivar es reversible (Reactivar), así que no pide confirmación. *@
+                                <button type="button" class="btn btn-outline-danger btn-sm me-1" disabled="@ocupado" @onclick="() => DesactivarAsync(usuario.IdUsuario)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosDesactivar)]</button>
                             }
                             @if (Datos.UsuariosLocales && usuario.TienePassword && !usuario.DebeCambiarPassword)
                             {
@@ -144,20 +154,6 @@ else
                                 else
                                 {
                                     <button type="button" class="btn btn-outline-secondary btn-sm me-1" disabled="@ocupado" @onclick="() => idConfirmarRestablecimiento = usuario.IdUsuario">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosRestablecerPassword)]</button>
-                                }
-                            }
-                            @if (!usuario.EsCuentaPropia)
-                            {
-                                @* Eliminar es irreversible: se pide confirmación en la propia fila. *@
-                                @if (idConfirmarEliminar == usuario.IdUsuario)
-                                {
-                                    <span class="me-1">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosConfirmarEliminar)]</span>
-                                    <button type="button" class="btn btn-danger btn-sm me-1" disabled="@ocupado" @onclick="() => EliminarAsync(usuario.IdUsuario)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonConfirmarEliminar)]</button>
-                                    <button type="button" class="btn btn-outline-secondary btn-sm" disabled="@ocupado" @onclick="() => idConfirmarEliminar = null">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonCancelar)]</button>
-                                }
-                                else
-                                {
-                                    <button type="button" class="btn btn-outline-danger btn-sm" disabled="@ocupado" @onclick="() => idConfirmarEliminar = usuario.IdUsuario">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonEliminar)]</button>
                                 }
                             }
                         </td>
@@ -312,9 +308,7 @@ else
     /// <summary>Valor del filtro por rol que muestra solo las cuentas sin ningún rol.</summary>
     private const string FiltroSinRol = "__sin-rol__";
 
-    /// <summary>Valores del filtro por estado. Activas: no bloqueadas ahora mismo (ni por el Administrador ni por intentos fallidos).</summary>
-    private const string FiltroActivos = "activos";
-    private const string FiltroBloqueados = "bloqueados";
+    /// <summary>Valor del filtro por situación que muestra todas las cuentas (por defecto); los demás son los nombres de <see cref="SituacionCuenta"/>.</summary>
     private const string FiltroTodos = "todos";
 
     private CrearUsuarioRequest formulario = new();
@@ -328,7 +322,7 @@ else
     private bool cargaFallida;
     private string filtro = string.Empty;
     private string filtroRol = string.Empty;
-    private string filtroEstado = FiltroActivos;
+    private string filtroEstado = FiltroTodos;
     private UsuarioAdministracionDTO? usuarioRoles;
     private string? mensajeExito;
     private string? mensajeError;
@@ -336,7 +330,6 @@ else
     private string? mensajeModal;
     private bool modalNuevoAbierto;
     private int? idConfirmarRestablecimiento;
-    private int? idConfirmarEliminar;
     /// <summary>Cuenta que se edita en el modal, o null si el modal está cerrado.</summary>
     private UsuarioAdministracionDTO? usuarioEditando;
     private EditarUsuarioRequest formularioEdicion = new();
@@ -346,12 +339,7 @@ else
         .Where(u => string.IsNullOrWhiteSpace(filtro)
             || u.Email.Contains(filtro.Trim(), StringComparison.OrdinalIgnoreCase)
             || u.NombreCompleto.Contains(filtro.Trim(), StringComparison.OrdinalIgnoreCase))
-        .Where(u => filtroEstado switch
-        {
-            FiltroActivos => !u.Bloqueado,
-            FiltroBloqueados => u.Bloqueado,
-            _ => true,
-        })
+        .Where(u => filtroEstado == FiltroTodos || u.Situacion.ToString() == filtroEstado)
         .Where(u => filtroRol switch
         {
             "" => true,
@@ -498,7 +486,6 @@ else
         mensajeModalEdicion = null;
         mensajeExito = null;
         mensajeError = null;
-        idConfirmarEliminar = null;
         usuarioEditando = usuario;
     }
 
@@ -532,9 +519,9 @@ else
         ocupado = false;
     }
 
-    private Task EliminarAsync(int idUsuario) => EjecutarAsync(() => UsuariosService.EliminarAsync(idUsuario), nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEliminado));
+    private Task DesactivarAsync(int idUsuario) => EjecutarAsync(() => UsuariosService.DesactivarAsync(idUsuario), nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosDesactivada));
 
-    private Task BloquearAsync(int idUsuario) => EjecutarAsync(() => UsuariosService.BloquearAsync(idUsuario), nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosBloqueado));
+    private Task ReactivarAsync(int idUsuario) => EjecutarAsync(() => UsuariosService.ReactivarAsync(idUsuario), nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosReactivada));
 
     private Task DesbloquearAsync(int idUsuario) => EjecutarAsync(() => UsuariosService.DesbloquearAsync(idUsuario), nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosDesbloqueado));
 
@@ -548,7 +535,6 @@ else
     {
         ocupado = true;
         idConfirmarRestablecimiento = null;
-        idConfirmarEliminar = null;
         mensajeExito = null;
         mensajeError = null;
 

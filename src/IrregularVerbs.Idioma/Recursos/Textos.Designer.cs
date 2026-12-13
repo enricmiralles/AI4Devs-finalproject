@@ -124,24 +124,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Confirmar eliminación.
-        /// </summary>
-        public static string BotonConfirmarEliminar {
-            get {
-                return ResourceManager.GetString("BotonConfirmarEliminar", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Eliminar.
-        /// </summary>
-        public static string BotonEliminar {
-            get {
-                return ResourceManager.GetString("BotonEliminar", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Guardar.
         /// </summary>
         public static string BotonGuardar {
@@ -1330,20 +1312,11 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to No puedes bloquear tu propia cuenta..
+        ///   Looks up a localized string similar to No puedes desactivar tu propia cuenta..
         /// </summary>
-        public static string UsuarioNoPuedeBloquearseASiMismo {
+        public static string UsuarioNoPuedeDesactivarseASiMismo {
             get {
-                return ResourceManager.GetString("UsuarioNoPuedeBloquearseASiMismo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to No puedes eliminar tu propia cuenta..
-        /// </summary>
-        public static string UsuarioNoPuedeEliminarseASiMismo {
-            get {
-                return ResourceManager.GetString("UsuarioNoPuedeEliminarseASiMismo", resourceCulture);
+                return ResourceManager.GetString("UsuarioNoPuedeDesactivarseASiMismo", resourceCulture);
             }
         }
         
@@ -1429,24 +1402,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Usuario bloqueado..
-        /// </summary>
-        public static string UsuariosBloqueado {
-            get {
-                return ResourceManager.GetString("UsuariosBloqueado", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Bloquear.
-        /// </summary>
-        public static string UsuariosBloquear {
-            get {
-                return ResourceManager.GetString("UsuariosBloquear", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Buscar por nombre o correo electrónico.
         /// </summary>
         public static string UsuariosBuscar {
@@ -1510,15 +1465,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to ¿Eliminar definitivamente esta cuenta?.
-        /// </summary>
-        public static string UsuariosConfirmarEliminar {
-            get {
-                return ResourceManager.GetString("UsuariosConfirmarEliminar", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Confirmar contraseña.
         /// </summary>
         public static string UsuariosConfirmarPasswordEtiqueta {
@@ -1573,6 +1519,24 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cuenta desactivada..
+        /// </summary>
+        public static string UsuariosDesactivada {
+            get {
+                return ResourceManager.GetString("UsuariosDesactivada", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Desactivar.
+        /// </summary>
+        public static string UsuariosDesactivar {
+            get {
+                return ResourceManager.GetString("UsuariosDesactivar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Usuario desbloqueado..
         /// </summary>
         public static string UsuariosDesbloqueado {
@@ -1618,15 +1582,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Usuario eliminado..
-        /// </summary>
-        public static string UsuariosEliminado {
-            get {
-                return ResourceManager.GetString("UsuariosEliminado", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Correo electrónico.
         /// </summary>
         public static string UsuariosEmailEtiqueta {
@@ -1645,7 +1600,7 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Activo.
+        ///   Looks up a localized string similar to Activa.
         /// </summary>
         public static string UsuariosEstadoActivo {
             get {
@@ -1654,29 +1609,20 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Bloqueado.
+        ///   Looks up a localized string similar to Bloqueada temporalmente.
         /// </summary>
-        public static string UsuariosEstadoBloqueado {
+        public static string UsuariosEstadoBloqueadaTemporalmente {
             get {
-                return ResourceManager.GetString("UsuariosEstadoBloqueado", resourceCulture);
+                return ResourceManager.GetString("UsuariosEstadoBloqueadaTemporalmente", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Bloqueado hasta {0}.
+        ///   Looks up a localized string similar to Bloqueada hasta {0}.
         /// </summary>
         public static string UsuariosEstadoBloqueadoHasta {
             get {
                 return ResourceManager.GetString("UsuariosEstadoBloqueadoHasta", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Correo sin confirmar.
-        /// </summary>
-        public static string UsuariosEstadoCorreoSinConfirmar {
-            get {
-                return ResourceManager.GetString("UsuariosEstadoCorreoSinConfirmar", resourceCulture);
             }
         }
         
@@ -1690,6 +1636,24 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Inactiva.
+        /// </summary>
+        public static string UsuariosEstadoInactiva {
+            get {
+                return ResourceManager.GetString("UsuariosEstadoInactiva", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pendiente de confirmar el correo.
+        /// </summary>
+        public static string UsuariosEstadoPendienteConfirmar {
+            get {
+                return ResourceManager.GetString("UsuariosEstadoPendienteConfirmar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Exigir cambio de contraseña.
         /// </summary>
         public static string UsuariosExigirCambioPassword {
@@ -1699,7 +1663,7 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Activos.
+        ///   Looks up a localized string similar to Activas.
         /// </summary>
         public static string UsuariosFiltroActivos {
             get {
@@ -1708,7 +1672,7 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Bloqueados.
+        ///   Looks up a localized string similar to Bloqueadas temporalmente.
         /// </summary>
         public static string UsuariosFiltroBloqueados {
             get {
@@ -1722,6 +1686,24 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string UsuariosFiltroEstado {
             get {
                 return ResourceManager.GetString("UsuariosFiltroEstado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Inactivas.
+        /// </summary>
+        public static string UsuariosFiltroInactivos {
+            get {
+                return ResourceManager.GetString("UsuariosFiltroInactivos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pendientes de confirmar el correo.
+        /// </summary>
+        public static string UsuariosFiltroPendientes {
+            get {
+                return ResourceManager.GetString("UsuariosFiltroPendientes", resourceCulture);
             }
         }
         
@@ -1744,7 +1726,7 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Todos.
+        ///   Looks up a localized string similar to Todas.
         /// </summary>
         public static string UsuariosFiltroTodos {
             get {
@@ -1821,6 +1803,24 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string UsuariosPerfilesEtiqueta {
             get {
                 return ResourceManager.GetString("UsuariosPerfilesEtiqueta", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cuenta reactivada..
+        /// </summary>
+        public static string UsuariosReactivada {
+            get {
+                return ResourceManager.GetString("UsuariosReactivada", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reactivar.
+        /// </summary>
+        public static string UsuariosReactivar {
+            get {
+                return ResourceManager.GetString("UsuariosReactivar", resourceCulture);
             }
         }
         

@@ -14,7 +14,8 @@ namespace IrregularVerbs.Application.Usuario.IRepositories
         bool TienePassword,
         bool DebeCambiarPassword,
         IReadOnlyList<string> Proveedores,
-        IReadOnlyList<string> Roles);
+        IReadOnlyList<string> Roles,
+        bool Activa = true);
 
     /// <summary>
     /// Consultas de cuentas que no ofrece <see cref="UserManager{TUser}"/>. Las altas, modificaciones y borrados se hacen con

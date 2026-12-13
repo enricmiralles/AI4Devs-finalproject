@@ -148,12 +148,6 @@
   <data name="BotonCancelar" xml:space="preserve">
     <value>Cancel·la</value>
   </data>
-  <data name="BotonEliminar" xml:space="preserve">
-    <value>Elimina</value>
-  </data>
-  <data name="BotonConfirmarEliminar" xml:space="preserve">
-    <value>Confirma l&apos;eliminació</value>
-  </data>
   <data name="MenuAdministracion" xml:space="preserve">
     <value>Administració</value>
   </data>
@@ -245,16 +239,10 @@
     <value>(tu)</value>
   </data>
   <data name="UsuariosEstadoActivo" xml:space="preserve">
-    <value>Actiu</value>
-  </data>
-  <data name="UsuariosEstadoBloqueado" xml:space="preserve">
-    <value>Bloquejat</value>
+    <value>Activa</value>
   </data>
   <data name="UsuariosEstadoBloqueadoHasta" xml:space="preserve">
-    <value>Bloquejat fins a {0}</value>
-  </data>
-  <data name="UsuariosEstadoCorreoSinConfirmar" xml:space="preserve">
-    <value>Correu sense confirmar</value>
+    <value>Bloquejada fins a {0}</value>
   </data>
   <data name="UsuariosEstadoDebeCambiarPassword" xml:space="preserve">
     <value>Ha de canviar la contrasenya</value>
@@ -265,17 +253,11 @@
   <data name="UsuariosAccesoNinguno" xml:space="preserve">
     <value>Encara sense accés</value>
   </data>
-  <data name="UsuariosBloquear" xml:space="preserve">
-    <value>Bloquejar</value>
-  </data>
   <data name="UsuariosDesbloquear" xml:space="preserve">
     <value>Desbloquejar</value>
   </data>
   <data name="UsuariosExigirCambioPassword" xml:space="preserve">
     <value>Exigir canvi de contrasenya</value>
-  </data>
-  <data name="UsuariosBloqueado" xml:space="preserve">
-    <value>Usuari bloquejat.</value>
   </data>
   <data name="UsuariosDesbloqueado" xml:space="preserve">
     <value>Usuari desbloquejat.</value>
@@ -303,9 +285,6 @@
   </data>
   <data name="UsuarioNoEncontrado" xml:space="preserve">
     <value>L'usuari no existeix.</value>
-  </data>
-  <data name="UsuarioNoPuedeBloquearseASiMismo" xml:space="preserve">
-    <value>No pots bloquejar el teu propi compte.</value>
   </data>
   <data name="RolDesconocido" xml:space="preserve">
     <value>El rol indicat no existeix.</value>
@@ -592,15 +571,6 @@
   <data name="UsuariosEditado" xml:space="preserve">
     <value>Usuari modificat.</value>
   </data>
-  <data name="UsuariosEliminado" xml:space="preserve">
-    <value>Usuari eliminat.</value>
-  </data>
-  <data name="UsuariosConfirmarEliminar" xml:space="preserve">
-    <value>Eliminar definitivament aquest compte?</value>
-  </data>
-  <data name="UsuarioNoPuedeEliminarseASiMismo" xml:space="preserve">
-    <value>No pots eliminar el teu propi compte.</value>
-  </data>
   <data name="UsuarioDatosLongitud" xml:space="preserve">
     <value>El nom o els cognoms són massa llargs.</value>
   </data>
@@ -608,13 +578,13 @@
     <value>Estat</value>
   </data>
   <data name="UsuariosFiltroActivos" xml:space="preserve">
-    <value>Actius</value>
+    <value>Actives</value>
   </data>
   <data name="UsuariosFiltroBloqueados" xml:space="preserve">
-    <value>Bloquejats</value>
+    <value>Bloquejades temporalment</value>
   </data>
   <data name="UsuariosFiltroTodos" xml:space="preserve">
-    <value>Tots</value>
+    <value>Totes</value>
   </data>
   <data name="AltaExternaCorreoNoVerificado" xml:space="preserve">
     <value>{0} no ha verificat l'adreça de correu electrònic {1}, així que no es pot crear el compte.</value>
@@ -732,5 +702,35 @@
   </data>
   <data name="UsuariosAltaPermanenteEtiqueta" xml:space="preserve">
     <value>Amb contrasenya permanent: l'escric jo</value>
+  </data>
+  <data name="UsuariosEstadoInactiva" xml:space="preserve">
+    <value>Inactiva</value>
+  </data>
+  <data name="UsuariosEstadoBloqueadaTemporalmente" xml:space="preserve">
+    <value>Bloquejada temporalment</value>
+  </data>
+  <data name="UsuariosEstadoPendienteConfirmar" xml:space="preserve">
+    <value>Pendent de confirmar el correu</value>
+  </data>
+  <data name="UsuariosFiltroInactivos" xml:space="preserve">
+    <value>Inactives</value>
+  </data>
+  <data name="UsuariosFiltroPendientes" xml:space="preserve">
+    <value>Pendents de confirmar el correu</value>
+  </data>
+  <data name="UsuariosDesactivar" xml:space="preserve">
+    <value>Desactiva</value>
+  </data>
+  <data name="UsuariosReactivar" xml:space="preserve">
+    <value>Reactiva</value>
+  </data>
+  <data name="UsuariosDesactivada" xml:space="preserve">
+    <value>Compte desactivat.</value>
+  </data>
+  <data name="UsuariosReactivada" xml:space="preserve">
+    <value>Compte reactivat.</value>
+  </data>
+  <data name="UsuarioNoPuedeDesactivarseASiMismo" xml:space="preserve">
+    <value>No pots desactivar el teu propi compte.</value>
   </data>
 </root>

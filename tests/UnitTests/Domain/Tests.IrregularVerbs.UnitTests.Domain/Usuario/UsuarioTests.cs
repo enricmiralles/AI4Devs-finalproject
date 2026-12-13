@@ -1,4 +1,3 @@
-using IrregularVerbs.Domain.Usuario.Events;
 using UsuarioDominio = IrregularVerbs.Domain.Usuario.Usuario;
 
 namespace Tests.IrregularVerbs.UnitTests.Domain.Usuario
@@ -40,18 +39,6 @@ namespace Tests.IrregularVerbs.UnitTests.Domain.Usuario
 
             Assert.Equal("ana@ejemplo.es", usuario.Email);
             Assert.Equal("ana@ejemplo.es", usuario.UserName);
-        }
-
-        [Fact]
-        public void PrepararBorrado_registra_el_evento_con_la_cuenta()
-        {
-            var usuario = new UsuarioDominio("ana@ejemplo.es", "ana@ejemplo.es", DateTime.UtcNow, "Ana", null) { Id = 7 };
-
-            usuario.PrepararBorrado();
-
-            var evento = Assert.IsType<UsuarioEliminadoEvent>(Assert.Single(usuario.Events));
-            Assert.Equal(7, evento.IdUsuario);
-            Assert.Equal("ana@ejemplo.es", evento.UserName);
         }
     }
 }

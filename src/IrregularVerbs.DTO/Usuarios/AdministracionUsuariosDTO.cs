@@ -24,6 +24,18 @@ namespace IrregularVerbs.DTO.Usuarios
         public List<UsuarioAdministracionDTO> Usuarios { get; set; } = new();
     }
 
+    /// <summary>
+    /// Situación de una cuenta para la administración (E01-HU13). Una cuenta está en una sola, con el mismo orden que el
+    /// inicio de sesión: inactiva, pendiente de confirmar el correo, bloqueada temporalmente y, si no, activa.
+    /// </summary>
+    public enum SituacionCuenta
+    {
+        Activa,
+        Inactiva,
+        BloqueadaTemporalmente,
+        PendienteConfirmarCorreo,
+    }
+
     /// <summary>Una cuenta en la pantalla de administración de usuarios, en cualquier estado.</summary>
     public class UsuarioAdministracionDTO
     {
@@ -43,10 +55,10 @@ namespace IrregularVerbs.DTO.Usuarios
 
         public bool EmailConfirmado { get; set; }
 
-        /// <summary>Bloqueada ahora mismo, ya sea por el Administrador o por intentos fallidos.</summary>
-        public bool Bloqueado { get; set; }
+        /// <summary>Situación de la cuenta (una sola; «inactiva» prevalece sobre las demás).</summary>
+        public SituacionCuenta Situacion { get; set; }
 
-        /// <summary>Fin del bloqueo, o null si no está bloqueada o si el bloqueo es indefinido (lo puso el Administrador).</summary>
+        /// <summary>Fin del bloqueo temporal por intentos fallidos, o null si no está bloqueada ahora mismo.</summary>
         public DateTimeOffset? BloqueadoHasta { get; set; }
 
         public bool TienePassword { get; set; }
@@ -58,7 +70,7 @@ namespace IrregularVerbs.DTO.Usuarios
 
         public List<string> Roles { get; set; } = new();
 
-        /// <summary>Es la cuenta de quien consulta: no puede bloquearse ni eliminarse a sí misma.</summary>
+        /// <summary>Es la cuenta de quien consulta: no puede desactivarse a sí misma.</summary>
         public bool EsCuentaPropia { get; set; }
     }
 

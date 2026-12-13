@@ -1,4 +1,4 @@
-using DireccionPublica = global::IrregularVerbs.Application.Interfaces.IDireccionPublica;
+﻿using DireccionPublica = global::IrregularVerbs.Application.Interfaces.IDireccionPublica;
 using System.Net;
 using System.Net.Http.Json;
 using IrregularVerbs.Application.AdministracionUsuarios;
@@ -110,44 +110,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
         }
 
         [Fact]
-        public async Task Bloquear_impide_entrar_incluso_con_la_contrasena_correcta_y_desbloquear_lo_permite_de_nuevo()
-        {
-            using var admin = await NuevoAdministradorAsync();
-            string email = TestApp.EmailUnico("bloqueo");
-            int id = await factory.CrearCuentaAsync(email);
-
-            await (await admin.PostAsync($"/api/usuarios/{id}/bloqueo", null)).LeerSinDatosAsync();
-
-            var cuenta = await BuscarAsync(admin, email);
-            Assert.True(cuenta.Bloqueado);
-            Assert.Null(cuenta.BloqueadoHasta);
-            using (var cliente = factory.CrearCliente())
-            {
-                Assert.False(await cliente.IntentarIniciarSesionAsync(email));
-            }
-
-            await (await admin.DeleteAsync($"/api/usuarios/{id}/bloqueo")).LeerSinDatosAsync();
-
-            Assert.False((await BuscarAsync(admin, email)).Bloqueado);
-            using (var cliente = factory.CrearCliente())
-            {
-                Assert.True(await cliente.IntentarIniciarSesionAsync(email));
-            }
-        }
-
-        [Fact]
-        public async Task El_administrador_no_puede_bloquearse_a_si_mismo()
-        {
-            using var admin = await NuevoAdministradorAsync();
-            var propia = (await (await admin.GetAsync("/api/usuarios")).LeerAsync<AdministracionUsuariosDTO>()).Usuarios.Single(u => u.EsCuentaPropia);
-
-            var respuesta = await admin.PostAsync($"/api/usuarios/{propia.IdUsuario}/bloqueo", null);
-
-            Assert.Equal("UsuarioNoPuedeBloquearseASiMismo", (await respuesta.LeerPeticionInvalidaAsync()).CodigoError);
-        }
-
-        [Fact]
-        public async Task Desbloquear_tambien_levanta_el_bloqueo_por_intentos_fallidos()
+        public async Task Desbloquear_levanta_el_bloqueo_por_intentos_fallidos_y_la_persona_entra()
         {
             // Identity fija el fin del bloqueo con la hora real y la pantalla lo compara con el reloj de la app: el reloj
             // compartido, que otros tests dejan en otra fecha, tiene que volver a la hora real.
@@ -163,7 +126,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
             }
 
             var bloqueada = await BuscarAsync(admin, email);
-            Assert.True(bloqueada.Bloqueado);
+            Assert.Equal(SituacionCuenta.BloqueadaTemporalmente, bloqueada.Situacion);
             Assert.NotNull(bloqueada.BloqueadoHasta);
 
             await admin.DeleteAsync($"/api/usuarios/{id}/bloqueo");

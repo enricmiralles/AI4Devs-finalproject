@@ -9,8 +9,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace IrregularVerbsWeb.Controllers;
 
 /// <summary>
-/// Administración de usuarios: listado de todas las cuentas, alta, edición, eliminación, bloqueo, desbloqueo y cambio de
-/// contraseña obligatorio.
+/// Administración de usuarios: listado de todas las cuentas, alta, edición, desactivación, reactivación, desbloqueo y
+/// cambio de contraseña obligatorio.
 /// Reservada al Administrador (lo comprueba el pipeline de MediatR).
 /// </summary>
 [Route("api/usuarios")]
@@ -68,7 +68,7 @@ public class UsuariosController : BaseAPIController
         => this.Respuesta(await this.mediator.Send(new CrearUsuarioCommand(request ?? new CrearUsuarioRequest()), cancellationToken));
 
     /// <summary>Modifica los datos personales de la cuenta: nombre y apellidos.</summary>
-    /// <remarks>Requiere el rol Administrador. El email, la contraseña, el bloqueo y los roles tienen sus propias operaciones.</remarks>
+    /// <remarks>Requiere el rol Administrador. El email, la contraseña, el estado de la cuenta y los roles tienen sus propias operaciones.</remarks>
     /// <param name="idUsuario">Identificador de la cuenta.</param>
     /// <param name="request">Datos personales de la cuenta.</param>
     /// <param name="cancellationToken">Token de cancelación de la petición.</param>
@@ -92,54 +92,54 @@ public class UsuariosController : BaseAPIController
         return this.Respuesta();
     }
 
-    /// <summary>Elimina definitivamente la cuenta (independiente de bloquearla).</summary>
-    /// <remarks>Requiere el rol Administrador. Una cuenta no puede eliminarse a sí misma.</remarks>
+    /// <summary>Desactiva la cuenta: deja de poder entrar y conserva todos sus datos.</summary>
+    /// <remarks>
+    /// Requiere el rol Administrador. Una cuenta no puede desactivarse a sí misma. Las sesiones abiertas se cierran como mucho
+    /// en el minuto siguiente. Es idempotente.
+    /// </remarks>
     /// <param name="idUsuario">Identificador de la cuenta.</param>
     /// <param name="cancellationToken">Token de cancelación de la petición.</param>
-    /// <response code="200">Cuenta eliminada. Sin datos.</response>
-    /// <response code="400">
-    /// Cuenta inexistente (<c>UsuarioNoEncontrado</c>), la propia cuenta (<c>UsuarioNoPuedeEliminarseASiMismo</c>), otro agregado rechaza el
-    /// borrado (con su propia clave) o Identity no puede borrarla (<c>UsuarioNoActualizado</c>).
-    /// </response>
+    /// <response code="200">Cuenta desactivada. Sin datos.</response>
+    /// <response code="400">Cuenta inexistente (<c>UsuarioNoEncontrado</c>), la propia cuenta (<c>UsuarioNoPuedeDesactivarseASiMismo</c>) o Identity no puede guardar el cambio (<c>UsuarioNoActualizado</c>).</response>
     /// <response code="401">No hay sesión: ni cookie de Identity ni token Bearer válidos.</response>
     /// <response code="403">La cuenta no tiene el rol Administrador.</response>
     /// <response code="500">Error inesperado; el <c>requestId</c> de la respuesta identifica la petición registrada.</response>
-    [HttpDelete("{idUsuario:int}")]
+    [HttpPost("{idUsuario:int}/desactivacion")]
     [ProducesResponseType<RespuestaApi>(StatusCodes.Status200OK)]
     [ProducesResponseType<RespuestaApi>(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     [ProducesResponseType<RespuestaApi>(StatusCodes.Status500InternalServerError)]
-    public async Task<RespuestaApi> Eliminar(int idUsuario, CancellationToken cancellationToken)
+    public async Task<RespuestaApi> Desactivar(int idUsuario, CancellationToken cancellationToken)
     {
-        await this.mediator.Send(new EliminarUsuarioCommand(idUsuario), cancellationToken);
+        await this.mediator.Send(new DesactivarUsuarioCommand(idUsuario), cancellationToken);
 
         return this.Respuesta();
     }
 
-    /// <summary>Bloquea la cuenta de forma indefinida.</summary>
-    /// <remarks>Requiere el rol Administrador. Una cuenta no puede bloquearse a sí misma.</remarks>
+    /// <summary>Reactiva la cuenta inactiva y levanta su bloqueo temporal, si lo tenía.</summary>
+    /// <remarks>Requiere el rol Administrador. Es idempotente.</remarks>
     /// <param name="idUsuario">Identificador de la cuenta.</param>
     /// <param name="cancellationToken">Token de cancelación de la petición.</param>
-    /// <response code="200">Cuenta bloqueada. Sin datos.</response>
-    /// <response code="400">Cuenta inexistente (<c>UsuarioNoEncontrado</c>), la propia cuenta (<c>UsuarioNoPuedeBloquearseASiMismo</c>) o Identity no puede guardar el cambio (<c>UsuarioNoActualizado</c>).</response>
+    /// <response code="200">Cuenta reactivada. Sin datos.</response>
+    /// <response code="400">Cuenta inexistente (<c>UsuarioNoEncontrado</c>) o Identity no puede guardar el cambio (<c>UsuarioNoActualizado</c>).</response>
     /// <response code="401">No hay sesión: ni cookie de Identity ni token Bearer válidos.</response>
     /// <response code="403">La cuenta no tiene el rol Administrador.</response>
     /// <response code="500">Error inesperado; el <c>requestId</c> de la respuesta identifica la petición registrada.</response>
-    [HttpPost("{idUsuario:int}/bloqueo")]
+    [HttpDelete("{idUsuario:int}/desactivacion")]
     [ProducesResponseType<RespuestaApi>(StatusCodes.Status200OK)]
     [ProducesResponseType<RespuestaApi>(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     [ProducesResponseType<RespuestaApi>(StatusCodes.Status500InternalServerError)]
-    public async Task<RespuestaApi> Bloquear(int idUsuario, CancellationToken cancellationToken)
+    public async Task<RespuestaApi> Reactivar(int idUsuario, CancellationToken cancellationToken)
     {
-        await this.mediator.Send(new BloquearUsuarioCommand(idUsuario), cancellationToken);
+        await this.mediator.Send(new ReactivarUsuarioCommand(idUsuario), cancellationToken);
 
         return this.Respuesta();
     }
 
-    /// <summary>Desbloquea la cuenta (bloqueada por el Administrador o por intentos fallidos).</summary>
+    /// <summary>Desbloquea la cuenta bloqueada temporalmente por intentos fallidos.</summary>
     /// <remarks>Requiere el rol Administrador.</remarks>
     /// <param name="idUsuario">Identificador de la cuenta.</param>
     /// <param name="cancellationToken">Token de cancelación de la petición.</param>

@@ -1,4 +1,4 @@
-using System.Net;
+﻿using System.Net;
 using System.Text.Json;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
@@ -9,7 +9,7 @@ using UsuarioDominio = IrregularVerbs.Domain.Usuario.Usuario;
 namespace Tests.IrregularVerbs.IntegrationTests.Cuentas
 {
     /// <summary>
-    /// E2 RF-02.4, E1 RF-22: bloquear una cuenta, exigir o restablecer su contraseña (todo lo que renueva el sello de
+    /// E2 RF-02.4, E1 RF-22, E01-HU13: desactivar una cuenta, exigir o restablecer su contraseña (todo lo que renueva el sello de
     /// seguridad) y el bloqueo por intentos fallidos invalidan sus refresh tokens al instante y su cookie en la siguiente
     /// revalidación (1 minuto).
     /// </summary>
@@ -57,12 +57,12 @@ namespace Tests.IrregularVerbs.IntegrationTests.Cuentas
         }
 
         [Fact]
-        public async Task Bloquear_la_cuenta_invalida_el_refresh_token_y_la_cookie()
+        public async Task Desactivar_la_cuenta_invalida_el_refresh_token_y_la_cookie()
         {
             var (id, sesion, tokens) = await PersonaConTokensAsync();
             using var admin = await AdministradorAsync();
 
-            await (await admin.PostAsync($"/api/usuarios/{id}/bloqueo", null)).LeerSinDatosAsync();
+            await (await admin.PostAsync($"/api/usuarios/{id}/desactivacion", null)).LeerSinDatosAsync();
 
             AssertRechazado(await RenovarAsync(tokens.RefreshToken!));
 
