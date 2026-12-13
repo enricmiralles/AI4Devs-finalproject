@@ -20,8 +20,8 @@ tarjetas: cada una muestra la imagen del verbo, si la tiene, su infinitivo, su p
 traducción, todo a la vista. Es una vista para estudiar: para comprobar si se sabe los verbos, el alumno practica
 (E06-HU02).
 
-Las tarjetas se ven en las rondas activas y en las pasadas. Las rondas de las clases anteriores del alumno (finalizadas
-o de las que se le ha dado de baja) se abren desde el historial (E08), y sus tarjetas son las mismas
+Las tarjetas se ven en las rondas activas y en las pasadas. Las rondas de los cursos anteriores del alumno (finalizados
+o de los que se le ha dado de baja) se abren desde el historial (E08), y sus tarjetas son las mismas
 ([ADR-N-0020](../../adr-negocio.md#adr-n-0020-práctica-seguida-la-plataforma-propone-los-verbos-y-el-alumno-elige-la-pista)).
 
 ## Requerimientos
@@ -43,7 +43,7 @@ o de las que se le ha dado de baja) se abren desde el historial (E08), y sus tar
 |---|---|
 | RN1 | Las tarjetas muestran los verbos que tiene la ronda en ese momento, con las formas, las traducciones y la imagen actuales del catálogo (E02-HU04 y E02-HU05). |
 | RN2 | Los verbos desactivados que conserva una ronda ya empezada se siguen viendo como tarjetas (E02-HU06). |
-| RN3 | El alumno solo ve las tarjetas de las rondas que puede abrir: las ya empezadas de su clase activa (E04-HU08) y, con el historial (E08), las de sus clases anteriores. Las rondas sin verbos no se abren (E04-HU07). |
+| RN3 | El alumno solo ve las tarjetas de las rondas que puede abrir: las ya empezadas de su curso activo (E04-HU08) y, con el historial (E08), las de sus cursos anteriores. Las rondas sin verbos no se abren (E04-HU07). |
 | RN4 | El alumno ve las tarjetas de todos los verbos de la ronda, aunque la prueba use solo una parte por el máximo fijado por el profesor. |
 | RN5 | Ver las tarjetas no cuenta como práctica (E06-HU03). |
 
@@ -51,7 +51,7 @@ o de las que se le ha dado de baja) se abren desde el historial (E08), y sus tar
 
 ### CA1: Tarjetas de una ronda
 
-- **Dado** una ronda activa de mi clase con los verbos *go*, *be* y *take*
+- **Dado** una ronda activa de mi curso con los verbos *go*, *be* y *take*
 - **Cuando** la abro
 - **Entonces** veo tres tarjetas, en este orden: *be*, *go* y *take*
 
@@ -75,7 +75,7 @@ o de las que se le ha dado de baja) se abren desde el historial (E08), y sus tar
 
 ### CA5: Ronda pasada
 
-- **Dado** una ronda de mi clase que terminó la semana pasada
+- **Dado** una ronda de mi curso que terminó la semana pasada
 - **Cuando** la abro
 - **Entonces** veo las tarjetas de sus verbos
 
@@ -107,7 +107,7 @@ o de las que se le ha dado de baja) se abren desde el historial (E08), y sus tar
 
 - Tarjetas que ocultan las formas y se giran para descubrirlas.
 - Ver todas las traducciones del verbo en la tarjeta.
-- Abrir las rondas de las clases anteriores (E08).
+- Abrir las rondas de los cursos anteriores (E08).
 - Gestionar las imágenes (E02-HU04).
 
 ## Decisiones relacionadas

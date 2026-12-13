@@ -10,14 +10,14 @@
 
 ## Historia
 
-**Como** profesor, **quiero** ver, en una ronda de mi clase, las prácticas, las pruebas y la nota máxima de cada alumno
+**Como** profesor, **quiero** ver, en una ronda de mi curso, las prácticas, las pruebas y la nota máxima de cada alumno
 **para** saber si se está usando la herramienta y quién necesita un empujón.
 
 ## Descripción
 
-Es la respuesta al problema de partida: el profesor no sabe cuánto se practica en casa. Al abrir una ronda de su clase
+Es la respuesta al problema de partida: el profesor no sabe cuánto se practica en casa. Al abrir una ronda de su curso
 (E04-HU03), ve una tabla con una fila por alumno y, en cada una, el número de prácticas, el número de pruebas y la nota
-máxima. Los alumnos dados de baja de la clase se ocultan por defecto; el profesor puede mostrarlos. Solo ve estos datos
+máxima. Los alumnos dados de baja del curso se ocultan por defecto; el profesor puede mostrarlos. Solo ve estos datos
 de uso: no las respuestas ni el detalle de las pruebas, porque los alumnos son menores de edad. Los resultados de cada
 alumno en todas las rondas están en E08-HU06.
 
@@ -25,23 +25,23 @@ alumno en todas las rondas están en E08-HU06.
 
 | ID | Requerimiento |
 |---|---|
-| R1 | Al abrir una ronda de una clase suya, activa o finalizada, el profesor ve la lista de los alumnos de la clase con su nombre y apellidos. |
+| R1 | Al abrir una ronda de un curso suyo, activo o finalizado, el profesor ve la lista de los alumnos del curso con su nombre y apellidos. |
 | R2 | De cada alumno se muestra el número de prácticas, el número de pruebas enviadas y la nota máxima en esa ronda, con las reglas de E08-HU02 (nota entera, «sin pruebas» si no ha hecho ninguna). |
 | R3 | La lista está ordenada por apellidos y nombre. |
-| R4 | Los alumnos dados de baja de la clase no aparecen por defecto. El profesor puede mostrarlos, y entonces aparecen marcados como baja. |
+| R4 | Los alumnos dados de baja del curso no aparecen por defecto. El profesor puede mostrarlos, y entonces aparecen marcados como baja. |
 | R5 | Se muestra el total de alumnos de la lista y cuántos de ellos han practicado alguna vez en la ronda. |
-| R6 | Si la clase no tiene alumnos, se le indica. |
+| R6 | Si el curso no tiene alumnos, se le indica. |
 | R7 | En una ronda que todavía no ha empezado, todos los alumnos aparecen con 0 prácticas, 0 pruebas y «sin pruebas». |
-| R8 | En una clase finalizada, los resultados se ven en solo lectura. |
+| R8 | En un curso finalizado, los resultados se ven en solo lectura. |
 | R9 | Se ve bien en el móvil, la tableta y el ordenador, y en castellano y en catalán. |
 
 ## Reglas de negocio
 
 | ID | Regla |
 |---|---|
-| RN1 | El profesor solo ve los resultados de los alumnos de sus propias clases. El administrador no tiene esta consulta (ver «Fuera de alcance»). |
+| RN1 | El profesor solo ve los resultados de los alumnos de sus propios cursos. El administrador no tiene esta consulta (ver «Fuera de alcance»). |
 | RN2 | El profesor solo ve el número de prácticas, el de pruebas y la nota máxima: no ve las respuestas de las prácticas (que no se guardan, E06-HU03 RN2) ni las de las pruebas ni su detalle. |
-| RN3 | Los resultados de un alumno dado de baja son los que consiguió mientras estuvo en la clase: se conservan (E03-HU05). Si lo vuelven a añadir, reaparece con ellos. |
+| RN3 | Los resultados de un alumno dado de baja son los que consiguió mientras estuvo en el curso: se conservan (E03-HU05). Si lo vuelven a añadir, reaparece con ellos. |
 | RN4 | Los resultados de cada alumno son los de esta ronda: practicar o hacer pruebas en otra no los modifica. |
 | RN5 | Los resultados se muestran como están en el momento de consultar. Una prueba borrada por un cambio de verbos (E04-HU05) deja de contar y una nota recalculada (E07-HU06) se muestra ya recalculada. |
 | RN6 | Todas las notas son orientativas y no tienen valor académico. |
@@ -50,31 +50,31 @@ alumno en todas las rondas están en E08-HU06.
 
 ### CA1: Resultados de la ronda
 
-- **Dado** una ronda de mi clase con tres alumnos que han practicado y hecho pruebas
+- **Dado** una ronda de mi curso con tres alumnos que han practicado y hecho pruebas
 - **Cuando** la abro
 - **Entonces** veo una fila por alumno con su número de prácticas, de pruebas y su nota máxima
 
 ### CA2: Alumno que no usa la herramienta
 
-- **Dado** un alumno de mi clase que no ha hecho nada en la ronda
+- **Dado** un alumno de mi curso que no ha hecho nada en la ronda
 - **Cuando** abro la ronda
 - **Entonces** aparece con 0 prácticas, 0 pruebas y «sin pruebas»
 
 ### CA3: Resumen de uso
 
-- **Dado** una ronda de una clase de 10 alumnos de los que 7 han practicado
+- **Dado** una ronda de un curso de 10 alumnos de los que 7 han practicado
 - **Cuando** la abro
 - **Entonces** veo que 7 de 10 alumnos han practicado
 
 ### CA4: Alumnos dados de baja ocultos
 
-- **Dado** una clase con un alumno dado de baja
+- **Dado** un curso con un alumno dado de baja
 - **Cuando** abro una ronda
 - **Entonces** el alumno de baja no aparece
 
 ### CA5: Mostrar las bajas
 
-- **Dado** una clase con un alumno dado de baja que tuvo 5 prácticas en la ronda
+- **Dado** un curso con un alumno dado de baja que tuvo 5 prácticas en la ronda
 - **Cuando** pido ver también a los alumnos de baja
 - **Entonces** aparece marcado como baja, con sus 5 prácticas
 
@@ -90,21 +90,21 @@ alumno en todas las rondas están en E08-HU06.
 - **Cuando** abro la ronda
 - **Entonces** veo su número de pruebas y su nota máxima, pero no sus respuestas ni el detalle de sus errores
 
-### CA8: Clase finalizada
+### CA8: Curso finalizado
 
-- **Dado** una clase finalizada
+- **Dado** un curso finalizado
 - **Cuando** abro una de sus rondas
 - **Entonces** veo los resultados de sus alumnos, sin poder cambiar nada
 
-### CA9: Clase sin alumnos
+### CA9: Curso sin alumnos
 
-- **Dado** una clase sin alumnos
+- **Dado** un curso sin alumnos
 - **Cuando** abro una de sus rondas
 - **Entonces** se me indica que no tiene alumnos
 
-### CA10: Solo mis clases
+### CA10: Solo mis cursos
 
-- **Dado** una ronda de la clase de otro profesor
+- **Dado** una ronda del curso de otro profesor
 - **Cuando** intento consultar sus resultados
 - **Entonces** no los veo
 
@@ -112,7 +112,7 @@ alumno en todas las rondas están en E08-HU06.
 
 - Los resultados de un alumno en todas las rondas (E08-HU06).
 - El detalle de las pruebas, las respuestas, las gráficas de evolución, el tiempo dedicado y los verbos más fallados.
-- La consulta del administrador de los resultados de todas las clases (E03-HU11 solo le da la lista de clases).
+- La consulta del administrador de los resultados de todos los cursos (E03-HU11 solo le da la lista de cursos).
 - Exportar las notas.
 - Pantallas de métricas del piloto: el porcentaje de alumnos que practican se mira directamente en los resultados guardados.
 

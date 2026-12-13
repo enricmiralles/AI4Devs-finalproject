@@ -75,13 +75,13 @@ Como punto diferencial respecto otras herramientas de aprendizaje en línea, se 
 
 ### **1.2. Características y funcionalidades principales:**
 
-Los usuarios no se registran por su cuenta: el administrador da de alta las cuentas y decide quién es profesor, y los profesores dan de alta a sus alumnos. Ser alumno no es un perfil: es alumno cualquier usuario que tenga una clase asignada.
+Los usuarios no se registran por su cuenta: el administrador da de alta las cuentas y decide quién es profesor, y los profesores dan de alta a sus alumnos. Ser alumno no es un perfil: es alumno cualquier usuario que tenga un curso asignado.
 
-Los profesores serán responsables de crear y gestionar sus clases.
+Los profesores serán responsables de crear y gestionar sus cursos.
 
-En cada clase su profesor podrá:
+En cada curso su profesor podrá:
 
-    - Definir los alumnos que forman parte de esa clase. 
+    - Definir los alumnos que forman parte de ese curso. 
 
     - Crear rondas semanales (normalmente serán semanales, aunque no tiene por qué ser así). En cada ronda incluirá un conjunto de verbos (podrán ser verbos nuevos, o ya usados en rondas anteriores).
 
@@ -89,7 +89,7 @@ En cada clase su profesor podrá:
 
 Los alumnos podrán: 
 
-    - Acceder a las rondas de las clases en las que estén, activas o pasadas, y de las clases de cursos anteriores:
+    - Acceder a las rondas de los cursos en los que estén, activas o pasadas, y de los cursos de años anteriores:
 
         - Practicar de forma libre con los verbos de cualquier ronda (ellos eligen la forma verbal que se les da como ejemplo, y rellenan el resto).
 
@@ -118,7 +118,7 @@ C4Component
     title Diagrama de componentes - Irregular Verbs
 
     Person(alumno, "Alumno", "Practica los verbos de las rondas activas, hace pruebas y consulta su historial")
-    Person(profesor, "Profesor", "Gestiona sus clases y alumnos, publica rondas y sigue la actividad")
+    Person(profesor, "Profesor", "Gestiona sus cursos y alumnos, publica rondas y sigue la actividad")
     Person(admin, "Administrador", "Mantiene el catálogo de verbos y da de alta a los profesores")
     System_Ext(sistemaExterno, "Sistema externo", "Aplicación de terceros que consume la API")
 
@@ -140,7 +140,7 @@ C4Component
     System_Ext(ia, "Servicio de IA", "Comprueba sinónimos y traducciones a otro idioma (previsto)")
 
     Rel(alumno, frontend, "Practica y hace pruebas", "HTTPS")
-    Rel(profesor, frontend, "Gestiona clases y rondas", "HTTPS")
+    Rel(profesor, frontend, "Gestiona cursos y rondas", "HTTPS")
     Rel(admin, frontend, "Administra catálogo y cuentas", "HTTPS")
     Rel(frontend, identidad, "Inicia y cierra sesión", "HTTPS, cookie")
     Rel(frontend, api, "Llama a la API", "HTTPS, JSON, cookie de sesión")
@@ -176,7 +176,7 @@ Frontend, identidad, API y hub de SignalR forman un único contenedor de desplie
 
 | Componente | Responsabilidad |
 |---|---|
-| Frontend Blazor (`IrregularVerbsWeb.Client`) | Páginas de la plataforma (práctica, pruebas, gestión de clases y rondas). La aplicación web las prerenderiza y las ejecuta en modo Server en la primera visita; después se ejecutan en el navegador como WebAssembly. No accede nunca a la base de datos: usa un servicio por controller de la API. |
+| Frontend Blazor (`IrregularVerbsWeb.Client`) | Páginas de la plataforma (práctica, pruebas, gestión de cursos y rondas). La aplicación web las prerenderiza y las ejecuta en modo Server en la primera visita; después se ejecutan en el navegador como WebAssembly. No accede nunca a la base de datos: usa un servicio por controller de la API. |
 | Identidad | Páginas de cuenta (login, 2FA, recuperación de contraseña) en HTML estático, cookie de sesión de ASP.NET Core Identity y servidor OAuth2/OpenID Connect de OpenIddict, que emite los tokens para sistemas externos y gestiona el login con Google. |
 | API REST (`/api/*`) | Casos de uso de la plataforma como commands y queries de MediatR, con las reglas de negocio, la autorización y el acceso a datos con EF Core. Todas las respuestas usan el mismo envoltorio. |
 | Hub SignalR | Avisa a los clientes conectados de los cambios de los datos que guardan en caché, para que la invaliden. |

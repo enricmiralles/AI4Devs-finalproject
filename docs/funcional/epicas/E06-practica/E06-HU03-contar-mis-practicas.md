@@ -42,7 +42,7 @@ seguimiento y el historial (E08); hasta entonces, en el piloto, se consulta dire
 | RN2 | No se guardan las respuestas ni el resultado de la práctica: solo lo necesario para contar las prácticas y continuar donde se dejó (E06-HU04). Los alumnos son menores de edad. |
 | RN3 | Una práctica pertenece a la ronda en la que se hace. Si un verbo está en varias rondas, practicarlo en una no suma en las demás. |
 | RN4 | Las prácticas se conservan aunque el profesor cambie los verbos de la ronda (E04-HU05), aunque el verbo practicado ya no esté en ella, y aunque el administrador modifique o desactive el verbo (E02-HU05 y E02-HU06). |
-| RN5 | Las prácticas se conservan aunque la clase se finalice o se dé de baja al alumno (E03-HU05 y E03-HU08). |
+| RN5 | Las prácticas se conservan aunque el curso se finalice o se dé de baja al alumno (E03-HU05 y E03-HU08). |
 | RN6 | Una ronda con prácticas no se puede borrar (E04-HU06). |
 | RN7 | Ver las tarjetas de la ronda (E06-HU01) no cuenta como práctica. |
 

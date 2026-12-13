@@ -10,12 +10,12 @@
 
 ## Historia
 
-**Como** profesor, **quiero** abrir a un alumno de mi clase y ver sus prácticas, pruebas y nota máxima en cada ronda
+**Como** profesor, **quiero** abrir a un alumno de mi curso y ver sus prácticas, pruebas y nota máxima en cada ronda
 **para** saber cuánto estudia y cómo evoluciona.
 
 ## Descripción
 
-Complementa la vista por ronda (E08-HU05): el profesor elige a un alumno de la lista de su clase (E03-HU04) y ve una
+Complementa la vista por ronda (E08-HU05): el profesor elige a un alumno de la lista de su curso (E03-HU04) y ve una
 fila por ronda con el número de prácticas, de pruebas y la nota máxima de ese alumno. Sirve para hablar con un alumno
 concreto o ver su evolución de una ronda a otra. Como en E08-HU05, el profesor solo ve datos de uso, no las respuestas.
 
@@ -23,21 +23,21 @@ concreto o ver su evolución de una ronda a otra. Como en E08-HU05, el profesor 
 
 | ID | Requerimiento |
 |---|---|
-| R1 | Desde la lista de alumnos de una clase suya, el profesor abre a un alumno y ve los resultados de ese alumno en las rondas de la clase. |
-| R2 | Se muestra una fila por ronda de la clase, de la más reciente a la más antigua, con el nombre, las fechas y la situación de la ronda. |
+| R1 | Desde la lista de alumnos de un curso suyo, el profesor abre a un alumno y ve los resultados de ese alumno en las rondas del curso. |
+| R2 | Se muestra una fila por ronda del curso, de la más reciente a la más antigua, con el nombre, las fechas y la situación de la ronda. |
 | R3 | De cada ronda se muestra el número de prácticas, el número de pruebas enviadas y la nota máxima del alumno, con las reglas de E08-HU02 (nota entera, «sin pruebas»). |
 | R4 | Las rondas que todavía no han empezado se muestran sin actividad, con 0 prácticas, 0 pruebas y «sin pruebas». |
-| R5 | Se muestra también el total de prácticas y de pruebas del alumno en la clase. |
-| R6 | Un alumno dado de baja se puede abrir desde la lista de la clase, donde aparece marcado como baja (E03-HU04): sus resultados se conservan. |
-| R7 | Si la clase no tiene rondas, se le indica. |
-| R8 | En una clase finalizada, los resultados se ven en solo lectura. |
+| R5 | Se muestra también el total de prácticas y de pruebas del alumno en el curso. |
+| R6 | Un alumno dado de baja se puede abrir desde la lista del curso, donde aparece marcado como baja (E03-HU04): sus resultados se conservan. |
+| R7 | Si el curso no tiene rondas, se le indica. |
+| R8 | En un curso finalizado, los resultados se ven en solo lectura. |
 | R9 | Se ve bien en el móvil, la tableta y el ordenador, y en castellano y en catalán. |
 
 ## Reglas de negocio
 
 | ID | Regla |
 |---|---|
-| RN1 | El profesor solo ve los resultados de los alumnos de sus propias clases, y solo los de las rondas de esa clase: no ve lo que el alumno hizo en otras clases (E03-HU04 RN2). |
+| RN1 | El profesor solo ve los resultados de los alumnos de sus propios cursos, y solo los de las rondas de ese curso: no ve lo que el alumno hizo en otras cursos (E03-HU04 RN2). |
 | RN2 | El profesor no ve las respuestas ni el detalle de las pruebas (E06-HU03 RN2). |
 | RN3 | Las prácticas, pruebas y nota máxima de cada fila son los de E08-HU05 para ese alumno: ambas vistas muestran siempre lo mismo. |
 | RN4 | El total de pruebas suma solo las pruebas que cuentan (no las descartadas ni las borradas por un cambio de verbos, E04-HU05). |
@@ -47,7 +47,7 @@ concreto o ver su evolución de una ronda a otra. Como en E08-HU05, el profesor 
 
 ### CA1: Resultados de un alumno
 
-- **Dado** un alumno de mi clase con actividad en tres de las cuatro rondas
+- **Dado** un alumno de mi curso con actividad en tres de las cuatro rondas
 - **Cuando** lo abro
 - **Entonces** veo cuatro filas, una por ronda, con sus prácticas, pruebas y nota máxima
 
@@ -71,31 +71,31 @@ concreto o ver su evolución de una ronda a otra. Como en E08-HU05, el profesor 
 
 ### CA5: Alumno dado de baja
 
-- **Dado** un alumno dado de baja de mi clase
-- **Cuando** lo abro desde la lista de la clase
+- **Dado** un alumno dado de baja de mi curso
+- **Cuando** lo abro desde la lista del curso
 - **Entonces** veo sus resultados, que se conservan, con la marca de baja
 
-### CA6: Sin lo de otras clases
+### CA6: Sin lo de otros cursos
 
-- **Dado** un alumno que también ha practicado en rondas de la clase de otro profesor
+- **Dado** un alumno que también ha practicado en rondas del curso de otro profesor
 - **Cuando** lo abro
-- **Entonces** veo solo sus resultados en las rondas de mi clase
+- **Entonces** veo solo sus resultados en las rondas de mi curso
 
-### CA7: Clase finalizada
+### CA7: Curso finalizado
 
-- **Dado** una clase finalizada
+- **Dado** un curso finalizado
 - **Cuando** abro a uno de sus alumnos
 - **Entonces** veo sus resultados en solo lectura
 
-### CA8: Clase sin rondas
+### CA8: Curso sin rondas
 
-- **Dado** una clase sin rondas
+- **Dado** un curso sin rondas
 - **Cuando** abro a un alumno
-- **Entonces** se me indica que la clase todavía no tiene rondas
+- **Entonces** se me indica que el curso todavía no tiene rondas
 
 ### CA9: Alumnos de otro profesor
 
-- **Dado** un alumno que no está en ninguna clase mía
+- **Dado** un alumno que no está en ningún curso mío
 - **Cuando** intento ver sus resultados
 - **Entonces** no los veo
 
@@ -103,7 +103,7 @@ concreto o ver su evolución de una ronda a otra. Como en E08-HU05, el profesor 
 
 - Los resultados de todos los alumnos en una ronda (E08-HU05).
 - El detalle de las pruebas, las gráficas de evolución, el tiempo dedicado y los verbos más fallados.
-- Ver los resultados de un alumno en otras clases u otros profesores.
+- Ver los resultados de un alumno en otras cursos u otros profesores.
 - Exportar las notas.
 
 ## Decisiones relacionadas
@@ -115,7 +115,7 @@ concreto o ver su evolución de una ronda a otra. Como en E08-HU05, el profesor 
 | Duda | Responde | Respuesta |
 |---|---|---|
 | ¿Hay vista por ronda y por alumno? | Responsable de producto | Ambas, en historias separadas (E08-HU05 y esta). |
-| ¿Hace falta el total de la clase (R5)? | Responsable de producto | Sí (R5). Aceptado. |
+| ¿Hace falta el total del curso (R5)? | Responsable de producto | Sí (R5). Aceptado. |
 
 ## Historial
 

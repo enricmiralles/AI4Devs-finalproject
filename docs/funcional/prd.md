@@ -24,7 +24,7 @@ sus propias tarjetas. Esto tiene tres consecuencias:
 - Repasar los verbos de las semanas anteriores depende de la constancia de cada uno.
 - El profesor no sabe cuánto se practica en casa.
 
-El caso es real. Se empieza con un piloto (un profesor y un alumno) y, si funciona, se podría ampliar a una clase,
+El caso es real. Se empieza con un piloto (un profesor y un alumno) y, si funciona, se podría ampliar a un curso,
 después a un centro y, más adelante, ofrecerlo a otros centros.
 
 ## 2. Usuarios y estado actual
@@ -32,10 +32,10 @@ después a un centro y, más adelante, ofrecerlo a otros centros.
 | Perfil | Quién es | Cómo lo resuelve hoy | Qué necesita |
 |---|---|---|---|
 | Alumno | Estudiante de ESO (menor de edad) con la cuenta de correo de su centro | Listado en papel; algunos hacen tarjetas a mano | Practicar los verbos que le tocan, desde cualquier dispositivo, y saber cómo va antes de la prueba en el aula |
-| Profesor | Docente de inglés que organiza el estudio semanal de su clase | Indica en clase los verbos de la semana; no sabe quién estudia en casa | Preparar las rondas de su clase y ver si los alumnos usan la herramienta |
+| Profesor | Docente de inglés que organiza el estudio semanal de su curso | Indica en clase los verbos de la semana; no sabe quién estudia en casa | Preparar las rondas de su curso y ver si los alumnos usan la herramienta |
 | Administrador | Quien mantiene la plataforma (en el piloto, el mismo profesor) | — | Mantener el catálogo de verbos y las cuentas, y dar de alta a los profesores |
 
-Ser alumno no es un perfil: es alumno cualquier usuario que tenga una clase asignada. Por eso una misma persona puede
+Ser alumno no es un perfil: es alumno cualquier usuario que tenga un curso asignado. Por eso una misma persona puede
 ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 
 ## 3. Propuesta de valor
@@ -51,7 +51,7 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
   - Si es posible, se reconocen sinónimos y traducciones al otro idioma.
 - **Pensada para un entorno bilingüe.** La traducción vale en castellano o en catalán, indistintamente, sea cual sea
   el idioma en que se usa la plataforma.
-- **Para el profesor.** Organiza el estudio semanal de su clase en rondas y ve cuánto practica cada alumno y su mejor
+- **Para el profesor.** Organiza el estudio semanal de su curso en rondas y ve cuánto practica cada alumno y su mejor
   nota, para decidir si vale la pena mantener la herramienta.
 - **No es evaluativa.** Las notas son orientativas, para el alumno, y no tienen valor académico.
 
@@ -61,7 +61,7 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 
 **Acceso y cuentas**
 - Nadie se registra por su cuenta. Los únicos perfiles son administrador y profesor, que asigna un administrador: ser
-  alumno no es un perfil, es tener una clase asignada.
+  alumno no es un perfil, es tener un curso asignado.
 - Puede haber varios administradores. La instalación crea el administrador inicial y cualquier administrador puede dar
   el perfil de administrador a una cuenta que ya existe, sea o no de un profesor o de un alumno, o quitárselo a otro
   administrador, también al inicial. Nadie puede quitarse a sí mismo el perfil de administrador ni desactivar su propia
@@ -76,15 +76,15 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 - Al crear una cuenta, el administrador elige si es un usuario normal o si además es profesor. Si el correo ya tiene
   cuenta, no se crea otra: si se ha elegido «profesor», se le añade el perfil a la cuenta existente; si no, o si ya era
   profesor, se muestra una advertencia y no cambia nada. El administrador también puede quitar el perfil de profesor.
-- El profesor da de alta a sus alumnos por invitación desde su clase, o añade a su clase a alguien que ya tiene cuenta.
-- No se avisa a nadie cuando a una cuenta existente se le añade el perfil de profesor o de administrador o una clase.
+- El profesor da de alta a sus alumnos por invitación desde su curso, o añade a su curso a alguien que ya tiene cuenta.
+- No se avisa a nadie cuando a una cuenta existente se le añade el perfil de profesor o de administrador o un curso.
 - Quien olvida su contraseña la recupera por correo desde la página de inicio de sesión; no se envía otro correo
   mientras el anterior siga vigente. Si no puede recibir correos, el administrador le fija una contraseña nueva.
 - Tras varios intentos con una contraseña incorrecta, no se puede entrar con contraseña durante un tiempo; el
   administrador (y el profesor, para sus alumnos) puede levantar ese bloqueo antes. Además, el administrador (y el
   profesor, para sus alumnos) puede desactivar una cuenta: no se puede entrar hasta que se reactive. Los dos pueden
   reactivarla.
-- Las cuentas no se eliminan: dar de baja a alguien es desactivar su cuenta, que conserva sus datos, sus clases y sus
+- Las cuentas no se eliminan: dar de baja a alguien es desactivar su cuenta, que conserva sus datos, sus cursos y sus
   resultados. Un administrador no puede gestionar su propia cuenta (solo cambia su contraseña desde «Mi cuenta» y puede
   darse o quitarse el perfil de profesor), pero sí las de los demás administradores, como cualquier otra.
 - Las acciones que cambian cómo se entra en una cuenta (desactivarla, restablecer o fijar su contraseña, exigir su
@@ -92,7 +92,7 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
   exige al menos 6 caracteres y nada más.
 - En «Mi cuenta», cada persona solo puede cambiar su contraseña. El resto de la gestión de las cuentas la hace el
   administrador, que también puede cambiar el correo de una cuenta, salvo lo que el profesor puede hacer con los alumnos
-  de sus clases activas: corregir su nombre y sus apellidos, y desactivar, reactivar y desbloquear su cuenta.
+  de sus cursos activos: corregir su nombre y sus apellidos, y desactivar, reactivar y desbloquear su cuenta.
 - Confirmar el correo es un ajuste de cada instalación: si está activado, las cuentas nuevas y las que cambian de correo
   no pueden entrar hasta confirmarlo; mientras tanto ven una página de cuenta pendiente de activación desde la que
   pueden reenviar el correo cuando el anterior haya caducado. El idioma de los correos que envía la plataforma también es un ajuste de cada
@@ -131,45 +131,45 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
   - solo se puede borrar un verbo que no está en ninguna ronda.
 - Los profesores consultan el catálogo (solo los verbos activos), pero no lo modifican.
 
-**Clases**
-- El profesor crea sus clases, con un nombre que no repite entre las suyas, y decide qué alumnos tiene cada una. Solo
-  puede borrar una clase que nunca ha tenido alumnos ni rondas.
-- Un alumno solo está en una clase activa a la vez, pero conserva las clases de cursos anteriores. Si ya está en otra
-  clase activa, no se le puede añadir a una nueva: quien lleva esa clase tiene que darlo de baja antes.
-- Dar de baja a un alumno de una clase no borra nada: el alumno la conserva como clase pasada y el profesor sigue viendo
+**Cursos**
+- El profesor crea sus cursos, con un nombre que no repite entre los suyos, y decide qué alumnos tiene cada uno. Solo
+  puede borrar un curso que nunca ha tenido alumnos ni rondas.
+- Un alumno solo está en un curso activo a la vez, pero conserva los cursos de años anteriores. Si ya está en otro
+  curso activo, no se le puede añadir a uno nuevo: quien lleva ese curso tiene que darlo de baja antes.
+- Dar de baja a un alumno de un curso no borra nada: el alumno lo conserva como curso pasado y el profesor sigue viendo
   sus resultados.
-- El profesor ve el nombre, los apellidos, el correo y la situación de la cuenta de sus alumnos. Con los de sus clases
-  activas, salvo las cuentas de profesores y administradores, corrige el nombre y los apellidos y desactiva, reactiva y
+- El profesor ve el nombre, los apellidos, el correo y la situación de la cuenta de sus alumnos. Con los de sus cursos
+  activos, salvo las cuentas de profesores y administradores, corrige el nombre y los apellidos y desactiva, reactiva y
   desbloquea su cuenta.
-- Al terminar el curso, el profesor da la clase por finalizada: sus rondas dejan de admitir pruebas y sus alumnos quedan
-  libres para otra clase activa. Si se equivoca, puede reabrirla.
-- El administrador consulta todas las clases y puede pasar una clase a otro profesor. No se puede quitar el perfil de
-  profesor a quien tiene clases activas.
+- Al terminar el año escolar, el profesor da el curso por finalizado: sus rondas dejan de admitir pruebas y sus alumnos quedan
+  libres para otro curso activo. Si se equivoca, puede reabrirlo.
+- El administrador consulta todos los cursos y puede pasar un curso a otro profesor. No se puede quitar el perfil de
+  profesor a quien tiene cursos activos.
 
 **Rondas (profesor)**
-- En cada clase, el profesor crea y edita rondas. Para cada ronda decide:
+- En cada curso, el profesor crea y edita rondas. Para cada ronda decide:
   - las fechas entre las que está activa;
   - la lista completa de verbos, que normalmente acumula los de las rondas anteriores pero no tiene por qué;
   - el número máximo de verbos de la prueba, que es opcional (sin él, entran todos).
-- Cada ronda tiene un nombre, que no se repite en su clase, y fechas de día completo, inicio y fin incluidos. Siempre
+- Cada ronda tiene un nombre, que no se repite en su curso, y fechas de día completo, inicio y fin incluidos. Siempre
   tiene al menos un verbo. Puede haber varias rondas activas a la vez, aunque se solapen.
-- El profesor puede crear una ronda partiendo de los verbos y del máximo de otra de su clase, y ve qué verbos son
+- El profesor puede crear una ronda partiendo de los verbos y del máximo de otra de su curso, y ve qué verbos son
   nuevos en cada ronda.
 - El nombre, las fechas y el máximo se cambian siempre, sin perder nada. Si se cambian los verbos de una ronda que ya
   tiene pruebas, se borran todas sus pruebas (las prácticas se conservan), con aviso y confirmación previos. Solo se
   borra una ronda sin prácticas ni pruebas.
 - Una ronda que no ha empezado y se queda sin verbos porque se desactivan en el catálogo se conserva, marcada como sin
   verbos, y no admite práctica ni prueba hasta que se le añada alguno.
-- El alumno ve las rondas ya empezadas de su clase activa y sus verbos.
+- El alumno ve las rondas ya empezadas de su curso activo y sus verbos.
 
 **Práctica (alumno)**
-- Se puede practicar con los verbos de cualquier ronda de la clase activa: las activas y las ya pasadas. Las clases
-  pasadas (finalizadas o de baja) son de solo consulta.
+- Se puede practicar con los verbos de cualquier ronda del curso activo: las activas y las ya pasadas. Los cursos
+  pasados (finalizados o de baja) son de solo consulta.
 - Los verbos de una ronda se muestran como tarjetas, en orden alfabético, con la imagen, las tres formas y la
   traducción a la vista.
 - El alumno elige la forma que se le da como pista (o «al azar») y la plataforma le propone los verbos de la ronda uno
   tras otro, en orden alfabético, hasta que decide parar. Cada vez continúa por el verbo siguiente al último que
-  practicó en esa ronda. Las rondas de las clases anteriores se consultan desde el historial.
+  practicó en esa ronda. Las rondas de los cursos anteriores se consultan desde el historial.
 - La corrección es inmediata, con las mismas reglas que la prueba: se muestra la respuesta correcta y, si hay error,
   de qué tipo es.
 
@@ -180,7 +180,7 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 - Solo cuenta una prueba que se envía: una prueba abandonada o a medias se descarta y no se puede retomar.
 - Verbos que entran:
   - si la ronda tiene tantos verbos como el máximo o menos, entran todos;
-  - si tiene más, entran todos los verbos nuevos de la ronda (los que no salían en ninguna ronda anterior de la clase)
+  - si tiene más, entran todos los verbos nuevos de la ronda (los que no salían en ninguna ronda anterior del curso)
     y el resto se completa con una selección aleatoria, distinta en cada prueba.
 - De cada verbo se da una forma al azar como pista y el alumno completa las demás.
 - De cada verbo, la pista puede ser cualquiera de sus formas o la traducción.
@@ -212,10 +212,10 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
   con él y su nota puede subir o bajar.
 
 **Seguimiento e historial**
-- Al entrar, el alumno va directamente a su clase activa. Desde ahí puede consultar las rondas pasadas y las clases
-  finalizadas. De cada ronda ve los verbos, el número de prácticas y de pruebas y su nota máxima.
-- Si el alumno no tiene clase activa, ve un mensaje y sus clases pasadas; quien es profesor y alumno entra en su clase
-  activa como alumno. Las clases pasadas, también aquellas de las que lo dieron de baja, son de solo consulta: ve sus resultados y
+- Al entrar, el alumno va directamente a su curso activo. Desde ahí puede consultar las rondas pasadas y los cursos
+  finalizados. De cada ronda ve los verbos, el número de prácticas y de pruebas y su nota máxima.
+- Si el alumno no tiene curso activo, ve un mensaje y sus cursos pasados; quien es profesor y alumno entra en su curso
+  activo como alumno. Los cursos pasados, también aquellos de los que lo dieron de baja, son de solo consulta: ve sus resultados y
   los verbos de sus rondas, pero ni practica ni hace pruebas en ellas.
 - El profesor ve, para cada alumno y ronda, el número de prácticas, el número de pruebas y la nota máxima, por ronda y
   por alumno. Los alumnos dados de baja se ocultan por defecto y se pueden mostrar. La nota máxima es un número entero
@@ -226,7 +226,7 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 - Que los alumnos o los profesores se registren por su cuenta.
 - Avisar al profesor o al administrador de que alguien sin cuenta ha intentado entrar, o pedir acceso desde la
   plataforma.
-- Notificar a una persona que ya tenía cuenta cuando se le añade el perfil de profesor o una clase.
+- Notificar a una persona que ya tenía cuenta cuando se le añade el perfil de profesor o un curso.
 - Que cada persona edite sus datos, cambie su correo, desvincule su cuenta de Google o elimine su cuenta desde «Mi
   cuenta».
 - Eliminar cuentas: se desactivan.
@@ -235,7 +235,7 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 - Distinguir las traducciones por idioma.
 - Hacer pruebas en las rondas que ya no están activas.
 - Consultar más tarde el detalle de las pruebas ya hechas (solo se ve al terminar la prueba) y gráficas de evolución. Es una mejora futura.
-- El tiempo dedicado y los verbos que más falla cada alumno o la clase. Son deseables para una versión posterior.
+- El tiempo dedicado y los verbos que más falla cada alumno o el curso. Son deseables para una versión posterior.
 - Avisar en tiempo real a los alumnos conectados de que una ronda deja de estar activa: queda para una épica posterior al MVP (E11).
 - Gamificación, rankings, notificaciones y recordatorios, exportación de notas, repetición espaciada, vocabulario que
   no sean verbos irregulares, otros idiomas y una aplicación nativa.
@@ -245,10 +245,10 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 
 | Objetivo | Cómo se mide | Valor esperado |
 |---|---|---|
-| Puesta en marcha a tiempo | Plataforma en producción con el alcance mínimo (clases, rondas, práctica y prueba) | En 6 semanas como máximo |
+| Puesta en marcha a tiempo | Plataforma en producción con el alcance mínimo (cursos, rondas, práctica y prueba) | En 6 semanas como máximo |
 | Uso durante el piloto | Rondas que tienen alguna práctica | Todas las rondas |
 | Aprendizaje durante el piloto | Evolución de la nota de las pruebas dentro de cada ronda (semana) | Tendencia ascendente |
-| Uso al ampliar a una clase | Porcentaje de alumnos que practican cada semana | Pendiente de fijar al ampliar |
+| Uso al ampliar a un curso | Porcentaje de alumnos que practican cada semana | Pendiente de fijar al ampliar |
 | Utilidad para el profesor | El profesor decide mantener la herramienta a partir de los datos de uso | Se mantiene después del piloto |
 
 En el piloto, estos datos se consultan directamente de los resultados guardados; no se necesita ninguna pantalla de
@@ -260,7 +260,7 @@ informes.
 - Los alumnos tienen la cuenta de correo del centro y la usan para acceder.
 - El catálogo llega precargado y el administrador lo revisa antes de la primera ronda; las imágenes las añade cuando
   puede. Las imágenes son de uso libre.
-- Un verbo es nuevo en una ronda si no aparecía en ninguna ronda anterior de la misma clase.
+- Un verbo es nuevo en una ronda si no aparecía en ninguna ronda anterior del mismo curso.
 - Si los verbos nuevos de una ronda superan el máximo de la prueba, se elige al azar entre ellos.
 - Cuenta como una práctica cada verbo que se le corrige al alumno en la práctica con al menos una forma respondida;
   si lo repite, cuenta otra vez.
@@ -268,7 +268,7 @@ informes.
 - En una forma con dos alternativas opcionales, vale cualquiera de las dos, y dar las dos no resta.
 
 **Restricciones**
-- Plazo máximo de 6 semanas hasta la puesta en producción. Orden de prioridad: (1) cuentas locales, clases, rondas,
+- Plazo máximo de 6 semanas hasta la puesta en producción. Orden de prioridad: (1) cuentas locales, cursos, rondas,
   práctica, prueba y seguimiento; (2) tolerancia a los errores de escritura; (3) corrección con IA; (4) acceso con
   la cuenta de Google del centro.
 - Los alumnos son menores de edad. Solo se guarda lo necesario y el profesor solo ve los datos de uso y las notas.
@@ -282,10 +282,10 @@ informes.
 | **Riesgo asumido:** la tolerancia a errores da por buena en parte una confusión real | El alumno puede creer que domina el verbo cuando no es así | Se asume a propósito: la herramienta tiene su propio criterio de puntuación, que no depende del que se use en el aula (donde un profesor también puede dar por medio bien un error ortográfico o tipográfico). Siempre se muestra el error y se descuenta una parte de la nota |
 | La corrección con IA tiene coste, depende de un servicio externo y no siempre responde igual | Notas que no se pueden reproducir, o un coste inesperado | Solo como último paso y solo para la traducción |
 | **Riesgo asumido en las cuentas:** la contraseña temporal de una invitación no caduca; quien conozca el correo de otra persona puede mantener bloqueado su acceso con contraseña; algunos mensajes (bloqueo temporal, cuenta inactiva, enlace ya enviado) revelan que un correo tiene cuenta | Acceso a una cuenta nueva por error en el correo, molestias a una persona, saber quién tiene cuenta | Una cuenta nueva no contiene datos sensibles; el administrador puede restablecer la contraseña y desbloquear la cuenta |
-| Un piloto con un solo alumno | No permite concluir que la herramienta mejore el aprendizaje | El piloto valida que funciona; el efecto en el aprendizaje se mide al ampliar a una clase |
+| Un piloto con un solo alumno | No permite concluir que la herramienta mejore el aprendizaje | El piloto valida que funciona; el efecto en el aprendizaje se mide al ampliar a un curso |
 
 **Pendiente de decidir**
-- El porcentaje de alumnos que practican cada semana que se considerará un éxito al ampliar a una clase.
+- El porcentaje de alumnos que practican cada semana que se considerará un éxito al ampliar a un curso.
 
 ## 7. Épicas
 
@@ -296,7 +296,7 @@ Las épicas se agrupan por capacidades del producto. El detalle y sus historias 
 |---|---|---|
 | [E01 — Acceso y cuentas](epicas/E01-acceso-y-cuentas/epica.md) | Quién entra y cómo, con cuentas locales | 1 |
 | [E02 — Catálogo de verbos](epicas/E02-catalogo-de-verbos/epica.md) | El contenido común | 1 |
-| [E03 — Clases](epicas/E03-clases/epica.md) | Organizar a los alumnos | 1 |
+| [E03 — Cursos](epicas/E03-cursos/epica.md) | Organizar a los alumnos | 1 |
 | [E04 — Rondas](epicas/E04-rondas/epica.md) | Planificar el estudio | 1 |
 | [E05 — Corrección y puntuación](epicas/E05-correccion-y-puntuacion/epica.md) | Decidir si una respuesta es correcta y cuánto vale | 1; errores de escritura, 2 |
 | [E06 — Práctica](epicas/E06-practica/epica.md) | Estudiar sin nota | 1 |
@@ -323,10 +323,10 @@ historia.
 | 0.8 | 2026-12-10 | Catálogo de verbos detallado al redactar las historias de E02: catálogo precargado sin imágenes, imagen opcional, infinitivo único, borrar solo los verbos sin uso, desactivar (las rondas empezadas lo conservan y las no empezadas lo pierden), modificar con recálculo de las notas y consulta del profesor | [ADR-N-0014](adr-negocio.md#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos) |
 | 0.9 | 2026-12-10 | Las búsquedas no distinguen las palabras con o sin acento; la corrección sí las distingue | [ADR-N-0016](adr-negocio.md#adr-n-0016-los-acentos-en-las-búsquedas-y-en-la-corrección) |
 | 0.10 | 2026-12-10 | Puede haber varios administradores: un administrador da el perfil a otra cuenta y lo quita a otros administradores, pero no a sí mismo, y no puede desactivar su propia cuenta | [ADR-N-0015](adr-negocio.md#adr-n-0015-varios-administradores) |
-| 0.11 | 2026-12-10 | Clases detalladas al redactar las historias de E03: una sola clase activa por alumno (sin moverlo de una a otra sin su profesor), la baja conserva todo, reabrir y borrar clases, el profesor corrige el nombre y desactiva, reactiva y desbloquea a sus alumnos, y el administrador consulta todas las clases y las pasa a otro profesor | [ADR-N-0017](adr-negocio.md#adr-n-0017-pertenencia-a-las-clases-y-gestión-de-los-alumnos-por-el-profesor) |
+| 0.11 | 2026-12-10 | Cursos detallados al redactar las historias de E03: un solo curso activo por alumno (sin moverlo de uno a otro sin su profesor), la baja conserva todo, reabrir y borrar cursos, el profesor corrige el nombre y desactiva, reactiva y desbloquea a sus alumnos, y el administrador consulta todos los cursos y los pasa a otro profesor | [ADR-N-0017](adr-negocio.md#adr-n-0017-pertenencia-a-las-clases-y-gestión-de-los-alumnos-por-el-profesor) |
 | 0.12 | 2026-12-10 | Rondas detalladas al redactar las historias de E04: nombre y fechas de día completo, máximo de la prueba opcional, partir de otra ronda, verbos nuevos, cambiar los verbos borra las pruebas con aviso y confirmación, borrar solo sin actividad y rondas sin verbos | [ADR-N-0018](adr-negocio.md#adr-n-0018-rondas-edición-borrado-y-rondas-sin-verbos) |
 | 0.13 | 2026-12-10 | Corrección y puntuación detalladas al redactar las historias de E05: un error leve vale la mitad, los acentos y la diéresis mal puestos son errores leves, regla de proporción para las palabras que faltan o sobran, nota redondeada a un entero y corrección con IA en cualquier idioma, sin recordar sus decisiones | [ADR-N-0019](adr-negocio.md#adr-n-0019-criterios-de-corrección-proporción-de-palabras-errores-leves-y-corrección-con-ia) |
 | 0.14 | 2026-12-10 | Práctica detallada al redactar las historias de E06: tarjetas con todo a la vista, verbos de la ronda en orden alfabético, la plataforma propone los verbos y el alumno solo elige la pista, continuar donde se dejó y qué cuenta como una práctica | [ADR-N-0020](adr-negocio.md#adr-n-0020-práctica-seguida-la-plataforma-propone-los-verbos-y-el-alumno-elige-la-pista) |
 | 0.15 | 2026-12-10 | La corrección con IA sale de E05 y pasa a la nueva E09, que solo actúa cuando la corrección con los datos existentes da la traducción por incorrecta; el acceso con Google pasa de E09 a E10 | [ADR-N-0021](adr-negocio.md#adr-n-0021-la-corrección-con-ia-pasa-a-una-épica-propia-e09-y-solo-actúa-sobre-lo-incorrecto) |
 | 0.16 | 2026-12-10 | Prueba detallada al redactar las historias de E07: verbo a verbo y en orden aleatorio, sin corrección intermedia, nota y detalle de errores por verbo al terminar, descarte de la prueba no enviada o enviada con la ronda caducada, corrección con el catálogo vigente al enviar; el aviso en tiempo real pasa a la nueva E11, fuera del MVP | [ADR-N-0022](adr-negocio.md#adr-n-0022-la-prueba-se-responde-verbo-a-verbo-con-detalle-de-errores-al-terminar-y-se-descarta-si-no-se-envía-a-tiempo) |
-| 0.17 | 2026-12-10 | Seguimiento e historial detallados al redactar las historias de E08: el alumno sin clase activa ve sus clases pasadas, resultados por ronda y por alumno para el profesor, alumnos de baja ocultos por defecto y nota máxima entera o «sin pruebas» | [ADR-N-0023](adr-negocio.md#adr-n-0023-seguimiento-e-historial-vistas-del-alumno-y-del-profesor) |
+| 0.17 | 2026-12-10 | Seguimiento e historial detallados al redactar las historias de E08: el alumno sin curso activo ve sus cursos pasados, resultados por ronda y por alumno para el profesor, alumnos de baja ocultos por defecto y nota máxima entera o «sin pruebas» | [ADR-N-0023](adr-negocio.md#adr-n-0023-seguimiento-e-historial-vistas-del-alumno-y-del-profesor) |

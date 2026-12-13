@@ -46,7 +46,7 @@ académico. Solo se puede enviar una prueba si su ronda sigue activa y no han ca
 | RN4 | Se guardan las respuestas de la prueba para poder volver a corregirlas si el administrador modifica un verbo (E07-HU06). A diferencia de la práctica (E06-HU03), aquí sí se guardan, porque la prueba tiene nota. |
 | RN5 | La nota es orientativa y no tiene valor académico. |
 | RN6 | La nota máxima de la ronda y el número de pruebas se consultan en el seguimiento y el historial (E08). |
-| RN7 | Si el alumno ha sido dado de baja de la clase o esta se ha finalizado, la prueba no se puede enviar (E03-HU05 y E03-HU08). |
+| RN7 | Si el alumno ha sido dado de baja del curso o este se ha finalizado, la prueba no se puede enviar (E03-HU05 y E03-HU08). |
 
 ## Criterios de aceptación
 

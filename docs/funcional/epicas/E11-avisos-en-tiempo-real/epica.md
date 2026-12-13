@@ -21,8 +21,8 @@ del piloto.
 
 ### Incluido
 
-- Aviso dentro de la plataforma, en el momento en que ocurre, a los alumnos conectados de la clase de una ronda que
-  deja de estar activa (por llegar su fecha de fin, por un cambio de fechas del profesor o por finalizar la clase) o
+- Aviso dentro de la plataforma, en el momento en que ocurre, a los alumnos conectados del curso de una ronda que
+  deja de estar activa (por llegar su fecha de fin, por un cambio de fechas del profesor o por finalizar el curso) o
   cuyos verbos cambian, para que dejen de hacer una prueba que ya no podrán enviar (E07).
 
 ### Fuera de alcance

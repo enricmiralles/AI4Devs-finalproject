@@ -18,7 +18,7 @@ temporalmente **para** controlar quién puede entrar en la plataforma.
 Hay dos situaciones que impiden entrar ([ADR-N-0012](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)):
 el bloqueo temporal por intentos fallidos (E01-HU02), que solo impide entrar con contraseña y se levanta solo, y la cuenta inactiva, que no puede entrar
 hasta que se reactiva. La plataforma ya permite bloquear y desbloquear cuentas; esta historia separa las dos
-situaciones. El profesor podrá desactivar y reactivar a sus alumnos desde su clase (E03). Las cuentas no se eliminan:
+situaciones. El profesor podrá desactivar y reactivar a sus alumnos desde su curso (E03). Las cuentas no se eliminan:
 desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 
 ## Requerimientos
@@ -27,8 +27,8 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 |---|---|
 | R1 | El administrador puede desactivar una cuenta. Desde ese momento no se puede entrar con ella, sea cual sea la contraseña que se escriba, y se ve el mensaje de cuenta inactiva. |
 | R2 | Si la persona tenía la sesión abierta, se cierra al momento. |
-| R3 | El administrador puede reactivar una cuenta inactiva. La persona vuelve a entrar con su contraseña y conserva sus datos, sus clases y sus resultados. Reactivar levanta también el bloqueo temporal que hubiera. |
-| R4 | El administrador puede desbloquear una cuenta bloqueada temporalmente, sin esperar a que pase el tiempo. *El profesor también puede, para los alumnos de sus clases activas ([E03-HU07](../E03-clases/E03-HU07-desactivar-reactivar-y-desbloquear-a-un-alumno.md)).* |
+| R3 | El administrador puede reactivar una cuenta inactiva. La persona vuelve a entrar con su contraseña y conserva sus datos, sus cursos y sus resultados. Reactivar levanta también el bloqueo temporal que hubiera. |
+| R4 | El administrador puede desbloquear una cuenta bloqueada temporalmente, sin esperar a que pase el tiempo. *El profesor también puede, para los alumnos de sus cursos activos ([E03-HU07](../E03-cursos/E03-HU07-desactivar-reactivar-y-desbloquear-a-un-alumno.md)).* |
 | R5 | El listado de usuarios indica si cada cuenta está activa, inactiva, bloqueada temporalmente o pendiente de confirmar el correo, y se puede filtrar por esa situación. Por defecto muestra todas las cuentas. |
 | R6 | Desactivar una cuenta no borra ningún dato. |
 | R7 | Si una cuenta inactiva está además bloqueada temporalmente o pendiente de confirmar el correo, el listado la muestra como inactiva. |
@@ -42,7 +42,7 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 | RN1 | El administrador no puede desactivar su propia cuenta (E01-HU14 RN6), pero sí la de otro administrador (E01-HU18, [ADR-N-0015](../../adr-negocio.md#adr-n-0015-varios-administradores)). |
 | RN2 | El bloqueo temporal y la cuenta inactiva son situaciones distintas: reactivar no es lo mismo que desbloquear. |
 | RN3 | No se avisa a la persona. |
-| RN4 | Reactiva una cuenta el administrador o, para sus alumnos, el profesor actual de su clase (E03), aunque la desactivación la hubiera hecho el administrador. |
+| RN4 | Reactiva una cuenta el administrador o, para sus alumnos, el profesor actual de su curso (E03), aunque la desactivación la hubiera hecho el administrador. |
 
 ## Criterios de aceptación
 
@@ -129,7 +129,7 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 | ¿Qué filtro muestra el listado por defecto (hoy, las cuentas activas)? | Responsable de producto | Todas las cuentas (R5). |
 | ¿Se pueden eliminar cuentas? ¿Qué pasa con las de quien ya no usa la plataforma? | Responsable de producto | No se eliminan: se desactivan (R9). Que desactivar elimine la vinculación con Google se ha movido a E10-HU04 (R3). |
 | ¿Reactivar una cuenta con el bloqueo temporal vigente lo conserva? | Responsable de producto | No: reactivar lo levanta (R3). |
-| ¿Quién puede reactivar una cuenta que desactivó el administrador? | Responsable de producto | El administrador y el profesor actual de la clase del alumno (RN4). |
+| ¿Quién puede reactivar una cuenta que desactivó el administrador? | Responsable de producto | El administrador y el profesor actual del curso del alumno (RN4). |
 
 ## Historial
 
@@ -142,4 +142,4 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 | 2026-12-10 | Solo cuentas locales: lo relativo a Google se mueve a E09-HU04 (R1, R3, R8, CA1, CA3, CA10; ADR-N-0013) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Enlace a la decisión vigente (ADR-N-0012 sustituye a ADR-N-0011) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Varios administradores: se puede desactivar la cuenta de otro administrador (RN1; ADR-N-0015) | Enric Miralles (redacción asistida por IA) |
-| 2026-12-10 | Nota en R4: el profesor también desbloquea a los alumnos de sus clases activas (E03-HU07, ADR-N-0017) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | Nota en R4: el profesor también desbloquea a los alumnos de sus cursos activos (E03-HU07, ADR-N-0017) | Enric Miralles (redacción asistida por IA) |

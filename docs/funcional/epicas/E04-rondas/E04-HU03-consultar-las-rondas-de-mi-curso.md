@@ -1,4 +1,4 @@
-# E04-HU03 — Consultar las rondas de mi clase
+# E04-HU03 — Consultar las rondas de mi curso
 
 | Campo | Valor |
 |---|---|
@@ -10,45 +10,45 @@
 
 ## Historia
 
-**Como** profesor, **quiero** ver las rondas de mi clase, con su situación y sus verbos, y cuáles son los verbos nuevos
+**Como** profesor, **quiero** ver las rondas de mi curso, con su situación y sus verbos, y cuáles son los verbos nuevos
 de cada una **para** saber qué tienen que estudiar mis alumnos en cada momento y preparar la ronda siguiente.
 
 ## Descripción
 
-Desde cada una de sus clases, el profesor ve la lista de sus rondas, de la más reciente a la más antigua. De cada una
+Desde cada uno de sus cursos, el profesor ve la lista de sus rondas, de la más reciente a la más antigua. De cada una
 ve su nombre, sus fechas, su situación (no empezada, activa o pasada), el máximo de verbos de la prueba y cuántos verbos
 tiene. Al abrir una ronda ve la lista completa de verbos, con los que son nuevos señalados: un verbo es nuevo en una
-ronda si no aparece en ninguna ronda anterior de la misma clase, y es lo que más importa en la prueba (E07). El número
+ronda si no aparece en ninguna ronda anterior del mismo curso, y es lo que más importa en la prueba (E07). El número
 de prácticas, de pruebas y las notas de cada alumno se consultan en el seguimiento (E08).
 
 ## Requerimientos
 
 | ID | Requerimiento |
 |---|---|
-| R1 | El profesor ve las rondas de cada clase suya, activa o finalizada, ordenadas por fecha de inicio, de la más reciente a la más antigua. |
+| R1 | El profesor ve las rondas de cada curso suyo, activo o finalizado, ordenadas por fecha de inicio, de la más reciente a la más antigua. |
 | R2 | De cada ronda se muestra el nombre, la fecha de inicio y la de fin, la situación, el número de verbos y el máximo de verbos de la prueba (o «todos» si no tiene). |
 | R3 | Al abrir una ronda, el profesor ve todos sus verbos, con su infinitivo, su pasado simple, su participio y su traducción. |
 | R4 | En la lista de verbos, los nuevos de esa ronda aparecen señalados. |
-| R5 | Si la clase todavía no tiene rondas, se le indica y se le ofrece crear la primera (E04-HU01). |
-| R6 | En una clase finalizada, las rondas se ven en solo lectura (E03-HU08). |
+| R5 | Si el curso todavía no tiene rondas, se le indica y se le ofrece crear la primera (E04-HU01). |
+| R6 | En un curso finalizado, las rondas se ven en solo lectura (E03-HU08). |
 
 ## Reglas de negocio
 
 | ID | Regla |
 |---|---|
 | RN1 | Situación de una ronda: **no empezada** si hoy es anterior a su fecha de inicio, **activa** si está entre sus fechas (ambas incluidas) y **pasada** si hoy es posterior a su fecha de fin. |
-| RN2 | Una ronda de una clase finalizada se muestra siempre como pasada, o como no abierta si no había empezado (E03-HU08). Si no tiene verbos, se muestra como sin verbos (E04-HU07). |
-| RN3 | Una ronda es «anterior» a otra de la misma clase si su fecha de inicio es anterior. Un verbo es nuevo en una ronda si no está en ninguna ronda anterior de la clase. |
+| RN2 | Una ronda de un curso finalizado se muestra siempre como pasada, o como no abierta si no había empezado (E03-HU08). Si no tiene verbos, se muestra como sin verbos (E04-HU07). |
+| RN3 | Una ronda es «anterior» a otra del mismo curso si su fecha de inicio es anterior. Un verbo es nuevo en una ronda si no está en ninguna ronda anterior del curso. |
 | RN4 | Si hay varias rondas con la misma fecha de inicio, ninguna es anterior a las otras. |
 | RN5 | Los verbos nuevos se calculan en el momento de consultar: si el profesor cambia los verbos o las fechas de una ronda, cambia lo que es nuevo en las demás. |
-| RN6 | El profesor solo ve las rondas de sus propias clases. |
+| RN6 | El profesor solo ve las rondas de sus propios cursos. |
 
 ## Criterios de aceptación
 
 ### CA1: Lista de rondas
 
-- **Dado** una clase mía con tres rondas
-- **Cuando** abro la clase
+- **Dado** un curso mío con tres rondas
+- **Cuando** abro el curso
 - **Entonces** veo las tres, de la más reciente a la más antigua, con su nombre, fechas, situación, número de verbos y máximo de la prueba
 
 ### CA2: Situación de cada ronda
@@ -65,7 +65,7 @@ de prácticas, de pruebas y las notas de cada alumno se consultan en el seguimie
 
 ### CA4: Primera ronda
 
-- **Dado** la ronda más antigua de la clase
+- **Dado** la ronda más antigua del curso
 - **Cuando** abro su lista de verbos
 - **Entonces** todos sus verbos aparecen señalados como nuevos
 
@@ -81,9 +81,9 @@ de prácticas, de pruebas y las notas de cada alumno se consultan en el seguimie
 - **Cuando** añado *eat* a «Semana 1»
 - **Entonces** en «Semana 2» *eat* deja de aparecer como nuevo
 
-### CA7: Clase sin rondas
+### CA7: Curso sin rondas
 
-- **Dado** una clase mía sin rondas
+- **Dado** un curso mío sin rondas
 - **Cuando** la abro
 - **Entonces** se me indica que no tiene rondas y se me ofrece crear la primera
 
@@ -93,16 +93,16 @@ de prácticas, de pruebas y las notas de cada alumno se consultan en el seguimie
 - **Cuando** consulto la lista
 - **Entonces** el máximo aparece como «todos»
 
-### CA9: Clase finalizada
+### CA9: Curso finalizado
 
-- **Dado** una clase mía finalizada con rondas
+- **Dado** un curso mío finalizado con rondas
 - **Cuando** la abro
 - **Entonces** veo sus rondas y sus verbos, sin opción de crearlas ni modificarlas
 
 ## Fuera de alcance
 
 - Las prácticas, las pruebas y las notas de cada alumno (E08).
-- Que el administrador consulte las rondas de las clases de otros profesores.
+- Que el administrador consulte las rondas de los cursos de otros profesores.
 
 ## Decisiones relacionadas
 

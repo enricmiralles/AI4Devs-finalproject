@@ -10,13 +10,13 @@
 
 ## Historia
 
-**Como** profesor, **quiero** crear una ronda partiendo de la lista de verbos de otra ronda de mi clase **para** no
+**Como** profesor, **quiero** crear una ronda partiendo de la lista de verbos de otra ronda de mi curso **para** no
 tener que volver a elegir los verbos ya vistos cuando la lista acumula los de semanas anteriores.
 
 ## Descripción
 
 Lo habitual es que cada semana la lista crezca con los verbos de las semanas anteriores más algunos nuevos. En lugar de
-marcar de nuevo todos los verbos, el profesor elige una ronda de la clase como punto de partida: sus verbos se cargan
+marcar de nuevo todos los verbos, el profesor elige una ronda del curso como punto de partida: sus verbos se cargan
 en la ronda nueva, junto con el máximo de verbos de la prueba, y el profesor añade o quita los que quiera y cambia el
 máximo si le conviene antes de guardarla. La ronda nueva es independiente de la
 original: cambiar una no cambia la otra.
@@ -25,7 +25,7 @@ original: cambiar una no cambia la otra.
 
 | ID | Requerimiento |
 |---|---|
-| R1 | Al crear una ronda (E04-HU01), el profesor puede elegir una ronda de la misma clase como punto de partida. |
+| R1 | Al crear una ronda (E04-HU01), el profesor puede elegir una ronda del mismo curso como punto de partida. |
 | R2 | Los verbos y el máximo de verbos de la prueba de la ronda elegida se cargan en la ronda nueva, y el profesor puede añadir o quitar verbos y cambiar el máximo antes de guardarla. |
 | R3 | Solo se cargan los verbos que siguen activos en el catálogo. Si la ronda de origen tiene verbos desactivados, se avisa de cuántos no se han copiado. |
 | R4 | El nombre y las fechas los indica el profesor, como en E04-HU01. No se copian de la ronda de origen. |
@@ -35,7 +35,7 @@ original: cambiar una no cambia la otra.
 
 | ID | Regla |
 |---|---|
-| RN1 | Solo se puede partir de una ronda de la misma clase, sea activa, pasada o no empezada. |
+| RN1 | Solo se puede partir de una ronda del mismo curso, sea activa, pasada o no empezada. |
 | RN2 | La ronda nueva no queda enlazada con la de origen: modificar una no afecta a la otra. |
 | RN3 | Partir de otra ronda no copia ninguna práctica ni prueba. |
 
@@ -43,7 +43,7 @@ original: cambiar una no cambia la otra.
 
 ### CA1: Partir de la ronda anterior
 
-- **Dado** una ronda «Semana 2» con ocho verbos en mi clase
+- **Dado** una ronda «Semana 2» con ocho verbos en mi curso
 - **Cuando** creo la ronda «Semana 3» partiendo de ella
 - **Entonces** la lista de «Semana 3» ya contiene esos ocho verbos y puedo añadir los nuevos
 
@@ -71,16 +71,16 @@ original: cambiar una no cambia la otra.
 - **Cuando** cambio los verbos de una de las dos
 - **Entonces** la otra no cambia
 
-### CA6: Solo rondas de la misma clase
+### CA6: Solo rondas del mismo curso
 
-- **Dado** que estoy creando una ronda en una de mis clases
+- **Dado** que estoy creando una ronda en uno de mis cursos
 - **Cuando** elijo el punto de partida
-- **Entonces** solo veo las rondas de esa clase
+- **Entonces** solo veo las rondas de ese curso
 
 ## Fuera de alcance
 
-- Compartir una misma ronda entre varias clases.
-- Copiar las rondas de una clase a la clase del curso siguiente.
+- Compartir una misma ronda entre varios cursos.
+- Copiar las rondas de un curso al curso del año siguiente.
 
 ## Decisiones relacionadas
 

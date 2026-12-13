@@ -24,9 +24,9 @@ nada ni se avisa de pérdidas: los resultados ya guardados se conservan. Cambiar
 
 | ID | Requerimiento |
 |---|---|
-| R1 | El profesor cambia el nombre, la fecha de inicio, la fecha de fin y el máximo de verbos de la prueba de una ronda de una clase suya activa. |
+| R1 | El profesor cambia el nombre, la fecha de inicio, la fecha de fin y el máximo de verbos de la prueba de una ronda de un curso suyo activo. |
 | R2 | Puede quitar el máximo, de modo que la prueba incluya todos los verbos. |
-| R3 | Se aplican las mismas validaciones que al crear la ronda (E04-HU01): nombre único en la clase, fin no anterior al inicio, máximo entero de 1 o más. |
+| R3 | Se aplican las mismas validaciones que al crear la ronda (E04-HU01): nombre único en el curso, fin no anterior al inicio, máximo entero de 1 o más. |
 | R4 | Al cambiar solo el nombre, las fechas o el máximo, no se muestra ningún aviso de pérdida de datos y no se borra ninguna práctica ni prueba. |
 | R5 | La situación de la ronda (no empezada, activa, pasada) se recalcula con las fechas nuevas. |
 
@@ -36,8 +36,8 @@ nada ni se avisa de pérdidas: los resultados ya guardados se conservan. Cambiar
 |---|---|
 | RN1 | Las prácticas y pruebas ya hechas se conservan siempre al cambiar el nombre, las fechas o el máximo. |
 | RN2 | El nuevo máximo solo afecta a las pruebas que se hagan a partir del cambio: la nota de las pruebas ya hechas no cambia. |
-| RN3 | Si se alargan las fechas de una ronda pasada y vuelve a estar activa, admite pruebas de nuevo, salvo que su clase esté finalizada. |
-| RN4 | En una clase finalizada no se puede cambiar ninguna ronda (E03-HU08), ni en las clases de otros profesores. |
+| RN3 | Si se alargan las fechas de una ronda pasada y vuelve a estar activa, admite pruebas de nuevo, salvo que su curso esté finalizado. |
+| RN4 | En un curso finalizado no se puede cambiar ninguna ronda (E03-HU08), ni en los cursos de otros profesores. |
 | RN5 | Cambiar las fechas de una ronda puede cambiar qué verbos son nuevos en las demás (E04-HU03, RN5). No se borra nada por ello. |
 | RN6 | No se avisa a los alumnos de los cambios. |
 
@@ -57,7 +57,7 @@ nada ni se avisa de pérdidas: los resultados ya guardados se conservan. Cambiar
 
 ### CA3: Reabrir una ronda pasada
 
-- **Dado** una ronda pasada de una clase activa
+- **Dado** una ronda pasada de un curso activo
 - **Cuando** pongo una fecha de fin posterior a hoy
 - **Entonces** la ronda vuelve a estar activa y los alumnos pueden volver a hacer pruebas
 
@@ -75,9 +75,9 @@ nada ni se avisa de pérdidas: los resultados ya guardados se conservan. Cambiar
 
 ### CA6: Nombre repetido
 
-- **Dado** dos rondas de mi clase, «Semana 1» y «Semana 2»
+- **Dado** dos rondas de mi curso, «Semana 1» y «Semana 2»
 - **Cuando** llamo a la segunda «Semana 1»
-- **Entonces** se me indica que el nombre ya existe en la clase y no se guarda el cambio
+- **Entonces** se me indica que el nombre ya existe en el curso y no se guarda el cambio
 
 ### CA7: Fechas incoherentes
 
@@ -85,9 +85,9 @@ nada ni se avisa de pérdidas: los resultados ya guardados se conservan. Cambiar
 - **Cuando** pongo un fin anterior a su inicio
 - **Entonces** se me indica el error y no se guarda
 
-### CA8: Clase finalizada
+### CA8: Curso finalizado
 
-- **Dado** una ronda de una clase mía finalizada
+- **Dado** una ronda de un curso mío finalizado
 - **Cuando** busco cambiar su nombre o sus fechas
 - **Entonces** no puedo
 
@@ -100,7 +100,7 @@ nada ni se avisa de pérdidas: los resultados ya guardados se conservan. Cambiar
 ## Fuera de alcance
 
 - Cambiar los verbos de la ronda (E04-HU05).
-- Mover una ronda a otra clase.
+- Mover una ronda a otro curso.
 
 ## Decisiones relacionadas
 

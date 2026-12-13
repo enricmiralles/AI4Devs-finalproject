@@ -18,8 +18,8 @@ practiqué **para** repasar todos los verbos aunque practique un rato cada vez, 
 En la práctica, la plataforma propone los verbos de la ronda en orden alfabético (E06-HU02). Si cada práctica empezara
 por el primer verbo, quien practica poco a poco repetiría siempre los mismos. Por eso, al empezar a practicar una
 ronda, la plataforma continúa por el verbo siguiente al último que el alumno practicó en ella, aunque lo hiciera en
-otro dispositivo. Si prefiere, el alumno puede empezar desde el principio
-([ADR-N-0020](../../adr-negocio.md#adr-n-0020-práctica-seguida-la-plataforma-propone-los-verbos-y-el-alumno-elige-la-pista)).
+otro dispositivo. El alumno no elige por qué verbo empieza: si nunca ha practicado en la ronda, se empieza por el
+primero (orden alfabético).
 
 ## Requerimientos
 
@@ -27,7 +27,7 @@ otro dispositivo. Si prefiere, el alumno puede empezar desde el principio
 |---|---|
 | R1 | Al empezar a practicar una ronda en la que ya ha practicado, el primer verbo que se propone es el siguiente, en orden alfabético, al último verbo que contó como práctica suya en esa ronda (E06-HU03). |
 | R2 | Si el último verbo practicado es el último de la ronda, se empieza por el primero. |
-| R3 | Al empezar, el alumno puede elegir empezar desde el principio, por el primer verbo de la ronda. |
+| R3 | *Eliminado: el alumno no elige por qué verbo empieza; la práctica siempre continúa por donde la dejó (R1) o, si no hay punto de continuación, por el primer verbo (R2 y R4). El identificador no se reutiliza.* |
 | R4 | Si el alumno no ha practicado nunca en esa ronda, se empieza por el primer verbo. |
 | R5 | Si el último verbo practicado ya no está en la ronda, se continúa por el siguiente que esté en ella en orden alfabético. |
 | R6 | El punto en que se dejó la práctica se recuerda en cualquier dispositivo. |
@@ -55,11 +55,11 @@ otro dispositivo. Si prefiere, el alumno puede empezar desde el principio
 - **Cuando** vuelvo a empezar a practicar en ella
 - **Entonces** se me propone *be*, el primero
 
-### CA3: Empezar desde el principio
+### CA3: El alumno no elige el punto de partida
 
 - **Dado** una ronda en la que paré después de practicar *go*
-- **Cuando** vuelvo a empezar a practicar y elijo empezar desde el principio
-- **Entonces** se me propone *be*
+- **Cuando** vuelvo a empezar a practicar
+- **Entonces** no se me ofrece elegir por qué verbo empiezo y se me propone *see*, el siguiente
 
 ### CA4: Primera vez
 
@@ -95,6 +95,7 @@ otro dispositivo. Si prefiere, el alumno puede empezar desde el principio
 
 - Recordar la pista elegida la última vez.
 - Priorizar los verbos que más falla el alumno (repetición espaciada).
+- Que el alumno elija por qué verbo empezar, ni siquiera para volver al principio de la ronda.
 
 ## Decisiones relacionadas
 
@@ -104,10 +105,11 @@ otro dispositivo. Si prefiere, el alumno puede empezar desde el principio
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| Cada vez que el alumno empieza a practicar una ronda, ¿por qué verbo empieza? | Responsable de producto | Por el siguiente al último que practicó en esa ronda, con la opción de empezar desde el principio (R1 a R3). |
+| Cada vez que el alumno empieza a practicar una ronda, ¿por qué verbo empieza? | Responsable de producto | Por el siguiente al último que practicó en esa ronda, o por el primero si nunca ha practicado en ella; el alumno no puede elegir (R1, R2 y R4). |
 
 ## Historial
 
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-10 | El alumno ya no puede elegir empezar desde el principio: se elimina R3 y CA3 pasa a comprobar que no se ofrece | Enric Miralles (redacción asistida por IA) |

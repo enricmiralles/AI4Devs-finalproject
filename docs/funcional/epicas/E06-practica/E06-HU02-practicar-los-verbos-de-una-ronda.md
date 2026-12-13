@@ -47,7 +47,7 @@ Cuántas prácticas se cuentan lo recoge E06-HU03, y continuar donde se dejó la
 
 | ID | Regla |
 |---|---|
-| RN1 | Se puede practicar en las rondas ya empezadas, activas o pasadas, de la clase activa (E04-HU08). No se puede practicar en las rondas de las clases pasadas del alumno, finalizadas o de baja: son de solo consulta (E08-HU04). No se puede practicar en una ronda sin verbos (E04-HU07). |
+| RN1 | Se puede practicar en las rondas ya empezadas, activas o pasadas, del curso activo (E04-HU08). No se puede practicar en las rondas de los cursos pasados del alumno, finalizadas o de baja: son de solo consulta (E08-HU04). No se puede practicar en una ronda sin verbos (E04-HU07). |
 | RN2 | El alumno no elige los verbos: los propone la plataforma ([ADR-N-0020](../../adr-negocio.md#adr-n-0020-práctica-seguida-la-plataforma-propone-los-verbos-y-el-alumno-elige-la-pista)). |
 | RN3 | Se practica con todos los verbos de la ronda, aunque la prueba use solo una parte por el máximo fijado por el profesor. |
 | RN4 | Los criterios de corrección son los mismos que en la prueba (E05). Se corrige con el catálogo tal como está en ese momento. |
@@ -60,7 +60,7 @@ Cuántas prácticas se cuentan lo recoge E06-HU03, y continuar donde se dejó la
 
 ### CA1: Empezar a practicar
 
-- **Dado** una ronda activa de mi clase con los verbos *go*, *be* y *take*
+- **Dado** una ronda activa de mi curso con los verbos *go*, *be* y *take*
 - **Cuando** empiezo a practicar con el infinitivo como pista
 - **Entonces** se me propone *be* y tengo que completar el pasado, el participio y la traducción
 
@@ -120,7 +120,7 @@ Cuántas prácticas se cuentan lo recoge E06-HU03, y continuar donde se dejó la
 
 ### CA11: Ronda pasada
 
-- **Dado** una ronda de mi clase que terminó la semana pasada
+- **Dado** una ronda de mi curso que terminó la semana pasada
 - **Cuando** empiezo a practicar en ella
 - **Entonces** puedo practicar sus verbos igual que en una ronda activa
 
@@ -143,7 +143,7 @@ Cuántas prácticas se cuentan lo recoge E06-HU03, y continuar donde se dejó la
 - Un resumen o una nota al parar.
 - Priorizar los verbos que más falla el alumno (repetición espaciada).
 - Contar las prácticas (E06-HU03) y continuar donde se dejó (E06-HU04).
-- Abrir las rondas de las clases anteriores, que son de solo consulta (E08).
+- Abrir las rondas de los cursos anteriores, que son de solo consulta (E08).
 - Los criterios de corrección (E05).
 
 ## Decisiones relacionadas
@@ -159,7 +159,7 @@ Cuántas prácticas se cuentan lo recoge E06-HU03, y continuar donde se dejó la
 | ¿El alumno elige el verbo que practica? | Responsable de producto | No: la plataforma le propone los verbos de la ronda en orden alfabético hasta que decide parar (R5, RN2). El alumno solo elige la pista. |
 | ¿Cuándo se elige la pista? | Responsable de producto | Solo al empezar; con «al azar», cada verbo tiene una pista distinta (R2 a R4). |
 | ¿Qué ve el alumno al parar? | Responsable de producto | Nada: vuelve a la ronda (R11). |
-| ¿Se puede practicar en las rondas de las clases anteriores? | Responsable de producto | No: las clases pasadas son de solo consulta (RN1, E08-HU04). |
+| ¿Se puede practicar en las rondas de los cursos anteriores? | Responsable de producto | No: los cursos pasados son de solo consulta (RN1, E08-HU04). |
 
 ## Historial
 

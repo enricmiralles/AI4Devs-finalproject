@@ -11,7 +11,7 @@
 ## Historia
 
 **Como** profesor, **quiero** borrar una ronda que he creado por error y en la que nadie ha practicado ni hecho
-pruebas **para** que no aparezca en la clase ni confunda a mis alumnos.
+pruebas **para** que no aparezca en el curso ni confunda a mis alumnos.
 
 ## Descripción
 
@@ -22,8 +22,8 @@ para no perder el trabajo de los alumnos: si el profesor no la quiere, la deja c
 
 | ID | Requerimiento |
 |---|---|
-| R1 | El profesor borra una ronda de una clase suya activa en la que ningún alumno ha hecho prácticas ni pruebas, tras confirmarlo. |
-| R2 | La ronda desaparece de la lista de la clase y de lo que ven los alumnos, y su nombre queda libre para otra ronda de la clase. |
+| R1 | El profesor borra una ronda de un curso suyo activo en la que ningún alumno ha hecho prácticas ni pruebas, tras confirmarlo. |
+| R2 | La ronda desaparece de la lista del curso y de lo que ven los alumnos, y su nombre queda libre para otra ronda del curso. |
 | R3 | Si la ronda tiene alguna práctica o prueba, no se ofrece borrarla. |
 | R4 | Se puede borrar una ronda sea cual sea su situación (no empezada, activa o pasada), siempre que no tenga actividad. |
 
@@ -33,8 +33,8 @@ para no perder el trabajo de los alumnos: si el profesor no la quiere, la deja c
 |---|---|
 | RN1 | Una ronda borrada no se puede recuperar. |
 | RN2 | Borrar una ronda cambia qué verbos son nuevos en las demás (E04-HU03, RN5). No se borra nada más. |
-| RN3 | Una clase que ha tenido alguna ronda, aunque se haya borrado, no se puede borrar (E03-HU10). |
-| RN4 | En una clase finalizada no se pueden borrar sus rondas (E03-HU08), ni en las clases de otros profesores. |
+| RN3 | Un curso que ha tenido alguna ronda, aunque se haya borrado, no se puede borrar (E03-HU10). |
+| RN4 | En un curso finalizado no se pueden borrar sus rondas (E03-HU08), ni en los cursos de otros profesores. |
 | RN5 | Si se han borrado las pruebas de una ronda al cambiar sus verbos (E04-HU05), la ronda sigue teniendo las prácticas que hubiera y, por tanto, se puede borrar solo si no hay ninguna. |
 
 ## Criterios de aceptación
@@ -43,13 +43,13 @@ para no perder el trabajo de los alumnos: si el profesor no la quiere, la deja c
 
 - **Dado** una ronda mía no empezada, sin prácticas ni pruebas
 - **Cuando** la borro y confirmo
-- **Entonces** desaparece de la lista de rondas de la clase
+- **Entonces** desaparece de la lista de rondas del curso
 
 ### CA2: Ronda activa sin actividad
 
 - **Dado** una ronda activa en la que ningún alumno ha hecho nada
 - **Cuando** la borro y confirmo
-- **Entonces** desaparece de la lista de la clase y de lo que ven los alumnos
+- **Entonces** desaparece de la lista del curso y de lo que ven los alumnos
 
 ### CA3: Ronda con prácticas
 
@@ -72,13 +72,13 @@ para no perder el trabajo de los alumnos: si el profesor no la quiere, la deja c
 ### CA6: Nombre libre
 
 - **Dado** una ronda «Semana 4» que acabo de borrar
-- **Cuando** creo otra ronda llamada «Semana 4» en la misma clase
+- **Cuando** creo otra ronda llamada «Semana 4» en el mismo curso
 - **Entonces** se crea sin problema
 
-### CA7: La clase ya no se puede borrar
+### CA7: El curso ya no se puede borrar
 
-- **Dado** una clase sin alumnos con una ronda que acabo de borrar
-- **Cuando** busco la opción de borrar la clase
+- **Dado** un curso sin alumnos con una ronda que acabo de borrar
+- **Cuando** busco la opción de borrar el curso
 - **Entonces** no la tengo disponible, porque ha tenido rondas
 
 ## Fuera de alcance

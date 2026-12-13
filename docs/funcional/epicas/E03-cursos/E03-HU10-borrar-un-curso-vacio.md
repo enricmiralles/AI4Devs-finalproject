@@ -1,0 +1,81 @@
+# E03-HU10 — Borrar un curso sin uso
+
+| Campo | Valor |
+|---|---|
+| Épica | [E03 — Cursos](epica.md) |
+| Estado | Pendiente de validar |
+| Prioridad | Baja |
+| Perfil | Profesor |
+| Validada por | — |
+
+## Historia
+
+**Como** profesor, **quiero** borrar un curso que he creado por error y no he llegado a usar **para** que no aparezca
+en mi lista.
+
+## Descripción
+
+Un curso que nunca ha tenido alumnos ni rondas no contiene nada que conservar, así que se puede borrar. Un curso que
+ya se ha usado no se borra: se finaliza (E03-HU08), para no perder lo que hicieron sus alumnos.
+
+## Requerimientos
+
+| ID | Requerimiento |
+|---|---|
+| R1 | El profesor borra un curso suyo que nunca ha tenido alumnos (ni actuales ni dados de baja) ni rondas, tras confirmarlo. |
+| R2 | El curso desaparece de su lista y su nombre queda libre para otro curso. |
+| R3 | Si el curso ha tenido alumnos o rondas, no se ofrece borrarlo. |
+
+## Reglas de negocio
+
+| ID | Regla |
+|---|---|
+| RN1 | Un curso borrado no se puede recuperar. |
+| RN2 | Se puede borrar un curso sin uso tanto activo como finalizado. |
+
+## Criterios de aceptación
+
+### CA1: Borrar un curso sin uso
+
+- **Dado** un curso mío sin alumnos ni rondas
+- **Cuando** lo borro y confirmo
+- **Entonces** el curso desaparece de mi lista
+
+### CA2: Curso con alumnos
+
+- **Dado** un curso mío con un alumno, aunque esté dado de baja
+- **Cuando** busco la opción de borrarlo
+- **Entonces** no lo tengo disponible; solo puedo finalizarlo
+
+### CA3: Curso con rondas
+
+- **Dado** un curso mío sin alumnos pero con una ronda
+- **Cuando** busco la opción de borrarlo
+- **Entonces** no lo tengo disponible
+
+### CA4: Cancelar
+
+- **Dado** que estoy borrando un curso sin uso
+- **Cuando** cancelo
+- **Entonces** el curso sigue en mi lista
+
+## Fuera de alcance
+
+- Borrar un curso con alumnos o rondas, o borrar sus rondas para poder borrarlo (E04).
+
+## Decisiones relacionadas
+
+- [ADR-N-0012: Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)
+- [ADR-N-0017: Pertenencia a las clases y gestión de los alumnos por el profesor](../../adr-negocio.md#adr-n-0017-pertenencia-a-las-clases-y-gestión-de-los-alumnos-por-el-profesor)
+
+## Dudas abiertas
+
+| Duda | Responde | Respuesta |
+|---|---|---|
+| ¿Se puede borrar un curso? | Responsable de producto | Solo si nunca ha tenido alumnos ni rondas (R1, R3). |
+
+## Historial
+
+| Fecha | Cambio | Autor |
+|---|---|---|
+| 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |

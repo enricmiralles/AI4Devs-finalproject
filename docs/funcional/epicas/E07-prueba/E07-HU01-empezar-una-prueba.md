@@ -10,12 +10,12 @@
 
 ## Historia
 
-**Como** alumno, **quiero** empezar una prueba en una ronda activa de mi clase, con los verbos que la plataforma elige
+**Como** alumno, **quiero** empezar una prueba en una ronda activa de mi curso, con los verbos que la plataforma elige
 y sin saber cuáles son hasta que empiezo, **para** autoevaluarme en las mismas condiciones que la prueba del aula.
 
 ## Descripción
 
-Desde una ronda activa de su clase (E04-HU08), el alumno empieza una prueba. La plataforma prepara la prueba: elige los
+Desde una ronda activa de su curso (E04-HU08), el alumno empieza una prueba. La plataforma prepara la prueba: elige los
 verbos que entran según el máximo que fijó el profesor, decide al azar qué forma se da como pista de cada verbo y los
 ordena al azar. No hay límite de tiempo y se puede hacer tantas veces como se quiera; cada prueba es distinta si la
 ronda tiene más verbos que el máximo.
@@ -27,7 +27,7 @@ se corrige en E07-HU03.
 
 | ID | Requerimiento |
 |---|---|
-| R1 | Desde una ronda activa de su clase, el alumno puede empezar una prueba. |
+| R1 | Desde una ronda activa de su curso, el alumno puede empezar una prueba. |
 | R2 | Si la ronda no tiene máximo de verbos, o tiene tantos verbos como el máximo o menos, entran todos sus verbos. |
 | R3 | Si la ronda tiene más verbos que el máximo, entran todos los verbos nuevos de la ronda y el resto se completa con una selección aleatoria de los demás, hasta llegar al máximo. |
 | R4 | Si los verbos nuevos superan el máximo, entran solo tantos como el máximo, elegidos al azar entre ellos. |
@@ -42,9 +42,9 @@ se corrige en E07-HU03.
 
 | ID | Regla |
 |---|---|
-| RN1 | Solo se puede empezar una prueba en una ronda activa (entre su fecha de inicio y la de fin, ambas incluidas) de la clase activa del alumno. |
-| RN2 | No se puede hacer una prueba en las rondas pasadas, en las que no han empezado, en las que no tienen verbos (E04-HU07) ni en las de una clase finalizada (E03-HU08). En las pasadas se sigue pudiendo practicar (E06). |
-| RN3 | Un verbo es nuevo en una ronda si no aparecía en ninguna ronda anterior de la misma clase (E04-HU03). |
+| RN1 | Solo se puede empezar una prueba en una ronda activa (entre su fecha de inicio y la de fin, ambas incluidas) del curso activo del alumno. |
+| RN2 | No se puede hacer una prueba en las rondas pasadas, en las que no han empezado, en las que no tienen verbos (E04-HU07) ni en las de un curso finalizado (E03-HU08). En las pasadas se sigue pudiendo practicar (E06). |
+| RN3 | Un verbo es nuevo en una ronda si no aparecía en ninguna ronda anterior del mismo curso (E04-HU03). |
 | RN4 | La selección de los verbos es distinta en cada prueba cuando hay parte aleatoria ([ADR-N-0004](../../adr-negocio.md#adr-n-0004-selección-de-los-verbos-de-la-prueba)): no se fija por ronda ni por alumno. |
 | RN5 | El alumno no elige los verbos ni la pista. |
 | RN6 | Los verbos desactivados que conserva una ronda ya empezada también pueden entrar en la prueba (E02-HU06). |
@@ -103,13 +103,13 @@ se corrige en E07-HU03.
 
 ### CA9: Ronda pasada
 
-- **Dado** una ronda de mi clase que terminó la semana pasada
+- **Dado** una ronda de mi curso que terminó la semana pasada
 - **Cuando** busco la forma de empezar una prueba en ella
 - **Entonces** no puedo, y sí puedo practicar con sus verbos
 
-### CA10: Clase finalizada
+### CA10: Curso finalizado
 
-- **Dado** una ronda de una clase que el profesor ha finalizado
+- **Dado** una ronda de un curso que el profesor ha finalizado
 - **Cuando** intento empezar una prueba
 - **Entonces** no puedo
 

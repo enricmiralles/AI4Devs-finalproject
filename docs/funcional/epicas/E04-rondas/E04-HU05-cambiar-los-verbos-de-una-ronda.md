@@ -24,7 +24,7 @@ ronda todavía no tiene pruebas (porque no ha empezado, o porque nadie ha hecho 
 
 | ID | Requerimiento |
 |---|---|
-| R1 | El profesor añade y quita verbos de una ronda de una clase suya activa, buscándolos en el catálogo como al crear la ronda (E04-HU01). |
+| R1 | El profesor añade y quita verbos de una ronda de un curso suyo activo, buscándolos en el catálogo como al crear la ronda (E04-HU01). |
 | R2 | La ronda debe seguir teniendo al menos un verbo. |
 | R3 | Si la ronda no tiene ninguna prueba hecha, los cambios se guardan sin aviso. |
 | R4 | Si la ronda tiene pruebas hechas y el profesor cambia su lista de verbos, antes de guardar se le avisa de que se borrarán todas las pruebas de la ronda, con cuántas pruebas y de cuántos alumnos son. Debe confirmar para que se guarde y, si cancela, no cambia nada. |
@@ -42,7 +42,7 @@ ronda todavía no tiene pruebas (porque no ha empezado, o porque nadie ha hecho 
 | RN3 | Las pruebas se borran también en las rondas pasadas: el aviso y la confirmación son los mismos. |
 | RN4 | Solo se pueden añadir verbos activos del catálogo (E02-HU06). |
 | RN5 | Cambiar los verbos de una ronda puede cambiar qué verbos son nuevos en las demás (E04-HU03, RN5), pero no borra nada en ellas. |
-| RN6 | En una clase finalizada no se pueden cambiar los verbos de sus rondas (E03-HU08), ni en las clases de otros profesores. |
+| RN6 | En un curso finalizado no se pueden cambiar los verbos de sus rondas (E03-HU08), ni en los cursos de otros profesores. |
 | RN7 | No se avisa a los alumnos. Dejan de ver las pruebas borradas en su historial y, si era su mejor nota, ya no cuenta. |
 
 ## Criterios de aceptación
@@ -107,9 +107,9 @@ ronda todavía no tiene pruebas (porque no ha empezado, o porque nadie ha hecho 
 - **Cuando** cambio sus verbos
 - **Entonces** se me muestra el mismo aviso y, si confirmo, se borran sus pruebas
 
-### CA11: Clase finalizada
+### CA11: Curso finalizado
 
-- **Dado** una ronda de una clase mía finalizada
+- **Dado** una ronda de un curso mío finalizado
 - **Cuando** busco cambiar sus verbos
 - **Entonces** no puedo
 
