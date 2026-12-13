@@ -31,7 +31,7 @@ namespace Tests.IrregularVerbs.E2E
             const string password = "Prueba123";
             var alta = await Page.Context.APIRequest.PostAsync("/api/usuarios", new()
             {
-                DataObject = new { email, nombre = "Sin rol", password, confirmarPassword = password },
+                DataObject = new { email, nombre = "Sin rol", apellidos = "Prueba", password, confirmarPassword = password },
             });
             Assert.True(alta.Ok, $"No se pudo crear la cuenta de prueba: {alta.Status} {await alta.TextAsync()}");
 

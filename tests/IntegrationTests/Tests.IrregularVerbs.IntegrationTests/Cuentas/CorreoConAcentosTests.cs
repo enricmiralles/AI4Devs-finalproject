@@ -56,6 +56,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Cuentas
             {
                 Email = email,
                 Nombre = "José",
+                Apellidos = "Gil",
                 Password = TestApp.PasswordPorDefecto,
                 ConfirmarPassword = TestApp.PasswordPorDefecto,
             });

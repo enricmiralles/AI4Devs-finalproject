@@ -155,18 +155,29 @@ fuera, `/swagger-info` solo muestra el documento `public` (controllers o accione
 ## Administración de usuarios y roles
 
 **Usuarios.** `/usuarios` (solo Administrador) y `UsuariosController` (`/api/usuarios`) listan las cuentas y permiten crear (con
-contraseña inicial si hay usuarios locales), editar datos personales (`EditarUsuarioCommand`), bloquear, desbloquear, eliminar
+contraseña inicial si hay usuarios locales), editar el nombre y los apellidos (`EditarUsuarioCommand`; la plataforma no guarda el teléfono, E01-HU05), bloquear, desbloquear, eliminar
 (`EliminarUsuarioCommand`), exigir el cambio de contraseña (`Usuario.DebeCambiarPassword`) y restablecerla.
 - Bloquear conserva la cuenta; eliminar la borra con sus roles, claims, logins y tokens de Identity (en cascada). El
   Administrador no puede bloquearse ni eliminarse a sí mismo.
-- Antes de borrar una cuenta (también la propia, desde "Datos personales"), `Usuario.PrepararBorrado` registra
+- Antes de borrar una cuenta (solo la borra el Administrador: «Mi cuenta» no ofrece eliminar la propia), `Usuario.PrepararBorrado` registra
   `UsuarioEliminadoEvent` (se publica antes del `DELETE`). Hoy no hay handler: un agregado con relación real con la cuenta lo
   atenderá para rechazar el borrado con su propia clave.
 - El listado se filtra en la página por estado ("Activos" por defecto, "Bloqueados", "Todos"), rol y texto.
   `IRepositoryUsuario` solo tiene lo que no ofrece `UserManager` (`Get` por nombre de usuario y `ListarParaAdministracion`);
   altas, modificaciones y borrados usan `UserManager`. Los commands están en `IrregularVerbs.Application/AdministracionUsuarios`.
 - Las contraseñas enviadas por correo (alta y restablecimiento) las genera `GeneradorPassword` y las envía `ICorreoCredenciales`
-  (solo con proveedor de correo real; los tests usan `factory.Correo` y `UltimaPasswordEnviada`).
+  (solo con proveedor de correo real; los tests usan `factory.Correo`, `UltimaPasswordEnviada` y `FallarEnviosA`).
+- **Alta de cuentas** (`CrearUsuarioCommand`, E01-HU06): correo, nombre y apellidos obligatorios, de 200 caracteres como máximo
+  (DTO y command, que repite las reglas con `ValidationException`); el correo se recorta y se guarda en minúsculas; un correo que
+  ya tiene cuenta (también inactiva) da `UsuarioEmailEnUso` sin cambiar nada ni enviar nada. La forma de alta se elige en el modal:
+  **invitación** (contraseña aleatoria enviada por correo, marca de cambio obligatorio, solo con proveedor de correo real) o
+  **contraseña permanente** (E01-HU07: la escribe el Administrador dos veces, de 6 a 100 caracteres, sin marca de cambio y sin
+  enviarla por correo; no depende del proveedor de correo). No hay otra forma: exigir el cambio a una cuenta existente se hace
+  desde el listado. Si la instalación exige confirmar el correo (`ExigeConfirmarEmail`), la cuenta nace sin confirmar y se envía
+  el correo de confirmación, con el enlace construido con `IDireccionPublica` (`EnlaceConfirmacionCorreo`, ADR-T-0006), en
+  cualquiera de las dos formas; sin esa exigencia, la invitación queda confirmada (la contraseña solo llega a ese buzón). Los envíos van dentro de la transacción y un
+  fallo se registra y sale como `UsuarioCorreoNoEnviado`: la cuenta no se crea. El enlace al inicio de sesión del correo de
+  credenciales también usa `IDireccionPublica`.
 - Las páginas a las que se llega tras demostrar ser titular de la cuenta ("Confirma tu correo", "Cambia tu contraseña") usan un
   token cifrado de 30 minutos que hereda de `TokenCuenta`, con un propósito distinto por página.
 
@@ -200,7 +211,7 @@ alguna rechaza, deja los roles intactos. Los cambios se aplican en el siguiente 
 | `LogPerformance` | `Success`/`Errors` → `Enabled` y `SaveContent` | correctas sin contenido; errores con contenido |
 | `SignalR:Enabled` | Registra SignalR y el hub `/IrregularVerbsHub` | `true` |
 | `LogsCliente:PeticionesPorMinuto` | Límite de `/api/logs-cliente` (ver [frontend.md](frontend.md)) | `60` |
-| `Version` | Versiones admitidas del cliente WebAssembly (ver [api-cliente.md](api-cliente.md)) | `[ "20261202" ]` |
+| `Version` | Versiones admitidas del cliente WebAssembly (ver [api-cliente.md](api-cliente.md)) | `[ "20261213" ]` |
 
 **Correo.** `IEmailClient` (en `IrregularVerbs.Application/Interfaces`, implementado en `IrregularVerbs.Infrastructure/Mail`)
 depende de `EmailProvider:Provider`; con `None` no se envía nada:

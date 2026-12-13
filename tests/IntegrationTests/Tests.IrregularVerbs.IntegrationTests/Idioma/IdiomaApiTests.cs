@@ -68,7 +68,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Idioma
                 var userManager = scope.ServiceProvider.GetRequiredService<UserManager<UsuarioDominio>>();
                 string email = TestApp.EmailUnico("identity-idioma");
 
-                var resultado = await userManager.CreateAsync(new UsuarioDominio(email, email, DateTime.UtcNow, "", null, ""), "abc");
+                var resultado = await userManager.CreateAsync(new UsuarioDominio(email, email, DateTime.UtcNow, "", null), "abc");
 
                 var error = Assert.Single(resultado.Errors);
                 Assert.Equal("PasswordTooShort", error.Code);

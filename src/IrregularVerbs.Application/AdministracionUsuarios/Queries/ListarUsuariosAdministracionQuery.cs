@@ -70,7 +70,6 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Queries
                             NombreCompleto = NombrePersona.Mostrar(c.Nombre, c.Apellidos, c.Email),
                             Nombre = c.Nombre ?? string.Empty,
                             Apellidos = c.Apellidos,
-                            Telefono = c.Telefono,
                             FechaAlta = c.FechaAlta,
                             EmailConfirmado = c.EmailConfirmado,
                             Bloqueado = bloqueado,

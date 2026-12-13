@@ -24,7 +24,7 @@ namespace Tests.IrregularVerbs.UnitTests.Application.AdministracionUsuarios.Comm
 
         private UsuarioDominio Cuenta(int id)
         {
-            var cuenta = new UsuarioDominio($"cuenta{id}@ejemplo.es", $"cuenta{id}@ejemplo.es", DateTime.UtcNow, "", null, "") { Id = id };
+            var cuenta = new UsuarioDominio($"cuenta{id}@ejemplo.es", $"cuenta{id}@ejemplo.es", DateTime.UtcNow, "", null) { Id = id };
             this.userManager.FindByIdAsync(id.ToString()).Returns(cuenta);
 
             return cuenta;

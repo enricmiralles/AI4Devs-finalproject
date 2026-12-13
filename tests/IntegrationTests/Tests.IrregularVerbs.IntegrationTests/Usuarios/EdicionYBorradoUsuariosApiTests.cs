@@ -33,7 +33,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
         }
 
         [Fact]
-        public async Task Editar_cambia_nombre_apellidos_y_telefono_y_conserva_el_email()
+        public async Task Editar_cambia_nombre_y_apellidos_y_conserva_el_email()
         {
             using var admin = await NuevoAdministradorAsync();
             string email = TestApp.EmailUnico("editar");
@@ -43,12 +43,11 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
             {
                 Nombre = "Anna",
                 Apellidos = "Puig",
-                Telefono = "600123123",
             })).LeerSinDatosAsync();
 
             var cuenta = await BuscarAsync(admin, email);
             Assert.NotNull(cuenta);
-            Assert.Equal(("Anna Puig", "Anna", "Puig", "600123123"), (cuenta.NombreCompleto, cuenta.Nombre, cuenta.Apellidos, cuenta.Telefono));
+            Assert.Equal(("Anna Puig", "Anna", "Puig"), (cuenta.NombreCompleto, cuenta.Nombre, cuenta.Apellidos));
 
             // La persona sigue entrando con el mismo email y contraseña.
             using var cliente = factory.CrearCliente();
@@ -56,13 +55,9 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
         }
 
         [Fact]
-        public async Task Editar_rechaza_un_telefono_no_valido_o_una_cuenta_inexistente()
+        public async Task Editar_rechaza_una_cuenta_inexistente()
         {
             using var admin = await NuevoAdministradorAsync();
-            int id = await factory.CrearCuentaAsync(TestApp.EmailUnico("editar-mal"));
-
-            var telefono = await admin.PutAsJsonAsync($"/api/usuarios/{id}", new EditarUsuarioRequest { Nombre = "X", Telefono = "no es un teléfono" });
-            Assert.Equal("UsuarioTelefonoInvalido", (await telefono.LeerPeticionInvalidaAsync()).CodigoError);
 
             var inexistente = await admin.PutAsJsonAsync("/api/usuarios/999999999", new EditarUsuarioRequest { Nombre = "X" });
             Assert.Equal("UsuarioNoEncontrado", (await inexistente.LeerPeticionInvalidaAsync()).CodigoError);

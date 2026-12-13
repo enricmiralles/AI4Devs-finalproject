@@ -150,9 +150,6 @@
   <data name="AuthenticatorCode" xml:space="preserve">
     <value>Codi de l'autenticador</value>
   </data>
-  <data name="VerificationCode" xml:space="preserve">
-    <value>Codi de verificació</value>
-  </data>
   <data name="RecoveryCode" xml:space="preserve">
     <value>Codi de recuperació</value>
   </data>
@@ -264,9 +261,6 @@
   <data name="TwoFactorAuthentication" xml:space="preserve">
     <value>Autenticació de dos factors</value>
   </data>
-  <data name="TwoFactorAuthentication2fa" xml:space="preserve">
-    <value>Autenticació de dos factors (2FA)</value>
-  </data>
   <data name="LoginProtectedByAuthenticator" xml:space="preserve">
     <value>El teu inici de sessió està protegit amb una aplicació d'autenticació. Introdueix a continuació el codi del teu autenticador.</value>
   </data>
@@ -333,95 +327,14 @@
   <data name="PasswordChanged" xml:space="preserve">
     <value>La teva contrasenya ha estat canviada</value>
   </data>
-  <data name="DeletePersonalData" xml:space="preserve">
-    <value>Elimina les dades personals</value>
-  </data>
-  <data name="DeletePersonalDataWarning" xml:space="preserve">
-    <value>Eliminar aquestes dades eliminarà permanentment el teu compte i no es podrà recuperar.</value>
-  </data>
-  <data name="DeleteDataAndCloseAccount" xml:space="preserve">
-    <value>Elimina les dades i tanca el meu compte</value>
-  </data>
-  <data name="ErrorIncorrectPassword" xml:space="preserve">
-    <value>Error: Contrasenya incorrecta.</value>
-  </data>
-  <data name="Disable2faTitle" xml:space="preserve">
-    <value>Deshabilita l'autenticació de dos factors (2FA)</value>
-  </data>
-  <data name="Disable2faOnlyDisables" xml:space="preserve">
-    <value>Aquesta acció només deshabilita 2FA.</value>
-  </data>
-  <data name="Disable2faKeysNote" xml:space="preserve">
-    <value>Deshabilitar 2FA no canvia les claus utilitzades a les aplicacions d'autenticació. Si vols canviar la clau utilitzada en una aplicació d'autenticació hauries de</value>
-  </data>
-  <data name="ResetAuthenticatorKeysLink" xml:space="preserve">
-    <value>restablir les teves claus d'autenticació.</value>
-  </data>
   <data name="Disable2fa" xml:space="preserve">
     <value>Deshabilita 2FA</value>
-  </data>
-  <data name="TwoFactorDisabledMessage" xml:space="preserve">
-    <value>2FA s'ha deshabilitat. Pots tornar-lo a habilitar quan configuris una aplicació d'autenticació.</value>
   </data>
   <data name="ManageEmail" xml:space="preserve">
     <value>Gestiona el correu electrònic</value>
   </data>
-  <data name="EnterYourEmailPlaceholder" xml:space="preserve">
-    <value>Introdueix el teu correu electrònic</value>
-  </data>
-  <data name="SendVerificationEmail" xml:space="preserve">
-    <value>Envia el correu de verificació</value>
-  </data>
-  <data name="EnterANewEmail" xml:space="preserve">
-    <value>Introdueix un nou correu electrònic</value>
-  </data>
-  <data name="ChangeEmail" xml:space="preserve">
-    <value>Canvia el correu electrònic</value>
-  </data>
-  <data name="EmailUnchanged" xml:space="preserve">
-    <value>El teu correu electrònic no ha canviat.</value>
-  </data>
-  <data name="ConfirmationLinkSent" xml:space="preserve">
-    <value>Enllaç de confirmació per canviar el correu electrònic enviat. Revisa el teu correu electrònic.</value>
-  </data>
-  <data name="ConfigureAuthenticatorApp" xml:space="preserve">
-    <value>Configura l'aplicació d'autenticació</value>
-  </data>
-  <data name="AuthenticatorSteps" xml:space="preserve">
-    <value>Per utilitzar una aplicació d'autenticació segueix aquests passos:</value>
-  </data>
-  <data name="DownloadAuthenticatorMicrosoft" xml:space="preserve">
-    <value>Descarrega una aplicació d'autenticació de dos factors com Microsoft Authenticator per a</value>
-  </data>
-  <data name="DownloadAuthenticatorGoogle" xml:space="preserve">
-    <value>Google Authenticator per a</value>
-  </data>
   <data name="And" xml:space="preserve">
     <value>i</value>
-  </data>
-  <data name="Or" xml:space="preserve">
-    <value>o</value>
-  </data>
-  <data name="ScanQrOrEnterKey" xml:space="preserve">
-    <value>Escaneja el codi QR o introdueix aquesta clau</value>
-  </data>
-  <data name="IntoAuthenticatorSpacesNote" xml:space="preserve">
-    <value>a la teva aplicació d'autenticació de dos factors. Els espais i les majúscules no importen.</value>
-  </data>
-  <data name="EnterCodeInstructions" xml:space="preserve">
-    <value>Un cop hagis escanejat el codi QR o introduït la clau anterior, la teva aplicació d'autenticació de dos factors et proporcionarà un codi únic. Introdueix el codi al quadre de confirmació de sota.</value>
-  </data>
-  <data name="EnterTheCode" xml:space="preserve">
-    <value>Introdueix el codi</value>
-  </data>
-  <data name="Verify" xml:space="preserve">
-    <value>Verifica</value>
-  </data>
-  <data name="ErrorVerificationCodeInvalid" xml:space="preserve">
-    <value>Error: El codi de verificació no és vàlid.</value>
-  </data>
-  <data name="AuthenticatorAppVerified" xml:space="preserve">
-    <value>La teva aplicació d'autenticació ha estat verificada.</value>
   </data>
   <data name="ManageExternalLogins" xml:space="preserve">
     <value>Gestiona els teus inicis de sessió externs</value>
@@ -456,65 +369,11 @@
   <data name="ErrorExternalLoginNotAdded" xml:space="preserve">
     <value>Error: No s'ha afegit l'inici de sessió extern. Els inicis de sessió externs només es poden associar a un compte.</value>
   </data>
-  <data name="GenerateRecoveryCodesTitle" xml:space="preserve">
-    <value>Genera codis de recuperació d'autenticació de dos factors (2FA)</value>
-  </data>
-  <data name="PutCodesInSafePlace" xml:space="preserve">
-    <value>Guarda aquests codis en un lloc segur.</value>
-  </data>
-  <data name="LoseDeviceWarning" xml:space="preserve">
-    <value>Si perds el teu dispositiu i no tens els codis de recuperació perdràs l'accés al teu compte.</value>
-  </data>
-  <data name="GenerateRecoveryCodesKeysNote" xml:space="preserve">
-    <value>Generar nous codis de recuperació no canvia les claus utilitzades a les aplicacions d'autenticació. Si vols canviar la clau utilitzada en una aplicació d'autenticació hauries de</value>
-  </data>
-  <data name="GenerateRecoveryCodesButton" xml:space="preserve">
-    <value>Genera codis de recuperació</value>
-  </data>
-  <data name="NewRecoveryCodesGenerated" xml:space="preserve">
-    <value>Has generat nous codis de recuperació.</value>
-  </data>
   <data name="Profile" xml:space="preserve">
     <value>Perfil</value>
   </data>
-  <data name="ChooseYourUsername" xml:space="preserve">
-    <value>Tria el teu nom d'usuari.</value>
-  </data>
-  <data name="EnterYourPhoneNumber" xml:space="preserve">
-    <value>Introdueix el teu número de telèfon</value>
-  </data>
-  <data name="Save" xml:space="preserve">
-    <value>Desa</value>
-  </data>
-  <data name="ErrorFailedToSetPhone" xml:space="preserve">
-    <value>Error: No s'ha pogut establir el número de telèfon.</value>
-  </data>
-  <data name="ProfileUpdated" xml:space="preserve">
-    <value>El teu perfil ha estat actualitzat</value>
-  </data>
-  <data name="PersonalData" xml:space="preserve">
-    <value>Dades personals</value>
-  </data>
-  <data name="PersonalDataIntro" xml:space="preserve">
-    <value>El teu compte conté dades personals que ens has proporcionat. Aquesta pàgina et permet descarregar o eliminar aquestes dades.</value>
-  </data>
-  <data name="Download" xml:space="preserve">
-    <value>Descarrega</value>
-  </data>
   <data name="Delete" xml:space="preserve">
     <value>Elimina</value>
-  </data>
-  <data name="ResetAuthenticatorKey" xml:space="preserve">
-    <value>Restableix la clau de l'autenticador</value>
-  </data>
-  <data name="ResetAuthenticatorWarning" xml:space="preserve">
-    <value>Si restableixes la clau de l'autenticador, la teva aplicació d'autenticació no funcionarà fins que la tornis a configurar.</value>
-  </data>
-  <data name="ResetAuthenticatorNote" xml:space="preserve">
-    <value>Aquest procés deshabilita 2FA fins que verifiquis la teva aplicació d'autenticació. Si no completes la configuració de l'aplicació d'autenticació podries perdre l'accés al teu compte.</value>
-  </data>
-  <data name="AuthenticatorKeyResetMessage" xml:space="preserve">
-    <value>La clau de la teva aplicació d'autenticació s'ha restablert, hauràs de configurar la teva aplicació d'autenticació amb la nova clau.</value>
   </data>
   <data name="SetYourPassword" xml:space="preserve">
     <value>Estableix la teva contrasenya</value>
@@ -527,57 +386,6 @@
   </data>
   <data name="PasswordHasBeenSet" xml:space="preserve">
     <value>La teva contrasenya ha estat establerta.</value>
-  </data>
-  <data name="NoRecoveryCodesLeft" xml:space="preserve">
-    <value>No et queden codis de recuperació.</value>
-  </data>
-  <data name="YouMustPrefix" xml:space="preserve">
-    <value>Has de</value>
-  </data>
-  <data name="GenerateNewRecoveryCodesLink" xml:space="preserve">
-    <value>generar un nou conjunt de codis de recuperació</value>
-  </data>
-  <data name="BeforeLoginWithRecoveryCodeSuffix" xml:space="preserve">
-    <value>abans de poder iniciar sessió amb un codi de recuperació.</value>
-  </data>
-  <data name="OneRecoveryCodeLeft" xml:space="preserve">
-    <value>Et queda 1 codi de recuperació.</value>
-  </data>
-  <data name="RecoveryCodesLeft" xml:space="preserve">
-    <value>Et queden {0} codis de recuperació.</value>
-  </data>
-  <data name="YouCanPrefix" xml:space="preserve">
-    <value>Pots</value>
-  </data>
-  <data name="YouShouldPrefix" xml:space="preserve">
-    <value>Hauries de</value>
-  </data>
-  <data name="ForgetThisBrowser" xml:space="preserve">
-    <value>Oblida aquest navegador</value>
-  </data>
-  <data name="ResetRecoveryCodes" xml:space="preserve">
-    <value>Restableix els codis de recuperació</value>
-  </data>
-  <data name="AuthenticatorApp" xml:space="preserve">
-    <value>Aplicació d'autenticació</value>
-  </data>
-  <data name="AddAuthenticatorApp" xml:space="preserve">
-    <value>Afegeix una aplicació d'autenticació</value>
-  </data>
-  <data name="SetUpAuthenticatorApp" xml:space="preserve">
-    <value>Configura l'aplicació d'autenticació</value>
-  </data>
-  <data name="ResetAuthenticatorApp" xml:space="preserve">
-    <value>Restableix l'aplicació d'autenticació</value>
-  </data>
-  <data name="PrivacyPolicyNotAccepted" xml:space="preserve">
-    <value>No s'ha acceptat la política de privadesa i galetes.</value>
-  </data>
-  <data name="MustAcceptPolicy" xml:space="preserve">
-    <value>Has d'acceptar la política abans de poder habilitar l'autenticació de dos factors.</value>
-  </data>
-  <data name="BrowserForgotten" xml:space="preserve">
-    <value>El navegador actual ha estat oblidat. Quan iniciïs sessió de nou des d'aquest navegador se't demanarà el teu codi 2FA.</value>
   </data>
   <data name="CreateNewAccount" xml:space="preserve">
     <value>Crea un compte nou.</value>

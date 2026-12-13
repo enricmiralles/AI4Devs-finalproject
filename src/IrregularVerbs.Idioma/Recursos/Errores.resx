@@ -141,9 +141,6 @@
   <data name="Error_Email" xml:space="preserve">
     <value>{0} no es una dirección de correo electrónico válida.</value>
   </data>
-  <data name="Error_Phone" xml:space="preserve">
-    <value>{0} no es un número de teléfono válido.</value>
-  </data>
   <data name="Error_SinAcentos" xml:space="preserve">
     <value>{0} no puede tener acentos ni otros caracteres especiales: solo letras sin acentos, dígitos y los caracteres - . _ @ +.</value>
   </data>

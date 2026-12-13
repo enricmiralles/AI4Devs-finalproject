@@ -8,7 +8,7 @@ namespace Tests.IrregularVerbs.UnitTests.Domain.Usuario
         [Fact]
         public void ActualizarDatos_guarda_nombre_y_apellidos_sin_espacios_sobrantes()
         {
-            var usuario = new UsuarioDominio("ana@ejemplo.es", "ana@ejemplo.es", DateTime.UtcNow, "Ana", "Pérez", "");
+            var usuario = new UsuarioDominio("ana@ejemplo.es", "ana@ejemplo.es", DateTime.UtcNow, "Ana", "Pérez");
 
             usuario.ActualizarDatos("  Anna  ", "  Puig  ");
 
@@ -23,7 +23,7 @@ namespace Tests.IrregularVerbs.UnitTests.Domain.Usuario
         [InlineData("   ")]
         public void ActualizarDatos_sin_apellidos_los_deja_vacios(string? apellidos)
         {
-            var usuario = new UsuarioDominio("ana@ejemplo.es", "ana@ejemplo.es", DateTime.UtcNow, "Ana", "Pérez", "");
+            var usuario = new UsuarioDominio("ana@ejemplo.es", "ana@ejemplo.es", DateTime.UtcNow, "Ana", "Pérez");
 
             usuario.ActualizarDatos(null, apellidos);
 
@@ -34,7 +34,7 @@ namespace Tests.IrregularVerbs.UnitTests.Domain.Usuario
         [Fact]
         public void ActualizarDatos_no_cambia_el_email_ni_el_nombre_de_usuario()
         {
-            var usuario = new UsuarioDominio("ana@ejemplo.es", "ana@ejemplo.es", DateTime.UtcNow, "Ana", null, "");
+            var usuario = new UsuarioDominio("ana@ejemplo.es", "ana@ejemplo.es", DateTime.UtcNow, "Ana", null);
 
             usuario.ActualizarDatos("Otra", "Persona");
 
@@ -45,7 +45,7 @@ namespace Tests.IrregularVerbs.UnitTests.Domain.Usuario
         [Fact]
         public void PrepararBorrado_registra_el_evento_con_la_cuenta()
         {
-            var usuario = new UsuarioDominio("ana@ejemplo.es", "ana@ejemplo.es", DateTime.UtcNow, "Ana", null, "") { Id = 7 };
+            var usuario = new UsuarioDominio("ana@ejemplo.es", "ana@ejemplo.es", DateTime.UtcNow, "Ana", null) { Id = 7 };
 
             usuario.PrepararBorrado();
 

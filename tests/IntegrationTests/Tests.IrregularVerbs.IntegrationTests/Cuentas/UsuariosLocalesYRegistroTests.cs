@@ -80,11 +80,10 @@ namespace Tests.IrregularVerbs.IntegrationTests.Cuentas
         }
 
         [Theory]
+        [InlineData("/Account/Manage")]
         [InlineData("/Account/Manage/ChangePassword")]
         [InlineData("/Account/Manage/SetPassword")]
-        [InlineData("/Account/Manage/TwoFactorAuthentication")]
-        [InlineData("/Account/Manage/EnableAuthenticator")]
-        public async Task Sin_usuarios_locales_las_paginas_de_contrasena_y_2fa_responden_404(string ruta)
+        public async Task Sin_usuarios_locales_las_paginas_de_contrasena_responden_404(string ruta)
         {
             using var app = SinUsuariosLocales();
             using var cliente = app.CrearCliente();

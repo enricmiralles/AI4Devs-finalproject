@@ -136,7 +136,7 @@ llame a una API que ya cambió:
 - El `"ApiClient"` del navegador (`VersionClienteHandler`) envía la versión en la cabecera `X-Version-Cliente` en cada llamada a
   `/api/*`. El `"ApiClient"` del host (prerender y circuito de Server) no la envía: lo que se ejecuta en el servidor es siempre lo
   desplegado.
-- El servidor admite las versiones de la entrada `Version` de `appsettings.json` (`"Version": [ "20261202" ]`; en Docker y
+- El servidor admite las versiones de la entrada `Version` de `appsettings.json` (`"Version": [ "20261213" ]`; en Docker y
   variables de entorno, `Version__0`, `Version__1`...). `VersionesCliente` (`IVersionesCliente`) la lee en cada comprobación: un
   cambio de `appsettings.json` se aplica sin reiniciar. La comparación es exacta.
 - `FiltroVersionCliente` (en `BaseAPIController`) rechaza una llamada con una versión que no está en la lista: 400

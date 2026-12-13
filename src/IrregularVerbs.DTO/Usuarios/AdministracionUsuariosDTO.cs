@@ -39,8 +39,6 @@ namespace IrregularVerbs.DTO.Usuarios
 
         public string? Apellidos { get; set; }
 
-        public string? Telefono { get; set; }
-
         public DateTime FechaAlta { get; set; }
 
         public bool EmailConfirmado { get; set; }
@@ -72,14 +70,17 @@ namespace IrregularVerbs.DTO.Usuarios
         [EmailAddress(ErrorMessageResourceName = nameof(Err.Error_Email), ErrorMessageResourceType = typeof(Err))]
         // El correo es el nombre de usuario: sin acentos ni otros caracteres que Identity no admite (NombreUsuario).
         [RegularExpression(IrregularVerbs.Shared.NombreUsuario.Patron, ErrorMessageResourceName = nameof(Err.Error_SinAcentos), ErrorMessageResourceType = typeof(Err))]
+        [MaxLength(200, ErrorMessageResourceName = nameof(Err.Error_MaxLength), ErrorMessageResourceType = typeof(Err))]
         public string Email { get; set; } = string.Empty;
 
         [Display(Name = nameof(Res.UsuariosNombreEtiqueta), ResourceType = typeof(Res))]
+        [Required(ErrorMessageResourceName = nameof(Err.Error_Required), ErrorMessageResourceType = typeof(Err))]
         [MaxLength(200, ErrorMessageResourceName = nameof(Err.Error_MaxLength), ErrorMessageResourceType = typeof(Err))]
         public string Nombre { get; set; } = string.Empty;
 
         [Display(Name = nameof(Res.UsuariosApellidosEtiqueta), ResourceType = typeof(Res))]
-        [MaxLength(500, ErrorMessageResourceName = nameof(Err.Error_MaxLength), ErrorMessageResourceType = typeof(Err))]
+        [Required(ErrorMessageResourceName = nameof(Err.Error_Required), ErrorMessageResourceType = typeof(Err))]
+        [MaxLength(200, ErrorMessageResourceName = nameof(Err.Error_MaxLength), ErrorMessageResourceType = typeof(Err))]
         public string? Apellidos { get; set; }
 
         /// <summary>
@@ -100,9 +101,6 @@ namespace IrregularVerbs.DTO.Usuarios
         [JsonIgnore]
         public string? ConfirmarPassword { get; set; }
 
-        /// <summary>Exigir que la persona cambie la contraseña inicial en su primer inicio de sesión.</summary>
-        public bool ExigirCambioPassword { get; set; }
-
         /// <summary>
         /// En lugar de escribir la contraseña, generar una aleatoria y enviarla por correo a la persona, que tendrá que
         /// cambiarla en su primer inicio de sesión. Requiere usuarios locales y un proveedor de correo real.
@@ -120,10 +118,6 @@ namespace IrregularVerbs.DTO.Usuarios
         [Display(Name = nameof(Res.UsuariosApellidosEtiqueta), ResourceType = typeof(Res))]
         [MaxLength(500, ErrorMessageResourceName = nameof(Err.Error_MaxLength), ErrorMessageResourceType = typeof(Err))]
         public string? Apellidos { get; set; }
-
-        [Display(Name = nameof(Res.UsuariosTelefonoEtiqueta), ResourceType = typeof(Res))]
-        [Phone(ErrorMessageResourceName = nameof(Err.Error_Phone), ErrorMessageResourceType = typeof(Err))]
-        public string? Telefono { get; set; }
     }
 
     public class CrearUsuarioResultadoDTO

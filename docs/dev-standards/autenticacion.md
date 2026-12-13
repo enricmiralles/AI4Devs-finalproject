@@ -132,8 +132,7 @@ seed) no ven pantalla; uno con `ConsentType.Explicit` o `Systematic` pasa por `/
 "Hay proveedor de correo real" significa que el `IEmailSender<Usuario>` registrado no es `INoOpEmailSender` (mismo criterio que la
 comprobación de arranque). Las páginas de Identity son estáticas en el servidor, así que lo comprueban inyectando ese servicio y
 `IOptions<AutenticacionSettings>`, sin pasar por la API. Sin proveedor real, "Iniciar sesión" no ofrece "¿Has olvidado tu
-contraseña?" y `Manage/Email` no ofrece cambiar el correo; "Enviar correo de verificación" solo aparece con proveedor real y
-`ExigeConfirmarEmail`. Los manejadores de `Manage/Email` repiten la comprobación.
+contraseña?". «Mi cuenta» ya no ofrece cambiar el correo (ver "Mi cuenta").
 
 **Cuenta inactiva y orden de los mensajes de acceso.** ([ADR-T-0005](adr-tecnico.md#adr-t-0005-estado-de-la-cuenta-activainactiva-separado-del-bloqueo-de-identity))
 `Usuario.Activa` (por defecto `true`) es el estado «inactiva», distinto del bloqueo de Identity (`LockoutEnd`). Hoy solo se
@@ -182,13 +181,20 @@ alta por invitación, el restablecimiento y la orden del Administrador, y solo s
 - **Al fijar la contraseña** se quita `DebeCambiarPassword`, se levanta el bloqueo y se cierran las demás sesiones (ver
   "Revocación de sesiones"); `Activa` no cambia, así que una cuenta inactiva sigue sin poder entrar.
 
-**Doble factor (2FA).** `/Account/Manage` permite activar una app de autenticación (TOTP), generar códigos de recuperación y
-desactivarla. `EnableAuthenticator.razor` muestra la clave y un QR del URI `otpauth://` generado en el servidor como SVG
-(`Net.Codecrete.QrCodeGenerator`, sin JS).
+**Mi cuenta.** (E01-HU05) `/Account/Manage` (también `/Account/Manage/ChangePassword`, `Manage/ChangePassword.razor`) es la única
+opción de la cuenta de una persona: cambiar su contraseña (la actual y la nueva escrita dos veces, con las reglas de Identity).
+`ChangePasswordHandler` quita la marca `DebeCambiarPassword` y refresca la cookie de la sesión actual (`RefreshSignInAsync`);
+el sello renovado cierra las demás sesiones según "Revocación de sesiones". No existen, ni se ofrecen, el perfil (teléfono), el
+cambio de correo, la verificación en dos pasos (se eliminaron las páginas y los commands de TOTP; `LoginWith2fa` y
+`LoginWithRecoveryCode` se conservan sin cuentas que las usen), descargar o eliminar los datos de la cuenta. La plataforma no
+guarda el teléfono (la migración `VaciarTelefonoYDosFactores` vació el existente y los datos de 2FA). Vincular cuentas externas
+(`Manage/ExternalLogins`) está fuera de «Mi cuenta» hasta E10-HU03: sus páginas se conservan, pero
+`DisponibilidadPaginasCuenta` responde 404 (`PaginasPendientesDeAccesoExterno`; al implementar E10-HU03 se quitan de esa lista).
 
 **Disponibilidad de las páginas de cuenta.** `DisponibilidadPaginasCuenta` (`Components/Account`), un middleware previo a la
 autenticación, redirige al login o responde 404 en las páginas que no tienen sentido con la configuración; sin proveedor de correo
-real, también redirige las de recuperación de contraseña. Una página de cuenta nueva que solo sirva a usuarios locales, al
+real, también redirige las de recuperación de contraseña. Las páginas de «Mi cuenta» que solo sirven a usuarios locales
+(contraseña) responden 404 sin ellos. Una página de cuenta nueva que solo sirva a usuarios locales, al
 registro o que necesite enviar correo MUST añadirse a sus listas. Los commands (`LoginCommand`, `RegisterUserCommand`,
 `CompleteExternalRegistrationCommand`) comprueban la configuración también. Al entrar con un proveedor externo no vinculado, si
 existe una cuenta con el email del proveedor se vincula (`ExternalLoginSignInHandler`).

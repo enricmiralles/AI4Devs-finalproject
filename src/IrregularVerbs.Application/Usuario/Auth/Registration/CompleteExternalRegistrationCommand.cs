@@ -58,7 +58,7 @@ namespace IrregularVerbs.Application.Usuario.Auth.Registration
                 return new RegisterUserResult(false, [localizer[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuarioEmailConAcentos)].Value], false);
             }
 
-            IrregularVerbs.Domain.Usuario.Usuario user = new IrregularVerbs.Domain.Usuario.Usuario(email, email, timeProvider.GetLocalNow().DateTime, "", "", "")
+            IrregularVerbs.Domain.Usuario.Usuario user = new IrregularVerbs.Domain.Usuario.Usuario(email, email, timeProvider.GetLocalNow().DateTime, "", "")
             {
                 EmailConfirmed = true,
             };

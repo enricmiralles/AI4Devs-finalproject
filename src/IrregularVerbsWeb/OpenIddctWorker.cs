@@ -159,7 +159,7 @@ namespace IrregularVerbsWeb
             }
             else
             {
-                user = new IrregularVerbs.Domain.Usuario.Usuario(usuarioAdmin, usuarioAdmin, timeProvider.GetLocalNow().DateTime, "Administrador", null, "" );
+                user = new IrregularVerbs.Domain.Usuario.Usuario(usuarioAdmin, usuarioAdmin, timeProvider.GetLocalNow().DateTime, "Administrador", null);
 
                 // Nace con el email confirmado: con RequireConfirmedAccount activo, si no, la plataforma se quedaría
                 // sin ninguna cuenta capaz de iniciar sesión.

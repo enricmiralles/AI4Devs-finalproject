@@ -1,3 +1,4 @@
+using DireccionPublica = global::IrregularVerbs.Application.Interfaces.IDireccionPublica;
 using System.Net;
 using System.Net.Http.Json;
 using IrregularVerbs.Application.AdministracionUsuarios;
@@ -30,7 +31,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
             return await factory.IniciarSesionAsync(email);
         }
 
-        private static Task<HttpResponseMessage> CrearAsync(HttpClient admin, string email, string? password = TestApp.PasswordPorDefecto, bool exigirCambio = false)
+        private static Task<HttpResponseMessage> CrearAsync(HttpClient admin, string email, string? password = TestApp.PasswordPorDefecto)
         {
             return admin.PostAsJsonAsync("/api/usuarios", new CrearUsuarioRequest
             {
@@ -38,7 +39,6 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
                 Nombre = "Ana",
                 Apellidos = "Pérez",
                 Password = password,
-                ExigirCambioPassword = exigirCambio,
             });
         }
 
@@ -207,20 +207,6 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
         }
 
         [Fact]
-        public async Task El_alta_puede_exigir_el_cambio_de_la_contrasena_inicial()
-        {
-            using var admin = await NuevoAdministradorAsync();
-            string email = TestApp.EmailUnico("altacambio");
-            await (await CrearAsync(admin, email, exigirCambio: true)).LeerAsync<CrearUsuarioResultadoDTO>();
-            await ConfirmarEmailAsync(email);
-
-            using var cliente = factory.CrearCliente();
-            var login = await IniciarSesionAsync(cliente, email, TestApp.PasswordPorDefecto);
-
-            Assert.Contains("Account/CambioPasswordObligatorio", login.Headers.Location?.OriginalString);
-        }
-
-        [Fact]
         public async Task Con_la_contrasena_incorrecta_no_se_llega_a_la_pagina_de_cambio()
         {
             using var admin = await NuevoAdministradorAsync();
@@ -241,14 +227,16 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
             var userManager = scope.ServiceProvider.GetRequiredService<UserManager<UsuarioDominio>>();
             var sinLocales = Options.Create(new AutenticacionSettings { LocalUsers = false });
             var crear = new CrearUsuarioCommandHandler(
-                userManager, sinLocales, scope.ServiceProvider.GetRequiredService<GeneradorPassword>(), factory.Correo, factory.Reloj);
+                userManager, sinLocales, scope.ServiceProvider.GetRequiredService<GeneradorPassword>(), factory.Correo, factory.Reloj,
+                factory.Correo, scope.ServiceProvider.GetRequiredService<DireccionPublica>(),
+                scope.ServiceProvider.GetRequiredService<Microsoft.Extensions.Logging.ILogger<CrearUsuarioCommandHandler>>());
             string email = TestApp.EmailUnico("solosexterno");
 
             var conPassword = await Assert.ThrowsAsync<ValidationException>(() => crear.Handle(
-                new CrearUsuarioCommand(new CrearUsuarioRequest { Email = email, Password = TestApp.PasswordPorDefecto }), CancellationToken.None));
+                new CrearUsuarioCommand(new CrearUsuarioRequest { Email = email, Nombre = "Ana", Apellidos = "Gil", Password = TestApp.PasswordPorDefecto }), CancellationToken.None));
             Assert.Equal("UsuarioPasswordNoAdmitida", conPassword.Codigo);
 
-            var alta = await crear.Handle(new CrearUsuarioCommand(new CrearUsuarioRequest { Email = email }), CancellationToken.None);
+            var alta = await crear.Handle(new CrearUsuarioCommand(new CrearUsuarioRequest { Email = email, Nombre = "Ana", Apellidos = "Gil" }), CancellationToken.None);
             var cuenta = (await userManager.FindByIdAsync(alta.IdUsuario.ToString()))!;
             Assert.False(await userManager.HasPasswordAsync(cuenta));
 

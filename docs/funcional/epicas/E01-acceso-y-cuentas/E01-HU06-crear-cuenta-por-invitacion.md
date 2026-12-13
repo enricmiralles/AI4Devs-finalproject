@@ -33,7 +33,7 @@ dominio ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-toda
 | R7 | Si la instalación exige confirmar el correo, la persona recibe también el correo de confirmación y no puede entrar, de ninguna forma, hasta confirmarlo. |
 | R8 | *Movido a [E10-HU04](../E10-acceso-con-google/E10-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (R2): el correo de invitación de un dominio de Google habilitado indica que puede entrar con Google.* |
 | R9 | El correo, el nombre y los apellidos admiten como máximo 200 caracteres cada uno. |
-| R10 | Si el correo de invitación no se puede enviar, la cuenta no se crea y el administrador ve un mensaje de error. |
+| R10 | Si el correo de invitación no se puede enviar, o el de confirmación cuando la instalación exige confirmar el correo, la cuenta no se crea y el administrador ve un mensaje de error. |
 
 ## Reglas de negocio
 
@@ -107,6 +107,12 @@ dominio ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-toda
 - **Cuando** intento crear una cuenta con « LAURA@centro.org » y otra con « Marta@Centro.org »
 - **Entonces** la primera da la advertencia de que ya existe y la segunda se crea con el correo marta@centro.org
 
+### CA11: Fallo al enviar el correo de confirmación
+
+- **Dado** que la instalación exige confirmar el correo y el correo de confirmación no se puede enviar
+- **Cuando** creo una cuenta por invitación
+- **Entonces** veo un mensaje de error y la cuenta no se crea
+
 ## Fuera de alcance
 
 - La invitación de alumnos por el profesor desde su curso (E03).
@@ -136,3 +142,4 @@ dominio ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-toda
 | 2026-12-09 | Revisión de casos límite: nombre y apellidos obligatorios con 200 caracteres como máximo (R1, R9), fallo al enviar el correo (R10), correo sin espacios ni mayúsculas (RN7), alias «+» (RN8), riesgo aceptado de la contraseña temporal (RN9) y cuenta inactiva con el mismo correo (RN1) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Solo cuentas locales: el correo de invitación de los dominios de Google se mueve a E09-HU04 (R8, RN5, RN6, RN8, CA6, CA7; ADR-N-0013) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Enlace a ADR-N-0012, que afecta a esta historia | Enric Miralles (redacción asistida por IA) |
+| 2026-12-13 | Si el correo de confirmación no se puede enviar, la cuenta tampoco se crea (R10, CA11), como en E01-HU07 (R2, CA6) | Enric Miralles (redacción asistida por IA) |

@@ -206,10 +206,15 @@ else
 
                     @if (Datos.UsuariosLocales && Datos.EnvioCorreoDisponible)
                     {
+                        @* Forma de alta (E01-HU06): la invitación solo se ofrece con envío de correo; sin él solo hay contraseña escrita. *@
                         <div class="col-12">
                             <div class="form-check">
-                                <InputCheckbox @bind-Value="formulario.EnviarCredencialesPorCorreo" @bind-Value:after="AlCambiarEnvioPorCorreo" id="nuevoEnviarPorCorreo" class="form-check-input" />
-                                <label class="form-check-label" for="nuevoEnviarPorCorreo">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEnviarPorCorreoEtiqueta)]</label>
+                                <input type="radio" name="formaAlta" id="nuevoAltaInvitacion" class="form-check-input" checked="@formulario.EnviarCredencialesPorCorreo" @onchange="() => CambiarFormaAlta(true)" />
+                                <label class="form-check-label" for="nuevoAltaInvitacion">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosAltaInvitacionEtiqueta)]</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="radio" name="formaAlta" id="nuevoAltaPermanente" class="form-check-input" checked="@(!formulario.EnviarCredencialesPorCorreo)" @onchange="() => CambiarFormaAlta(false)" />
+                                <label class="form-check-label" for="nuevoAltaPermanente">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosAltaPermanenteEtiqueta)]</label>
                             </div>
                             @if (formulario.EnviarCredencialesPorCorreo)
                             {
@@ -232,12 +237,6 @@ else
                                 <InputText @bind-Value="formulario.ConfirmarPassword" id="nuevoConfirmarPassword" type="password" class="form-control" autocomplete="new-password" placeholder="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosConfirmarPasswordEtiqueta)]" />
                                 <label for="nuevoConfirmarPassword">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosConfirmarPasswordEtiqueta)]</label>
                             <ValidationMessage For="() => formulario.ConfirmarPassword" class="text-danger" />
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            <div class="form-check">
-                                <InputCheckbox @bind-Value="formulario.ExigirCambioPassword" id="nuevoExigirCambio" class="form-check-input" />
-                                <label class="form-check-label" for="nuevoExigirCambio">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosExigirCambioEtiqueta)]</label>
                             </div>
                         </div>
                     }
@@ -284,13 +283,6 @@ else
                         <InputText @bind-Value="formularioEdicion.Apellidos" id="editarApellidos" class="form-control" autocomplete="off" placeholder="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosApellidosEtiqueta)]" />
                         <label for="editarApellidos">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosApellidosEtiqueta)]</label>
                         <ValidationMessage For="() => formularioEdicion.Apellidos" class="text-danger" />
-                    </div>
-                </div>
-                <div class="col-12">
-                    <div class="form-floating">
-                        <InputText @bind-Value="formularioEdicion.Telefono" id="editarTelefono" type="tel" class="form-control" autocomplete="off" placeholder="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosTelefonoEtiqueta)]" />
-                        <label for="editarTelefono">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosTelefonoEtiqueta)]</label>
-                        <ValidationMessage For="() => formularioEdicion.Telefono" class="text-danger" />
                     </div>
                 </div>
             </div>
@@ -410,7 +402,8 @@ else
 
     private void AbrirModalNuevo()
     {
-        formulario = new CrearUsuarioRequest();
+        // La invitación es la forma habitual de alta: está marcada si la plataforma puede enviar correo.
+        formulario = new CrearUsuarioRequest { EnviarCredencialesPorCorreo = Datos is { UsuariosLocales: true, EnvioCorreoDisponible: true } };
         mensajeModal = null;
         mensajeExito = null;
         mensajeError = null;
@@ -436,7 +429,6 @@ else
         if (!escribePassword)
         {
             formulario.Password = null;
-            formulario.ExigirCambioPassword = false;
         }
 
         formulario.EnviarCredencialesPorCorreo = enviarPorCorreo;
@@ -460,6 +452,12 @@ else
         ocupado = false;
     }
 
+    private void CambiarFormaAlta(bool invitacion)
+    {
+        formulario.EnviarCredencialesPorCorreo = invitacion;
+        AlCambiarEnvioPorCorreo();
+    }
+
     /// <summary>Con el envío por correo los campos de contraseña desaparecen: se vacían para que no bloqueen la validación.</summary>
     private void AlCambiarEnvioPorCorreo()
     {
@@ -467,13 +465,12 @@ else
         {
             formulario.Password = null;
             formulario.ConfirmarPassword = null;
-            formulario.ExigirCambioPassword = false;
         }
     }
 
     private void AbrirModalEdicion(UsuarioAdministracionDTO usuario)
     {
-        formularioEdicion = new EditarUsuarioRequest { Nombre = usuario.Nombre, Apellidos = usuario.Apellidos, Telefono = usuario.Telefono };
+        formularioEdicion = new EditarUsuarioRequest { Nombre = usuario.Nombre, Apellidos = usuario.Apellidos };
         mensajeModalEdicion = null;
         mensajeExito = null;
         mensajeError = null;

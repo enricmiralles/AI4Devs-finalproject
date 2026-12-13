@@ -150,9 +150,6 @@
   <data name="AuthenticatorCode" xml:space="preserve">
     <value>Código del autenticador</value>
   </data>
-  <data name="VerificationCode" xml:space="preserve">
-    <value>Código de verificación</value>
-  </data>
   <data name="RecoveryCode" xml:space="preserve">
     <value>Código de recuperación</value>
   </data>
@@ -264,9 +261,6 @@
   <data name="TwoFactorAuthentication" xml:space="preserve">
     <value>Autenticación de dos factores</value>
   </data>
-  <data name="TwoFactorAuthentication2fa" xml:space="preserve">
-    <value>Autenticación de dos factores (2FA)</value>
-  </data>
   <data name="LoginProtectedByAuthenticator" xml:space="preserve">
     <value>Tu inicio de sesión está protegido con una aplicación de autenticación. Introduce a continuación el código de tu autenticador.</value>
   </data>
@@ -333,95 +327,14 @@
   <data name="PasswordChanged" xml:space="preserve">
     <value>Tu contraseña ha sido cambiada</value>
   </data>
-  <data name="DeletePersonalData" xml:space="preserve">
-    <value>Eliminar datos personales</value>
-  </data>
-  <data name="DeletePersonalDataWarning" xml:space="preserve">
-    <value>Eliminar estos datos eliminará permanentemente tu cuenta y no se podrá recuperar.</value>
-  </data>
-  <data name="DeleteDataAndCloseAccount" xml:space="preserve">
-    <value>Eliminar datos y cerrar mi cuenta</value>
-  </data>
-  <data name="ErrorIncorrectPassword" xml:space="preserve">
-    <value>Error: Contraseña incorrecta.</value>
-  </data>
-  <data name="Disable2faTitle" xml:space="preserve">
-    <value>Deshabilitar la autenticación de dos factores (2FA)</value>
-  </data>
-  <data name="Disable2faOnlyDisables" xml:space="preserve">
-    <value>Esta acción solo deshabilita 2FA.</value>
-  </data>
-  <data name="Disable2faKeysNote" xml:space="preserve">
-    <value>Deshabilitar 2FA no cambia las claves utilizadas en las aplicaciones de autenticación. Si deseas cambiar la clave utilizada en una aplicación de autenticación deberías</value>
-  </data>
-  <data name="ResetAuthenticatorKeysLink" xml:space="preserve">
-    <value>restablecer tus claves de autenticación.</value>
-  </data>
   <data name="Disable2fa" xml:space="preserve">
     <value>Deshabilitar 2FA</value>
-  </data>
-  <data name="TwoFactorDisabledMessage" xml:space="preserve">
-    <value>2FA se ha deshabilitado. Puedes volver a habilitarlo cuando configures una aplicación de autenticación.</value>
   </data>
   <data name="ManageEmail" xml:space="preserve">
     <value>Gestionar correo electrónico</value>
   </data>
-  <data name="EnterYourEmailPlaceholder" xml:space="preserve">
-    <value>Introduce tu correo electrónico</value>
-  </data>
-  <data name="SendVerificationEmail" xml:space="preserve">
-    <value>Enviar correo de verificación</value>
-  </data>
-  <data name="EnterANewEmail" xml:space="preserve">
-    <value>Introduce un nuevo correo electrónico</value>
-  </data>
-  <data name="ChangeEmail" xml:space="preserve">
-    <value>Cambiar correo electrónico</value>
-  </data>
-  <data name="EmailUnchanged" xml:space="preserve">
-    <value>Tu correo electrónico no ha cambiado.</value>
-  </data>
-  <data name="ConfirmationLinkSent" xml:space="preserve">
-    <value>Enlace de confirmación para cambiar el correo electrónico enviado. Revisa tu correo electrónico.</value>
-  </data>
-  <data name="ConfigureAuthenticatorApp" xml:space="preserve">
-    <value>Configurar aplicación de autenticación</value>
-  </data>
-  <data name="AuthenticatorSteps" xml:space="preserve">
-    <value>Para usar una aplicación de autenticación sigue estos pasos:</value>
-  </data>
-  <data name="DownloadAuthenticatorMicrosoft" xml:space="preserve">
-    <value>Descarga una aplicación de autenticación de dos factores como Microsoft Authenticator para</value>
-  </data>
-  <data name="DownloadAuthenticatorGoogle" xml:space="preserve">
-    <value>Google Authenticator para</value>
-  </data>
   <data name="And" xml:space="preserve">
     <value>y</value>
-  </data>
-  <data name="Or" xml:space="preserve">
-    <value>o</value>
-  </data>
-  <data name="ScanQrOrEnterKey" xml:space="preserve">
-    <value>Escanea el código QR o introduce esta clave</value>
-  </data>
-  <data name="IntoAuthenticatorSpacesNote" xml:space="preserve">
-    <value>en tu aplicación de autenticación de dos factores. Los espacios y las mayúsculas no importan.</value>
-  </data>
-  <data name="EnterCodeInstructions" xml:space="preserve">
-    <value>Una vez que hayas escaneado el código QR o introducido la clave anterior, tu aplicación de autenticación de dos factores te proporcionará un código único. Introduce el código en el cuadro de confirmación de abajo.</value>
-  </data>
-  <data name="EnterTheCode" xml:space="preserve">
-    <value>Introduce el código</value>
-  </data>
-  <data name="Verify" xml:space="preserve">
-    <value>Verificar</value>
-  </data>
-  <data name="ErrorVerificationCodeInvalid" xml:space="preserve">
-    <value>Error: El código de verificación no es válido.</value>
-  </data>
-  <data name="AuthenticatorAppVerified" xml:space="preserve">
-    <value>Tu aplicación de autenticación ha sido verificada.</value>
   </data>
   <data name="ManageExternalLogins" xml:space="preserve">
     <value>Gestiona tus inicios de sesión externos</value>
@@ -456,65 +369,11 @@
   <data name="ErrorExternalLoginNotAdded" xml:space="preserve">
     <value>Error: No se ha añadido el inicio de sesión externo. Los inicios de sesión externos solo pueden asociarse a una cuenta.</value>
   </data>
-  <data name="GenerateRecoveryCodesTitle" xml:space="preserve">
-    <value>Generar códigos de recuperación de autenticación de dos factores (2FA)</value>
-  </data>
-  <data name="PutCodesInSafePlace" xml:space="preserve">
-    <value>Guarda estos códigos en un lugar seguro.</value>
-  </data>
-  <data name="LoseDeviceWarning" xml:space="preserve">
-    <value>Si pierdes tu dispositivo y no tienes los códigos de recuperación perderás el acceso a tu cuenta.</value>
-  </data>
-  <data name="GenerateRecoveryCodesKeysNote" xml:space="preserve">
-    <value>Generar nuevos códigos de recuperación no cambia las claves utilizadas en las aplicaciones de autenticación. Si deseas cambiar la clave utilizada en una aplicación de autenticación deberías</value>
-  </data>
-  <data name="GenerateRecoveryCodesButton" xml:space="preserve">
-    <value>Generar códigos de recuperación</value>
-  </data>
-  <data name="NewRecoveryCodesGenerated" xml:space="preserve">
-    <value>Has generado nuevos códigos de recuperación.</value>
-  </data>
   <data name="Profile" xml:space="preserve">
     <value>Perfil</value>
   </data>
-  <data name="ChooseYourUsername" xml:space="preserve">
-    <value>Elige tu nombre de usuario.</value>
-  </data>
-  <data name="EnterYourPhoneNumber" xml:space="preserve">
-    <value>Introduce tu número de teléfono</value>
-  </data>
-  <data name="Save" xml:space="preserve">
-    <value>Guardar</value>
-  </data>
-  <data name="ErrorFailedToSetPhone" xml:space="preserve">
-    <value>Error: No se pudo establecer el número de teléfono.</value>
-  </data>
-  <data name="ProfileUpdated" xml:space="preserve">
-    <value>Tu perfil ha sido actualizado</value>
-  </data>
-  <data name="PersonalData" xml:space="preserve">
-    <value>Datos personales</value>
-  </data>
-  <data name="PersonalDataIntro" xml:space="preserve">
-    <value>Tu cuenta contiene datos personales que nos has proporcionado. Esta página te permite descargar o eliminar esos datos.</value>
-  </data>
-  <data name="Download" xml:space="preserve">
-    <value>Descargar</value>
-  </data>
   <data name="Delete" xml:space="preserve">
     <value>Eliminar</value>
-  </data>
-  <data name="ResetAuthenticatorKey" xml:space="preserve">
-    <value>Restablecer la clave del autenticador</value>
-  </data>
-  <data name="ResetAuthenticatorWarning" xml:space="preserve">
-    <value>Si restableces la clave del autenticador, tu aplicación de autenticación no funcionará hasta que la vuelvas a configurar.</value>
-  </data>
-  <data name="ResetAuthenticatorNote" xml:space="preserve">
-    <value>Este proceso deshabilita 2FA hasta que verifiques tu aplicación de autenticación. Si no completas la configuración de la aplicación de autenticación podrías perder el acceso a tu cuenta.</value>
-  </data>
-  <data name="AuthenticatorKeyResetMessage" xml:space="preserve">
-    <value>La clave de tu aplicación de autenticación se ha restablecido, deberás configurar tu aplicación de autenticación con la nueva clave.</value>
   </data>
   <data name="SetYourPassword" xml:space="preserve">
     <value>Establece tu contraseña</value>
@@ -527,57 +386,6 @@
   </data>
   <data name="PasswordHasBeenSet" xml:space="preserve">
     <value>Tu contraseña ha sido establecida.</value>
-  </data>
-  <data name="NoRecoveryCodesLeft" xml:space="preserve">
-    <value>No te quedan códigos de recuperación.</value>
-  </data>
-  <data name="YouMustPrefix" xml:space="preserve">
-    <value>Debes</value>
-  </data>
-  <data name="GenerateNewRecoveryCodesLink" xml:space="preserve">
-    <value>generar un nuevo conjunto de códigos de recuperación</value>
-  </data>
-  <data name="BeforeLoginWithRecoveryCodeSuffix" xml:space="preserve">
-    <value>antes de poder iniciar sesión con un código de recuperación.</value>
-  </data>
-  <data name="OneRecoveryCodeLeft" xml:space="preserve">
-    <value>Te queda 1 código de recuperación.</value>
-  </data>
-  <data name="RecoveryCodesLeft" xml:space="preserve">
-    <value>Te quedan {0} códigos de recuperación.</value>
-  </data>
-  <data name="YouCanPrefix" xml:space="preserve">
-    <value>Puedes</value>
-  </data>
-  <data name="YouShouldPrefix" xml:space="preserve">
-    <value>Deberías</value>
-  </data>
-  <data name="ForgetThisBrowser" xml:space="preserve">
-    <value>Olvidar este navegador</value>
-  </data>
-  <data name="ResetRecoveryCodes" xml:space="preserve">
-    <value>Restablecer códigos de recuperación</value>
-  </data>
-  <data name="AuthenticatorApp" xml:space="preserve">
-    <value>Aplicación de autenticación</value>
-  </data>
-  <data name="AddAuthenticatorApp" xml:space="preserve">
-    <value>Añadir aplicación de autenticación</value>
-  </data>
-  <data name="SetUpAuthenticatorApp" xml:space="preserve">
-    <value>Configurar aplicación de autenticación</value>
-  </data>
-  <data name="ResetAuthenticatorApp" xml:space="preserve">
-    <value>Restablecer aplicación de autenticación</value>
-  </data>
-  <data name="PrivacyPolicyNotAccepted" xml:space="preserve">
-    <value>No se ha aceptado la política de privacidad y cookies.</value>
-  </data>
-  <data name="MustAcceptPolicy" xml:space="preserve">
-    <value>Debes aceptar la política antes de poder habilitar la autenticación de dos factores.</value>
-  </data>
-  <data name="BrowserForgotten" xml:space="preserve">
-    <value>El navegador actual ha sido olvidado. Cuando inicies sesión de nuevo desde este navegador se te pedirá tu código 2FA.</value>
   </data>
   <data name="CreateNewAccount" xml:space="preserve">
     <value>Crea una cuenta nueva.</value>

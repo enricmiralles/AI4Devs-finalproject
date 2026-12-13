@@ -1,7 +1,5 @@
 using System.Net;
 using IrregularVerbs.Application.Interfaces;
-using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Localization;
 using RecursosApp = IrregularVerbs.Idioma.Textos;
 
@@ -9,14 +7,13 @@ namespace IrregularVerbs.Infrastructure.AuthMail
 {
     /// <summary>
     /// Correos de credenciales del Administrador enviados con el proveedor de correo real (<see cref="IEmailClient"/>). Los
-    /// textos salen del recurso Textos; el enlace al inicio de sesión se construye con la dirección de la petición en
-    /// curso o, si no la hay, con Server:BaseURL.
+    /// textos salen del recurso Textos; el enlace al inicio de sesión se construye con la dirección pública
+    /// (<see cref="IDireccionPublica"/>, ADR-T-0006), no con el host de la petición.
     /// </summary>
     public sealed class CorreoCredenciales(
         IEmailClient emailClient,
         IStringLocalizer<RecursosApp> localizer,
-        IHttpContextAccessor httpContextAccessor,
-        IConfiguration configuration) : ICorreoCredenciales
+        IDireccionPublica direccionPublica) : ICorreoCredenciales
     {
         public bool Disponible => true;
 
@@ -51,15 +48,7 @@ namespace IrregularVerbs.Infrastructure.AuthMail
             return emailClient.SendEmailAsync(email, asunto, cuerpo);
         }
 
-        private string UrlInicioSesion()
-        {
-            HttpRequest? peticion = httpContextAccessor.HttpContext?.Request;
-            string baseUrl = peticion is not null
-                ? $"{peticion.Scheme}://{peticion.Host}{peticion.PathBase}"
-                : configuration["Server:BaseURL"] ?? string.Empty;
-
-            return $"{baseUrl.TrimEnd('/')}/Account/Login";
-        }
+        private string UrlInicioSesion() => $"{direccionPublica.Base.TrimEnd('/')}/Account/Login";
     }
 
     /// <summary>Sin proveedor de correo real no se pueden enviar credenciales: la pantalla de usuarios no lo ofrece.</summary>

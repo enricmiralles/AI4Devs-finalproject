@@ -26,8 +26,22 @@ namespace Tests.IrregularVerbs.IntegrationTests.Support
         public string UltimaPasswordEnviada(string email) =>
             this.EnviadosA(email).Last(c => c.Tipo is CuentaCreada or PasswordRestablecida).Contenido;
 
+        private readonly ConcurrentDictionary<string, bool> fallos = new(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>Hace que cualquier envío a ese destinatario falle, como un servidor de correo caído (solo a él).</summary>
+        public void FallarEnviosA(string email) => this.fallos[email] = true;
+
+        private void ComprobarFallo(string email)
+        {
+            if (this.fallos.ContainsKey(email))
+            {
+                throw new InvalidOperationException($"Fallo simulado al enviar el correo a {email}.");
+            }
+        }
+
         public Task EnviarCuentaCreadaAsync(string email, string nombre, string password, CancellationToken cancellationToken)
         {
+            this.ComprobarFallo(email);
             this.enviados.Enqueue(new CorreoEnviado(email, CuentaCreada, password));
             return Task.CompletedTask;
         }
@@ -53,6 +67,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Support
 
         public Task SendConfirmationLinkAsync(UsuarioDominio user, string email, string confirmationLink)
         {
+            this.ComprobarFallo(email);
             this.enviados.Enqueue(new CorreoEnviado(email, Confirmacion, confirmationLink));
             return Task.CompletedTask;
         }

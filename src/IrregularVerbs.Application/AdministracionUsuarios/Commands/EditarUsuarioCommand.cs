@@ -44,7 +44,6 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
             EditarUsuarioRequest datos = request.Datos;
             string nombre = (datos.Nombre ?? string.Empty).Trim();
             string? apellidos = string.IsNullOrWhiteSpace(datos.Apellidos) ? null : datos.Apellidos.Trim();
-            string? telefono = string.IsNullOrWhiteSpace(datos.Telefono) ? null : datos.Telefono.Trim();
 
             // Las mismas reglas que los atributos del DTO: la API se puede llamar sin el formulario.
             if (nombre.Length > LongitudMaximaNombre || apellidos?.Length > LongitudMaximaApellidos)
@@ -52,15 +51,9 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
                 throw new ValidationException("UsuarioDatosLongitud", string.Empty, null);
             }
 
-            if (telefono is not null && !new PhoneAttribute().IsValid(telefono))
-            {
-                throw new ValidationException("UsuarioTelefonoInvalido", string.Empty, null);
-            }
-
             UsuarioDominio cuenta = await CuentaAdministrada.ObtenerAsync(this.userManager, request.IdUsuario);
 
             cuenta.ActualizarDatos(nombre, apellidos);
-            cuenta.PhoneNumber = telefono;
 
             CuentaAdministrada.Comprobar(await this.userManager.UpdateAsync(cuenta));
 

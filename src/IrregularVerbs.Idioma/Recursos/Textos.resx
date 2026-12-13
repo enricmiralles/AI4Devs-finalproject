@@ -154,9 +154,6 @@
   <data name="BotonConfirmarEliminar" xml:space="preserve">
     <value>Confirmar eliminación</value>
   </data>
-  <data name="CuentaEmailEnUso" xml:space="preserve">
-    <value>Ya existe otra cuenta con ese email.</value>
-  </data>
   <data name="MenuAdministracion" xml:space="preserve">
     <value>Administración</value>
   </data>
@@ -216,9 +213,6 @@
   </data>
   <data name="UsuariosConfirmarPasswordEtiqueta" xml:space="preserve">
     <value>Confirmar contraseña</value>
-  </data>
-  <data name="UsuariosExigirCambioEtiqueta" xml:space="preserve">
-    <value>Exigir que cambie la contraseña en su primer inicio de sesión</value>
   </data>
   <data name="UsuariosSinPasswordAviso" xml:space="preserve">
     <value>La plataforma no admite usuario y contraseña: la cuenta se crea sin contraseña. La persona entrará con Microsoft o Google usando este correo electrónico, y la cuenta se vinculará automáticamente.</value>
@@ -361,9 +355,6 @@
   <data name="CambioPasswordExplicacion" xml:space="preserve">
     <value>Antes de continuar tienes que cambiar tu contraseña. Si la has recibido por correo electrónico o te la ha dado el administrador, elige ahora una propia.</value>
   </data>
-  <data name="UsuariosEnviarPorCorreoEtiqueta" xml:space="preserve">
-    <value>Generar una contraseña aleatoria y enviarla por correo electrónico</value>
-  </data>
   <data name="UsuariosEnviarPorCorreoAyuda" xml:space="preserve">
     <value>La persona recibirá un correo con su usuario y una contraseña generada automáticamente, y tendrá que cambiarla en su primer inicio de sesión.</value>
   </data>
@@ -458,37 +449,10 @@
     <value>Lo sentimos, el contenido que buscas no existe.</value>
   </data>
   <data name="GestionCuentaTitulo" xml:space="preserve">
-    <value>Gestiona tu cuenta</value>
+    <value>Mi cuenta</value>
   </data>
   <data name="GestionCuentaSubtitulo" xml:space="preserve">
-    <value>Cambia la configuración de tu cuenta</value>
-  </data>
-  <data name="ManagePerfil" xml:space="preserve">
-    <value>Perfil</value>
-  </data>
-  <data name="ManageCorreo" xml:space="preserve">
-    <value>Correo electrónico</value>
-  </data>
-  <data name="ManagePassword" xml:space="preserve">
-    <value>Contraseña</value>
-  </data>
-  <data name="ManageLoginsExternos" xml:space="preserve">
-    <value>Inicios de sesión externos</value>
-  </data>
-  <data name="ManageDosFactores" xml:space="preserve">
-    <value>Verificación en dos pasos</value>
-  </data>
-  <data name="ManageDatosPersonales" xml:space="preserve">
-    <value>Datos personales</value>
-  </data>
-  <data name="CodigosRecuperacionTitulo" xml:space="preserve">
-    <value>Códigos de recuperación</value>
-  </data>
-  <data name="CodigosRecuperacionGuardar" xml:space="preserve">
-    <value>Guarda estos códigos en un lugar seguro.</value>
-  </data>
-  <data name="CodigosRecuperacionAviso" xml:space="preserve">
-    <value>Si pierdes tu dispositivo y no tienes los códigos de recuperación, perderás el acceso a tu cuenta.</value>
+    <value>Cambia tu contraseña</value>
   </data>
   <data name="LoginExternoSinProveedores" xml:space="preserve">
     <value>No hay servicios de autenticación externos configurados.</value>
@@ -613,9 +577,6 @@
   <data name="LogClienteDireccionObligatoria" xml:space="preserve">
     <value>La dirección de la página es obligatoria.</value>
   </data>
-  <data name="UsuariosTelefonoEtiqueta" xml:space="preserve">
-    <value>Teléfono</value>
-  </data>
   <data name="UsuariosEditar" xml:space="preserve">
     <value>Editar</value>
   </data>
@@ -633,9 +594,6 @@
   </data>
   <data name="UsuarioNoPuedeEliminarseASiMismo" xml:space="preserve">
     <value>No puedes eliminar tu propia cuenta.</value>
-  </data>
-  <data name="UsuarioTelefonoInvalido" xml:space="preserve">
-    <value>El teléfono no es válido.</value>
   </data>
   <data name="UsuarioDatosLongitud" xml:space="preserve">
     <value>El nombre o los apellidos son demasiado largos.</value>
@@ -750,5 +708,23 @@
   </data>
   <data name="RecuperacionEnlaceVigente" xml:space="preserve">
     <value>Ya te hemos enviado un enlace para restablecer la contraseña. Revisa tu correo: en unos minutos podrás pedir otro.</value>
+  </data>
+  <data name="UsuarioNombreObligatorio" xml:space="preserve">
+    <value>El nombre es obligatorio.</value>
+  </data>
+  <data name="UsuarioApellidosObligatorios" xml:space="preserve">
+    <value>Los apellidos son obligatorios.</value>
+  </data>
+  <data name="UsuarioDatoDemasiadoLargo" xml:space="preserve">
+    <value>El correo, el nombre y los apellidos no pueden tener más de 200 caracteres.</value>
+  </data>
+  <data name="UsuarioCorreoNoEnviado" xml:space="preserve">
+    <value>No se ha podido enviar el correo electrónico a la persona, así que la cuenta no se ha creado. Inténtalo de nuevo.</value>
+  </data>
+  <data name="UsuariosAltaInvitacionEtiqueta" xml:space="preserve">
+    <value>Por invitación: enviar una contraseña temporal por correo electrónico</value>
+  </data>
+  <data name="UsuariosAltaPermanenteEtiqueta" xml:space="preserve">
+    <value>Con contraseña permanente: la escribo yo</value>
   </data>
 </root>
