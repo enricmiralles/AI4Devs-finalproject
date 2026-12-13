@@ -33,7 +33,7 @@ correo activado.
 | R8 | *Movido a [E10-HU04](../E10-acceso-con-google/E10-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (R1): aviso de que es la contraseña de la plataforma en las cuentas de Google.* |
 | R9 | Si ya se ha enviado un enlace a ese correo y todavía no ha caducado, no se envía otro: se indica que ya se ha enviado y que en unos minutos se podrá pedir de nuevo. |
 | R10 | Un enlace deja de ser válido, además de al usarlo o al caducar, cuando se cambia la contraseña de la cuenta por otra vía (E01-HU03, E01-HU05, E01-HU15) o cuando se cambia su correo (E01-HU14). |
-| R11 | Al fijar la contraseña nueva se cierran al momento las demás sesiones que la cuenta tuviera abiertas y se levanta el bloqueo temporal, si lo hubiera (E01-HU02 R8). |
+| R11 | Al fijar la contraseña nueva se cierran, como mucho en el minuto siguiente, las demás sesiones que la cuenta tuviera abiertas y se levanta el bloqueo temporal, si lo hubiera (E01-HU02 R8). |
 
 ## Reglas de negocio
 
@@ -104,7 +104,7 @@ correo activado.
 
 - **Dado** que tengo una sesión abierta en otro dispositivo
 - **Cuando** fijo una contraseña nueva con el enlace del correo
-- **Entonces** la sesión del otro dispositivo se cierra al momento
+- **Entonces** la sesión del otro dispositivo se cierra, como mucho en el minuto siguiente
 
 ## Fuera de alcance
 
@@ -137,3 +137,4 @@ correo activado.
 | 2026-12-09 | Revisión de casos límite: contraseña de 6 caracteres (RN2), cuenta pendiente sin correo de restablecimiento (RN5, CA8), enlaces obsoletos (R10, CA9), sesiones y bloqueo (R11, CA10), excepción aceptada del mensaje «ya se ha enviado» (RN6) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Solo cuentas locales: el aviso de las cuentas de Google se mueve a E09-HU04 (R8, CA6; ADR-N-0013) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Enlace a la decisión vigente (ADR-N-0012 sustituye a ADR-N-0011) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-13 | El cierre de las demás sesiones pasa de «al momento» a «como mucho en el minuto siguiente» (R11, CA10), para reflejar lo implementado y alinearlo con la spec de OpenSpec | Enric Miralles (redacción asistida por IA) |

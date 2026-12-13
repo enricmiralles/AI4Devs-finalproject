@@ -31,7 +31,7 @@ con Google lo define E10-HU01.
 | R5 | Si la cuenta no tiene la marca, no se pide nada. |
 | R6 | *Movido a [E10-HU01](../E10-acceso-con-google/E10-HU01-entrar-con-google.md) (R7): al entrar con Google no se pide el cambio y la marca se conserva.* |
 | R7 | *Movido a [E10-HU04](../E10-acceso-con-google/E10-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (R1): aviso de que es la contraseña de la plataforma en las cuentas de Google.* |
-| R8 | Al cambiar la contraseña se cierran al momento las demás sesiones que la cuenta tuviera abiertas. |
+| R8 | Al cambiar la contraseña se cierran las demás sesiones que la cuenta tuviera abiertas, como mucho en el minuto siguiente. |
 
 ## Reglas de negocio
 
@@ -85,7 +85,7 @@ con Google lo define E10-HU01.
 
 - **Dado** que mi cuenta tiene la marca de cambio obligatorio y tengo una sesión abierta en otro dispositivo
 - **Cuando** cambio la contraseña al entrar con contraseña
-- **Entonces** la sesión del otro dispositivo se cierra al momento
+- **Entonces** la sesión del otro dispositivo se cierra, como mucho en el minuto siguiente
 
 ## Fuera de alcance
 
@@ -119,3 +119,4 @@ con Google lo define E10-HU01.
 | 2026-12-10 | Enlace a ADR-N-0012, que afecta a esta historia | Enric Miralles (redacción asistida por IA) |
 | 2026-12-13 | Pasa a Validada | Enric Miralles (redacción asistida por IA) |
 | 2026-12-13 | CA2 precisado (nueva validación): mientras se pide el cambio no se ha entrado, así que otra pantalla pide iniciar sesión y, al volver a entrar, se vuelve a la de cambio | Enric Miralles (redacción asistida por IA) |
+| 2026-12-13 | El cierre de las demás sesiones pasa de «al momento» a «como mucho en el minuto siguiente» (R8, CA8), para reflejar lo implementado y alinearlo con la spec de OpenSpec | Enric Miralles (redacción asistida por IA) |
