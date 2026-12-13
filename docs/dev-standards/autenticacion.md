@@ -126,6 +126,8 @@ seed) no ven pantalla; uno con `ConsentType.Explicit` o `Systematic` pasa por `/
   contraseña correcta (ADR-N-0024). Lo levantan el paso del tiempo, el desbloqueo del Administrador o una contraseña nueva.
   Todo flujo nuevo que fije la contraseña de otra persona o reactive su cuenta (E01-HU04, E01-HU13, E01-HU15) MUST llamar a
   `LevantarBloqueo.AplicarAsync` tras el cambio.
+- `RecuperacionPassword:MinutosEnlace`: minutos que vale el enlace de recuperación de contraseña (30 por defecto; el arranque
+  falla si es 0 o menos). Solo afecta a ese enlace: los de confirmación y cambio de correo siguen con la duración de Identity.
 
 "Hay proveedor de correo real" significa que el `IEmailSender<Usuario>` registrado no es `INoOpEmailSender` (mismo criterio que la
 comprobación de arranque). Las páginas de Identity son estáticas en el servidor, así que lo comprueban inyectando ese servicio y
@@ -162,6 +164,23 @@ alta por invitación, el restablecimiento y la orden del Administrador, y solo s
   mensaje que corresponde por el orden de "Cuenta inactiva y orden de los mensajes de acceso".
 - Al cambiarla, `ResetPasswordAsync` renueva el sello de seguridad: se cierran las demás sesiones según "Revocación de
   sesiones" (refresh tokens al instante, cookies en ≤ 1 minuto).
+
+**Recuperación de la contraseña olvidada.** (E01-HU04) `ForgotPassword` y `ResetPassword` (páginas estáticas de Identity, con
+`ForgotPasswordCommand` y `ResetPasswordCommand`; sin `/api/*`).
+- **Duración.** El token del enlace lo genera `ProveedorTokenRecuperacionPassword` (`IrregularVerbsWeb/Infrastructure`, asignado a
+  `Tokens.PasswordResetTokenProvider`): una sola vez, caduca a los `MinutosEnlace` y usa el `TimeProvider` de la app, que el
+  proveedor de Identity no admite. Deja de valer al cambiar el sello de seguridad (usarlo, restablecer el Administrador, cambio
+  obligatorio de contraseña o cambio de correo).
+- **Enlace vigente.** Tras enviar el correo, `ForgotPasswordHandler` guarda en `AspNetUserTokens` (`EnlaceRecuperacionVigente`) la
+  fecha del envío y el sello. Mientras no haya caducado y el sello sea el mismo, no se envía otro y la página avisa (revela que
+  el correo tiene cuenta: excepción aceptada, RN6). `ResetPasswordHandler` borra el registro al fijar la contraseña. Sin
+  cuenta o con la cuenta pendiente de confirmar no se envía ni se registra nada y el mensaje es el mismo.
+- **Dirección del enlace.** Se construye con `IDireccionPublica` (`Server:BaseURL`), no con el host de la petición
+  ([ADR-T-0006](adr-tecnico.md#adr-t-0006-los-enlaces-de-los-correos-se-construyen-con-serverbaseurl-no-con-el-host-de-la-petición)).
+- **Enlace no válido.** `ResetPasswordHandler` comprueba el token antes de cambiar nada; un enlace usado, caducado o invalidado,
+  una cuenta inexistente o un `code` ausente o mal formado llevan a `InvalidPasswordReset` sin distinguirse.
+- **Al fijar la contraseña** se quita `DebeCambiarPassword`, se levanta el bloqueo y se cierran las demás sesiones (ver
+  "Revocación de sesiones"); `Activa` no cambia, así que una cuenta inactiva sigue sin poder entrar.
 
 **Doble factor (2FA).** `/Account/Manage` permite activar una app de autenticación (TOTP), generar códigos de recuperación y
 desactivarla. `EnableAuthenticator.razor` muestra la clave y un QR del URI `otpauth://` generado en el servidor como SVG

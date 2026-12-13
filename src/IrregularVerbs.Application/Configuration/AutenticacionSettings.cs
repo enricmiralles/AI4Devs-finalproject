@@ -35,6 +35,15 @@ namespace IrregularVerbs.Application.Configuration
         public bool PermiteRegistroLocal => this.LocalUsers && this.UserRegistration;
 
         public BloqueoSettings Bloqueo { get; set; } = new();
+
+        public RecuperacionPasswordSettings RecuperacionPassword { get; set; } = new();
+    }
+
+    /// <summary>Enlace para recuperar la contraseña olvidada (E01-HU04).</summary>
+    public class RecuperacionPasswordSettings
+    {
+        /// <summary>Minutos que vale el enlace enviado por correo (R5). Debe ser mayor que cero.</summary>
+        public int MinutosEnlace { get; set; } = 30;
     }
 
     /// <summary>Bloqueo temporal de la cuenta por intentos fallidos de contraseña o de código de verificación.</summary>

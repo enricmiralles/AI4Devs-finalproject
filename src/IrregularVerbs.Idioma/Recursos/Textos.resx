@@ -748,4 +748,7 @@
   <data name="LoginCuentaInactiva" xml:space="preserve">
     <value>Tu cuenta está inactiva y no puede iniciar sesión. Si crees que es un error, contacta con tu centro.</value>
   </data>
+  <data name="RecuperacionEnlaceVigente" xml:space="preserve">
+    <value>Ya te hemos enviado un enlace para restablecer la contraseña. Revisa tu correo: en unos minutos podrás pedir otro.</value>
+  </data>
 </root>

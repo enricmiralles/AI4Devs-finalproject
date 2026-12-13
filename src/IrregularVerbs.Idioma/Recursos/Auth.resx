@@ -244,13 +244,13 @@
     <value>Confirmación de contraseña olvidada</value>
   </data>
   <data name="CheckEmailToResetPassword" xml:space="preserve">
-    <value>Revisa tu correo electrónico para restablecer tu contraseña.</value>
+    <value>Si el correo electrónico tiene una cuenta, recibirás las instrucciones para restablecer tu contraseña.</value>
   </data>
   <data name="InvalidPasswordReset" xml:space="preserve">
     <value>Restablecimiento de contraseña no válido</value>
   </data>
   <data name="InvalidPasswordResetMessage" xml:space="preserve">
-    <value>El enlace de restablecimiento de contraseña no es válido.</value>
+    <value>El enlace no es válido o ha caducado.</value>
   </data>
   <data name="InvalidUser" xml:space="preserve">
     <value>Usuario no válido</value>
