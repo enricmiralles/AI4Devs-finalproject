@@ -12,15 +12,11 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-N-0001](#adr-n-0001-traducción-válida-en-cualquier-idioma-de-la-plataforma) | Traducción válida en cualquier idioma de la plataforma | 2026-12-04 | Aceptada |
 | [ADR-N-0002](#adr-n-0002-puntuación-parcial-de-los-errores-leves-de-escritura) | Puntuación parcial de los errores leves de escritura | 2026-12-04 | Aceptada |
 | [ADR-N-0003](#adr-n-0003-alta-de-cuentas-sin-autorregistro) | Alta de cuentas sin autorregistro | 2026-12-04 | Sustituida por ADR-N-0006 |
-| [ADR-N-0004](#adr-n-0004-selección-de-los-verbos-de-la-prueba) | Selección de los verbos de la prueba | 2026-12-04 | Aceptada |
 | [ADR-N-0005](#adr-n-0005-corrección-por-pasos-con-la-ia-como-último-recurso) | Corrección por pasos con la IA como último recurso | 2026-12-04 | Aceptada |
 | [ADR-N-0006](#adr-n-0006-alta-de-cuentas-por-invitación-o-con-contraseña-permanente) | Alta de cuentas por invitación o con contraseña permanente | 2026-12-09 | Sustituida por ADR-N-0009 |
 | [ADR-N-0007](#adr-n-0007-el-alumno-no-es-un-perfil) | El alumno no es un perfil | 2026-12-09 | Aceptada |
-| [ADR-N-0008](#adr-n-0008-cuenta-mínima-y-desactivación-de-cuentas) | Cuenta mínima y desactivación de cuentas | 2026-12-09 | Sustituida por ADR-N-0010 |
+| [ADR-N-0008](#adr-n-0008-cuenta-mínima-y-desactivación-de-cuentas) | Cuenta mínima y desactivación de cuentas | 2026-12-09 | Aceptada |
 | [ADR-N-0009](#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella) | Contraseña propia en todas las cuentas y acceso con Google independiente de ella | 2026-12-09 | Aceptada |
-| [ADR-N-0010](#adr-n-0010-cuenta-mínima-bloqueo-temporal-de-la-contraseña-y-desactivación-de-cuentas) | Cuenta mínima, bloqueo temporal de la contraseña y desactivación de cuentas | 2026-12-09 | Sustituida por ADR-N-0011 |
-| [ADR-N-0011](#adr-n-0011-cuenta-mínima-sin-desvincular-google-y-gestión-de-cuentas-por-el-administrador-y-el-profesor) | Cuenta mínima sin desvincular Google y gestión de cuentas por el administrador y el profesor | 2026-12-09 | Sustituida por ADR-N-0012 |
-| [ADR-N-0012](#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas) | Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas | 2026-12-09 | Sustituida por ADR-N-0024 |
 | [ADR-N-0013](#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse) | El acceso con Google pasa a una épica propia, la última en implementarse | 2026-12-10 | Aceptada |
 | [ADR-N-0014](#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos) | Catálogo precargado y ciclo de vida de sus verbos | 2026-12-10 | Aceptada |
 | [ADR-N-0015](#adr-n-0015-varios-administradores) | Varios administradores | 2026-12-10 | Aceptada |
@@ -32,7 +28,6 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-N-0021](#adr-n-0021-la-corrección-con-ia-pasa-a-una-épica-propia-e09-y-solo-actúa-sobre-lo-incorrecto) | La corrección con IA pasa a una épica propia (E09) y solo actúa sobre lo incorrecto | 2026-12-10 | Aceptada |
 | [ADR-N-0022](#adr-n-0022-la-prueba-se-responde-verbo-a-verbo-con-detalle-de-errores-al-terminar-y-se-descarta-si-no-se-envía-a-tiempo) | La prueba se responde verbo a verbo, con detalle de errores al terminar, y se descarta si no se envía a tiempo | 2026-12-10 | Aceptada |
 | [ADR-N-0023](#adr-n-0023-seguimiento-e-historial-vistas-del-alumno-y-del-profesor) | Seguimiento e historial: vistas del alumno y del profesor | 2026-12-10 | Aceptada |
-| [ADR-N-0024](#adr-n-0024-los-mensajes-que-impiden-entrar-solo-se-muestran-con-la-contraseña-correcta) | Los mensajes que impiden entrar solo se muestran con la contraseña correcta | 2026-12-13 | Aceptada |
 
 ## Decisiones
 
@@ -144,38 +139,6 @@ cuenta existente. El profesor da de alta a sus alumnos, o asocia a su clase a un
 
 - Sustituye a: —
 - Ámbito: PRD, 4.1 (acceso y cuentas)
-- Relacionadas: —
-
-## ADR-N-0004: Selección de los verbos de la prueba
-
-- **Estado:** Aceptada
-- **Fecha:** 2026-12-04
-- **Decisores:** Responsable de producto (Enric Miralles)
-
-### Contexto y planteamiento del problema
-
-El profesor fija en cada ronda el número máximo de verbos de la prueba. Hay que decidir qué verbos entran cuando la
-ronda tiene más verbos que ese máximo.
-
-### Opciones consideradas
-
-1. Incluir todos los verbos nuevos de la ronda y completar con una selección aleatoria del resto. No se plantearon
-   alternativas.
-
-### Resultado de la decisión
-
-Opción elegida: «verbos nuevos más una selección aleatoria». Si la ronda tiene tantos verbos como el máximo o menos,
-entran todos. Si tiene más, entran todos los verbos nuevos (los que no salían en rondas anteriores) y el resto se
-completa al azar.
-
-#### Consecuencias de la decisión
-
-- Neutral, porque la selección aleatoria cambia en cada prueba: no se fija por ronda.
-
-### Más información
-
-- Sustituye a: —
-- Ámbito: PRD, 4.1 (prueba)
 - Relacionadas: —
 
 ## ADR-N-0005: Corrección por pasos con la IA como último recurso
@@ -304,7 +267,7 @@ la práctica y la prueba es estar en una clase, no un perfil.
 
 ## ADR-N-0008: Cuenta mínima y desactivación de cuentas
 
-- **Estado:** Sustituida por ADR-N-0010
+- **Estado:** Aceptada
 - **Fecha:** 2026-12-09
 - **Decisores:** Responsable de producto (Enric Miralles)
 
@@ -348,6 +311,8 @@ cuentas en manos de quien las crea.
 - Sustituye a: —
 - Ámbito: PRD, 4.1 (acceso y cuentas) y 6 (restricciones); E01 (E01-HU02, E01-HU05, E01-HU13 a E01-HU16); E03
 - Relacionadas: ADR-N-0006, ADR-N-0007
+- El detalle de esta decisión (qué ofrece «Mi cuenta», bloqueo, cuenta inactiva) se ha precisado después en las
+  historias de E01, que son las vigentes.
 
 ## ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella
 
@@ -416,204 +381,7 @@ forma de entrar y todas las cuentas se gestionan igual, sea cual sea el dominio 
 - Sustituye a: ADR-N-0006
 - Ámbito: PRD, 4.1 (acceso y cuentas); E01 (E01-HU01 a E01-HU07, E01-HU11, E01-HU14, E01-HU15); E03 (invitación de
   alumnos)
-- Relacionadas: ADR-N-0007, ADR-N-0010, [ADR-T-0004](../dev-standards/adr-tecnico.md#adr-t-0004-alta-de-cuentas-sin-autorregistro-con-la-autenticación-existente)
-
-## ADR-N-0010: Cuenta mínima, bloqueo temporal de la contraseña y desactivación de cuentas
-
-- **Estado:** Sustituida por ADR-N-0011
-- **Fecha:** 2026-12-09
-- **Decisores:** Responsable de producto (Enric Miralles)
-
-### Contexto y planteamiento del problema
-
-ADR-N-0008 decidió una cuenta mínima y separó el bloqueo temporal de la cuenta inactiva. Al resolver las dudas de las
-historias de E01 hay que precisar tres puntos: si el bloqueo temporal impide también entrar con Google, si el
-administrador puede cambiar el correo de una cuenta y con qué cuentas de Google se puede vincular una cuenta.
-
-### Opciones consideradas
-
-1. Mantener ADR-N-0008 sin precisar estos puntos.
-2. Precisar que el bloqueo temporal solo afecta a la contraseña, que el administrador puede cambiar el correo salvo en
-   las cuentas con Google vinculado y que solo se vincula una cuenta de Google con el mismo correo.
-
-### Resultado de la decisión
-
-Opción elegida: «precisar los tres puntos», porque el bloqueo protege la contraseña y no tiene sentido impedir entrar
-con Google, y porque el correo identifica la cuenta y la vincula con Google.
-
-- En «Mi cuenta» cada persona solo puede cambiar su contraseña y vincular o desvincular su cuenta de Google. No se
-  guarda el teléfono (se mantiene de ADR-N-0008).
-- Solo se puede vincular una cuenta de Google con el mismo correo que la cuenta de la plataforma; con otro, se muestra
-  un error.
-- Hay dos situaciones distintas que impiden el acceso:
-  - **Bloqueo temporal:** tras varios intentos de acceso con una contraseña incorrecta, no se puede entrar con
-    contraseña durante un tiempo; después se puede volver a entrar. Mientras dura, se puede entrar con Google.
-  - **Cuenta inactiva:** el administrador (o el profesor, para sus alumnos, en E03) la desactiva y no se puede entrar
-    de ninguna forma hasta que se reactive.
-- El administrador conserva la gestión completa de las cuentas y además desbloquea las bloqueadas temporalmente y
-  reactiva las inactivas (se mantiene de ADR-N-0008).
-- El administrador puede cambiar el correo de una cuenta, salvo si tiene una cuenta de Google vinculada. Si la
-  instalación exige confirmar el correo (ADR-N-0009), la cuenta recibe en el correo nuevo el mismo correo de
-  confirmación que una cuenta nueva y no puede entrar hasta confirmarlo.
-- El profesor puede dar de baja a un alumno de su clase sin que pierda la cuenta, y desactivarlo (E03) (se mantiene de
-  ADR-N-0008).
-
-#### Consecuencias de la decisión
-
-- Bueno, porque se guardan menos datos de menores.
-- Bueno, porque el profesor puede actuar sobre sus alumnos sin esperar al administrador.
-- Bueno, porque quien olvida su contraseña puede seguir entrando con Google mientras espera.
-- Malo, porque la persona no puede corregir sus propios datos (nombre, correo) ni eliminar su cuenta: lo pide al
-  administrador.
-- Neutral, porque el correo de una cuenta con Google vinculado no se puede cambiar.
-
-### Más información
-
-- Sustituye a: ADR-N-0008
-- Ámbito: PRD, 4.1 (acceso y cuentas) y 6 (restricciones); E01 (E01-HU02, E01-HU05, E01-HU13 a E01-HU16); E03
-- Relacionadas: ADR-N-0007, ADR-N-0009
-
-## ADR-N-0011: Cuenta mínima sin desvincular Google y gestión de cuentas por el administrador y el profesor
-
-- **Estado:** Sustituida por ADR-N-0012
-- **Fecha:** 2026-12-09
-- **Decisores:** Responsable de producto (Enric Miralles)
-
-### Contexto y planteamiento del problema
-
-Una revisión de coherencia de E01 encontró huecos en ADR-N-0010: desvincular Google desde «Mi cuenta» no tenía efecto,
-porque la cuenta se vuelve a vincular sola al entrar con Google con el mismo correo; quien no puede recibir correos no
-tenía forma de recuperar el acceso; no estaba claro si el profesor puede reactivar a sus alumnos; no se podía reenviar
-el correo de confirmación, y nadie asigna el perfil de administrador.
-
-### Opciones consideradas
-
-1. Mantener ADR-N-0010 y resolver los huecos en cada historia.
-2. Sustituir ADR-N-0010 por una decisión que los resuelva.
-
-### Resultado de la decisión
-
-Opción elegida: «sustituir ADR-N-0010», porque los cambios afectan a lo que puede hacer cada persona con las cuentas.
-
-- En «Mi cuenta» cada persona solo puede cambiar su contraseña y vincular su cuenta de Google, con el mismo correo
-  que la cuenta de la plataforma. No se puede desvincular Google. No se guarda el teléfono.
-- Hay dos situaciones distintas que impiden el acceso (se mantiene de ADR-N-0010):
-  - **Bloqueo temporal:** tras varios intentos de acceso con una contraseña incorrecta, no se puede entrar con
-    contraseña durante un tiempo; después se puede volver a entrar. Mientras dura, se puede entrar con Google.
-  - **Cuenta inactiva:** no se puede entrar de ninguna forma hasta que se reactive.
-- El administrador conserva la gestión completa de las cuentas: desbloquea las bloqueadas temporalmente, desactiva y
-  reactiva, restablece la contraseña o exige su cambio y, además, puede:
-  - fijar a mano una contraseña nueva, sin enviar ningún correo, para quien no puede recibirlos;
-  - reenviar el correo de confirmación a una cuenta pendiente de confirmar el correo;
-  - cambiar el correo de una cuenta, salvo si tiene una cuenta de Google vinculada: el correo de una cuenta vinculada
-    no lo cambia nadie.
-- El profesor puede dar de baja a un alumno de su clase sin que pierda la cuenta, y desactivarlo y reactivarlo (E03).
-- Solo existe el administrador inicial de la instalación: nadie da ni quita el perfil de administrador.
-
-#### Consecuencias de la decisión
-
-- Bueno, porque se guardan menos datos de menores.
-- Bueno, porque el profesor puede actuar sobre sus alumnos sin esperar al administrador, también para reactivarlos.
-- Bueno, porque nadie se queda sin forma de recuperar el acceso, aunque no pueda recibir correos.
-- Malo, porque la persona no puede corregir sus propios datos (nombre, correo) ni eliminar su cuenta: lo pide al
-  administrador.
-- Malo, porque una cuenta con Google vinculado no puede cambiar de correo; si hace falta, se crea otra cuenta.
-- Neutral, porque el mensaje de bloqueo temporal revela que el correo tiene cuenta; se acepta como excepción.
-
-### Más información
-
-- Sustituye a: ADR-N-0010
-- Ámbito: PRD, 4.1 y 4.2 (acceso y cuentas); E01 (E01-HU01, E01-HU02, E01-HU05, E01-HU13 a E01-HU17); E03
-- Relacionadas: ADR-N-0007, ADR-N-0009
-
-## ADR-N-0012: Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas
-
-- **Estado:** Sustituida por ADR-N-0024
-- **Fecha:** 2026-12-09
-- **Decisores:** Responsable de producto (Enric Miralles)
-
-### Contexto y planteamiento del problema
-
-Una revisión de los criterios de aceptación de E01 en busca de casos no previstos encontró situaciones sin resolver. El
-administrador, que es único en la instalación, podía dejarse sin acceso al gestionar su propia cuenta. Eliminar una
-cuenta obligaba a decidir qué pasa con las clases y los resultados de un menor. No estaba claro qué ocurre cuando varias
-situaciones impiden entrar a la vez, qué acciones cierran las sesiones abiertas o levantan el bloqueo temporal, ni cómo
-afecta entrar con Google a una cuenta pendiente de confirmar el correo o rechazada. Tampoco había requisitos de
-contraseña ni estaban reconocidos algunos riesgos.
-
-### Opciones consideradas
-
-1. Mantener ADR-N-0011 y resolver cada caso en su historia.
-2. Sustituir ADR-N-0011 por una decisión que fije estas reglas.
-
-### Resultado de la decisión
-
-Opción elegida: «sustituir ADR-N-0011», porque las reglas afectan a casi todas las historias de E01 y a E03, y deben
-quedar fijadas en un solo sitio.
-
-- **Cuentas.**
-  - Las cuentas no se eliminan, tampoco por el administrador. Para dar de baja a alguien se desactiva su cuenta: conserva
-    sus datos, sus clases y sus resultados, y pierde su vinculación con la cuenta de Google. Su correo sigue ocupado.
-  - Reactiva una cuenta el administrador o, para sus alumnos, el profesor actual de su clase, aunque la desactivación la
-    hubiera hecho el administrador. Reactivar levanta el bloqueo temporal.
-  - El administrador no puede aplicarse a sí mismo ninguna acción de gestión de cuentas: editar sus datos, cambiar su
-    correo, desactivarla, restablecer o fijar su contraseña, exigir su cambio ni reenviar la confirmación del correo. Solo
-    cambia su contraseña, desde «Mi cuenta». Puede darse y quitarse el perfil de profesor, porque en el piloto es la misma
-    persona. La cuenta del administrador inicial se crea con el correo confirmado.
-- **Entrar.**
-  - Cuando varias situaciones impiden entrar con contraseña, se muestra solo el mensaje de la primera: 1) cuenta
-    inactiva, sea cual sea la contraseña; 2) cuenta pendiente de confirmar el correo, si la contraseña es correcta;
-    3) bloqueo temporal; 4) acceso no válido.
-  - La verificación del correo que hace Google no cuenta como correo confirmado. Una entrada con Google rechazada porque
-    la cuenta está inactiva o el dominio no está habilitado no vincula la cuenta; la de una cuenta pendiente de confirmar
-    el correo sí la vincula, pero no la deja entrar ni confirma el correo. El mensaje de dominio no habilitado se muestra
-    antes que cualquier otro. Una cuenta con un correo con «+» no podrá entrar con Google.
-  - Si la instalación empieza a exigir confirmar el correo cuando ya hay cuentas en uso, las que no lo habían
-    confirmado quedan pendientes.
-  - Una cuenta pendiente de confirmar el correo no recibe el correo de restablecimiento de la contraseña: lo resuelve el
-    administrador. Quien entra siempre con Google y no conoce su contraseña actual se la pide al administrador.
-- **Sesiones, enlaces y correos.**
-  - Desactivar una cuenta, restablecer o fijar su contraseña, exigir su cambio, cambiar su correo y quitar el perfil de
-    profesor cierran al momento las sesiones abiertas de la cuenta. Cambiar la contraseña (en «Mi cuenta», con el enlace de
-    recuperación o al entrar con el cambio obligatorio) cierra las demás sesiones.
-  - Recuperar, restablecer o fijar la contraseña levantan el bloqueo temporal, igual que reactivar la cuenta.
-  - Un enlace con código deja de ser válido cuando queda obsoleto: al usarlo, al caducar, al cambiar la contraseña por
-    otra vía, al cambiar el correo de la cuenta o al enviar otro enlace más reciente. Abrir el enlace de confirmación del
-    correo solo muestra una página con un botón; el correo se confirma al pulsarlo.
-  - Si una acción envía un correo y el correo no se puede enviar, la acción no se hace.
-- **Datos.**
-  - La contraseña exige al menos 6 caracteres y nada más.
-  - El correo, el nombre y los apellidos son obligatorios y admiten como máximo 200 caracteres cada uno. El correo se
-    compara sin espacios al principio ni al final y sin distinguir mayúsculas de minúsculas.
-- **Riesgos aceptados.**
-  - La contraseña temporal de una invitación no caduca y, si el correo se escribe mal, llega a otro buzón: se acepta
-    porque una cuenta nueva no contiene datos sensibles y el administrador puede restablecer la contraseña.
-  - Quien conozca el correo de otra persona puede mantener bloqueado su acceso con contraseña: mientras tanto puede entrar
-    con Google y el administrador puede desbloquearla.
-  - Los mensajes de bloqueo temporal, de cuenta inactiva y de «ya se ha enviado» el enlace de recuperación revelan que el
-    correo tiene cuenta.
-
-#### Consecuencias de la decisión
-
-- Bueno, porque no se pierden las clases ni los resultados de un menor al dar de baja su cuenta.
-- Bueno, porque el administrador no puede quedarse sin acceso por error al gestionar su propia cuenta.
-- Bueno, porque una cuenta de la que se sale queda sin vinculación con Google y sin forma de entrar, pero se puede
-  reactivar sin perder nada.
-- Malo, porque la plataforma conserva el correo, el nombre y los apellidos de las personas que ya no la usan; si se pidiera
-  suprimirlos, habría que tomar otra decisión.
-- Malo, porque el correo de una cuenta inactiva sigue ocupado: para usarlo en otra cuenta hay que cambiar el correo de
-  la inactiva (E01-HU14).
-- Malo, porque el administrador no puede corregir su propio nombre ni su correo y, si pierde el acceso sin poder recibir
-  correos, no hay recuperación desde la plataforma.
-- Malo, porque quien entra siempre con Google y no conoce su contraseña depende del administrador para cambiarla.
-- Neutral, porque no se exige más a la contraseña que su longitud mínima.
-
-### Más información
-
-- Sustituye a: ADR-N-0011
-- Ámbito: PRD, 4.1, 4.2 y 6 (acceso y cuentas, riesgos); E01 (E01-HU01 a E01-HU09, E01-HU11 a E01-HU15 y E01-HU17;
-  E01-HU16 se elimina); E03
-- Relacionadas: ADR-N-0007, ADR-N-0009
+- Relacionadas: ADR-N-0007, ADR-N-0008, [ADR-T-0004](../dev-standards/adr-tecnico.md#adr-t-0004-alta-de-cuentas-sin-autorregistro-con-la-autenticación-existente)
 
 ## ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse
 
@@ -652,7 +420,7 @@ imprescindible para empezar sin perder lo ya decidido sobre Google.
 - E01-HU11 y E01-HU12 pasan a E09 como E09-HU01 y E09-HU02. Lo relativo a Google de las demás historias de E01 se reúne
   en E09-HU03 (vincular la cuenta de Google, de E01-HU05) y E09-HU04. Las historias de E09 quedan «Pendiente de
   revisar»: antes de validarlas de nuevo hay que comprobar que siguen siendo coherentes con E01.
-- Las reglas sobre Google de ADR-N-0009 y ADR-N-0012 siguen vigentes y se aplican cuando se implemente E09.
+- Las reglas sobre Google de ADR-N-0009 y de las historias de E01 siguen vigentes y se aplican cuando se implemente E09.
 
 #### Consecuencias de la decisión
 
@@ -670,7 +438,7 @@ imprescindible para empezar sin perder lo ya decidido sobre Google.
 - Sustituye a: —
 - Ámbito: PRD, 4.1, 6 y 7; E01 (E01-HU01 a E01-HU07, E01-HU13 a E01-HU15 y E01-HU17; E01-HU11 y E01-HU12 pasan a
   E09); E09
-- Relacionadas: ADR-N-0009, ADR-N-0012
+- Relacionadas: ADR-N-0009
 
 ## ADR-N-0014: Catálogo precargado y ciclo de vida de sus verbos
 
@@ -736,7 +504,7 @@ entre en rondas que aún no han empezado.
 
 - Sustituye a: —
 - Ámbito: PRD, 4.1 y 6; E02 (E02-HU01 a E02-HU09); E04; E07
-- Relacionadas: ADR-N-0001, ADR-N-0004, ADR-N-0012
+- Relacionadas: ADR-N-0001
 
 ## ADR-N-0015: Varios administradores
 
@@ -747,7 +515,7 @@ entre en rondas que aún no han empezado.
 ### Contexto y planteamiento del problema
 
 Hasta ahora solo existía el administrador inicial de la instalación y nadie podía dar ni quitar el perfil de
-administrador (ADR-N-0011, del que parte ADR-N-0012). Si esa persona deja de estar disponible, pierde el acceso o
+administrador. Si esa persona deja de estar disponible, pierde el acceso o
 cambia de puesto, nadie puede mantener las cuentas ni el catálogo, y al ampliar el piloto a una clase o a un centro la
 gestión recae en una sola persona.
 
@@ -771,12 +539,11 @@ administrador: quien actúa no puede quitarse el perfil ni desactivarse, así qu
   desbloquearlas, editar sus datos y su correo, restablecer o fijar su contraseña, exigir su cambio, reenviar la
   confirmación del correo y quitarles el perfil de profesor.
 - Un administrador no puede quitarse a sí mismo el perfil de administrador ni desactivar su propia cuenta. El resto de
-  reglas sobre su propia cuenta de ADR-N-0012 siguen vigentes: solo cambia su contraseña desde «Mi cuenta» y puede darse
+  reglas sobre su propia cuenta siguen vigentes (E01-HU14 RN6): solo cambia su contraseña desde «Mi cuenta» y puede darse
   o quitarse el perfil de profesor.
 - Quitar el perfil de administrador cierra al momento las sesiones abiertas de la cuenta; darlo se aplica en el
   siguiente inicio de sesión. No se avisa a la persona en ningún caso.
-- El resto de ADR-N-0012 sigue vigente: esta decisión solo cambia el factor «solo existe un administrador y nadie puede
-  dar ni quitar ese perfil».
+- Esta decisión solo cambia la regla de que solo existe un administrador y nadie puede dar ni quitar ese perfil.
 
 #### Consecuencias de la decisión
 
@@ -790,10 +557,9 @@ administrador: quien actúa no puede quitarse el perfil ni desactivarse, así qu
 
 ### Más información
 
-- Sustituye a: — (cambia la regla del administrador único, que venía de ADR-N-0011; ADR-N-0012 sigue vigente en todo lo
-  demás)
+- Sustituye a: — (cambia la regla del administrador único)
 - Ámbito: PRD, 4.1 y 4.2 (acceso y cuentas); E01 (E01-HU13, E01-HU14 y E01-HU18)
-- Relacionadas: ADR-N-0007, ADR-N-0011, ADR-N-0012
+- Relacionadas: ADR-N-0007
 
 ## ADR-N-0016: Los acentos en las búsquedas y en la corrección
 
@@ -899,7 +665,7 @@ controla quién está en su clase y los problemas habituales se resuelven en la 
 
 - Sustituye a: —
 - Ámbito: PRD, 4.1 (acceso y cuentas, clases); E03; E01-HU09, E01-HU13 y E01-HU14
-- Relacionadas: ADR-N-0007, ADR-N-0012, ADR-N-0015
+- Relacionadas: ADR-N-0007, ADR-N-0015
 
 ## ADR-N-0018: Rondas: edición, borrado y rondas sin verbos
 
@@ -952,7 +718,7 @@ rondas, y no se pierde ningún resultado sin que lo confirme.
 
 - Sustituye a: —
 - Ámbito: PRD, 4.1 (rondas); E04
-- Relacionadas: ADR-N-0004, ADR-N-0014, ADR-N-0017
+- Relacionadas: ADR-N-0014, ADR-N-0017
 
 ## ADR-N-0019: Criterios de corrección: proporción de palabras, errores leves y corrección con IA
 
@@ -1216,7 +982,7 @@ repasar y deja la nota máxima y el historial limpios.
 
 - Sustituye a: —
 - Ámbito: PRD, 4.1 (prueba) y 7 (épicas); E07 y E11
-- Relacionadas: ADR-N-0002, ADR-N-0004, ADR-N-0014, ADR-N-0019
+- Relacionadas: ADR-N-0002, ADR-N-0014, ADR-N-0019
 
 ## ADR-N-0023: Seguimiento e historial: vistas del alumno y del profesor
 
@@ -1265,55 +1031,6 @@ ronda?» y a «¿cuánto estudia este alumno?» con el mismo dato.
 - Ámbito: PRD, 4.1 (seguimiento e historial), 7 y 8; E08
 - Relacionadas: ADR-N-0007, ADR-N-0017, ADR-N-0020, ADR-N-0022
 
-## ADR-N-0024: Los mensajes que impiden entrar solo se muestran con la contraseña correcta
-
-- **Estado:** Aceptada
-- **Fecha:** 2026-12-13
-- **Decisores:** Responsable de producto (Enric Miralles)
-
-### Contexto y planteamiento del problema
-
-ADR-N-0012 fijó que, cuando varias situaciones impiden entrar con contraseña, se muestra el mensaje de la primera, y que
-la cuenta inactiva lo muestra sea cual sea la contraseña. Así, quien escribe una contraseña incorrecta ve que la cuenta
-está inactiva. Al validar E01-HU01 se decidió que no debe ser así.
-
-### Opciones consideradas
-
-1. Mantener lo decidido en ADR-N-0012: la cuenta inactiva muestra su mensaje con cualquier contraseña.
-2. Mostrar los mensajes de situación solo con la contraseña correcta; con una incorrecta, siempre el de acceso no válido.
-
-### Resultado de la decisión
-
-Opción elegida: «mostrar los mensajes de situación solo con la contraseña correcta», porque con una contraseña
-incorrecta no se detalla nada de la cuenta.
-
-- Con una contraseña incorrecta, el mensaje es siempre el de acceso no válido, sin detallar si la cuenta está inactiva,
-  pendiente de confirmar el correo o con bloqueo temporal.
-- Con la contraseña correcta y varias situaciones a la vez, se muestra solo el mensaje de la primera de esta lista:
-  1) cuenta inactiva; 2) cuenta pendiente de confirmar el correo; 3) bloqueo temporal.
-- Sustituye solo este punto («Entrar», primer apartado) de ADR-N-0012: el resto de sus reglas sigue vigente.
-
-#### Consecuencias de la decisión
-
-- Bueno, porque quien no conoce la contraseña no averigua el estado de la cuenta.
-- Neutral, porque el intento fallido que activa el bloqueo temporal muestra el acceso no válido; el bloqueo se ve en el
-  intento siguiente con la contraseña correcta.
-- Neutral, porque los mensajes de bloqueo temporal y de cuenta inactiva siguen revelando que el correo tiene cuenta, pero
-  solo a quien escribe la contraseña correcta.
-
-### Más información
-
-- Sustituye a: ADR-N-0012 (solo el punto indicado)
-- Ámbito: E01 (E01-HU01, E01-HU02, E01-HU13)
-- Relacionadas: ADR-N-0012
-
-## Plantilla de una decisión
-
-Se copia el bloque siguiente al final de "Decisiones", se sustituye `nnnn` por el siguiente número libre y se rellenan
-solo los apartados sobre los que se ha hablado con el usuario: nada se inventa. Los títulos de la plantilla ya tienen
-el nivel que deben tener en el documento.
-
-````markdown
 ## ADR-N-nnnn: <Título breve de la decisión>
 
 - **Estado:** Propuesta <!-- Propuesta | Aceptada | Rechazada | Sustituida por ADR-N-nnnn -->

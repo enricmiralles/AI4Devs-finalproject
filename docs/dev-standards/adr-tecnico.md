@@ -421,7 +421,7 @@ CA11.
 - Sustituye a: —
 - Componentes afectados: `Usuario`, `UsuarioEntityConfiguration`, migración `AnadirCuentaActiva`, `LoginHandler`,
   `SignInManagerPlataforma`, `IdentityRevalidatingAuthenticationStateProvider`, `Login.razor`.
-- Relacionadas: [ADR-N-0024](../funcional/adr-negocio.md#adr-n-0024-los-mensajes-que-impiden-entrar-solo-se-muestran-con-la-contraseña-correcta).
+- Relacionadas: [E01-HU01](../funcional/epicas/E01-acceso-y-cuentas/E01-HU01-iniciar-y-cerrar-sesion.md) (RN6).
 - Documentado en: "Cuenta inactiva y orden de los mensajes de acceso" de `docs/dev-standards/autenticacion.md`.
 
 ## ADR-T-0006: Los enlaces de los correos se construyen con `Server:BaseURL`, no con el host de la petición

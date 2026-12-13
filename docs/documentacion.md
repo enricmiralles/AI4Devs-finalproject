@@ -75,17 +75,10 @@ títulos de las secciones en español. Hay dos registros, cada uno en un único 
 `funcional/adr-negocio.md` (negocio) y `dev-standards/adr-tecnico.md` (técnico). Cada documento tiene su índice, una sección por
 decisión y, al final, la plantilla de una decisión.
 
-**Cuándo se registra un ADR de negocio.** Un ADR de negocio solo recoge una decisión en la que se han valorado de verdad
-alternativas distintas y que no queda ya especificada en una historia de usuario.
-- Se registra si se discutieron al menos dos opciones viables con consecuencias distintas para el producto (alcance,
-  orden de las épicas, criterios que afectan a varias historias, riesgos aceptados...) y se eligió una.
-- MUST NOT registrarse una decisión menor de funcionamiento ni una regla que se deriva de la propia definición de una
-  historia (qué mensaje se muestra, qué pasa en un caso límite, cómo se cambia un dato, cuándo se cierran las sesiones...):
-  se escribe en los requerimientos, las reglas de negocio o los criterios de aceptación de la historia, y se anota en
-  su historial. Cambiarla después es modificar la historia, no sustituir un ADR.
-- Tampoco se registra un ADR para precisar o completar otro sin alternativas nuevas («mantener el anterior» frente a
-  «sustituirlo» no son alternativas): el detalle va a las historias.
-- En caso de duda, el agente pregunta al usuario si la decisión merece un ADR antes de proponerlo.
+**Cuándo se registra un ADR de negocio.** Solo cuando se han valorado de verdad alternativas distintas para el producto
+y la decisión no está ya especificada en una historia. Las decisiones menores de funcionamiento y las reglas que se
+derivan de una historia (mensajes, casos límite, cuándo se cierran las sesiones...) se escriben en la historia. En caso
+de duda, se pregunta al usuario.
 
 **Formato.**
 - Cada decisión es una sección `## ADR-N-nnnn: <título>` (negocio) o `## ADR-T-nnnn: <título>` (técnico) de su documento,

@@ -12,7 +12,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Cuentas
     /// <summary>
     /// E1.40 y E01-HU02: los intentos fallidos seguidos bloquean temporalmente la cuenta (Autenticacion:Bloqueo, 5 intentos y
     /// 15 minutos por defecto) y el bloqueo se levanta con el paso del tiempo, el desbloqueo del Administrador o una contraseña
-    /// nueva. El mensaje de bloqueo solo se ve con la contraseña correcta (ADR-N-0024).
+    /// nueva. El mensaje de bloqueo solo se ve con la contraseña correcta (E01-HU01 RN6).
     /// </summary>
     [Collection(IntegrationCollection.Name)]
     [Trait("Category", "Integration")]

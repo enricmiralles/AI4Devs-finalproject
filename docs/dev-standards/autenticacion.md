@@ -123,7 +123,7 @@ seed) no ven pantalla; uno con `ConsentType.Explicit` o `Systematic` pasa por `/
   el Administrador. La factoría de integración lo fuerza a `true` para probar el registro (ver [tests.md](tests.md)).
 - `Bloqueo:IntentosMaximos` y `Bloqueo:MinutosBloqueo`: bloqueo temporal por intentos fallidos (5 y 15 por defecto). El intento
   que lo activa muestra el acceso no válido, como cualquier contraseña incorrecta; el mensaje de bloqueo solo se ve con la
-  contraseña correcta (ADR-N-0024). Lo levantan el paso del tiempo, el desbloqueo del Administrador o una contraseña nueva.
+  contraseña correcta (E01-HU01 RN6). Lo levantan el paso del tiempo, el desbloqueo del Administrador o una contraseña nueva.
   Todo flujo nuevo que fije la contraseña de otra persona o reactive su cuenta (E01-HU04, E01-HU13, E01-HU15) MUST llamar a
   `LevantarBloqueo.AplicarAsync` tras el cambio.
 - `RecuperacionPassword:MinutosEnlace`: minutos que vale el enlace de recuperación de contraseña (30 por defecto; el arranque

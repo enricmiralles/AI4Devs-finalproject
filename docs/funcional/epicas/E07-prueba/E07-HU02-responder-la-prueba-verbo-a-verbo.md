@@ -112,7 +112,6 @@ Mientras no la envíe, la prueba no existe como resultado: si la abandona, se de
 
 ## Decisiones relacionadas
 
-- [ADR-N-0004: Selección de los verbos de la prueba](../../adr-negocio.md#adr-n-0004-selección-de-los-verbos-de-la-prueba)
 
 ## Dudas abiertas
 

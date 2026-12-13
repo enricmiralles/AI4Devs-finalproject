@@ -43,7 +43,7 @@ persona después de entrar lo definen las demás épicas (por ejemplo, el alumno
 | RN2 | Tras varios intentos con una contraseña incorrecta, no se puede entrar con contraseña durante un tiempo (E01-HU02). |
 | RN3 | Si la cuenta tiene la marca de cambio obligatorio de contraseña, antes de seguir tiene que cambiarla (E01-HU03). |
 | RN4 | Las pantallas se ven en castellano o en catalán, según el idioma elegido, y se pueden usar en el móvil, la tableta y el ordenador. |
-| RN5 | Excepciones aceptadas a R3: el mensaje de bloqueo temporal (E01-HU02) y el de cuenta inactiva (R5) revelan que el correo tiene cuenta, pero solo a quien ya ha escrito la contraseña correcta. Con una contraseña incorrecta nunca se revela nada de la cuenta ([ADR-N-0024](../../adr-negocio.md#adr-n-0024-los-mensajes-que-impiden-entrar-solo-se-muestran-con-la-contraseña-correcta), que sustituye este punto de ADR-N-0012). |
+| RN5 | Excepciones aceptadas a R3: el mensaje de bloqueo temporal (E01-HU02) y el de cuenta inactiva (R5) revelan que el correo tiene cuenta, pero solo a quien ya ha escrito la contraseña correcta. Con una contraseña incorrecta nunca se revela nada de la cuenta (RN6). |
 | RN6 | Una situación que impide entrar (cuenta inactiva, pendiente de confirmar el correo o bloqueo temporal) solo se muestra cuando la contraseña escrita es correcta. Con una contraseña incorrecta, el mensaje es siempre el de acceso no válido (R3), sin detallar nada de la cuenta. Con la contraseña correcta y varias situaciones a la vez, se muestra solo el mensaje de la primera de esta lista: 1) cuenta inactiva; 2) cuenta pendiente de confirmar el correo (E01-HU17); 3) bloqueo temporal (E01-HU02). |
 
 ## Criterios de aceptación
@@ -142,9 +142,7 @@ persona después de entrar lo definen las demás épicas (por ejemplo, el alumno
 ## Decisiones relacionadas
 
 - [ADR-N-0009: Contraseña propia en todas las cuentas y acceso con Google independiente de ella](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)
-- [ADR-N-0012: Las cuentas no se eliminan y reglas de acceso y de gestión de cuentas](../../adr-negocio.md#adr-n-0012-las-cuentas-no-se-eliminan-y-reglas-de-acceso-y-de-gestión-de-cuentas)
 - [ADR-N-0013: El acceso con Google pasa a una épica propia, la última en implementarse](../../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)
-- [ADR-N-0024: Los mensajes que impiden entrar solo se muestran con la contraseña correcta](../../adr-negocio.md#adr-n-0024-los-mensajes-que-impiden-entrar-solo-se-muestran-con-la-contraseña-correcta)
 
 ## Dudas abiertas
 
