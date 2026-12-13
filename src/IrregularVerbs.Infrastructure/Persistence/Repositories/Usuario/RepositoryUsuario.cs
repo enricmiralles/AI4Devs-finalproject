@@ -39,6 +39,7 @@ namespace IrregularVerbs.Infrastructure.Persistence.Repositories.Usuario
                     u.LockoutEnd,
                     TienePassword = u.PasswordHash != null,
                     u.DebeCambiarPassword,
+                    u.Activa,
                 })
                 .ToListAsync(cancellationToken);
 
@@ -57,7 +58,7 @@ namespace IrregularVerbs.Infrastructure.Persistence.Repositories.Usuario
             return cuentas
                 .Select(c => new UsuarioParaAdministracion(
                     c.Id, c.Email, c.Nombre, c.Apellidos, c.CreationDate, c.EmailConfirmed, c.LockoutEnd, c.TienePassword,
-                    c.DebeCambiarPassword, proveedores[c.Id].OrderBy(p => p).ToList(), roles[c.Id].OrderBy(r => r).ToList()))
+                    c.DebeCambiarPassword, proveedores[c.Id].OrderBy(p => p).ToList(), roles[c.Id].OrderBy(r => r).ToList(), c.Activa))
                 .ToList();
         }
     }

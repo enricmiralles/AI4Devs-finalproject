@@ -148,12 +148,6 @@
   <data name="BotonCancelar" xml:space="preserve">
     <value>Cancelar</value>
   </data>
-  <data name="BotonEliminar" xml:space="preserve">
-    <value>Eliminar</value>
-  </data>
-  <data name="BotonConfirmarEliminar" xml:space="preserve">
-    <value>Confirmar eliminación</value>
-  </data>
   <data name="MenuAdministracion" xml:space="preserve">
     <value>Administración</value>
   </data>
@@ -245,16 +239,10 @@
     <value>(tú)</value>
   </data>
   <data name="UsuariosEstadoActivo" xml:space="preserve">
-    <value>Activo</value>
-  </data>
-  <data name="UsuariosEstadoBloqueado" xml:space="preserve">
-    <value>Bloqueado</value>
+    <value>Activa</value>
   </data>
   <data name="UsuariosEstadoBloqueadoHasta" xml:space="preserve">
-    <value>Bloqueado hasta {0}</value>
-  </data>
-  <data name="UsuariosEstadoCorreoSinConfirmar" xml:space="preserve">
-    <value>Correo sin confirmar</value>
+    <value>Bloqueada hasta {0}</value>
   </data>
   <data name="UsuariosEstadoDebeCambiarPassword" xml:space="preserve">
     <value>Debe cambiar la contraseña</value>
@@ -265,17 +253,11 @@
   <data name="UsuariosAccesoNinguno" xml:space="preserve">
     <value>Sin acceso todavía</value>
   </data>
-  <data name="UsuariosBloquear" xml:space="preserve">
-    <value>Bloquear</value>
-  </data>
   <data name="UsuariosDesbloquear" xml:space="preserve">
     <value>Desbloquear</value>
   </data>
   <data name="UsuariosExigirCambioPassword" xml:space="preserve">
     <value>Exigir cambio de contraseña</value>
-  </data>
-  <data name="UsuariosBloqueado" xml:space="preserve">
-    <value>Usuario bloqueado.</value>
   </data>
   <data name="UsuariosDesbloqueado" xml:space="preserve">
     <value>Usuario desbloqueado.</value>
@@ -303,9 +285,6 @@
   </data>
   <data name="UsuarioNoEncontrado" xml:space="preserve">
     <value>El usuario no existe.</value>
-  </data>
-  <data name="UsuarioNoPuedeBloquearseASiMismo" xml:space="preserve">
-    <value>No puedes bloquear tu propia cuenta.</value>
   </data>
   <data name="RolDesconocido" xml:space="preserve">
     <value>El rol indicado no existe.</value>
@@ -592,15 +571,6 @@
   <data name="UsuariosEditado" xml:space="preserve">
     <value>Usuario modificado.</value>
   </data>
-  <data name="UsuariosEliminado" xml:space="preserve">
-    <value>Usuario eliminado.</value>
-  </data>
-  <data name="UsuariosConfirmarEliminar" xml:space="preserve">
-    <value>¿Eliminar definitivamente esta cuenta?</value>
-  </data>
-  <data name="UsuarioNoPuedeEliminarseASiMismo" xml:space="preserve">
-    <value>No puedes eliminar tu propia cuenta.</value>
-  </data>
   <data name="UsuarioDatosLongitud" xml:space="preserve">
     <value>El nombre o los apellidos son demasiado largos.</value>
   </data>
@@ -608,13 +578,13 @@
     <value>Estado</value>
   </data>
   <data name="UsuariosFiltroActivos" xml:space="preserve">
-    <value>Activos</value>
+    <value>Activas</value>
   </data>
   <data name="UsuariosFiltroBloqueados" xml:space="preserve">
-    <value>Bloqueados</value>
+    <value>Bloqueadas temporalmente</value>
   </data>
   <data name="UsuariosFiltroTodos" xml:space="preserve">
-    <value>Todos</value>
+    <value>Todas</value>
   </data>
   <data name="AltaExternaCorreoNoVerificado" xml:space="preserve">
     <value>{0} no ha verificado la dirección de correo electrónico {1}, así que no se puede crear la cuenta.</value>
@@ -732,5 +702,35 @@
   </data>
   <data name="UsuariosAltaPermanenteEtiqueta" xml:space="preserve">
     <value>Con contraseña permanente: la escribo yo</value>
+  </data>
+  <data name="UsuariosEstadoInactiva" xml:space="preserve">
+    <value>Inactiva</value>
+  </data>
+  <data name="UsuariosEstadoBloqueadaTemporalmente" xml:space="preserve">
+    <value>Bloqueada temporalmente</value>
+  </data>
+  <data name="UsuariosEstadoPendienteConfirmar" xml:space="preserve">
+    <value>Pendiente de confirmar el correo</value>
+  </data>
+  <data name="UsuariosFiltroInactivos" xml:space="preserve">
+    <value>Inactivas</value>
+  </data>
+  <data name="UsuariosFiltroPendientes" xml:space="preserve">
+    <value>Pendientes de confirmar el correo</value>
+  </data>
+  <data name="UsuariosDesactivar" xml:space="preserve">
+    <value>Desactivar</value>
+  </data>
+  <data name="UsuariosReactivar" xml:space="preserve">
+    <value>Reactivar</value>
+  </data>
+  <data name="UsuariosDesactivada" xml:space="preserve">
+    <value>Cuenta desactivada.</value>
+  </data>
+  <data name="UsuariosReactivada" xml:space="preserve">
+    <value>Cuenta reactivada.</value>
+  </data>
+  <data name="UsuarioNoPuedeDesactivarseASiMismo" xml:space="preserve">
+    <value>No puedes desactivar tu propia cuenta.</value>
   </data>
 </root>

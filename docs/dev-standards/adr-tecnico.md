@@ -16,6 +16,7 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-T-0004](#adr-t-0004-alta-de-cuentas-sin-autorregistro-con-la-autenticación-existente) | Alta de cuentas sin autorregistro con la autenticación existente | 2026-12-04 | Aceptada |
 | [ADR-T-0005](#adr-t-0005-estado-de-la-cuenta-activainactiva-separado-del-bloqueo-de-identity) | Estado de la cuenta (activa/inactiva) separado del bloqueo de Identity | 2026-12-13 | Aceptada |
 | [ADR-T-0006](#adr-t-0006-los-enlaces-de-los-correos-se-construyen-con-serverbaseurl-no-con-el-host-de-la-petición) | Los enlaces de los correos se construyen con `Server:BaseURL`, no con el host de la petición | 2026-12-13 | Aceptada |
+| [ADR-T-0007](#adr-t-0007-el-bloqueo-indefinido-del-administrador-se-sustituye-por-la-cuenta-inactiva) | El bloqueo indefinido del administrador se sustituye por la cuenta inactiva | 2026-12-13 | Aceptada |
 
 ## Decisiones
 
@@ -461,6 +462,42 @@ los tests.
 - Componentes afectados: `IDireccionPublica`, `DireccionPublica`, `ForgotPasswordHandler`.
 - Relacionadas: —
 - Documentado en: "Recuperación de la contraseña olvidada" de `docs/dev-standards/autenticacion.md`.
+
+## ADR-T-0007: El bloqueo indefinido del administrador se sustituye por la cuenta inactiva
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-13
+- **Decisores:** Responsable técnico del proyecto
+
+### Contexto y planteamiento del problema
+
+El listado de usuarios ofrecía «Bloquear», un bloqueo de Identity sin fecha de fin, que se confunde con el bloqueo temporal
+por intentos fallidos. [E01-HU13](../funcional/epicas/E01-acceso-y-cuentas/E01-HU13-desactivar-reactivar-y-desbloquear-cuentas.md)
+añade desactivar y reactivar (la cuenta inactiva de ADR-T-0005) y separa las dos situaciones. ¿Qué pasa con el bloqueo
+indefinido?
+
+### Opciones consideradas
+
+1. Sustituirlo por la cuenta inactiva: se retira «Bloquear» y las cuentas bloqueadas así pasan a inactivas con una migración.
+2. Conservar «Bloquear» junto a «Desactivar».
+
+### Resultado de la decisión
+
+Opción elegida: «Sustituirlo por la cuenta inactiva», porque serían dos acciones casi iguales, contrario a que bloqueo temporal y
+cuenta inactiva sean situaciones distintas (RN2), y el listado de la historia no contempla esa situación (R5).
+
+#### Consecuencias de la decisión
+
+- Bueno, porque el bloqueo de Identity queda solo para el bloqueo temporal por intentos fallidos.
+- Neutral, porque las cuentas con el bloqueo indefinido pasan a inactivas al aplicar la migración, sin recuperar el acceso.
+
+### Más información
+
+- Sustituye a: —
+- Componentes afectados: `BloquearUsuarioCommand` (se retira), `DesactivarUsuarioCommand`, `ReactivarUsuarioCommand`,
+  `UsuariosController`, migración `BloqueoIndefinidoAInactiva`.
+- Relacionadas: [ADR-T-0005](#adr-t-0005-estado-de-la-cuenta-activainactiva-separado-del-bloqueo-de-identity).
+- Documentado en: "Administración de usuarios y roles" de `docs/dev-standards/backend.md`.
 
 ## Plantilla de una decisión
 

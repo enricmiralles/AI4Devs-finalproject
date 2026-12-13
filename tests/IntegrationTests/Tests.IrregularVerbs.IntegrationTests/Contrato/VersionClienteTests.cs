@@ -64,7 +64,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Contrato
         {
             // Una operación que escribe: el rechazo llega antes que el binding y que el handler.
             using var cliente = await NuevaSesionAsync();
-            var peticion = new HttpRequestMessage(HttpMethod.Post, "/api/usuarios/2147483647/bloqueo");
+            var peticion = new HttpRequestMessage(HttpMethod.Post, "/api/usuarios/2147483647/desactivacion");
             peticion.Headers.Add(VersionCliente.Cabecera, VersionNoAdmitida);
 
             var respuesta = await cliente.SendAsync(peticion);

@@ -57,7 +57,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Contrato
         {
             using var admin = await NuevoAdministradorAsync();
 
-            var respuesta = await admin.PostAsync("/api/usuarios/2147483647/bloqueo", null);
+            var respuesta = await admin.PostAsync("/api/usuarios/2147483647/desactivacion", null);
             string texto = await respuesta.Content.ReadAsStringAsync();
 
             Assert.Equal(HttpStatusCode.BadRequest, respuesta.StatusCode);

@@ -51,7 +51,7 @@ Un acceso correcto antes de llegar al límite SHALL volver a contar los intentos
 ### Requirement: Levantamiento del bloqueo antes de tiempo
 El bloqueo temporal SHALL poder levantarse antes de tiempo por el administrador (R6), al fijar una contraseña nueva con el
 enlace de recuperación (E01-HU04) y cuando el administrador restablece o fija la contraseña de la cuenta (E01-HU15); también
-al reactivar la cuenta (E01-HU13, fuera de este cambio) (R8). Tras levantarlo, la persona SHALL poder entrar enseguida.
+al reactivar la cuenta (E01-HU13 R3) (R8). Tras levantarlo, la persona SHALL poder entrar enseguida.
 
 #### Scenario: CA5 Desbloqueo por el administrador
 - **WHEN** el administrador desbloquea una cuenta bloqueada temporalmente antes de que pase el tiempo

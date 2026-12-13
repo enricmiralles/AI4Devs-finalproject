@@ -1,4 +1,4 @@
-using System.Net;
+﻿using System.Net;
 using System.Net.Http.Json;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
@@ -10,8 +10,8 @@ using UsuarioDominio = IrregularVerbs.Domain.Usuario.Usuario;
 namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
 {
     /// <summary>
-    /// E1.47 / E1.50: el Administrador edita los datos personales de una cuenta (<c>PUT /api/usuarios/{id}</c>) y la elimina
-    /// (<c>DELETE /api/usuarios/{id}</c>), como acción independiente del bloqueo.
+    /// E1.47: el Administrador edita los datos personales de una cuenta (<c>PUT /api/usuarios/{id}</c>). Las cuentas no se
+    /// eliminan (E01-HU13 R9): ese endpoint ya no existe.
     /// </summary>
     [Collection(IntegrationCollection.Name)]
     [Trait("Category", "Integration")]
@@ -64,62 +64,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
         }
 
         [Fact]
-        public async Task Eliminar_borra_la_cuenta_y_sus_tokens_dejan_de_renovarse()
-        {
-            using var admin = await NuevoAdministradorAsync();
-            string email = TestApp.EmailUnico("eliminar");
-            int id = await factory.CrearCuentaAsync(email);
-            using var sesion = await factory.IniciarSesionAsync(email);
-            TokensOidc tokens = await sesion.ObtenerTokensAsync(factory);
-
-            await (await admin.DeleteAsync($"/api/usuarios/{id}")).LeerSinDatosAsync();
-
-            Assert.Null(await BuscarAsync(admin, email));
-            using (var scope = factory.Services.CreateScope())
-            {
-                Assert.Null(await scope.ServiceProvider.GetRequiredService<UserManager<UsuarioDominio>>().FindByIdAsync(id.ToString()));
-            }
-
-            using var cliente = factory.CrearCliente();
-            Assert.False(await cliente.IntentarIniciarSesionAsync(email));
-
-            var renovacion = await cliente.PostAsync("/connect/token", new FormUrlEncodedContent(new Dictionary<string, string>
-            {
-                ["grant_type"] = "refresh_token",
-                ["client_id"] = "irregularverbs-wasm",
-                ["refresh_token"] = tokens.RefreshToken!,
-            }));
-            Assert.Equal(HttpStatusCode.BadRequest, renovacion.StatusCode);
-        }
-
-        [Fact]
-        public async Task Eliminar_es_independiente_del_bloqueo()
-        {
-            using var admin = await NuevoAdministradorAsync();
-            string email = TestApp.EmailUnico("eliminar-bloqueada");
-            int id = await factory.CrearCuentaAsync(email);
-
-            await (await admin.PostAsync($"/api/usuarios/{id}/bloqueo", null)).LeerSinDatosAsync();
-            Assert.True((await BuscarAsync(admin, email))!.Bloqueado);
-
-            await (await admin.DeleteAsync($"/api/usuarios/{id}")).LeerSinDatosAsync();
-
-            Assert.Null(await BuscarAsync(admin, email));
-        }
-
-        [Fact]
-        public async Task El_administrador_no_puede_eliminarse_a_si_mismo()
-        {
-            using var admin = await NuevoAdministradorAsync();
-            var propia = (await (await admin.GetAsync("/api/usuarios")).LeerAsync<AdministracionUsuariosDTO>()).Usuarios.Single(u => u.EsCuentaPropia);
-
-            var respuesta = await admin.DeleteAsync($"/api/usuarios/{propia.IdUsuario}");
-
-            Assert.Equal("UsuarioNoPuedeEliminarseASiMismo", (await respuesta.LeerPeticionInvalidaAsync()).CodigoError);
-        }
-
-        [Fact]
-        public async Task Solo_el_administrador_puede_editar_o_eliminar()
+        public async Task Solo_el_administrador_puede_editar()
         {
             string email = TestApp.EmailUnico("sin-rol");
             await factory.CrearCuentaAsync(email);
@@ -127,7 +72,20 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
             int otra = await factory.CrearCuentaAsync(TestApp.EmailUnico("otra"));
 
             Assert.Equal(HttpStatusCode.Forbidden, (await persona.PutAsJsonAsync($"/api/usuarios/{otra}", new EditarUsuarioRequest { Nombre = "X" })).StatusCode);
-            Assert.Equal(HttpStatusCode.Forbidden, (await persona.DeleteAsync($"/api/usuarios/{otra}")).StatusCode);
+        }
+
+        // E01-HU13 CA11: no hay endpoint para eliminar una cuenta.
+        [Fact]
+        public async Task Eliminar_una_cuenta_ya_no_existe_en_la_api()
+        {
+            using var admin = await NuevoAdministradorAsync();
+            string email = TestApp.EmailUnico("noeliminar");
+            int id = await factory.CrearCuentaAsync(email);
+
+            var respuesta = await admin.DeleteAsync($"/api/usuarios/{id}");
+
+            Assert.True(respuesta.StatusCode is HttpStatusCode.NotFound or HttpStatusCode.MethodNotAllowed);
+            Assert.NotNull(await BuscarAsync(admin, email));
         }
     }
 }

@@ -1,13 +1,12 @@
 using IrregularVerbs.Application.AdministracionUsuarios.Commands;
 using IrregularVerbs.Application.Interfaces;
-using IrregularVerbs.Domain.Usuario.Events;
 using IrregularVerbs.Shared.Exceptions;
 using Microsoft.AspNetCore.Identity;
 using UsuarioDominio = IrregularVerbs.Domain.Usuario.Usuario;
 
 namespace Tests.IrregularVerbs.UnitTests.Application.AdministracionUsuarios.Commands
 {
-    public class EliminarUsuarioCommandTests
+    public class DesactivarUsuarioCommandTests
     {
         private const int IdPropio = 1;
 
@@ -16,10 +15,10 @@ namespace Tests.IrregularVerbs.UnitTests.Application.AdministracionUsuarios.Comm
 
         private readonly ICurrentUser currentUser = Substitute.For<ICurrentUser>();
 
-        public EliminarUsuarioCommandTests()
+        public DesactivarUsuarioCommandTests()
         {
             this.currentUser.GetUserId(Arg.Any<CancellationToken>()).Returns(IdPropio);
-            this.userManager.DeleteAsync(Arg.Any<UsuarioDominio>()).Returns(IdentityResult.Success);
+            this.userManager.UpdateAsync(Arg.Any<UsuarioDominio>()).Returns(IdentityResult.Success);
         }
 
         private UsuarioDominio Cuenta(int id)
@@ -31,28 +30,41 @@ namespace Tests.IrregularVerbs.UnitTests.Application.AdministracionUsuarios.Comm
         }
 
         private Task Ejecutar(int id)
-            => new EliminarUsuarioCommandHandler(this.userManager, this.currentUser).Handle(new EliminarUsuarioCommand(id), CancellationToken.None);
+            => new DesactivarUsuarioCommandHandler(this.userManager, this.currentUser).Handle(new DesactivarUsuarioCommand(id), CancellationToken.None);
 
         [Fact]
-        public async Task Borra_la_cuenta_y_registra_el_evento_de_borrado()
+        public async Task Desactiva_otra_cuenta_sin_renovar_el_sello()
         {
             UsuarioDominio cuenta = Cuenta(2);
 
             await Ejecutar(2);
 
-            Assert.IsType<UsuarioEliminadoEvent>(Assert.Single(cuenta.Events));
-            await this.userManager.Received(1).DeleteAsync(cuenta);
+            Assert.False(cuenta.Activa);
+            await this.userManager.Received(1).UpdateAsync(cuenta);
+            await this.userManager.DidNotReceive().UpdateSecurityStampAsync(Arg.Any<UsuarioDominio>());
         }
 
         [Fact]
-        public async Task El_administrador_no_puede_eliminarse_a_si_mismo()
+        public async Task Puede_desactivar_la_cuenta_de_otro_administrador()
         {
-            Cuenta(IdPropio);
+            UsuarioDominio otroAdministrador = Cuenta(3);
+            this.userManager.IsInRoleAsync(otroAdministrador, "Administrador").Returns(true);
+
+            await Ejecutar(3);
+
+            Assert.False(otroAdministrador.Activa);
+        }
+
+        [Fact]
+        public async Task No_puede_desactivar_su_propia_cuenta()
+        {
+            UsuarioDominio cuenta = Cuenta(IdPropio);
 
             var ex = await Assert.ThrowsAsync<ValidationException>(() => Ejecutar(IdPropio));
 
-            Assert.Equal("UsuarioNoPuedeEliminarseASiMismo", ex.Codigo);
-            await this.userManager.DidNotReceive().DeleteAsync(Arg.Any<UsuarioDominio>());
+            Assert.Equal("UsuarioNoPuedeDesactivarseASiMismo", ex.Codigo);
+            Assert.True(cuenta.Activa);
+            await this.userManager.DidNotReceive().UpdateAsync(Arg.Any<UsuarioDominio>());
         }
 
         [Fact]
@@ -61,6 +73,17 @@ namespace Tests.IrregularVerbs.UnitTests.Application.AdministracionUsuarios.Comm
             var ex = await Assert.ThrowsAsync<ValidationException>(() => Ejecutar(99));
 
             Assert.Equal("UsuarioNoEncontrado", ex.Codigo);
+        }
+
+        [Fact]
+        public async Task Desactivar_una_cuenta_ya_inactiva_no_da_error()
+        {
+            UsuarioDominio cuenta = Cuenta(2);
+            cuenta.Desactivar();
+
+            await Ejecutar(2);
+
+            Assert.False(cuenta.Activa);
         }
     }
 }

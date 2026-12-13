@@ -12,7 +12,7 @@ using Microsoft.Extensions.Options;
 namespace IrregularVerbs.Application.AdministracionUsuarios.Queries
 {
     /// <summary>
-    /// Todas las cuentas para la pantalla de administración de usuarios, en cualquier estado (bloqueadas, con el email sin
+    /// Todas las cuentas para la pantalla de administración de usuarios, en cualquier estado (inactivas, bloqueadas, con el email sin
     /// confirmar, sin contraseña...), junto con la configuración que condiciona la pantalla.
     /// </summary>
     [AuthorizeActions(Rol.Administrador)]
@@ -23,9 +23,6 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Queries
 
     public class ListarUsuariosAdministracionQueryHandler : IRequestHandler<ListarUsuariosAdministracionQuery, AdministracionUsuariosDTO>
     {
-        /// <summary>A partir de este año el bloqueo se considera indefinido (el del Administrador acaba en DateTimeOffset.MaxValue).</summary>
-        private const int AnyoBloqueoIndefinido = 9000;
-
         private readonly IRepositoryUsuario repositoryUsuario;
         private readonly ICurrentUser currentUser;
         private readonly TimeProvider timeProvider;
@@ -72,8 +69,8 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Queries
                             Apellidos = c.Apellidos,
                             FechaAlta = c.FechaAlta,
                             EmailConfirmado = c.EmailConfirmado,
-                            Bloqueado = bloqueado,
-                            BloqueadoHasta = bloqueado && c.BloqueoHasta!.Value.Year < AnyoBloqueoIndefinido ? c.BloqueoHasta : null,
+                            Situacion = SituacionDe(c, bloqueado, this.autenticacionSettings.ExigeConfirmarEmail),
+                            BloqueadoHasta = bloqueado ? c.BloqueoHasta : null,
                             TienePassword = c.TienePassword,
                             DebeCambiarPassword = c.DebeCambiarPassword,
                             Proveedores = c.Proveedores.ToList(),
@@ -83,6 +80,22 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Queries
                     })
                     .ToList(),
             };
+        }
+
+        /// <summary>Mismo orden que el inicio de sesión: inactiva, pendiente de confirmar (si se exige), bloqueada, activa.</summary>
+        private static SituacionCuenta SituacionDe(UsuarioParaAdministracion cuenta, bool bloqueada, bool exigeConfirmarEmail)
+        {
+            if (!cuenta.Activa)
+            {
+                return SituacionCuenta.Inactiva;
+            }
+
+            if (exigeConfirmarEmail && !cuenta.EmailConfirmado)
+            {
+                return SituacionCuenta.PendienteConfirmarCorreo;
+            }
+
+            return bloqueada ? SituacionCuenta.BloqueadaTemporalmente : SituacionCuenta.Activa;
         }
     }
 }
