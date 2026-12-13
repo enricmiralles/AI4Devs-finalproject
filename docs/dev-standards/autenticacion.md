@@ -48,12 +48,20 @@ el log: los roles salen solo de la asignación de roles de la cuenta.
 
 **Revocación de sesiones.** Bloquear una cuenta, exigir el cambio de contraseña, restablecerla y todo lo que renueva el sello de
 seguridad (cambio de contraseña, 2FA, quitar un login externo...) cierra sus sesiones:
+- **Cuenta inactiva** (`Usuario.Activa = false`, ver "Cuenta inactiva y orden de los mensajes de acceso"): mismo efecto que un
+  bloqueo, pero sin renovar el sello; la rechaza `SignInManagerPlataforma`, de modo que la cookie cae en la siguiente
+  revalidación y los refresh tokens al instante (`Exchange` usa `CanSignInAsync`).
 - **Refresh tokens y códigos de autorización: al instante.** `ConstruirIdentidadAsync` (`AuthorizationController`) guarda el sello
   solo en el código y el refresh token (nunca en access ni ID tokens). `Exchange` rechaza con `invalid_grant` un código o refresh
   token con sello distinto (o sin él), o de una cuenta que no puede iniciar sesión o está bloqueada, también por intentos fallidos.
 - **Cookie y circuito de Blazor Server: como mucho en 1 minuto** (`IdentityRevalidatingAuthenticationStateProvider.Intervalo`,
   también usado por `SecurityStampValidatorOptions` en `Program.cs`). Cada revalidación consulta la BD.
 - **Access tokens ya emitidos: hasta que caducan** (JWT validados sin consultar la BD).
+
+**Páginas con sesión sin caché.** `UseSinCachePaginasAutenticadas` (`IrregularVerbsWeb/Infrastructure`, justo después de
+`UseAuthentication`) añade `Cache-Control: no-store` a las respuestas HTML de una persona con sesión, para que tras cerrar la
+sesión el botón Atrás no muestre una pantalla protegida desde la caché del navegador. No afecta a las anónimas, a la API ni a
+los recursos estáticos (no son HTML).
 
 Vincular un proveedor externo (`LinkExternalLoginCallbackCommand`) cierra solo la cookie externa (`IdentityConstants.ExternalScheme`):
 la sesión de la aplicación sigue abierta.
@@ -115,6 +123,20 @@ comprobación de arranque). Las páginas de Identity son estáticas en el servid
 `IOptions<AutenticacionSettings>`, sin pasar por la API. Sin proveedor real, "Iniciar sesión" no ofrece "¿Has olvidado tu
 contraseña?" y `Manage/Email` no ofrece cambiar el correo; "Enviar correo de verificación" solo aparece con proveedor real y
 `ExigeConfirmarEmail`. Los manejadores de `Manage/Email` repiten la comprobación.
+
+**Cuenta inactiva y orden de los mensajes de acceso.** ([ADR-T-0005](adr-tecnico.md#adr-t-0005-estado-de-la-cuenta-activainactiva-separado-del-bloqueo-de-identity))
+`Usuario.Activa` (por defecto `true`) es el estado «inactiva», distinto del bloqueo de Identity (`LockoutEnd`). Hoy solo se
+respeta al entrar: desactivar y reactivar es de E01-HU13 (`Usuario.Desactivar`/`Reactivar`). `SignInManagerPlataforma`
+(`AddSignInManager<T>` en `Program.cs`) rechaza las cuentas inactivas en `CanSignInAsync` (login y refresh tokens) y en
+`ValidateSecurityStampAsync` (revalidación de la cookie, también la de «recordarme»); el circuito de Blazor Server lo comprueba en
+`IdentityRevalidatingAuthenticationStateProvider`. `LoginHandler` aplica este orden (RN6 de E01-HU01):
+- El correo se recorta (sin espacios al principio ni al final) y se compara sin distinguir mayúsculas.
+- Con la contraseña **incorrecta**, o sin cuenta, siempre el acceso no válido, sin detallar el estado de la cuenta. El intento
+  cuenta para el bloqueo salvo que la cuenta ya esté bloqueada, y el que lo activa también muestra el acceso no válido.
+- Con la contraseña **correcta** y varias situaciones a la vez, solo la primera: 1) inactiva (`LoginResult.CuentaInactiva`, mensaje
+  `LoginCuentaInactiva`), 2) correo sin confirmar (solo si `ExigeConfirmarEmail`), 3) bloqueo temporal; después, el cambio
+  obligatorio de contraseña y, si no, la sesión (o 2FA). Una situación nueva que impida entrar MUST respetar esta regla y su lugar
+  en la lista.
 
 **Doble factor (2FA).** `/Account/Manage` permite activar una app de autenticación (TOTP), generar códigos de recuperación y
 desactivarla. `EnableAuthenticator.razor` muestra la clave y un QR del URI `otpauth://` generado en el servidor como SVG

@@ -748,4 +748,7 @@
   <data name="ConfirmarCorreoContinuar" xml:space="preserve">
     <value>Continuar</value>
   </data>
+  <data name="LoginCuentaInactiva" xml:space="preserve">
+    <value>Tu cuenta está inactiva y no puede iniciar sesión. Si crees que es un error, contacta con tu centro.</value>
+  </data>
 </root>

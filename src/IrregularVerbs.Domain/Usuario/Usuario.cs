@@ -55,6 +55,23 @@ namespace IrregularVerbs.Domain.Usuario
         /// </summary>
         public bool DebeCambiarPassword { get; private set; }
 
+        /// <summary>
+        /// Una cuenta inactiva no puede entrar (ni con contraseña ni con una sesión «recordarme» o un refresh token). Es un
+        /// estado propio, distinto del bloqueo de Identity (<c>LockoutEnd</c>). Desactivar y reactivar es de E01-HU13: aquí solo
+        /// se respeta el estado al entrar.
+        /// </summary>
+        public bool Activa { get; private set; } = true;
+
+        public void Desactivar()
+        {
+            this.Activa = false;
+        }
+
+        public void Reactivar()
+        {
+            this.Activa = true;
+        }
+
         public void ExigirCambioPassword()
         {
             this.DebeCambiarPassword = true;

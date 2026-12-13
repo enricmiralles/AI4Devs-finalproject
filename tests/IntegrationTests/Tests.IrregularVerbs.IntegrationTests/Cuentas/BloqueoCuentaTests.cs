@@ -23,9 +23,10 @@ namespace Tests.IrregularVerbs.IntegrationTests.Cuentas
                 Assert.Equal(HttpStatusCode.OK, fallido.StatusCode);
             }
 
+            // RN6 de E01-HU01: con la contraseña incorrecta siempre el acceso no válido, también en el intento que activa el
+            // bloqueo; el bloqueo solo se muestra con la contraseña correcta.
             var ultimo = await IniciarSesionAsync(cliente, email, "incorrecta");
-            Assert.Equal(HttpStatusCode.Redirect, ultimo.StatusCode);
-            Assert.Contains("Account/Lockout", ultimo.Headers.Location!.OriginalString);
+            Assert.Equal(HttpStatusCode.OK, ultimo.StatusCode);
 
             var correcta = await IniciarSesionAsync(cliente, email, TestApp.PasswordPorDefecto);
             Assert.Contains("Account/Lockout", correcta.Headers.Location?.OriginalString);

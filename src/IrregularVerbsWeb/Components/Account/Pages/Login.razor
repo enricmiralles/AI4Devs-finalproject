@@ -9,6 +9,7 @@
 
 
 @inject IMediator Mediator
+@inject IStringLocalizer<IrregularVerbs.Idioma.Textos> LocTextos
 @inject ILogger<Login> Logger
 @inject NavigationManager NavigationManager
 @inject IdentityRedirectManager RedirectManager
@@ -130,6 +131,11 @@
             RedirectManager.RedirectTo(
                 "Account/LoginWith2fa",
                 new() { ["returnUrl"] = ReturnUrl, ["rememberMe"] = Input.RememberMe });
+        }
+        else if (result.CuentaInactiva)
+        {
+            // Solo con la contraseña correcta (RN6 de E01-HU01): con una incorrecta, el acceso no válido.
+            errorMessage = LocTextos[nameof(IrregularVerbs.Idioma.Recursos.Textos.LoginCuentaInactiva)].Value;
         }
         else if (result.IsLockedOut)
         {

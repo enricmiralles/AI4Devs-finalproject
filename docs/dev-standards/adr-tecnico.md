@@ -14,6 +14,7 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-T-0002](#adr-t-0002-router-interactivo-global-y-caché-persistida-de-datos-maestros) | Router interactivo global y caché persistida de datos maestros | 2026-12-02 | Aceptada |
 | [ADR-T-0003](#adr-t-0003-invalidación-de-la-caché-del-cliente-coordinada-por-el-servidor-con-eventos-de-dominio-y-signalr) | Invalidación de la caché del cliente coordinada por el servidor con eventos de dominio y SignalR | 2026-12-02 | Aceptada |
 | [ADR-T-0004](#adr-t-0004-alta-de-cuentas-sin-autorregistro-con-la-autenticación-existente) | Alta de cuentas sin autorregistro con la autenticación existente | 2026-12-04 | Aceptada |
+| [ADR-T-0005](#adr-t-0005-estado-de-la-cuenta-activainactiva-separado-del-bloqueo-de-identity) | Estado de la cuenta (activa/inactiva) separado del bloqueo de Identity | 2026-12-13 | Aceptada |
 
 ## Decisiones
 
@@ -381,6 +382,46 @@ Opción elegida: «configurar la autenticación existente»:
 - Relacionadas: [ADR-N-0003](../funcional/adr-negocio.md#adr-n-0003-alta-de-cuentas-sin-autorregistro).
 - Documentado en: "Configuración de la autenticación" y "Correo verificado del proveedor externo" de
   `docs/dev-standards/autenticacion.md`.
+
+## ADR-T-0005: Estado de la cuenta (activa/inactiva) separado del bloqueo de Identity
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-13
+- **Decisores:** Responsable técnico del proyecto
+
+### Contexto y planteamiento del problema
+
+[E01-HU01](../funcional/epicas/E01-acceso-y-cuentas/E01-HU01-iniciar-y-cerrar-sesion.md) distingue una cuenta inactiva de una con
+bloqueo temporal (RN6, CA11): con la contraseña correcta cada una muestra su mensaje y, si coinciden, gana la inactiva. La base
+no tiene estado «inactiva»: `BloquearUsuarioCommand` fija `LockoutEnd = MaxValue`, que se ve como un bloqueo temporal.
+¿Cómo se representa el estado inactiva?
+
+### Opciones consideradas
+
+1. Propiedad propia `Usuario.Activa` (por defecto `true`), con migración.
+2. Reutilizar `LockoutEnd = MaxValue` de Identity.
+
+### Resultado de la decisión
+
+Opción elegida: «propiedad propia `Usuario.Activa`», porque la opción 2 no se distingue de un bloqueo temporal y rompe RN6 y
+CA11.
+
+#### Consecuencias de la decisión
+
+- Bueno, porque el estado inactiva se distingue del bloqueo temporal y cada uno tiene su mensaje y su prioridad.
+- Neutral, porque la migración `AnadirCuentaActiva` usa `defaultValue: true`: las cuentas existentes siguen entrando.
+- Neutral, porque se registra un `SignInManager` propio (`SignInManagerPlataforma`) que rechaza las cuentas inactivas en el
+  login, en la revalidación de la cookie y en los refresh tokens.
+- Neutral, porque `BloquearUsuarioCommand` no cambia: conviene reconciliarlo con el estado inactiva en E01-HU13, que también
+  gestiona desactivar y reactivar. Queda como pregunta abierta.
+
+### Más información
+
+- Sustituye a: —
+- Componentes afectados: `Usuario`, `UsuarioEntityConfiguration`, migración `AnadirCuentaActiva`, `LoginHandler`,
+  `SignInManagerPlataforma`, `IdentityRevalidatingAuthenticationStateProvider`, `Login.razor`.
+- Relacionadas: [ADR-N-0024](../funcional/adr-negocio.md#adr-n-0024-los-mensajes-que-impiden-entrar-solo-se-muestran-con-la-contraseña-correcta).
+- Documentado en: "Cuenta inactiva y orden de los mensajes de acceso" de `docs/dev-standards/autenticacion.md`.
 
 ## Plantilla de una decisión
 

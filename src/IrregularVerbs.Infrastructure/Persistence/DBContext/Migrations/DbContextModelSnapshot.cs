@@ -35,6 +35,11 @@ namespace IrregularVerbs.Infrastructure.Persistence.DBContext.Migrations
                     b.Property<int>("AccessFailedCount")
                         .HasColumnType("integer");
 
+                    b.Property<bool>("Activa")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true);
+
                     b.Property<string>("Apellidos")
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)");
