@@ -33,7 +33,6 @@ rules:
     - Una tarea por capa afectada, con el fichero de dev-standards que aplica.
     - Cada caso de uso lleva su marca de autorización, sus claves de texto en español y catalán, y sus tests.
     - Si cambia la API, incluir la subida de VersionCliente.Actual y de Version (api-cliente.md).
-    - Incluir la actualización de docs/dev-standards si el cambio altera una regla documentada.
 
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.

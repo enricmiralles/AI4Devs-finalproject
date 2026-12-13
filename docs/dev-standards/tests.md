@@ -16,8 +16,7 @@ SDK de .NET 10 `dotnet test` fallaría al mezclarlos y así se mantienen los fil
 `TestContext.Current.CancellationToken` a cada llamada). En xUnit v3, `IAsyncLifetime` devuelve `ValueTask` y hereda de
 `IAsyncDisposable`.
 Cada uno incluye una plantilla `SmokeTests.cs`: hay que sustituirla o ampliarla con tests reales.
-El cliente WASM (`IrregularVerbsWeb.Client`: servicios y páginas) no tiene todavía proyecto de unit tests: está
-pendiente. Mientras tanto, el contrato entre la API y el cliente se cubre con los tests de integración HTTP.
+El cliente WASM (`IrregularVerbsWeb.Client`: servicios y páginas) no tiene proyecto de unit tests: el contrato entre la API y el cliente se cubre con los tests de integración HTTP.
 
 | Proyecto | Ubicación | Alcance | Herramientas | Requiere |
 |---|---|---|---|---|

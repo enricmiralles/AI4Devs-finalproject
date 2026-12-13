@@ -89,7 +89,7 @@ clasificarse en uno de estos dos tipos:
   `[PersistentState]`, con las reglas de abajo. Se vuelven a pedir cada vez que se navega a la página.
 - **Datos generales o maestros** (los que se reutilizan en varias páginas: catálogos, listas para desplegables...): los
   guarda en caché el servicio del cliente y la página no los persiste (ni `[PersistentState]` ni guarda): los pide siempre
-  al servicio, que llama a la API solo la primera vez. Hoy ningún servicio de `main` lo hace; el ejemplo completo es el
+  al servicio, que llama a la API solo la primera vez. El ejemplo completo es el
   listado de clientes (`IClientesService.ListarAsync`, que usan las páginas `Clientes` y `Tareas`) de la rama [`Estructura-código-inicial---Carga-brownfield`](https://github.com/enricmiralles/AI4Devs-finalproject/tree/Estructura-c%C3%B3digo-inicial---Carga-brownfield)
   (ver "Rama de referencia con los agregados de demostración" en [backend.md](backend.md#rama-de-referencia-con-los-agregados-de-demostración)). Reglas del servicio:
   - Implementa `IServicioConCache` (`LimpiarCache`) y guarda el dato en una propiedad pública con `[PersistentState]`,
@@ -131,7 +131,7 @@ Reglas de los datos de la página:
 **Sincronización de la caché entre clientes.** El servidor avisa a los clientes conectados de los cambios de las entidades que
 guardan en caché, para que la vacíen y los cambios de otras personas se vean al navegar, sin recargar (ver
 [ADR-T-0003](adr-tecnico.md#adr-t-0003-invalidación-de-la-caché-del-cliente-coordinada-por-el-servidor-con-eventos-de-dominio-y-signalr)).
-Es opcional por entidad y hoy no está activada para ninguna: `main` conserva toda la infraestructura (pasos 3 y 4, con
+Es opcional por entidad: `main` conserva toda la infraestructura (pasos 3 y 4, con
 `EntidadSincronizada` vacío) y el ejemplo completo, con la entidad `Clientes`, está en la rama [`Estructura-código-inicial---Carga-brownfield`](https://github.com/enricmiralles/AI4Devs-finalproject/tree/Estructura-c%C3%B3digo-inicial---Carga-brownfield)
 (ver "Rama de referencia con los agregados de demostración" en [backend.md](backend.md#rama-de-referencia-con-los-agregados-de-demostración); los nombres de los pasos 1 y 2 son los de esa rama). Recorrido del aviso:
 1. **Dominio.** El agregado registra un evento de cambio en cada alta, modificación o baja, con `TipoCambioEntidad`

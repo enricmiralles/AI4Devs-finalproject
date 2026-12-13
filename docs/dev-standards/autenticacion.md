@@ -58,7 +58,7 @@ seguridad (cambio de contraseña, 2FA, quitar un login externo...) cierra sus se
   también usado por `SecurityStampValidatorOptions` en `Program.cs`). Cada revalidación consulta la BD.
 - **Access tokens ya emitidos: hasta que caducan** (JWT validados sin consultar la BD).
 
-Restablecer la contraseña también **levanta el bloqueo temporal** de la cuenta y reinicia su recuento de intentos (E01-HU02, R8),
+Restablecer la contraseña también **levanta el bloqueo temporal** de la cuenta y reinicia su recuento de intentos,
 para que la persona entre enseguida con la nueva: lo hacen el Administrador (`RestablecerPasswordUsuarioCommand`) y el enlace de
 recuperación (`ResetPasswordCommand`, solo si la contraseña nueva se acepta). Todos usan `LevantarBloqueo.AplicarAsync`
 (`IrregularVerbs.Application/Usuario`), igual que `DesbloquearUsuarioCommand`.
@@ -91,7 +91,7 @@ Inicialmente no hay clientes de servicio (`client_credentials`). `OpenIddctWorke
 de servicio real se añade a partir de él, con su propia sección de configuración.
 
 **Scopes.** Llamar a `/api/*` con Bearer exige el scope `api`: el cliente Blazor lo tiene permitido y MUST pedirlo, igual que
-cualquier cliente de servicio. **Pendiente de decidir** qué scopes exigirá cada acción: hoy todas exigen `api`.
+cualquier cliente de servicio. Todas las acciones exigen `api`.
 
 **PKCE.** El servidor no lo exige a todos los clientes (`RequireProofKeyForCodeExchange` no está activado), para mantener la
 compatibilidad con clientes externos sin PKCE. Cada cliente SHOULD exigirlo con `Requirements.Features.ProofKeyForCodeExchange`
@@ -100,7 +100,7 @@ en su alta, como los del seed, y un cliente público nuevo SHOULD llevarlo siemp
 
 **Consentimiento OAuth.** `AuthorizationController.Authorize` respeta el `ConsentType` de cada cliente. Los implícitos (los del
 seed) no ven pantalla; uno con `ConsentType.Explicit` o `Systematic` pasa por `/Account/Consentimiento`
-(`Components/Account/Pages/Consentimiento.razor`, estática y con `AuthLayout`). Hoy ningún cliente del seed lo es.
+(`Components/Account/Pages/Consentimiento.razor`, estática y con `AuthLayout`).
 - El controller redirige con un token cifrado de 10 minutos (`TokenConsentimientoOAuth`, como `TokenCuenta`) con cliente, cuenta,
   scopes y parámetros; la página lo lee con `ObtenerConsentimientoOAuthQuery` y muestra los permisos traducidos (claves
   `Consentimiento*` y `Scope*` de `Textos`; un scope nuevo necesita su clave `Scope<Nombre>` y su rama en `DescripcionScope`).
@@ -123,8 +123,8 @@ seed) no ven pantalla; uno con `ConsentType.Explicit` o `Systematic` pasa por `/
   el Administrador. La factoría de integración lo fuerza a `true` para probar el registro (ver [tests.md](tests.md)).
 - `Bloqueo:IntentosMaximos` y `Bloqueo:MinutosBloqueo`: bloqueo temporal por intentos fallidos (5 y 15 por defecto). El intento
   que lo activa muestra el acceso no válido, como cualquier contraseña incorrecta; el mensaje de bloqueo solo se ve con la
-  contraseña correcta (E01-HU01 RN6). Lo levantan el paso del tiempo, el desbloqueo del Administrador o una contraseña nueva.
-  Todo flujo nuevo que fije la contraseña de otra persona o reactive su cuenta (E01-HU04, E01-HU13, E01-HU15) MUST llamar a
+  contraseña correcta. Lo levantan el paso del tiempo, el desbloqueo del Administrador o una contraseña nueva.
+  Todo flujo nuevo que fije la contraseña de otra persona o reactive su cuenta MUST llamar a
   `LevantarBloqueo.AplicarAsync` tras el cambio.
 - `RecuperacionPassword:MinutosEnlace`: minutos que vale el enlace de recuperación de contraseña (30 por defecto; el arranque
   falla si es 0 o menos). Solo afecta a ese enlace: los de confirmación y cambio de correo siguen con la duración de Identity.
@@ -135,11 +135,11 @@ comprobación de arranque). Las páginas de Identity son estáticas en el servid
 contraseña?". «Mi cuenta» ya no ofrece cambiar el correo (ver "Mi cuenta").
 
 **Cuenta inactiva y orden de los mensajes de acceso.** ([ADR-T-0005](adr-tecnico.md#adr-t-0005-estado-de-la-cuenta-activainactiva-separado-del-bloqueo-de-identity))
-`Usuario.Activa` (por defecto `true`) es el estado «inactiva», distinto del bloqueo de Identity (`LockoutEnd`). Hoy solo se
-respeta al entrar: desactivar y reactivar es de E01-HU13 (`Usuario.Desactivar`/`Reactivar`). `SignInManagerPlataforma`
+`Usuario.Activa` (por defecto `true`) es el estado «inactiva», distinto del bloqueo de Identity (`LockoutEnd`); se cambia con
+`Usuario.Desactivar`/`Reactivar`. `SignInManagerPlataforma`
 (`AddSignInManager<T>` en `Program.cs`) rechaza las cuentas inactivas en `CanSignInAsync` (login y refresh tokens) y en
 `ValidateSecurityStampAsync` (revalidación de la cookie, también la de «recordarme»); el circuito de Blazor Server lo comprueba en
-`IdentityRevalidatingAuthenticationStateProvider`. `LoginHandler` aplica este orden (RN6 de E01-HU01):
+`IdentityRevalidatingAuthenticationStateProvider`. `LoginHandler` aplica este orden:
 - El correo se recorta (sin espacios al principio ni al final) y se compara sin distinguir mayúsculas.
 - Con la contraseña **incorrecta**, o sin cuenta, siempre el acceso no válido, sin detallar el estado de la cuenta. El intento
   cuenta para el bloqueo salvo que la cuenta ya esté bloqueada, y el que lo activa también muestra el acceso no válido.
@@ -148,15 +148,12 @@ respeta al entrar: desactivar y reactivar es de E01-HU13 (`Usuario.Desactivar`/`
   obligatorio de contraseña y, si no, la sesión (o 2FA). Una situación nueva que impida entrar MUST respetar esta regla y su lugar
   en la lista.
 
-**Cambio obligatorio de contraseña.** (E01-HU03) `Usuario.DebeCambiarPassword` marca las cuentas que deben cambiarla; lo ponen la
+**Cambio obligatorio de contraseña.** `Usuario.DebeCambiarPassword` marca las cuentas que deben cambiarla; lo ponen la
 alta por invitación, el restablecimiento y la orden del Administrador, y solo se quita cambiando la contraseña.
 - Con la contraseña correcta, `LoginHandler` no inicia la sesión: devuelve un `TokenCambioPassword` (30 minutos) y `Login.razor`
   lleva a `/Account/CambioPasswordObligatorio?t=...`. Hasta cambiarla no hay sesión, así que ninguna pantalla protegida se
-  puede usar (pide iniciar sesión) y al volver a entrar con contraseña se vuelve a pedir el cambio. Con Google no se pide
-  (E10-HU01).
-- La contraseña nueva solo exige 6 caracteres (`RequiredLength` de Identity y `SetPasswordInputModel`) escritos dos veces
-  igual; **no** se exige que sea distinta de la actual ni de la temporal. Si no cumple, se muestra el motivo y la marca se
-  conserva.
+  puede usar (pide iniciar sesión) y al volver a entrar con contraseña se vuelve a pedir el cambio. Con Google no se pide.
+- Las reglas de la contraseña nueva son comportamiento: spec `cambio-obligatorio-de-contrasena` de `openspec/specs/`.
 - `CambiarPasswordObligatorioHandler` y `ValidarTokenCambioPasswordQuery` tratan como token no válido una cuenta sin la marca o
   que ya no puede entrar (inactiva, sin confirmar si se exige, o bloqueada), antes de tocar la contraseña
   (`CambioPasswordObligatorio.PuedeCambiarAsync`). La página muestra «enlace no válido» y vuelve al inicio de sesión, que da el
@@ -164,7 +161,7 @@ alta por invitación, el restablecimiento y la orden del Administrador, y solo s
 - Al cambiarla, `ResetPasswordAsync` renueva el sello de seguridad: se cierran las demás sesiones según "Revocación de
   sesiones" (refresh tokens al instante, cookies en ≤ 1 minuto).
 
-**Recuperación de la contraseña olvidada.** (E01-HU04) `ForgotPassword` y `ResetPassword` (páginas estáticas de Identity, con
+**Recuperación de la contraseña olvidada.** `ForgotPassword` y `ResetPassword` (páginas estáticas de Identity, con
 `ForgotPasswordCommand` y `ResetPasswordCommand`; sin `/api/*`).
 - **Duración.** El token del enlace lo genera `ProveedorTokenRecuperacionPassword` (`IrregularVerbsWeb/Infrastructure`, asignado a
   `Tokens.PasswordResetTokenProvider`): una sola vez, caduca a los `MinutosEnlace` y usa el `TimeProvider` de la app, que el
@@ -172,7 +169,7 @@ alta por invitación, el restablecimiento y la orden del Administrador, y solo s
   obligatorio de contraseña o cambio de correo).
 - **Enlace vigente.** Tras enviar el correo, `ForgotPasswordHandler` guarda en `AspNetUserTokens` (`EnlaceRecuperacionVigente`) la
   fecha del envío y el sello. Mientras no haya caducado y el sello sea el mismo, no se envía otro y la página avisa (revela que
-  el correo tiene cuenta: excepción aceptada, RN6). `ResetPasswordHandler` borra el registro al fijar la contraseña. Sin
+  el correo tiene cuenta: excepción aceptada). `ResetPasswordHandler` borra el registro al fijar la contraseña. Sin
   cuenta o con la cuenta pendiente de confirmar no se envía ni se registra nada y el mensaje es el mismo.
 - **Dirección del enlace.** Se construye con `IDireccionPublica` (`Server:BaseURL`), no con el host de la petición
   ([ADR-T-0006](adr-tecnico.md#adr-t-0006-los-enlaces-de-los-correos-se-construyen-con-serverbaseurl-no-con-el-host-de-la-petición)).
@@ -181,15 +178,12 @@ alta por invitación, el restablecimiento y la orden del Administrador, y solo s
 - **Al fijar la contraseña** se quita `DebeCambiarPassword`, se levanta el bloqueo y se cierran las demás sesiones (ver
   "Revocación de sesiones"); `Activa` no cambia, así que una cuenta inactiva sigue sin poder entrar.
 
-**Mi cuenta.** (E01-HU05) `/Account/Manage` (también `/Account/Manage/ChangePassword`, `Manage/ChangePassword.razor`) es la única
-opción de la cuenta de una persona: cambiar su contraseña (la actual y la nueva escrita dos veces, con las reglas de Identity).
-`ChangePasswordHandler` quita la marca `DebeCambiarPassword` y refresca la cookie de la sesión actual (`RefreshSignInAsync`);
-el sello renovado cierra las demás sesiones según "Revocación de sesiones". No existen, ni se ofrecen, el perfil (teléfono), el
-cambio de correo, la verificación en dos pasos (se eliminaron las páginas y los commands de TOTP; `LoginWith2fa` y
-`LoginWithRecoveryCode` se conservan sin cuentas que las usen), descargar o eliminar los datos de la cuenta. La plataforma no
-guarda el teléfono (la migración `VaciarTelefonoYDosFactores` vació el existente y los datos de 2FA). Vincular cuentas externas
-(`Manage/ExternalLogins`) está fuera de «Mi cuenta» hasta E10-HU03: sus páginas se conservan, pero
-`DisponibilidadPaginasCuenta` responde 404 (`PaginasPendientesDeAccesoExterno`; al implementar E10-HU03 se quitan de esa lista).
+**Mi cuenta.** `/Account/Manage` y `Manage/ChangePassword.razor` solo ofrecen cambiar la contraseña: `ChangePasswordHandler`
+quita la marca `DebeCambiarPassword` y refresca la cookie de la sesión actual (`RefreshSignInAsync`); el sello renovado cierra
+las demás sesiones según "Revocación de sesiones". La plataforma no guarda el teléfono ni ofrece 2FA, cambio de correo ni
+descarga o borrado de datos de la cuenta. `LoginWith2fa`, `LoginWithRecoveryCode` y `Manage/ExternalLogins` se conservan sin
+enlazar: `DisponibilidadPaginasCuenta` responde 404 en las de `PaginasPendientesDeAccesoExterno`. Qué ve la persona en «Mi
+cuenta» es comportamiento: spec `mi-cuenta` de `openspec/specs/`.
 
 **Disponibilidad de las páginas de cuenta.** `DisponibilidadPaginasCuenta` (`Components/Account`), un middleware previo a la
 autenticación, redirige al login o responde 404 en las páginas que no tienen sentido con la configuración; sin proveedor de correo
