@@ -80,7 +80,7 @@ requests a la vez sobre el mismo `DbContext` scoped. `CoordinadorTransacciones` 
   se combinan con AND (un OR va dentro de la política). Sin sesión, 401; si no se cumple, 403 (incluido `client_credentials`).
 - `[RequiereUsuario]`: sin rol ni política, pero la sesión debe ser de una persona con cuenta. Es la marca de cualquier request
   que lea la cuenta actual (`ICurrentUser.GetUserId`). Sin sesión, 401; con la de una aplicación, 403.
-- `[RequiereSesion]`: basta una sesión, de persona o de aplicación. Hoy no la usa ningún request.
+- `[RequiereSesion]`: basta una sesión, de persona o de aplicación.
 - `[SinReglasAcceso("motivo")]`: no se comprueba nada y el motivo es obligatorio (flujos de `Usuario/Auth`, commands de log,
   `ObtenerVersionQuery`). No se combina con las otras.
 
@@ -149,45 +149,38 @@ avisa a los circuitos de Server.
 **CORS y Swagger.** `Program.cs` registra `_myAllowSpecificOrigins`, que admite cualquier origen, cabecera y método; un proyecto
 real SHOULD restringirla con `WithOrigins(...)`. En `Development`, `/swagger` muestra el documento `api` (todos los endpoints);
 fuera, `/swagger-info` solo muestra el documento `public` (controllers o acciones con
-`[ApiExplorerSettings(GroupName = "public")]`, hoy ninguno). El botón "Authorize" usa `authorization_code` con el cliente
+`[ApiExplorerSettings(GroupName = "public")]`). El botón "Authorize" usa `authorization_code` con el cliente
 `irregularverbs`, PKCE y el scope `api` (`ConfigurarOAuthSwagger`).
 
 ## Administración de usuarios y roles
 
 **Usuarios.** `/usuarios` (solo Administrador) y `UsuariosController` (`/api/usuarios`) listan las cuentas y permiten crear (con
-contraseña inicial si hay usuarios locales), editar el nombre y los apellidos (`EditarUsuarioCommand`; la plataforma no guarda el teléfono, E01-HU05), bloquear, desbloquear, eliminar
+contraseña inicial si hay usuarios locales), editar el nombre y los apellidos (`EditarUsuarioCommand`), bloquear, desbloquear, eliminar
 (`EliminarUsuarioCommand`), exigir el cambio de contraseña (`Usuario.DebeCambiarPassword`) y restablecerla.
 - Bloquear conserva la cuenta; eliminar la borra con sus roles, claims, logins y tokens de Identity (en cascada). El
   Administrador no puede bloquearse ni eliminarse a sí mismo.
-- Antes de borrar una cuenta (solo la borra el Administrador: «Mi cuenta» no ofrece eliminar la propia), `Usuario.PrepararBorrado` registra
-  `UsuarioEliminadoEvent` (se publica antes del `DELETE`). Hoy no hay handler: un agregado con relación real con la cuenta lo
+- Antes de borrar una cuenta (solo la borra el Administrador), `Usuario.PrepararBorrado` registra
+  `UsuarioEliminadoEvent` (se publica antes del `DELETE`). Un agregado con relación real con la cuenta lo
   atenderá para rechazar el borrado con su propia clave.
 - El listado se filtra en la página por estado ("Activos" por defecto, "Bloqueados", "Todos"), rol y texto.
   `IRepositoryUsuario` solo tiene lo que no ofrece `UserManager` (`Get` por nombre de usuario y `ListarParaAdministracion`);
   altas, modificaciones y borrados usan `UserManager`. Los commands están en `IrregularVerbs.Application/AdministracionUsuarios`.
 - Las contraseñas enviadas por correo (alta y restablecimiento) las genera `GeneradorPassword` y las envía `ICorreoCredenciales`
   (solo con proveedor de correo real; los tests usan `factory.Correo`, `UltimaPasswordEnviada` y `FallarEnviosA`).
-- **Alta de cuentas** (`CrearUsuarioCommand`, E01-HU06): correo, nombre y apellidos obligatorios, de 200 caracteres como máximo
-  (DTO y command, que repite las reglas con `ValidationException`); el correo se recorta y se guarda en minúsculas; un correo que
-  ya tiene cuenta (también inactiva) da `UsuarioEmailEnUso` sin cambiar nada ni enviar nada. La forma de alta se elige en el modal:
-  **invitación** (contraseña aleatoria enviada por correo, marca de cambio obligatorio, solo con proveedor de correo real) o
-  **contraseña permanente** (E01-HU07: la escribe el Administrador dos veces, de 6 a 100 caracteres, sin marca de cambio y sin
-  enviarla por correo; no depende del proveedor de correo). No hay otra forma: exigir el cambio a una cuenta existente se hace
-  desde el listado. En ambas formas el Administrador puede elegir los perfiles de la cuenta (E01-HU08: `CrearUsuarioRequest.Roles`,
-  una casilla por rol de `RolesDisponibles`; ninguno por defecto): `CrearUsuarioCommand` los normaliza con `RolesSolicitados`
-  (rol desconocido → `RolDesconocido` antes de crear nada) y los asigna tras crear la cuenta, en la misma transacción; un correo
-  con cuenta sigue dando `UsuarioEmailEnUso` sin tocar sus roles. Si la instalación exige confirmar el correo (`ExigeConfirmarEmail`), la cuenta nace sin confirmar y se envía
-  el correo de confirmación, con el enlace construido con `IDireccionPublica` (`EnlaceConfirmacionCorreo`, ADR-T-0006), en
-  cualquiera de las dos formas; sin esa exigencia, la invitación queda confirmada (la contraseña solo llega a ese buzón). Los envíos van dentro de la transacción y un
-  fallo se registra y sale como `UsuarioCorreoNoEnviado`: la cuenta no se crea. El enlace al inicio de sesión del correo de
-  credenciales también usa `IDireccionPublica`.
+- **Alta de cuentas** (`CrearUsuarioCommand`): el command repite con `ValidationException` las reglas del DTO; el correo se
+  recorta y se guarda en minúsculas; uno que ya tiene cuenta (también inactiva) da `UsuarioEmailEnUso` sin cambiar ni enviar
+  nada. Los perfiles solicitados (`CrearUsuarioRequest.Roles`) se normalizan con `RolesSolicitados` (rol desconocido →
+  `RolDesconocido` antes de crear nada) y se asignan tras crear la cuenta, en la misma transacción. Los envíos de correo (el de
+  confirmación, con el enlace construido con `IDireccionPublica`, y el de credenciales) van dentro de la transacción: un fallo
+  se registra y sale como `UsuarioCorreoNoEnviado`, y la cuenta no se crea. Las formas de alta y sus reglas son
+  comportamiento: están en la spec `alta-de-cuentas` de `openspec/specs/`.
 - Las páginas a las que se llega tras demostrar ser titular de la cuenta ("Confirma tu correo", "Cambia tu contraseña") usan un
   token cifrado de 30 minutos que hereda de `TokenCuenta`, con un propósito distinto por página.
 
-**Roles.** El catálogo es el enum `IrregularVerbs.Shared.Rol` (`Administrador` y `Profesor`; en la interfaz se llaman «perfiles»). Se gestionan solo desde `/usuarios`: el
+**Roles.** El catálogo es el enum `IrregularVerbs.Shared.Rol` (en la interfaz se llaman «perfiles»). Se gestionan solo desde `/usuarios`: el
 botón "Roles" abre `RolesUsuarioModal` (sobre `ModalBootstrap`) con un switch por rol y guarda el conjunto final con
 `PUT /api/usuarios/{idUsuario}/roles` (`ActualizarRolesUsuarioCommand`), que comprueba todas las reglas antes de escribir y, si
-alguna rechaza, deja los roles intactos. Si cambia algún rol (E01-HU09), el command renueva el sello de seguridad y cierra las sesiones de la cuenta (ver "Revocación de sesiones" en [autenticacion.md](autenticacion.md)); sin cambios no toca nada. Vale también para la cuenta propia.
+alguna rechaza, deja los roles intactos. Si cambia algún rol, el command renueva el sello de seguridad y cierra las sesiones de la cuenta (ver "Revocación de sesiones" en [autenticacion.md](autenticacion.md)); sin cambios no toca nada. Vale también para la cuenta propia.
 - Quien opera no puede retirarse el rol Administrador (`RolAdministradorPropio`; el switch sale desactivado), así que siempre
   queda un administrador. Un rol desconocido rechaza todo el conjunto (`RolDesconocido`).
 - **Añadir un rol:** un valor en `Rol` (su nombre es el del rol de Identity) y la clave `Rol<Nombre>` en `Textos.resx`,
@@ -214,7 +207,7 @@ alguna rechaza, deja los roles intactos. Si cambia algún rol (E01-HU09), el com
 | `LogPerformance` | `Success`/`Errors` → `Enabled` y `SaveContent` | correctas sin contenido; errores con contenido |
 | `SignalR:Enabled` | Registra SignalR y el hub `/IrregularVerbsHub` | `true` |
 | `LogsCliente:PeticionesPorMinuto` | Límite de `/api/logs-cliente` (ver [frontend.md](frontend.md)) | `60` |
-| `Version` | Versiones admitidas del cliente WebAssembly (ver [api-cliente.md](api-cliente.md)) | `[ "20261213" ]` |
+| `Version` | Versiones admitidas del cliente WebAssembly (ver [api-cliente.md](api-cliente.md)) | una lista `yyyyMMdd` |
 
 **Correo.** `IEmailClient` (en `IrregularVerbs.Application/Interfaces`, implementado en `IrregularVerbs.Infrastructure/Mail`)
 depende de `EmailProvider:Provider`; con `None` no se envía nada:
