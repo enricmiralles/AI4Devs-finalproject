@@ -90,10 +90,15 @@ poder entrar, de ninguna forma, hasta confirmarlo (R7).
 - **THEN** la persona recibe también el correo de confirmación y no puede entrar hasta que lo confirma
 
 ### Requirement: Alta atómica con el envío del correo
-Si el correo de invitación no se puede enviar, la cuenta SHALL NOT crearse y el administrador SHALL ver un mensaje de error
-(R10).
+Si el correo de invitación no se puede enviar, o el de confirmación cuando la instalación exige confirmar el correo, la
+cuenta SHALL NOT crearse y el administrador SHALL ver un mensaje de error (R10).
 
 #### Scenario: CA9 Fallo al enviar el correo
 - **GIVEN** un correo de invitación que no se puede enviar
+- **WHEN** el administrador crea una cuenta por invitación
+- **THEN** ve un mensaje de error y la cuenta no se crea
+
+#### Scenario: CA11 Fallo al enviar el correo de confirmación
+- **GIVEN** una instalación que exige confirmar el correo y un correo de confirmación que no se puede enviar
 - **WHEN** el administrador crea una cuenta por invitación
 - **THEN** ve un mensaje de error y la cuenta no se crea

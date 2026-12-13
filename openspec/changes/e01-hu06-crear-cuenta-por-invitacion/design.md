@@ -63,9 +63,7 @@ de cuenta pendiente y el reenvío de la confirmación (E01-HU17); cambiar la lon
      confirmación es el mismo para todas las formas de alta.
 5. **Error de envío (R10, CA9).** El command envuelve cada envío en `try`/`catch`: registra la excepción con `ILogger` y lanza
    `ValidationException("UsuarioCorreoNoEnviado")` sin excepción interna (api-cliente.md). `TransactionPipeline` hace rollback:
-   la cuenta no se crea y el modal muestra el mensaje. Se aplica también al correo de confirmación: **hueco señalado** en la
-   historia (R10 solo habla del de invitación; E01-HU07 R2 sí lo dice para la confirmación); se aplica igual por coherencia y
-   se pide al usuario que lo confirme en la historia.
+   la cuenta no se crea y el modal muestra el mensaje. Se aplica igual al correo de confirmación (R10, CA11).
 6. **Enlaces con la dirección pública.** `CorreoCredenciales` construye el enlace al inicio de sesión con `IDireccionPublica` en
    lugar del host de la petición, como el correo de confirmación de la decisión 4. Aplica el criterio de ADR-T-0006 a los correos
    de alta; no hace falta un ADR nuevo (la decisión ya es esa; su consecuencia «por ahora solo recuperación» queda ampliada).
