@@ -71,6 +71,42 @@
             "problemMatcher": []
         },
         {
+            // Local + BD en Docker: levanta solo el servicio db (conserva el volumen) y para el contenedor web si estuviera en
+            // marcha, porque usa los mismos puertos (7087/5096) que la web local.
+            "label": "local: levantar BD (docker)",
+            "type": "shell",
+            "command": "docker compose stop web && docker compose up -d --wait db",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": []
+        },
+        {
+            // Web en local con hot reload (`dotnet watch run`, perfil https de launchSettings.json: abre el navegador) contra la
+            // BD de Docker (localhost:15432). Tarea en segundo plano: termina de "arrancar" cuando la app escucha.
+            "label": "local: dotnet watch",
+            "type": "shell",
+            "command": "${workspaceFolder}/.vscode/dotnet-watch-local.sh",
+            "options": { "cwd": "${workspaceFolder}" },
+            "dependsOn": [ "local: levantar BD (docker)" ],
+            "isBackground": true,
+            "problemMatcher": {
+                "owner": "dotnet-watch",
+                "pattern": { "regexp": "^(.*)\\((\\d+),(\\d+)\\): (error|warning) (\\w+): (.*)$", "file": 1, "line": 2, "column": 3, "severity": 4, "code": 5, "message": 6 },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "dotnet watch .*(Building|Started|Hot reload)",
+                    "endsPattern": "Now listening on: https"
+                }
+            },
+            "presentation": { "reveal": "always", "panel": "dedicated" }
+        },
+        {
+            "label": "local: parar BD",
+            "type": "shell",
+            "command": "docker compose stop db",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": []
+        },
+        {
             // Conserva la BD (volumen irregularverbs-postgresql-pgdata).
             "label": "docker: parar",
             "type": "shell",
