@@ -65,7 +65,8 @@ Los prompts MUST NOT incluir información confidencial (ver "Reglas de proceso" 
 `funcional/prd.md` describe el producto que se va a construir desde el punto de vista de negocio. MUST NOT contener detalles
 técnicos (tecnologías, arquitectura, base de datos, API): esos van en `dev-standards/adr-tecnico.md` y en las instrucciones de código.
 Es un documento vivo: se actualiza cuando cambia la visión o el alcance, y cada cambio se anota en su historial. Si el
-cambio responde a una decisión, se registra también en `funcional/adr-negocio.md` y el PRD la enlaza.
+cambio responde a una decisión que merece un ADR (ver "Cuándo se registra un ADR de negocio"), se registra también en
+`funcional/adr-negocio.md` y el PRD la enlaza.
 
 ## Reglas de los ADR
 
@@ -73,6 +74,18 @@ Los ADR siguen el formato [MADR 4.0](https://adr.github.io/madr/) (Markdown Arch
 títulos de las secciones en español. Hay dos registros, cada uno en un único documento:
 `funcional/adr-negocio.md` (negocio) y `dev-standards/adr-tecnico.md` (técnico). Cada documento tiene su índice, una sección por
 decisión y, al final, la plantilla de una decisión.
+
+**Cuándo se registra un ADR de negocio.** Un ADR de negocio solo recoge una decisión en la que se han valorado de verdad
+alternativas distintas y que no queda ya especificada en una historia de usuario.
+- Se registra si se discutieron al menos dos opciones viables con consecuencias distintas para el producto (alcance,
+  orden de las épicas, criterios que afectan a varias historias, riesgos aceptados...) y se eligió una.
+- MUST NOT registrarse una decisión menor de funcionamiento ni una regla que se deriva de la propia definición de una
+  historia (qué mensaje se muestra, qué pasa en un caso límite, cómo se cambia un dato, cuándo se cierran las sesiones...):
+  se escribe en los requerimientos, las reglas de negocio o los criterios de aceptación de la historia, y se anota en
+  su historial. Cambiarla después es modificar la historia, no sustituir un ADR.
+- Tampoco se registra un ADR para precisar o completar otro sin alternativas nuevas («mantener el anterior» frente a
+  «sustituirlo» no son alternativas): el detalle va a las historias.
+- En caso de duda, el agente pregunta al usuario si la decisión merece un ADR antes de proponerlo.
 
 **Formato.**
 - Cada decisión es una sección `## ADR-N-nnnn: <título>` (negocio) o `## ADR-T-nnnn: <título>` (técnico) de su documento,
@@ -124,7 +137,8 @@ decisión y, al final, la plantilla de una decisión.
   `funcional/epicas/README.md` y a la lista de épicas del PRD.
 - El orden de implementación de las épicas lo fijan la prioridad de la lista de épicas del PRD y el orden de
   dependencia del índice de épicas. Un cambio de ese orden o del alcance de una épica es una decisión de negocio: se
-  registra en `funcional/adr-negocio.md` y se refleja en el PRD, en el índice y en las épicas afectadas.
+  refleja en el PRD, en el índice y en las épicas afectadas y, si se valoraron alternativas (ver "Cuándo se registra un
+  ADR de negocio"), se registra en `funcional/adr-negocio.md`.
 - Cada historia de usuario es un fichero `E<nn>-HU<nn>-<nombre-en-kebab-case>.md` (p. ej.
   `E01-HU01-alta-de-cliente.md`). Su identificador (`E01-HU01`) no se reutiliza aunque la historia se descarte.
 - Las historias son documentos de **validación de negocio**: describen qué se necesita y cómo se comprueba que está
@@ -144,5 +158,7 @@ decisión y, al final, la plantilla de una decisión.
   historia de origen cada uno conserva su identificador con una nota que indica adónde se ha movido (no se renumera,
   para no romper las referencias desde otras historias), y en la de destino cada uno indica de dónde procede. La
   historia de destino que los recibe pasa a `Pendiente de revisar`.
-- Las decisiones que surjan al redactar o validar una historia se registran en `funcional/adr-negocio.md` y la historia las enlaza.
+- Las decisiones que surjan al redactar o validar una historia se escriben en la propia historia (requerimientos, reglas
+  o criterios de aceptación, con su entrada en el historial). Solo las que cumplen "Cuándo se registra un ADR de
+  negocio" se registran además en `funcional/adr-negocio.md`, y la historia las enlaza.
 - Las épicas y historias nuevas se crean a partir de las plantillas de `funcional/plantillas/`.
