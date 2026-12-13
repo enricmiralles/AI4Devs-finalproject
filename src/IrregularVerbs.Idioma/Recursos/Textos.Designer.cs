@@ -1950,5 +1950,14 @@ namespace IrregularVerbs.Idioma.Recursos {
                 return ResourceManager.GetString("LoginCuentaInactiva", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Ya te hemos enviado un enlace para restablecer la contraseña. Revisa tu correo: en unos minutos podrás pedir otro..
+        /// </summary>
+        public static string RecuperacionEnlaceVigente {
+            get {
+                return ResourceManager.GetString("RecuperacionEnlaceVigente", resourceCulture);
+            }
+        }
     }
 }

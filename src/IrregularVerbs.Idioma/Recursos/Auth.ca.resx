@@ -244,13 +244,13 @@
     <value>Confirmació de contrasenya oblidada</value>
   </data>
   <data name="CheckEmailToResetPassword" xml:space="preserve">
-    <value>Revisa el teu correu electrònic per restablir la contrasenya.</value>
+    <value>Si el correu electrònic té un compte, rebràs les instruccions per restablir la contrasenya.</value>
   </data>
   <data name="InvalidPasswordReset" xml:space="preserve">
     <value>Restabliment de contrasenya no vàlid</value>
   </data>
   <data name="InvalidPasswordResetMessage" xml:space="preserve">
-    <value>L'enllaç de restabliment de contrasenya no és vàlid.</value>
+    <value>L'enllaç no és vàlid o ha caducat.</value>
   </data>
   <data name="InvalidUser" xml:space="preserve">
     <value>Usuari no vàlid</value>

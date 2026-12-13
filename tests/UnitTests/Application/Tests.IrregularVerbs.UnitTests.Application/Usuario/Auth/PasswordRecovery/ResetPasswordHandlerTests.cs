@@ -4,7 +4,10 @@ using UsuarioDominio = IrregularVerbs.Domain.Usuario.Usuario;
 
 namespace Tests.IrregularVerbs.UnitTests.Application.Usuario.Auth.PasswordRecovery
 {
-    /// <summary>E01-HU02 (R8, CA7): fijar una contraseña nueva con el enlace de recuperación levanta el bloqueo temporal.</summary>
+    /// <summary>
+    /// Fijar una contraseña nueva con el enlace de recuperación: levanta el bloqueo temporal (E01-HU02, R8, CA7) y quita la marca
+    /// de cambio obligatorio (E01-HU04, RN3); un enlace que no vale no cambia nada (CA5, CA9).
+    /// </summary>
     public class ResetPasswordHandlerTests
     {
         private const string Email = "laura@centro.org";
@@ -17,6 +20,9 @@ namespace Tests.IrregularVerbs.UnitTests.Application.Usuario.Auth.PasswordRecove
         public ResetPasswordHandlerTests()
         {
             this.userManager.FindByEmailAsync(Email).Returns(this.cuenta);
+            this.userManager.VerifyUserTokenAsync(this.cuenta, Arg.Any<string>(), Arg.Any<string>(), "codigo").Returns(true);
+            this.cuenta.ExigirCambioPassword();
+            this.userManager.UpdateAsync(this.cuenta).Returns(IdentityResult.Success);
             this.userManager.SetLockoutEndDateAsync(this.cuenta, null).Returns(IdentityResult.Success);
             this.userManager.ResetAccessFailedCountAsync(this.cuenta).Returns(IdentityResult.Success);
         }
@@ -45,6 +51,9 @@ namespace Tests.IrregularVerbs.UnitTests.Application.Usuario.Auth.PasswordRecove
             var resultado = await Ejecutar();
 
             Assert.False(resultado.Succeeded);
+            Assert.True(resultado.EnlaceValido);
+            Assert.True(this.cuenta.DebeCambiarPassword);
+            await this.userManager.DidNotReceive().RemoveAuthenticationTokenAsync(Arg.Any<UsuarioDominio>(), Arg.Any<string>(), Arg.Any<string>());
             Assert.Equal(["corta"], resultado.Errors);
             await this.userManager.DidNotReceive().SetLockoutEndDateAsync(Arg.Any<UsuarioDominio>(), Arg.Any<DateTimeOffset?>());
             await this.userManager.DidNotReceive().ResetAccessFailedCountAsync(Arg.Any<UsuarioDominio>());
@@ -57,8 +66,37 @@ namespace Tests.IrregularVerbs.UnitTests.Application.Usuario.Auth.PasswordRecove
 
             var resultado = await Ejecutar("nadie@centro.org");
 
-            Assert.False(resultado.UserFound);
+            Assert.False(resultado.EnlaceValido);
             await this.userManager.DidNotReceive().SetLockoutEndDateAsync(Arg.Any<UsuarioDominio>(), Arg.Any<DateTimeOffset?>());
+        }
+
+        [Fact]
+        public async Task Un_enlace_que_no_vale_no_cambia_nada()
+        {
+            this.userManager.VerifyUserTokenAsync(this.cuenta, Arg.Any<string>(), Arg.Any<string>(), "codigo").Returns(false);
+
+            var resultado = await Ejecutar();
+
+            Assert.False(resultado.EnlaceValido);
+            Assert.False(resultado.Succeeded);
+            await this.userManager.DidNotReceiveWithAnyArgs().ResetPasswordAsync(default!, default!, default!);
+            Assert.True(this.cuenta.DebeCambiarPassword);
+        }
+
+        [Fact]
+        public async Task Con_la_contrasena_nueva_correcta_quita_la_marca_borra_el_registro_y_no_toca_Activa()
+        {
+            this.userManager.ResetPasswordAsync(this.cuenta, "codigo", "NuevaClave1").Returns(IdentityResult.Success);
+            var activa = this.cuenta.Activa;
+
+            var resultado = await Ejecutar();
+
+            Assert.True(resultado.EnlaceValido);
+            Assert.True(resultado.Succeeded);
+            Assert.False(this.cuenta.DebeCambiarPassword);
+            Assert.Equal(activa, this.cuenta.Activa);
+            await this.userManager.Received(1).UpdateAsync(this.cuenta);
+            await this.userManager.Received(1).RemoveAuthenticationTokenAsync(this.cuenta, Arg.Any<string>(), Arg.Any<string>());
         }
     }
 }

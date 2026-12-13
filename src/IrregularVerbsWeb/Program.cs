@@ -94,6 +94,7 @@ builder.Services.AddInfraestructure(builder.Configuration);
 
 
 builder.Services.AddScoped<IHttpRequestInfo, HttpRequestInfo>();
+builder.Services.AddSingleton<IDireccionPublica, IrregularVerbsWeb.InfrastructureWeb.DireccionPublica>();
 
 // Versiones del cliente WebAssembly que admite el servidor (entrada Version de la configuración, ver FiltroVersionCliente).
 builder.Services.AddSingleton<IVersionesCliente, VersionesCliente>();
@@ -227,6 +228,8 @@ builder.Services.AddIdentityCore<IrregularVerbs.Domain.Usuario.Usuario>(options 
         options.Password.RequireNonAlphanumeric = false;
         options.Password.RequireUppercase = false;
 
+        // El enlace de recuperación de contraseña tiene su propio proveedor, con su duración (E01-HU04, R5).
+        options.Tokens.PasswordResetTokenProvider = IrregularVerbsWeb.InfrastructureWeb.ProveedorTokenRecuperacionPassword.Nombre;
     })
     .AddRoles<IdentityRole<int>>()
     .AddEntityFrameworkStores<DbContext>()
@@ -236,7 +239,11 @@ builder.Services.AddIdentityCore<IrregularVerbs.Domain.Usuario.Usuario>(options 
     .AddClaimsPrincipalFactory<CustomClaimsPrincipalFactory>()
     // Errores de Identity traducidos (es/ca) en lugar de en inglés.
     .AddErrorDescriber<IdentityErrorDescriberTraducido>()
-    .AddDefaultTokenProviders();
+    .AddDefaultTokenProviders()
+    .AddTokenProvider<IrregularVerbsWeb.InfrastructureWeb.ProveedorTokenRecuperacionPassword>(
+        IrregularVerbsWeb.InfrastructureWeb.ProveedorTokenRecuperacionPassword.Nombre);
+builder.Services.Configure<IrregularVerbsWeb.InfrastructureWeb.ProveedorTokenRecuperacionPasswordOptions>(
+    options => options.Duracion = TimeSpan.FromMinutes(autenticacionSettings.RecuperacionPassword.MinutosEnlace));
 
 // Cada cuánto se comprueba el sello de seguridad de la cookie (y se recalculan sus claims): bloquear una cuenta, exigir o
 // restablecer su contraseña renuevan el sello, y la sesión cae como mucho en este intervalo. Por defecto serían 30 minutos. Los refresh tokens se
@@ -848,6 +855,11 @@ static void ComprobarConfiguracionObligatoria(IConfiguration cfg, IHostEnvironme
         .Where(clave => string.IsNullOrWhiteSpace(cfg[clave]))
         .Select(clave => $"falta la clave de configuración '{clave}'")
         .ToList();
+
+    if (cfg.GetValue("Autenticacion:RecuperacionPassword:MinutosEnlace", 30) <= 0)
+    {
+        errores.Add("'Autenticacion:RecuperacionPassword:MinutosEnlace' debe ser mayor que cero");
+    }
 
     if (smtp)
     {

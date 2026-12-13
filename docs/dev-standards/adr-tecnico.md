@@ -15,6 +15,7 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-T-0003](#adr-t-0003-invalidación-de-la-caché-del-cliente-coordinada-por-el-servidor-con-eventos-de-dominio-y-signalr) | Invalidación de la caché del cliente coordinada por el servidor con eventos de dominio y SignalR | 2026-12-02 | Aceptada |
 | [ADR-T-0004](#adr-t-0004-alta-de-cuentas-sin-autorregistro-con-la-autenticación-existente) | Alta de cuentas sin autorregistro con la autenticación existente | 2026-12-04 | Aceptada |
 | [ADR-T-0005](#adr-t-0005-estado-de-la-cuenta-activainactiva-separado-del-bloqueo-de-identity) | Estado de la cuenta (activa/inactiva) separado del bloqueo de Identity | 2026-12-13 | Aceptada |
+| [ADR-T-0006](#adr-t-0006-los-enlaces-de-los-correos-se-construyen-con-serverbaseurl-no-con-el-host-de-la-petición) | Los enlaces de los correos se construyen con `Server:BaseURL`, no con el host de la petición | 2026-12-13 | Aceptada |
 
 ## Decisiones
 
@@ -422,6 +423,44 @@ CA11.
   `SignInManagerPlataforma`, `IdentityRevalidatingAuthenticationStateProvider`, `Login.razor`.
 - Relacionadas: [ADR-N-0024](../funcional/adr-negocio.md#adr-n-0024-los-mensajes-que-impiden-entrar-solo-se-muestran-con-la-contraseña-correcta).
 - Documentado en: "Cuenta inactiva y orden de los mensajes de acceso" de `docs/dev-standards/autenticacion.md`.
+
+## ADR-T-0006: Los enlaces de los correos se construyen con `Server:BaseURL`, no con el host de la petición
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-13
+- **Decisores:** Responsable técnico del proyecto
+
+### Contexto y planteamiento del problema
+
+El enlace del correo de recuperación de contraseña se construía con el host de la petición y `AllowedHosts` es `*`: un tercero
+podía falsear la cabecera `Host` al pedir el enlace de otra cuenta y hacer que su token llegara a un dominio ajeno
+([E01-HU04](../funcional/epicas/E01-acceso-y-cuentas/E01-HU04-recuperar-contrasena-olvidada.md)). ¿Con qué dirección se construyen
+los enlaces de los correos?
+
+### Opciones consideradas
+
+1. La dirección pública configurada (`Server:BaseURL`), a través de una interfaz `IDireccionPublica` de `Application`.
+2. Leer `Server:BaseURL` de `IConfiguration` directamente en el handler.
+3. Mantener el host de la petición.
+
+### Resultado de la decisión
+
+Opción elegida: «`IDireccionPublica`, implementada en el host con `Server:BaseURL`», porque el host de la petición lo controla
+quien la hace y la clave de configuración es del host: la interfaz deja esa decisión fuera de `Application` y es sustituible en
+los tests.
+
+#### Consecuencias de la decisión
+
+- Bueno, porque el enlace de recuperación apunta siempre a la dirección pública, con cualquier cabecera `Host`.
+- Neutral, porque por ahora solo lo aplica el flujo de recuperación de contraseña: los correos de confirmación y de cambio de
+  correo siguen usando el host de la petición y `AllowedHosts` sigue en `*`.
+
+### Más información
+
+- Sustituye a: —
+- Componentes afectados: `IDireccionPublica`, `DireccionPublica`, `ForgotPasswordHandler`.
+- Relacionadas: —
+- Documentado en: "Recuperación de la contraseña olvidada" de `docs/dev-standards/autenticacion.md`.
 
 ## Plantilla de una decisión
 
