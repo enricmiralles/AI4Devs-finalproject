@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E01 — Acceso y cuentas](epica.md) |
-| Estado | Validada |
+| Estado | Implementada |
 | Prioridad | Alta |
 | Perfil | Administrador, Profesor, Alumno |
 | Validada por | Enric Miralles (2026-12-13) |
@@ -131,3 +131,4 @@ actuales: 5 intentos y 15 minutos.
 | 2026-12-10 | Enlace a la decisión vigente (ADR-N-0012 sustituye a ADR-N-0011) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-13 | El mensaje de bloqueo temporal solo se muestra con la contraseña correcta; con una incorrecta, acceso no válido, también en el intento que activa el bloqueo (R3, RN3, CA1, nuevo CA2b; E01-HU01 RN6, ADR-N-0024) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-13 | Pasa a Validada | Enric Miralles (redacción asistida por IA) |
+| 2026-12-13 | Pasa a Implementada | Enric Miralles (redacción asistida por IA) |

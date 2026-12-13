@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E01 — Acceso y cuentas](epica.md) |
-| Estado | Validada |
+| Estado | Implementada |
 | Prioridad | Media |
 | Perfil | Administrador |
 | Validada por | Enric Miralles (2026-12-13) |
@@ -105,3 +105,4 @@ cualquier dominio ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-prop
 | 2026-12-09 | Revisión de casos límite: contraseña de 6 caracteres (RN2), nombre y apellidos obligatorios (R5), fallo al enviar la confirmación (R2, CA6) y tratamiento del correo (RN6) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Solo cuentas locales: lo relativo a los dominios de Google se mueve a E09-HU04 (CA5, RN6; ADR-N-0013) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Enlace a ADR-N-0012, que afecta a esta historia | Enric Miralles (redacción asistida por IA) |
+| 2026-12-13 | Pasa a Implementada | Enric Miralles (redacción asistida por IA) |

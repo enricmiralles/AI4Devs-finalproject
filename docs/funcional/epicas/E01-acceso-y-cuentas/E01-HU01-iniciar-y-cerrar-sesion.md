@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E01 — Acceso y cuentas](epica.md) |
-| Estado | Validada |
+| Estado | Implementada |
 | Prioridad | Alta |
 | Perfil | Administrador, Profesor, Alumno |
 | Validada por | Enric Miralles (2026-12-13) |
@@ -169,3 +169,4 @@ persona después de entrar lo definen las demás épicas (por ejemplo, el alumno
 | 2026-12-10 | Solo cuentas locales: entrar con Google se mueve a E09 (ADR-N-0013) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Enlace a la decisión vigente (ADR-N-0012 sustituye a ADR-N-0011) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-13 | Las situaciones que impiden entrar solo se muestran con la contraseña correcta; con una incorrecta, siempre el acceso no válido (R3, R5, R8, RN5, RN6, CA5, CA13, CA14). Pasa a Validada | Enric Miralles (redacción asistida por IA) |
+| 2026-12-13 | Pasa a Implementada | Enric Miralles (redacción asistida por IA) |

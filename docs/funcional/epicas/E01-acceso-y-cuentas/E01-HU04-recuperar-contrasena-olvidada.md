@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E01 — Acceso y cuentas](epica.md) |
-| Estado | Validada |
+| Estado | Implementada |
 | Prioridad | Alta |
 | Perfil | Administrador, Profesor, Alumno |
 | Validada por | Enric Miralles (2026-12-13) |
@@ -138,3 +138,4 @@ correo activado.
 | 2026-12-10 | Solo cuentas locales: el aviso de las cuentas de Google se mueve a E09-HU04 (R8, CA6; ADR-N-0013) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Enlace a la decisión vigente (ADR-N-0012 sustituye a ADR-N-0011) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-13 | El cierre de las demás sesiones pasa de «al momento» a «como mucho en el minuto siguiente» (R11, CA10), para reflejar lo implementado y alinearlo con la spec de OpenSpec | Enric Miralles (redacción asistida por IA) |
+| 2026-12-13 | Pasa a Implementada | Enric Miralles (redacción asistida por IA) |

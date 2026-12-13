@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E01 — Acceso y cuentas](epica.md) |
-| Estado | Validada |
+| Estado | Implementada |
 | Prioridad | Alta |
 | Perfil | Administrador, Profesor, Alumno |
 | Validada por | Enric Miralles (2026-12-13) |
@@ -120,3 +120,4 @@ con Google lo define E10-HU01.
 | 2026-12-13 | Pasa a Validada | Enric Miralles (redacción asistida por IA) |
 | 2026-12-13 | CA2 precisado (nueva validación): mientras se pide el cambio no se ha entrado, así que otra pantalla pide iniciar sesión y, al volver a entrar, se vuelve a la de cambio | Enric Miralles (redacción asistida por IA) |
 | 2026-12-13 | El cierre de las demás sesiones pasa de «al momento» a «como mucho en el minuto siguiente» (R8, CA8), para reflejar lo implementado y alinearlo con la spec de OpenSpec | Enric Miralles (redacción asistida por IA) |
+| 2026-12-13 | Pasa a Implementada | Enric Miralles (redacción asistida por IA) |

@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E01 — Acceso y cuentas](epica.md) |
-| Estado | Validada |
+| Estado | Implementada |
 | Prioridad | Alta |
 | Perfil | Administrador |
 | Validada por | Enric Miralles (2026-12-13) |
@@ -143,3 +143,4 @@ dominio ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-toda
 | 2026-12-10 | Solo cuentas locales: el correo de invitación de los dominios de Google se mueve a E09-HU04 (R8, RN5, RN6, RN8, CA6, CA7; ADR-N-0013) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Enlace a ADR-N-0012, que afecta a esta historia | Enric Miralles (redacción asistida por IA) |
 | 2026-12-13 | Si el correo de confirmación no se puede enviar, la cuenta tampoco se crea (R10, CA11), como en E01-HU07 (R2, CA6) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-13 | Pasa a Implementada | Enric Miralles (redacción asistida por IA) |

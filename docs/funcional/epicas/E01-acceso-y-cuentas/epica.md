@@ -78,13 +78,13 @@ Hasta entonces, el acceso con Google no se activa en ninguna instalación.
 
 | Historia | Título | Prioridad | Estado |
 |---|---|---|---|
-| [E01-HU01](E01-HU01-iniciar-y-cerrar-sesion.md) | Iniciar y cerrar sesión con correo y contraseña | Alta | Validada |
-| [E01-HU02](E01-HU02-bloqueo-temporal-por-intentos-fallidos.md) | Bloqueo temporal por intentos fallidos | Alta | Validada |
-| [E01-HU03](E01-HU03-cambio-obligatorio-de-contrasena.md) | Cambio obligatorio de contraseña | Alta | Validada |
-| [E01-HU04](E01-HU04-recuperar-contrasena-olvidada.md) | Recuperar la contraseña olvidada | Alta | Pendiente de validar |
-| [E01-HU05](E01-HU05-mi-cuenta.md) | Mi cuenta: cambiar la contraseña | Alta | Pendiente de validar |
-| [E01-HU06](E01-HU06-crear-cuenta-por-invitacion.md) | Crear una cuenta por invitación | Alta | Pendiente de validar |
-| [E01-HU07](E01-HU07-crear-cuenta-con-contrasena-permanente.md) | Crear una cuenta con contraseña permanente | Media | Pendiente de validar |
+| [E01-HU01](E01-HU01-iniciar-y-cerrar-sesion.md) | Iniciar y cerrar sesión con correo y contraseña | Alta | Implementada |
+| [E01-HU02](E01-HU02-bloqueo-temporal-por-intentos-fallidos.md) | Bloqueo temporal por intentos fallidos | Alta | Implementada |
+| [E01-HU03](E01-HU03-cambio-obligatorio-de-contrasena.md) | Cambio obligatorio de contraseña | Alta | Implementada |
+| [E01-HU04](E01-HU04-recuperar-contrasena-olvidada.md) | Recuperar la contraseña olvidada | Alta | Implementada |
+| [E01-HU05](E01-HU05-mi-cuenta.md) | Mi cuenta: cambiar la contraseña | Alta | Implementada |
+| [E01-HU06](E01-HU06-crear-cuenta-por-invitacion.md) | Crear una cuenta por invitación | Alta | Implementada |
+| [E01-HU07](E01-HU07-crear-cuenta-con-contrasena-permanente.md) | Crear una cuenta con contraseña permanente | Media | Implementada |
 | [E01-HU08](E01-HU08-perfil-de-profesor-al-crear-cuenta.md) | Dar el perfil de profesor al crear una cuenta | Alta | Pendiente de validar |
 | [E01-HU09](E01-HU09-quitar-perfil-de-profesor.md) | Quitar el perfil de profesor | Media | Pendiente de validar |
 | [E01-HU13](E01-HU13-desactivar-reactivar-y-desbloquear-cuentas.md) | Desactivar, reactivar y desbloquear cuentas | Alta | Pendiente de validar |
