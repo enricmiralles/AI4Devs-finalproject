@@ -3,10 +3,10 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E01 — Acceso y cuentas](epica.md) |
-| Estado | Pendiente de validar |
+| Estado | Validada |
 | Prioridad | Media |
 | Perfil | Administrador |
-| Validada por | — |
+| Validada por | Enric Miralles (2026-12-13) |
 
 ## Historia
 
@@ -120,3 +120,4 @@ cuenta se conserva y la persona puede seguir siendo alumno.
 | 2026-12-10 | Enlace a ADR-N-0012, que afecta a esta historia | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Notas en RN1 y RN2 con su resolución en E03-HU13 (ADR-N-0017) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-13 | Pasa a «Dar y quitar el perfil de profesor»: los perfiles de una cuenta existente se cambian solo desde la ventana de perfiles del listado (R1, R5, CA5, CA7); cualquier cambio de perfiles cierra las sesiones como mucho en el minuto siguiente (R3, CA3, CA4); el administrador se da el perfil de profesor desde aquí (RN4 y CA6, procedentes de E01-HU08); cuentas inactivas o pendientes (RN5, CA8); RN6 | Enric Miralles (redacción asistida por IA) |
+| 2026-12-13 | Pasa a Validada | Enric Miralles (redacción asistida por IA) |

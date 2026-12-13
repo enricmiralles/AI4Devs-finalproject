@@ -3,10 +3,10 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E01 — Acceso y cuentas](epica.md) |
-| Estado | Pendiente de validar |
+| Estado | Validada |
 | Prioridad | Alta |
 | Perfil | Administrador |
-| Validada por | — |
+| Validada por | Enric Miralles (2026-12-13) |
 
 ## Historia
 
@@ -122,3 +122,4 @@ administrador).
 | 2026-12-09 | Revisión de casos límite: el administrador puede darse a sí mismo el perfil de profesor (RN5, CA5) y «recordarme» es una sesión nueva (RN3) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Enlace a ADR-N-0012, que afecta a esta historia | Enric Miralles (redacción asistida por IA) |
 | 2026-12-13 | Los perfiles de profesor y de administrador se eligen al crear la cuenta (R1, CA6, CA7); un correo con cuenta siempre da advertencia y no cambia nada (R7, CA2; se eliminan R3, R4, R5 y CA3); el administrador se da el perfil de profesor desde el listado (RN5 y CA5 movidos a E01-HU09); se elimina RN3; la invitación sigue exigiendo el envío de correo (RN6); los perfiles no cambian cuándo se puede entrar (RN7, CA8); filtro por profesores (R6, CA9) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-13 | Pasa a Validada | Enric Miralles (redacción asistida por IA) |
