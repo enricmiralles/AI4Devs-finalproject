@@ -16,10 +16,8 @@ namespace IrregularVerbs.Application.Usuario.Auth.ManagePassword
 
     /// <param name="TokenValido">False si el token no es válido, ha caducado o la cuenta ya no tiene que cambiar la contraseña.</param>
     /// <param name="Errores">Motivos por los que la contraseña nueva no se acepta (reglas de contraseña).</param>
-    /// <param name="MismaPassword">La contraseña nueva es igual a la actual (por ejemplo, la que llegó por correo).</param>
     public sealed record CambiarPasswordObligatorioResult(
-        bool TokenValido, bool Succeeded, IReadOnlyList<string> Errores, bool RequiresTwoFactor = false, bool IsLockedOut = false,
-        bool MismaPassword = false);
+        bool TokenValido, bool Succeeded, IReadOnlyList<string> Errores, bool RequiresTwoFactor = false, bool IsLockedOut = false);
 
     public sealed class CambiarPasswordObligatorioHandler(
         UserManager<Domain.Usuario.Usuario> userManager,
@@ -32,15 +30,11 @@ namespace IrregularVerbs.Application.Usuario.Auth.ManagePassword
             string? userId = tokenCambioPassword.Leer(request.Token);
             var user = userId is null ? null : await userManager.FindByIdAsync(userId);
 
-            if (user is null || !user.DebeCambiarPassword)
+            // Una cuenta que ya no puede entrar (inactiva, sin confirmar, bloqueada) no cambia la contraseña: se trata como un
+            // enlace no válido y el inicio de sesión da el mensaje que corresponda (E01-HU03, design decisión 4).
+            if (user is null || !await CambioPasswordObligatorio.PuedeCambiarAsync(userManager, signInManager, user))
             {
                 return new CambiarPasswordObligatorioResult(false, false, []);
-            }
-
-            // Tiene que ser una contraseña nueva: no vale repetir la actual (la que asignó o envió el Administrador).
-            if (await userManager.CheckPasswordAsync(user, request.NuevaPassword))
-            {
-                return new CambiarPasswordObligatorioResult(true, false, [], MismaPassword: true);
             }
 
             // El restablecimiento aplica las reglas de contraseña y renueva el sello de seguridad.

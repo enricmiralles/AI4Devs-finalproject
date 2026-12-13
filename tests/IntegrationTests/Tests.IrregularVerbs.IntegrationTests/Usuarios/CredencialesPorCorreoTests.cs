@@ -65,9 +65,8 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
             using var cliente = factory.CrearCliente();
             string pagina = await IrAlCambioObligatorioAsync(cliente, email, password);
 
-            // No vale repetir la contraseña recibida.
-            var repetida = await CambiarAsync(cliente, pagina, password);
-            Assert.Equal(HttpStatusCode.OK, repetida.StatusCode);
+            // Todavía no hay sesión: hasta cambiarla no se usa la plataforma (E01-HU03). Repetir la contraseña recibida se admite
+            // (R3 de E01-HU03: solo se exigen 6 caracteres); aquí se elige otra.
             Assert.Equal(HttpStatusCode.Unauthorized, (await cliente.GetAsync("/api/mi-cuenta")).StatusCode);
 
             var cambio = await CambiarAsync(cliente, pagina, "MiClavePropia9");

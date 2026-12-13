@@ -400,9 +400,6 @@
   <data name="CorreoPasswordRestablecidaCuerpo" xml:space="preserve">
     <value>&lt;p&gt;Hola, {0}:&lt;/p&gt;&lt;p&gt;L'administrador ha restablert la contrasenya del teu compte a la plataforma. La contrasenya anterior ja no serveix.&lt;/p&gt;&lt;p&gt;Usuari: &lt;strong&gt;{1}&lt;/strong&gt;&lt;br /&gt;Contrasenya nova: &lt;strong&gt;{2}&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Per seguretat, la propera vegada que iniciïs sessió hauràs de canviar aquesta contrasenya per una de pròpia.&lt;/p&gt;&lt;p&gt;&lt;a href="{3}"&gt;Iniciar sessió&lt;/a&gt;&lt;/p&gt;</value>
   </data>
-  <data name="CambioPasswordIgualALaActual" xml:space="preserve">
-    <value>La contrasenya nova ha de ser diferent de l'actual.</value>
-  </data>
   <data name="SelectorIdiomaEtiqueta" xml:space="preserve">
     <value>Idioma</value>
   </data>

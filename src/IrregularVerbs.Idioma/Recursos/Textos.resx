@@ -400,9 +400,6 @@
   <data name="CorreoPasswordRestablecidaCuerpo" xml:space="preserve">
     <value>&lt;p&gt;Hola, {0}:&lt;/p&gt;&lt;p&gt;El administrador ha restablecido la contraseña de tu cuenta en la plataforma. La contraseña anterior ya no sirve.&lt;/p&gt;&lt;p&gt;Usuario: &lt;strong&gt;{1}&lt;/strong&gt;&lt;br /&gt;Contraseña nueva: &lt;strong&gt;{2}&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;Por seguridad, la próxima vez que inicies sesión tendrás que cambiar esta contraseña por una propia.&lt;/p&gt;&lt;p&gt;&lt;a href="{3}"&gt;Iniciar sesión&lt;/a&gt;&lt;/p&gt;</value>
   </data>
-  <data name="CambioPasswordIgualALaActual" xml:space="preserve">
-    <value>La contraseña nueva tiene que ser distinta de la actual.</value>
-  </data>
   <data name="SelectorIdiomaEtiqueta" xml:space="preserve">
     <value>Idioma</value>
   </data>

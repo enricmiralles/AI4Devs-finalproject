@@ -12,6 +12,7 @@ namespace IrregularVerbs.Application.Usuario.Auth.ManagePassword
 
     public sealed class ValidarTokenCambioPasswordHandler(
         UserManager<Domain.Usuario.Usuario> userManager,
+        SignInManager<Domain.Usuario.Usuario> signInManager,
         TokenCambioPassword tokenCambioPassword)
         : IRequestHandler<ValidarTokenCambioPasswordQuery, bool>
     {
@@ -20,7 +21,7 @@ namespace IrregularVerbs.Application.Usuario.Auth.ManagePassword
             string? userId = tokenCambioPassword.Leer(request.Token);
             var user = userId is null ? null : await userManager.FindByIdAsync(userId);
 
-            return user is { DebeCambiarPassword: true };
+            return user is not null && await CambioPasswordObligatorio.PuedeCambiarAsync(userManager, signInManager, user);
         }
     }
 }
