@@ -7,10 +7,8 @@ context: |
   Artefactos en español; en inglés las palabras clave de OpenSpec (Requirement, Scenario,
   SHALL), los identificadores de código y los términos técnicos habituales.
 
-  Cada cambio parte de una historia Validada de docs/funcional/epicas/ y la referencia por su
-  identificador (p. ej. E01-HU01) sin copiar su contenido. El PRD, las épicas, las historias
-  y los criterios de aceptación se definen fuera de OpenSpec: un hueco funcional se señala,
-  no se inventa.
+  El PRD, las épicas, las historias  y los criterios de aceptación se definen fuera de OpenSpec: 
+  un hueco funcional se señala, no se inventa.
 
   Una decisión que merezca ADR se marca como propuesta, pero no se registra: solo la escribe
   el usuario, con su confirmación.
@@ -20,7 +18,8 @@ context: |
 
 rules:
   proposal:
-    - Referenciar la historia de origen (p. ej. E01-HU01) y declarar qué queda fuera del alcance.
+    - Cada cambio parte de una historia Validada de docs/funcional/epicas/ y la referencia por su identificador (p. ej. E01-HU01) sin copiar su contenido. 
+    - Se declara que parte de la historia de usuario queda fuera del alcance.
     - No añadir requisitos funcionales que no estén en la historia.
   specs:
     - Un escenario Dado/Cuando/Entonces por cada criterio de aceptación de la historia, trazable a ella.
@@ -33,6 +32,12 @@ rules:
     - Una tarea por capa afectada, con el fichero de dev-standards que aplica.
     - Cada caso de uso lleva su marca de autorización, sus claves de texto en español y catalán, y sus tests.
     - Si cambia la API, incluir la subida de VersionCliente.Actual y de Version (api-cliente.md).
+
+operations:
+  archive:
+    guidance:
+      - Antes de archivar, comprobar que la historia de origen (docs/funcional/epicas/, por su identificador, p. ej. E01-HU01) está en estado Implementada. Solo se comprueba: no se cambia su estado ni su contenido.
+      - Si no está en Implementada (o no se encuentra la historia), no archivar; avisar al usuario indicando la historia y su estado actual.
 
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.
