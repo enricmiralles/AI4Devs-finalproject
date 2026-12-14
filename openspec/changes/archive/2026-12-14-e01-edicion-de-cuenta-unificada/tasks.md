@@ -24,7 +24,7 @@
 ## 4. Documentación y specs
 
 - [x] 4.1 Actualizar `docs/dev-standards/backend.md` (sección «Roles»: ya no hay `PUT /roles` ni modal de roles; los perfiles se guardan con la edición) y la mención obsoleta de `EliminarUsuarioCommand`.
-- [ ] 4.2 Al archivar, sincronizar los deltas de `perfiles-de-cuenta` y `datos-de-cuentas` con las specs vivas (`openspec-archive-change`).
+- [x] 4.2 Al archivar, sincronizar los deltas de `perfiles-de-cuenta` y `datos-de-cuentas` con las specs vivas (`openspec-archive-change`).
 
 ## 5. Verificación
 
