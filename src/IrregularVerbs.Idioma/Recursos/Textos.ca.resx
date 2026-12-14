@@ -152,13 +152,7 @@
     <value>Administració</value>
   </data>
   <data name="CorreoSinConfirmarTitulo" xml:space="preserve">
-    <value>Confirma el teu correu electrònic</value>
-  </data>
-  <data name="CorreoSinConfirmarExplicacion" xml:space="preserve">
-    <value>El teu compte {0} encara no ha confirmat el correu electrònic. Per poder iniciar sessió, obre l&apos;enllaç que et vam enviar per correu electrònic quan et vas registrar.</value>
-  </data>
-  <data name="CorreoSinConfirmarAyudaReenvio" xml:space="preserve">
-    <value>Si no trobes el correu, revisa la carpeta de correu brossa o demana que te&apos;l tornem a enviar.</value>
+    <value>Compte pendent d'activació</value>
   </data>
   <data name="CorreoSinConfirmarEnlaceNoValido" xml:space="preserve">
     <value>Aquesta pàgina ha caducat. Torna a iniciar sessió per continuar.</value>
@@ -768,5 +762,23 @@
   </data>
   <data name="UsuarioPasswordCorreoNoEnviado" xml:space="preserve">
     <value>No s'ha pogut enviar el correu electrònic a la persona, així que la contrasenya no ha canviat. Torna-ho a provar.</value>
+  </data>
+  <data name="CorreoSinConfirmarEnlaceVigente" xml:space="preserve">
+    <value>El teu compte està pendent d'activació: has de confirmar el teu correu. T'hem enviat un correu amb un enllaç; obre'l i prem el botó per confirmar-lo. Si no el trobes, revisa la carpeta de correu no desitjat. Podràs demanar-ne un altre quan caduqui l'enllaç.</value>
+  </data>
+  <data name="CorreoSinConfirmarSinEnlace" xml:space="preserve">
+    <value>El teu compte està pendent d'activació: has de confirmar el teu correu. Demana el correu de confirmació i, quan et arribi, obre l'enllaç i prem el botó per confirmar-lo. Si no el trobes, revisa la carpeta de correu no desitjat.</value>
+  </data>
+  <data name="CorreoSinConfirmarEnviar" xml:space="preserve">
+    <value>Enviar el correu de confirmació</value>
+  </data>
+  <data name="CorreoSinConfirmarErrorEnvio" xml:space="preserve">
+    <value>No s'ha pogut enviar el correu de confirmació. Torna-ho a provar.</value>
+  </data>
+  <data name="ConfirmarCorreoExplicacion" xml:space="preserve">
+    <value>Prem el botó per confirmar el teu correu electrònic.</value>
+  </data>
+  <data name="ConfirmarCorreoBoton" xml:space="preserve">
+    <value>Confirmar el meu correu</value>
   </data>
 </root>

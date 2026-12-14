@@ -12,7 +12,7 @@ using UsuarioDominio = IrregularVerbs.Domain.Usuario.Usuario;
 namespace Tests.IrregularVerbs.IntegrationTests.Cuentas
 {
     /// <summary>
-    /// Autenticacion:RequiereConfirmarEmail. Cada test levanta otra instancia de la app sobre la misma base de datos con la
+    /// Autenticacion:ConfirmarEmail:RequiereConfirmarEmail. Cada test levanta otra instancia de la app sobre la misma base de datos con la
     /// configuración que necesita.
     /// </summary>
     [Collection(IntegrationCollection.Name)]
@@ -22,7 +22,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Cuentas
         [Fact]
         public async Task Sin_exigir_la_confirmacion_el_registro_no_envia_correo_e_inicia_la_sesion()
         {
-            using var app = factory.WithWebHostBuilder(b => b.UseSetting("Autenticacion:RequiereConfirmarEmail", "false"));
+            using var app = factory.WithWebHostBuilder(b => b.UseSetting("Autenticacion:ConfirmarEmail:RequiereConfirmarEmail", "false"));
             using var cliente = app.CrearCliente();
             string email = TestApp.EmailUnico("sinconfirmacion");
 

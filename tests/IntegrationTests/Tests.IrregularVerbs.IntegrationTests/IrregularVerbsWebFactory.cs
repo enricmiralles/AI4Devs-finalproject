@@ -120,7 +120,7 @@ namespace Tests.IrregularVerbs.IntegrationTests
             // Sin proveedor de correo: no se envían correos reales por Graph. Los correos de cuenta los captura
             // CorreoDePrueba (ver ConfigureTestServices), así que se puede exigir la confirmación del email.
             builder.UseSetting("EmailProvider:Provider", "None");
-            builder.UseSetting("Autenticacion:RequiereConfirmarEmail", "true");
+            builder.UseSetting("Autenticacion:ConfirmarEmail:RequiereConfirmarEmail", "true");
 
             builder.UseSetting("Autenticacion:UsuarioAdmin", EmailAdministradorInicial);
             builder.UseSetting("Autenticacion:PasswordUsuarioAdmin", PasswordAdministradorInicial);

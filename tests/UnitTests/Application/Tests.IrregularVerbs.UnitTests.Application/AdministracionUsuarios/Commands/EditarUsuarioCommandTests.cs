@@ -44,10 +44,10 @@ namespace Tests.IrregularVerbs.UnitTests.Application.AdministracionUsuarios.Comm
 
         private Task Ejecutar(int id, EditarUsuarioRequest datos, bool exigeConfirmar = false)
         {
-            var settings = Options.Create(new AutenticacionSettings { LocalUsers = true, RequiereConfirmarEmail = exigeConfirmar });
+            var settings = Options.Create(new AutenticacionSettings { LocalUsers = true, ConfirmarEmail = new ConfirmarEmailSettings { RequiereConfirmarEmail = exigeConfirmar } });
 
             return new EditarUsuarioCommandHandler(this.userManager, this.currentUser, settings, this.emailSender, this.direccionPublica,
-                    Substitute.For<ILogger<EditarUsuarioCommandHandler>>())
+                    TimeProvider.System, Substitute.For<ILogger<EditarUsuarioCommandHandler>>())
                 .Handle(new EditarUsuarioCommand(id, datos), CancellationToken.None);
         }
 

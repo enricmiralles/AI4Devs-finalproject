@@ -46,7 +46,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Cuentas
             // página de inicio, que la pantalla ofrece con "Continuar".
             string enlace = factory.Correo.UltimoEnlaceDeConfirmacion(email);
             Assert.Contains("returnUrl=%2F", enlace);
-            var confirmacion = await cliente.GetAsync(enlace);
+            var confirmacion = await cliente.ConfirmarCorreoAsync(enlace);
             Assert.Equal(HttpStatusCode.OK, confirmacion.StatusCode);
             Assert.Contains("href=\"https://localhost/\"", await confirmacion.Content.ReadAsStringAsync());
             Assert.True(await cliente.IntentarIniciarSesionAsync(email));

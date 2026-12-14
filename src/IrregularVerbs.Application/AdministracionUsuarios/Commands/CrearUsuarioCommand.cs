@@ -149,7 +149,7 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
             // la persona recibe el correo de confirmación, sin la contraseña (E01-HU06 R7, E01-HU07 R2).
             if (this.autenticacionSettings.ExigeConfirmarEmail && !usuario.EmailConfirmed)
             {
-                await CorreoCuenta.EnviarConfirmacionAsync(this.userManager, this.emailSender, this.direccionPublica, this.logger, usuario, email);
+                await CorreoCuenta.EnviarConfirmacionAsync(this.userManager, this.emailSender, this.direccionPublica, this.logger, this.timeProvider, usuario, email);
             }
 
             return new CrearUsuarioResultadoDTO { IdUsuario = usuario.Id };

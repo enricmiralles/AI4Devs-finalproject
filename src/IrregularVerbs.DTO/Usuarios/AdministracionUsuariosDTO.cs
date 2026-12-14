@@ -19,7 +19,7 @@ namespace IrregularVerbs.DTO.Usuarios
         public bool EnvioCorreoDisponible { get; set; }
 
         /// <summary>
-        /// La instalación exige confirmar el correo (Autenticacion:RequiereConfirmarEmail): cambiar el correo de una cuenta la
+        /// La instalación exige confirmar el correo (Autenticacion:ConfirmarEmail:RequiereConfirmarEmail): cambiar el correo de una cuenta la
         /// deja pendiente de confirmar y se puede reenviar la confirmación.
         /// </summary>
         public bool ExigeConfirmarEmail { get; set; }

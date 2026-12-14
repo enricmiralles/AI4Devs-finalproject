@@ -1,55 +1,95 @@
 using IrregularVerbs.Application.Behaviours.Authorization;
-using System.Text;
 using System.Text.Encodings.Web;
+using IrregularVerbs.Application.Configuration;
 using IrregularVerbs.Application.Interfaces;
 using MediatR;
-using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.WebUtilities;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 
 namespace IrregularVerbs.Application.Usuario.Auth.Registration
 {
     /// <summary>
-    /// Reenvía el enlace de confirmación a la cuenta que identifica el token de la página "Confirma tu correo electrónico".
-    /// Devuelve false si el token no es válido o ha caducado. Si la cuenta ya está confirmada no envía nada.
+    /// Reenvía el enlace de confirmación a la cuenta que identifica el token de la página «Cuenta pendiente de activación»
+    /// (E01-HU17). Si ya hay un enlace vigente no envía nada (R3); si no, renueva el sello de seguridad (el enlace anterior deja
+    /// de valer, R4), envía el correo y registra el envío. Un fallo del envío se informa en el resultado (R7).
     /// </summary>
     [SinReglasAcceso("Flujo de cuenta anterior a la sesión: lo llaman las páginas de Identity antes de que exista la sesión.")]
-    public sealed record ReenviarConfirmacionCorreoCommand(string? Token) : ICommand<bool>;
+    public sealed record ReenviarConfirmacionCorreoCommand(string? Token) : ICommand<ReenvioConfirmacionResultado>;
+
+    /// <summary>Qué ha pasado al pedir que se reenvíe el correo de confirmación.</summary>
+    public enum ReenvioConfirmacionResultado
+    {
+        /// <summary>Se ha enviado un correo nuevo con un enlace nuevo.</summary>
+        Enviado,
+
+        /// <summary>Ya hay un enlace vigente: no se envía nada hasta que caduque.</summary>
+        YaVigente,
+
+        /// <summary>La cuenta ya ha confirmado su correo: puede iniciar sesión.</summary>
+        YaConfirmado,
+
+        /// <summary>El correo no se ha podido enviar y no queda ningún enlace vigente.</summary>
+        FalloEnvio,
+
+        /// <summary>El token de la página no es válido o ha caducado, o la cuenta ya no existe.</summary>
+        TokenNoValido,
+    }
 
     public sealed class ReenviarConfirmacionCorreoHandler(
         UserManager<IrregularVerbs.Domain.Usuario.Usuario> userManager,
         IEmailSender<IrregularVerbs.Domain.Usuario.Usuario> emailSender,
-        NavigationManager navigationManager,
-        TokenCorreoSinConfirmar tokenCorreoSinConfirmar)
-        : IRequestHandler<ReenviarConfirmacionCorreoCommand, bool>
+        IDireccionPublica direccionPublica,
+        TokenCorreoSinConfirmar tokenCorreoSinConfirmar,
+        IOptions<AutenticacionSettings> autenticacionSettings,
+        TimeProvider timeProvider,
+        ILogger<ReenviarConfirmacionCorreoHandler> logger)
+        : IRequestHandler<ReenviarConfirmacionCorreoCommand, ReenvioConfirmacionResultado>
     {
-        public async Task<bool> Handle(ReenviarConfirmacionCorreoCommand request, CancellationToken cancellationToken)
+        public async Task<ReenvioConfirmacionResultado> Handle(ReenviarConfirmacionCorreoCommand request, CancellationToken cancellationToken)
         {
             string? userId = tokenCorreoSinConfirmar.Leer(request.Token);
             var user = userId is null ? null : await userManager.FindByIdAsync(userId);
 
             if (user is null)
             {
-                return false;
+                return ReenvioConfirmacionResultado.TokenNoValido;
             }
 
             string? email = await userManager.GetEmailAsync(user);
 
             if (email is null || await userManager.IsEmailConfirmedAsync(user))
             {
-                return true;
+                return ReenvioConfirmacionResultado.YaConfirmado;
             }
 
-            var code = await userManager.GenerateEmailConfirmationTokenAsync(user);
-            code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
-            var callbackUrl = navigationManager.GetUriWithQueryParameters(
-                navigationManager.ToAbsoluteUri("Account/ConfirmEmail").AbsoluteUri,
-                // Sin otra operación que retomar, "Continuar" lleva a la página de inicio (ConfirmEmail).
-                new Dictionary<string, object?> { ["userId"] = userId, ["code"] = code, ["returnUrl"] = "/" });
+            var duracion = TimeSpan.FromMinutes(autenticacionSettings.Value.ConfirmarEmail.MinutosEnlace);
+            var ahora = timeProvider.GetUtcNow();
+            if (await EnlaceConfirmacionVigente.EstaVigenteAsync(userManager, user, ahora, duracion))
+            {
+                return ReenvioConfirmacionResultado.YaVigente;
+            }
 
-            await emailSender.SendConfirmationLinkAsync(user, email, HtmlEncoder.Default.Encode(callbackUrl));
+            // El sello nuevo invalida el enlace anterior (R4). El enlace se construye con la dirección pública, no con el host de
+            // la petición (ADR-T-0006); «Continuar» lleva a la página de inicio.
+            await userManager.UpdateSecurityStampAsync(user);
+            string enlace = await EnlaceConfirmacionCorreo.ConstruirAsync(userManager, direccionPublica, user);
 
-            return true;
+            try
+            {
+                await emailSender.SendConfirmationLinkAsync(user, email, HtmlEncoder.Default.Encode(enlace));
+            }
+            catch (Exception ex)
+            {
+                logger.LogError(ex, "No se pudo reenviar el correo de confirmación de la cuenta {Email}", email);
+
+                return ReenvioConfirmacionResultado.FalloEnvio;
+            }
+
+            // Después de enviar: si el envío falla no queda como vigente un enlace que nadie ha recibido (R7).
+            await EnlaceConfirmacionVigente.RegistrarAsync(userManager, user, ahora);
+
+            return ReenvioConfirmacionResultado.Enviado;
         }
     }
 }

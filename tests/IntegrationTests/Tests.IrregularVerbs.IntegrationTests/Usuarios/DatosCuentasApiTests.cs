@@ -149,7 +149,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
         [Fact]
         public async Task Cambiar_el_correo_sin_confirmacion_se_aplica_enseguida_y_la_persona_entra_con_el_nuevo()
         {
-            using var app = factory.WithWebHostBuilder(b => b.UseSetting("Autenticacion:RequiereConfirmarEmail", "false"));
+            using var app = factory.WithWebHostBuilder(b => b.UseSetting("Autenticacion:ConfirmarEmail:RequiereConfirmarEmail", "false"));
             string adminEmail = TestApp.EmailUnico("admin-cambio");
             await factory.CrearCuentaAsync(adminEmail, roles: nameof(Rol.Administrador));
             using var admin = app.CrearCliente();
@@ -191,7 +191,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
             var intento = await IniciarSesionFormularioAsync(persona, nuevo);
             Assert.Contains("Account/CorreoSinConfirmar", intento.Headers.Location!.OriginalString);
 
-            Assert.Equal(HttpStatusCode.OK, (await persona.GetAsync(factory.Correo.UltimoEnlaceDeConfirmacion(nuevo))).StatusCode);
+            Assert.Equal(HttpStatusCode.OK, (await persona.ConfirmarCorreoAsync(factory.Correo.UltimoEnlaceDeConfirmacion(nuevo))).StatusCode);
             Assert.True(await persona.IntentarIniciarSesionAsync(nuevo));
         }
 
@@ -296,7 +296,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
             // El enlace de confirmación del cambio es el único válido; uno anterior (reenvío previo al cambio) no lo es.
             string enlaceNuevo = factory.Correo.UltimoEnlaceDeConfirmacion(nuevo);
             await (await admin.PostAsync($"/api/usuarios/{id}/confirmacion-correo", null)).LeerSinDatosAsync();
-            await persona.GetAsync(enlaceNuevo);
+            await persona.ConfirmarCorreoAsync(enlaceNuevo);
             Assert.False(await ConCuentaAsync(id, (_, c) => Task.FromResult(c.EmailConfirmed)));
 
             var reset = await persona.EnviarFormularioAsync(enlaceRecuperacion, new Dictionary<string, string>
@@ -346,11 +346,11 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
 
             Assert.NotEqual(primero, segundo);
             using var persona = factory.CrearCliente();
-            await persona.GetAsync(primero);
+            await persona.ConfirmarCorreoAsync(primero);
             Assert.False(await ConCuentaAsync(id, (_, c) => Task.FromResult(c.EmailConfirmed)));
             Assert.False(await persona.IntentarIniciarSesionAsync(email));
 
-            Assert.Equal(HttpStatusCode.OK, (await persona.GetAsync(segundo)).StatusCode);
+            Assert.Equal(HttpStatusCode.OK, (await persona.ConfirmarCorreoAsync(segundo)).StatusCode);
             Assert.True(await persona.IntentarIniciarSesionAsync(email));
         }
 

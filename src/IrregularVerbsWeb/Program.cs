@@ -204,7 +204,7 @@ builder.Services.Configure<AutenticacionSettings>(builder.Configuration.GetSecti
 
 builder.Services.AddIdentityCore<IrregularVerbs.Domain.Usuario.Usuario>(options =>
     {
-        // Exigir el email confirmado para iniciar sesión es configurable (Autenticacion:RequiereConfirmarEmail) y solo
+        // Exigir el email confirmado para iniciar sesión es configurable (Autenticacion:ConfirmarEmail:RequiereConfirmarEmail) y solo
         // afecta a la autenticación. No puede haber dos cuentas con el mismo email (specs/politica-cuentas).
         options.SignIn.RequireConfirmedAccount = autenticacionSettings.ExigeConfirmarEmail;
         options.Stores.SchemaVersion = IdentitySchemaVersions.Version3;
@@ -230,6 +230,9 @@ builder.Services.AddIdentityCore<IrregularVerbs.Domain.Usuario.Usuario>(options 
 
         // El enlace de recuperación de contraseña tiene su propio proveedor, con su duración (E01-HU04, R5).
         options.Tokens.PasswordResetTokenProvider = IrregularVerbsWeb.InfrastructureWeb.ProveedorTokenRecuperacionPassword.Nombre;
+
+        // El enlace de confirmación del correo también tiene el suyo, con su duración y un solo uso (E01-HU17, R4).
+        options.Tokens.EmailConfirmationTokenProvider = IrregularVerbsWeb.InfrastructureWeb.ProveedorTokenConfirmacionCorreo.Nombre;
     })
     .AddRoles<IdentityRole<int>>()
     .AddEntityFrameworkStores<DbContext>()
@@ -241,9 +244,13 @@ builder.Services.AddIdentityCore<IrregularVerbs.Domain.Usuario.Usuario>(options 
     .AddErrorDescriber<IdentityErrorDescriberTraducido>()
     .AddDefaultTokenProviders()
     .AddTokenProvider<IrregularVerbsWeb.InfrastructureWeb.ProveedorTokenRecuperacionPassword>(
-        IrregularVerbsWeb.InfrastructureWeb.ProveedorTokenRecuperacionPassword.Nombre);
+        IrregularVerbsWeb.InfrastructureWeb.ProveedorTokenRecuperacionPassword.Nombre)
+    .AddTokenProvider<IrregularVerbsWeb.InfrastructureWeb.ProveedorTokenConfirmacionCorreo>(
+        IrregularVerbsWeb.InfrastructureWeb.ProveedorTokenConfirmacionCorreo.Nombre);
 builder.Services.Configure<IrregularVerbsWeb.InfrastructureWeb.ProveedorTokenRecuperacionPasswordOptions>(
     options => options.Duracion = TimeSpan.FromMinutes(autenticacionSettings.RecuperacionPassword.MinutosEnlace));
+builder.Services.Configure<IrregularVerbsWeb.InfrastructureWeb.ProveedorTokenConfirmacionCorreoOptions>(
+    options => options.Duracion = TimeSpan.FromMinutes(autenticacionSettings.ConfirmarEmail.MinutosEnlace));
 
 // Cada cuánto se comprueba el sello de seguridad de la cookie (y se recalculan sus claims): bloquear una cuenta, exigir o
 // restablecer su contraseña renuevan el sello, y la sesión cae como mucho en este intervalo. Por defecto serían 30 minutos. Los refresh tokens se
@@ -644,7 +651,7 @@ if (autenticacionSettings.ExigeConfirmarEmail)
     if (!hayProveedorCorreo)
     {
         throw new InvalidOperationException(
-            "Configuración incoherente: Autenticacion:RequiereConfirmarEmail es true pero no hay ningún proveedor de correo real " +
+            "Configuración incoherente: Autenticacion:ConfirmarEmail:RequiereConfirmarEmail es true pero no hay ningún proveedor de correo real " +
             "configurado (EmailProvider:Provider). Configura un proveedor de correo o desactiva la confirmación del email.");
     }
 }
@@ -859,6 +866,11 @@ static void ComprobarConfiguracionObligatoria(IConfiguration cfg, IHostEnvironme
     if (cfg.GetValue("Autenticacion:RecuperacionPassword:MinutosEnlace", 30) <= 0)
     {
         errores.Add("'Autenticacion:RecuperacionPassword:MinutosEnlace' debe ser mayor que cero");
+    }
+
+    if (cfg.GetValue("Autenticacion:ConfirmarEmail:MinutosEnlace", 30) <= 0)
+    {
+        errores.Add("'Autenticacion:ConfirmarEmail:MinutosEnlace' debe ser mayor que cero");
     }
 
     if (smtp)

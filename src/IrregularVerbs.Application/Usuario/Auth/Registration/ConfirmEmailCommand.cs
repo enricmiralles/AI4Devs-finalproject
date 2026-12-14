@@ -25,6 +25,15 @@ namespace IrregularVerbs.Application.Usuario.Auth.Registration
 
             var code = Encoding.UTF8.GetString(WebEncoders.Base64UrlDecode(request.Code));
             var result = await userManager.ConfirmEmailAsync(user, code);
+
+            if (result.Succeeded)
+            {
+                // Un solo uso (E01-HU17 R4, CA8): el sello nuevo deja sin valor este enlace y cualquier otro anterior. No hay
+                // sesiones que cerrar, porque una cuenta pendiente no puede entrar. Confirmar no reactiva la cuenta (RN7).
+                await userManager.UpdateSecurityStampAsync(user);
+                await EnlaceConfirmacionVigente.BorrarAsync(userManager, user);
+            }
+
             return new ConfirmEmailResult(true, result.Succeeded);
         }
     }

@@ -24,7 +24,7 @@ namespace Tests.IrregularVerbs.UnitTests.Application.Usuario.Auth.Login
 
         private readonly SignInManager<UsuarioDominio> signInManager;
         private readonly UsuarioDominio cuenta = new() { Id = 7, UserName = Email, Email = Email };
-        private readonly AutenticacionSettings settings = new() { RequiereConfirmarEmail = true };
+        private readonly AutenticacionSettings settings = new() { ConfirmarEmail = new ConfirmarEmailSettings { RequiereConfirmarEmail = true } };
 
         public LoginHandlerTests()
         {
@@ -197,7 +197,7 @@ namespace Tests.IrregularVerbs.UnitTests.Application.Usuario.Auth.Login
         [Fact]
         public async Task Sin_confirmar_el_correo_pero_sin_exigirlo_en_la_instalacion_entra()
         {
-            this.settings.RequiereConfirmarEmail = false;
+            this.settings.ConfirmarEmail.RequiereConfirmarEmail = false;
             this.SinConfirmar();
 
             Assert.True((await Ejecutar()).Succeeded);

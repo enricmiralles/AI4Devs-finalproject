@@ -23,7 +23,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Cuentas
         /// <summary>Otra instancia de la app sin proveedor de correo real (y, por tanto, sin exigir la confirmación).</summary>
         private WebApplicationFactory<Program> SinProveedor() => factory.WithWebHostBuilder(b =>
         {
-            b.UseSetting("Autenticacion:RequiereConfirmarEmail", "false");
+            b.UseSetting("Autenticacion:ConfirmarEmail:RequiereConfirmarEmail", "false");
             b.ConfigureTestServices(services =>
             {
                 services.RemoveAll<IEmailSender<UsuarioDominio>>();

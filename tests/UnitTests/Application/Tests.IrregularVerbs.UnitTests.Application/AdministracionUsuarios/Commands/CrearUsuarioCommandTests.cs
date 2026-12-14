@@ -36,7 +36,7 @@ namespace Tests.IrregularVerbs.UnitTests.Application.AdministracionUsuarios.Comm
 
         private Task<CrearUsuarioResultadoDTO> Crear(CrearUsuarioRequest datos, bool exigeConfirmar = false)
         {
-            var settings = Options.Create(new AutenticacionSettings { LocalUsers = true, RequiereConfirmarEmail = exigeConfirmar });
+            var settings = Options.Create(new AutenticacionSettings { LocalUsers = true, ConfirmarEmail = new ConfirmarEmailSettings { RequiereConfirmarEmail = exigeConfirmar } });
             var generador = new GeneradorPassword(Options.Create(new IdentityOptions()));
 
             return new CrearUsuarioCommandHandler(this.userManager, settings, generador, this.correoCredenciales, this.timeProvider,

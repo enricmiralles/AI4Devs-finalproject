@@ -1,4 +1,5 @@
 using IrregularVerbs.Application.Interfaces;
+using IrregularVerbs.Application.Usuario.Auth.Registration;
 using IrregularVerbs.Application.Usuario;
 using IrregularVerbs.Shared.Exceptions;
 using Microsoft.AspNetCore.Identity;
@@ -60,18 +61,25 @@ namespace IrregularVerbs.Application.AdministracionUsuarios
             }
         }
 
-        /// <summary>Envía el correo de confirmación con un enlace nuevo, construido con la dirección pública.</summary>
+        /// <summary>
+        /// Envía el correo de confirmación con un enlace nuevo, construido con la dirección pública, y registra que hay un enlace
+        /// vigente (E01-HU17).
+        /// </summary>
         public static async Task EnviarConfirmacionAsync(
             UserManager<UsuarioDominio> userManager,
             IEmailSender<UsuarioDominio> emailSender,
             IDireccionPublica direccionPublica,
             ILogger logger,
+            TimeProvider timeProvider,
             UsuarioDominio cuenta,
             string email)
         {
             string enlace = await EnlaceConfirmacionCorreo.ConstruirAsync(userManager, direccionPublica, cuenta);
             await EnviarAsync(logger, email, () => emailSender.SendConfirmationLinkAsync(
                 cuenta, email, System.Text.Encodings.Web.HtmlEncoder.Default.Encode(enlace)));
+
+            // Después de enviar: si el envío falla no queda como vigente un enlace que nadie ha recibido (E01-HU17 R7).
+            await EnlaceConfirmacionVigente.RegistrarAsync(userManager, cuenta, timeProvider.GetUtcNow());
         }
     }
 }
