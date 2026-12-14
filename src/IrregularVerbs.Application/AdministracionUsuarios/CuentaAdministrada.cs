@@ -1,3 +1,4 @@
+using IrregularVerbs.Application.Interfaces;
 using IrregularVerbs.Shared.Exceptions;
 using Microsoft.AspNetCore.Identity;
 using UsuarioDominio = IrregularVerbs.Domain.Usuario.Usuario;
@@ -12,6 +13,18 @@ namespace IrregularVerbs.Application.AdministracionUsuarios
         {
             return await userManager.FindByIdAsync(idUsuario.ToString())
                 ?? throw new ValidationException("UsuarioNoEncontrado", string.Empty, null);
+        }
+
+        /// <summary>
+        /// El Administrador no gestiona su propia cuenta con estas acciones (E01-HU14 RN6, E01-HU15 RN6): <c>UsuarioNoPuedeGestionarSuCuenta</c>.
+        /// Se comprueba antes que cualquier otra regla.
+        /// </summary>
+        public static async Task RechazarCuentaPropiaAsync(ICurrentUser currentUser, int idUsuario, CancellationToken cancellationToken)
+        {
+            if (idUsuario == await currentUser.GetUserId(cancellationToken))
+            {
+                throw new ValidationException("UsuarioNoPuedeGestionarSuCuenta", string.Empty, null);
+            }
         }
 
         /// <summary>Un fallo de Identity al actualizar la cuenta: la clave da el contexto y el detalle va como texto alternativo.</summary>

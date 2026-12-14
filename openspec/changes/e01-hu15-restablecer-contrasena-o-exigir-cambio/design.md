@@ -63,6 +63,11 @@ la persona al entrar con la marca (E01-HU03).
 5. **Versión del cliente.** Hay un endpoint nuevo y un DTO nuevo: se sube `VersionCliente.Actual` a la fecha de implementación y se
    sustituye `20261214` en `Version` (api-cliente.md, "Versión del cliente").
 
+6. **Fallo del envío al restablecer (R9, CA10).** El sender lanzaba cualquier excepción sin traducir (500 genérico). El handler
+   envía con `CorreoCuenta.EnviarAsync`, que registra la causa y lanza `ValidationException` con una clave propia,
+   `UsuarioPasswordCorreoNoEnviado` («…así que la contraseña no ha cambiado»), porque la del alta dice que la cuenta no se ha
+   creado. Como el envío va dentro de la transacción, el rollback conserva la contraseña anterior. *(Añadido al aplicar.)*
+
 ## Risks / Trade-offs
 
 - **Restablecer confirma el correo (decidido).** `RestablecerPasswordUsuarioCommand` pone `EmailConfirmed = true` («quien

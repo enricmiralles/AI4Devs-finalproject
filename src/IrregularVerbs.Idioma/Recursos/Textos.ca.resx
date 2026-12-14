@@ -754,4 +754,19 @@
   <data name="UsuariosEditadoPendienteConfirmar" xml:space="preserve">
     <value>Usuari modificat. El compte queda pendent de confirmar el correu nou.</value>
   </data>
+  <data name="UsuariosFijarPassword" xml:space="preserve">
+    <value>Fixar contrasenya</value>
+  </data>
+  <data name="UsuariosFijarPasswordExigirCambio" xml:space="preserve">
+    <value>Que la canviï en el seu proper accés</value>
+  </data>
+  <data name="UsuariosFijarPasswordAyuda" xml:space="preserve">
+    <value>No s'envia cap correu: comunica la contrasenya a la persona pel teu compte. L'actual deixarà de servir i es tancaran les seves sessions.</value>
+  </data>
+  <data name="UsuariosPasswordFijada" xml:space="preserve">
+    <value>Contrasenya fixada.</value>
+  </data>
+  <data name="UsuarioPasswordCorreoNoEnviado" xml:space="preserve">
+    <value>No s'ha pogut enviar el correu electrònic a la persona, així que la contrasenya no ha canviat. Torna-ho a provar.</value>
+  </data>
 </root>

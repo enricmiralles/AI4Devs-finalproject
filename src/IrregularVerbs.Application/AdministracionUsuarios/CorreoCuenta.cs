@@ -43,8 +43,11 @@ namespace IrregularVerbs.Application.AdministracionUsuarios
             }
         }
 
-        /// <summary>Un fallo al enviar un correo se registra y llega a la persona como un error entendible; sin detalle técnico.</summary>
-        public static async Task EnviarAsync(ILogger logger, string email, Func<Task> envio)
+        /// <summary>
+        /// Un fallo al enviar un correo se registra y llega a la persona como un error entendible; sin detalle técnico. La clave
+        /// por defecto es la del alta de cuentas; otra acción pasa la suya.
+        /// </summary>
+        public static async Task EnviarAsync(ILogger logger, string email, Func<Task> envio, string claveError = "UsuarioCorreoNoEnviado")
         {
             try
             {
@@ -53,7 +56,7 @@ namespace IrregularVerbs.Application.AdministracionUsuarios
             catch (Exception ex)
             {
                 logger.LogError(ex, "No se pudo enviar el correo de la cuenta {Email}", email);
-                throw new ValidationException("UsuarioCorreoNoEnviado", string.Empty, null);
+                throw new ValidationException(claveError, string.Empty, null);
             }
         }
 

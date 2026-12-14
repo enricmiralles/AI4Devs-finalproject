@@ -1357,6 +1357,15 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to No se ha podido enviar el correo electrónico a la persona, así que la contraseña no ha cambiado. Inténtalo de nuevo..
+        /// </summary>
+        public static string UsuarioPasswordCorreoNoEnviado {
+            get {
+                return ResourceManager.GetString("UsuarioPasswordCorreoNoEnviado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to La contraseña inicial debe tener entre 6 y 100 caracteres..
         /// </summary>
         public static string UsuarioPasswordLongitud {
@@ -1717,6 +1726,33 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Fijar contraseña.
+        /// </summary>
+        public static string UsuariosFijarPassword {
+            get {
+                return ResourceManager.GetString("UsuariosFijarPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No se envía ningún correo: comunica la contraseña a la persona por tu cuenta. La actual dejará de servir y se cerrarán sus sesiones..
+        /// </summary>
+        public static string UsuariosFijarPasswordAyuda {
+            get {
+                return ResourceManager.GetString("UsuariosFijarPasswordAyuda", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Que la cambie en su siguiente acceso.
+        /// </summary>
+        public static string UsuariosFijarPasswordExigirCambio {
+            get {
+                return ResourceManager.GetString("UsuariosFijarPasswordExigirCambio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Activas.
         /// </summary>
         public static string UsuariosFiltroActivos {
@@ -1839,6 +1875,15 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string UsuariosPasswordEtiqueta {
             get {
                 return ResourceManager.GetString("UsuariosPasswordEtiqueta", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Contraseña fijada..
+        /// </summary>
+        public static string UsuariosPasswordFijada {
+            get {
+                return ResourceManager.GetString("UsuariosPasswordFijada", resourceCulture);
             }
         }
         

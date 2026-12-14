@@ -754,4 +754,19 @@
   <data name="UsuariosEditadoPendienteConfirmar" xml:space="preserve">
     <value>Usuario modificado. La cuenta queda pendiente de confirmar el correo nuevo.</value>
   </data>
+  <data name="UsuariosFijarPassword" xml:space="preserve">
+    <value>Fijar contraseña</value>
+  </data>
+  <data name="UsuariosFijarPasswordExigirCambio" xml:space="preserve">
+    <value>Que la cambie en su siguiente acceso</value>
+  </data>
+  <data name="UsuariosFijarPasswordAyuda" xml:space="preserve">
+    <value>No se envía ningún correo: comunica la contraseña a la persona por tu cuenta. La actual dejará de servir y se cerrarán sus sesiones.</value>
+  </data>
+  <data name="UsuariosPasswordFijada" xml:space="preserve">
+    <value>Contraseña fijada.</value>
+  </data>
+  <data name="UsuarioPasswordCorreoNoEnviado" xml:space="preserve">
+    <value>No se ha podido enviar el correo electrónico a la persona, así que la contraseña no ha cambiado. Inténtalo de nuevo.</value>
+  </data>
 </root>
