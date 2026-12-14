@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E01 — Acceso y cuentas](epica.md) |
-| Estado | Validada |
+| Estado | Implementada |
 | Prioridad | Media |
 | Perfil | Administrador |
 | Validada por | Enric Miralles (2026-12-14) |
@@ -147,3 +147,4 @@ conocerla otra persona. El administrador no puede hacer nada de esto en su propi
 | 2026-12-14 | El cierre de las sesiones pasa de «al momento» a «como mucho en el minuto siguiente» (R3, CA3), como en el resto de historias; duda resuelta: exigir el cambio no levanta el bloqueo temporal (R8) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-14 | Validada | Enric Miralles |
 | 2026-12-14 | Nueva validación: restablecer la contraseña confirma el correo de una cuenta pendiente, como excepción a RN3 (RN8, CA11); fijar y exigir el cambio no lo confirman | Enric Miralles (redacción asistida por IA) |
+| 2026-12-14 | Pasa a Implementada | Enric Miralles (redacción asistida por IA) |

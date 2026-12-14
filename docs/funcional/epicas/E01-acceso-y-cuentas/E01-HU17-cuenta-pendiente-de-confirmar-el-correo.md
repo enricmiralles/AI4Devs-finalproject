@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E01 — Acceso y cuentas](epica.md) |
-| Estado | Validada |
+| Estado | Implementada |
 | Prioridad | Media |
 | Perfil | Administrador, Profesor, Alumno |
 | Validada por | Enric Miralles (2026-12-14) |
@@ -143,3 +143,4 @@ el correo ya confirmado.
 | 2026-12-14 | Validada | Enric Miralles |
 | 2026-12-14 | Duda resuelta: texto de la página de cuenta pendiente, uno con un enlace vigente y otro sin él (validado por el responsable de producto) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-14 | Se anota que restablecer la contraseña confirma el correo (RN8; E01-HU15 RN8) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-14 | Pasa a Implementada | Enric Miralles (redacción asistida por IA) |
