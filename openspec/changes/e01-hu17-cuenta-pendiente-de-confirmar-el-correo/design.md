@@ -58,9 +58,12 @@ administrador (E01-HU14, que ya renueva el sello).
    vigente (R2, CA9).
 4. **Reenvío** (`ReenviarConfirmacionCorreoCommand`): si hay un enlace vigente, no envía nada y devuelve que sigue vigente; si no,
    renueva el sello con `UpdateSecurityStampAsync` (invalida el anterior, R4), genera el token, envía y registra. Un fallo del
-   sender se registra en el log y se devuelve como resultado de error (la página muestra `CorreoSinConfirmarErrorEnvio`); la
-   transacción deshace la renovación del sello. El resultado deja de ser `bool` y pasa a un registro con el desenlace (enviado,
-   ya vigente, fallo, token no válido).
+   sender se registra en el log y se devuelve como resultado de error (`FalloEnvio`; la página muestra
+   `CorreoSinConfirmarErrorEnvio`). *(Corregido al aplicar: se pensó en lanzar `ValidationException` para que la transacción
+   deshiciera la renovación del sello, pero las páginas estáticas de cuenta no recogen esa excepción; con el resultado, el
+   enlace anterior queda sin valor aunque el envío falle, y como no se registra ningún enlace vigente la persona puede pedir
+   otro enseguida.)* El resultado deja de ser `bool` y pasa a un enumerado (`ReenvioConfirmacionResultado`: enviado, ya
+   vigente, ya confirmado, fallo, token no válido).
 5. **La página sabe si hay enlace vigente.** `CorreoSinConfirmarDto` añade `EnlaceVigente`. `CorreoSinConfirmar.razor` muestra el
    texto «ya enviado» sin botón o el texto «pide el correo» con el botón «Enviar el correo de confirmación», según el caso
    (claves nuevas en lugar de `CorreoSinConfirmarExplicacion` y `CorreoSinConfirmarAyudaReenvio`).
