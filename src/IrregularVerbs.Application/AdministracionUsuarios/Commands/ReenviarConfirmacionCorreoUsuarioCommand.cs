@@ -58,10 +58,7 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
 
         public async Task<Unit> Handle(ReenviarConfirmacionCorreoUsuarioCommand request, CancellationToken cancellationToken)
         {
-            if (request.IdUsuario == await this.currentUser.GetUserId(cancellationToken))
-            {
-                throw new ValidationException("UsuarioNoPuedeGestionarSuCuenta", string.Empty, null);
-            }
+            await CuentaAdministrada.RechazarCuentaPropiaAsync(this.currentUser, request.IdUsuario, cancellationToken);
 
             UsuarioDominio cuenta = await CuentaAdministrada.ObtenerAsync(this.userManager, request.IdUsuario);
 

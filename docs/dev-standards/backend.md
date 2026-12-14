@@ -165,6 +165,11 @@ contraseña inicial si hay usuarios locales), editar los datos de la cuenta (`Ed
 - El listado se filtra en la página por estado ("Activos" por defecto, "Bloqueados", "Todos"), rol y texto.
   `IRepositoryUsuario` solo tiene lo que no ofrece `UserManager` (`Get` por nombre de usuario y `ListarParaAdministracion`);
   altas, modificaciones y borrados usan `UserManager`. Los commands están en `IrregularVerbs.Application/AdministracionUsuarios`.
+- Un command de `AdministracionUsuarios` que no deba aplicarse a la cuenta propia llama primero a
+  `CuentaAdministrada.RechazarCuentaPropiaAsync` (`UsuarioNoPuedeGestionarSuCuenta`), antes de cualquier otra regla.
+- Un envío de correo dentro de un command pasa por `CorreoCuenta.EnviarAsync`, que registra la causa y lanza un
+  `ValidationException` con la clave de error indicada (por defecto `UsuarioCorreoNoEnviado`): la excepción del sender no
+  sale sin traducir, y la transacción deshace el cambio.
 - Las contraseñas enviadas por correo (alta y restablecimiento) las genera `GeneradorPassword` y las envía `ICorreoCredenciales`
   (solo con proveedor de correo real; los tests usan `factory.Correo`, `UltimaPasswordEnviada` y `FallarEnviosA`).
 - **Alta de cuentas** (`CrearUsuarioCommand`): el command repite con `ValidationException` las reglas del DTO; el correo se

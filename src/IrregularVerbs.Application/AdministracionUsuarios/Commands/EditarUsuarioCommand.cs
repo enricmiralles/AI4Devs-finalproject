@@ -72,10 +72,7 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
         public async Task<Unit> Handle(EditarUsuarioCommand request, CancellationToken cancellationToken)
         {
             // E01-HU14 RN6: el Administrador no gestiona los datos de su propia cuenta.
-            if (request.IdUsuario == await this.currentUser.GetUserId(cancellationToken))
-            {
-                throw new ValidationException("UsuarioNoPuedeGestionarSuCuenta", string.Empty, null);
-            }
+            await CuentaAdministrada.RechazarCuentaPropiaAsync(this.currentUser, request.IdUsuario, cancellationToken);
 
             EditarUsuarioRequest datos = request.Datos;
             string nombre = (datos.Nombre ?? string.Empty).Trim();
