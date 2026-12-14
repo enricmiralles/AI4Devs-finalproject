@@ -67,12 +67,7 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
             // E01-HU18 RN7: con los datos de la BD y no con la sesión de quien actúa, que puede tener el perfil ya retirado.
             if (aRetirar.Contains(nameof(Rol.Administrador), StringComparer.OrdinalIgnoreCase))
             {
-                IList<UsuarioDominio> administradores = await this.userManager.GetUsersInRoleAsync(nameof(Rol.Administrador));
-
-                if (!administradores.Any(a => a.Id != cuenta.Id && a.Activa))
-                {
-                    throw new ValidationException("SinAdministradorActivo", string.Empty, null);
-                }
+                await CuentaAdministrada.ComprobarQuedaAdministradorActivoAsync(this.userManager, cuenta);
             }
 
             if (aRetirar.Count > 0)

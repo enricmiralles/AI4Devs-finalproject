@@ -1231,7 +1231,7 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to No se puede quitar el perfil de administrador: tiene que quedar al menos un administrador activo..
+        ///   Looks up a localized string similar to No se puede hacer este cambio: tiene que quedar al menos un administrador activo..
         /// </summary>
         public static string SinAdministradorActivo {
             get {

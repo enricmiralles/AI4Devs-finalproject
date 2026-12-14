@@ -43,7 +43,7 @@ el perfil ni desactivar su propia cuenta: así, quien actúa siempre sigue siend
 |---|---|
 | RN1 | Un administrador no puede quitarse a sí mismo el perfil de administrador ni desactivar su propia cuenta. El resto de acciones sobre su propia cuenta siguen como en E01-HU14 RN6: solo cambia su contraseña desde «Mi cuenta» y puede darse o quitarse el perfil de profesor. |
 | RN2 | Como quien actúa no puede quitarse el perfil ni desactivarse, siempre queda al menos un administrador con acceso. |
-| RN7 | Al quitar el perfil de administrador a una cuenta tiene que quedar al menos otra cuenta administradora activa (no desactivada); si no, se rechaza y la cuenta conserva el perfil. Lo comprueba la plataforma con los datos del momento, no con la sesión de quien actúa, que puede tener el perfil ya retirado. |
+| RN7 | Al quitar el perfil de administrador a una cuenta tiene que quedar al menos otra cuenta administradora activa (no desactivada); si no, se rechaza y la cuenta conserva el perfil. Lo comprueba la plataforma con los datos del momento, no con la sesión de quien actúa, que puede tener el perfil ya retirado. Lo mismo al desactivar una cuenta administradora (E01-HU13 RN5). |
 | RN3 | El administrador inicial no tiene ninguna protección especial: una vez instalada la plataforma es un administrador como los demás. |
 | RN4 | El perfil de administrador es independiente del de profesor y de ser alumno: darlo o quitarlo no cambia los otros ([ADR-N-0007](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)). |
 | RN5 | Solo un administrador da y quita el perfil de administrador. |
@@ -139,3 +139,4 @@ el perfil ni desactivar su propia cuenta: así, quien actúa siempre sigue siend
 | 2026-12-14 | Validada | Enric Miralles |
 | 2026-12-14 | Pasa a Implementada | Enric Miralles (redacción asistida por IA) |
 | 2026-12-14 | Nueva validación, tras la revisión del PR: al quitar el perfil de administrador tiene que quedar al menos otra cuenta administradora activa, comprobado con los datos del momento (RN7, CA9, CA10) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-14 | La misma comprobación de RN7 se aplica al desactivar una cuenta administradora (E01-HU13 RN5, CA12) | Enric Miralles (redacción asistida por IA) |

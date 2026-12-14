@@ -340,6 +340,90 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
             }
         }
 
+        private Task<HttpResponseMessage> DesactivarAsync(HttpClient admin, int id) => admin.PostAsync($"/api/usuarios/{id}/desactivacion", null);
+
+        private async Task<bool> EsAdministradorActivoAsync(int id)
+        {
+            using var scope = factory.Services.CreateScope();
+            var userManager = scope.ServiceProvider.GetRequiredService<UserManager<UsuarioDominio>>();
+            var cuenta = (await userManager.FindByIdAsync(id.ToString()))!;
+
+            return cuenta.Activa && await userManager.IsInRoleAsync(cuenta, nameof(Rol.Administrador));
+        }
+
+        // E01-HU13 CA12, RN5: B conserva la sesión tras ser desactivado; el único otro administrador activo (A) no puede desactivarse
+        [Fact]
+        public async Task Un_administrador_desactivado_con_la_sesion_abierta_no_puede_desactivar_al_ultimo_administrador_activo()
+        {
+            var (a, idA, _) = await NuevoAdministradorAsync("admin-a4");
+            var (b, idB, _) = await NuevoAdministradorAsync("admin-b4");
+            using var _a = a;
+            using var _b = b;
+            await using var aislados = await this.AislarAdministradoresAsync(idA, idB);
+
+            Assert.Equal(HttpStatusCode.OK, (await DesactivarAsync(a, idB)).StatusCode);
+
+            // B no ha vuelto a entrar: su sesión todavía lo autoriza como administrador.
+            var respuesta = await DesactivarAsync(b, idA);
+
+            Assert.Equal("SinAdministradorActivo", (await respuesta.LeerPeticionInvalidaAsync()).CodigoError);
+            Assert.True(await this.EsAdministradorActivoAsync(idA));
+        }
+
+        [Fact]
+        public async Task Se_puede_desactivar_a_un_administrador_si_queda_otro_activo()
+        {
+            var (a, idA, _) = await NuevoAdministradorAsync("admin-a5");
+            var (b, idB, _) = await NuevoAdministradorAsync("admin-b5");
+            using var _a = a;
+            using var _b = b;
+            await using var aislados = await this.AislarAdministradoresAsync(idA, idB);
+
+            Assert.Equal(HttpStatusCode.OK, (await DesactivarAsync(a, idB)).StatusCode);
+
+            Assert.False(await this.EsAdministradorActivoAsync(idB));
+            Assert.True(await this.EsAdministradorActivoAsync(idA));
+        }
+
+        // Las dos vías a la vez: A desactiva a B mientras B le quita el perfil a A
+        [Fact]
+        public async Task Desactivar_y_quitar_el_perfil_a_la_vez_no_dejan_la_plataforma_sin_administrador_activo()
+        {
+            var (a, idA, _) = await NuevoAdministradorAsync("admin-a6");
+            var (b, idB, _) = await NuevoAdministradorAsync("admin-b6");
+            using var _a = a;
+            using var _b = b;
+            await using var aislados = await this.AislarAdministradoresAsync(idA, idB);
+
+            for (int vuelta = 0; vuelta < 5; vuelta++)
+            {
+                using (var scope = factory.Services.CreateScope())
+                {
+                    var userManager = scope.ServiceProvider.GetRequiredService<UserManager<UsuarioDominio>>();
+                    foreach (int id in new[] { idA, idB })
+                    {
+                        var cuenta = (await userManager.FindByIdAsync(id.ToString()))!;
+                        if (!cuenta.Activa)
+                        {
+                            cuenta.Reactivar();
+                            Assert.True((await userManager.UpdateAsync(cuenta)).Succeeded);
+                        }
+
+                        if (!await userManager.IsInRoleAsync(cuenta, nameof(Rol.Administrador)))
+                        {
+                            Assert.True((await userManager.AddToRoleAsync(cuenta, nameof(Rol.Administrador))).Succeeded);
+                        }
+                    }
+                }
+
+                var respuestas = await Task.WhenAll(DesactivarAsync(a, idB), ActualizarRolesAsync(b, idA));
+
+                Assert.All(respuestas, r => Assert.True(r.StatusCode is HttpStatusCode.OK or HttpStatusCode.BadRequest, $"Estado inesperado: {r.StatusCode}"));
+                Assert.False(respuestas.All(r => r.StatusCode == HttpStatusCode.OK), "Las dos retiradas han tenido éxito");
+                Assert.True(await this.EsAdministradorActivoAsync(idA) || await this.EsAdministradorActivoAsync(idB));
+            }
+        }
+
         // CA6, RN3: el administrador inicial no tiene protección y el seed no se lo devuelve al reiniciar
         [Fact]
         public async Task El_administrador_inicial_pierde_el_perfil_como_cualquier_cuenta_y_el_reinicio_no_se_lo_devuelve()

@@ -782,6 +782,6 @@
     <value>Confirmar el meu correu</value>
   </data>
   <data name="SinAdministradorActivo" xml:space="preserve">
-    <value>No es pot treure el perfil d'administrador: ha de quedar almenys un administrador actiu.</value>
+    <value>No es pot fer aquest canvi: ha de quedar almenys un administrador actiu.</value>
   </data>
 </root>
