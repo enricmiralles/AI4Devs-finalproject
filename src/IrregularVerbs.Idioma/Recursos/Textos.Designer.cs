@@ -430,15 +430,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Error: {0}.
-        /// </summary>
-        public static string ErrorConMensaje {
-            get {
-                return ResourceManager.GetString("ErrorConMensaje", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Identificador de la solicitud:.
         /// </summary>
         public static string ErrorIdSolicitud {
@@ -1119,15 +1110,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string RolesModalAviso {
             get {
                 return ResourceManager.GetString("RolesModalAviso", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Perfiles de {0}.
-        /// </summary>
-        public static string RolesModalTitulo {
-            get {
-                return ResourceManager.GetString("RolesModalTitulo", resourceCulture);
             }
         }
         
@@ -2037,24 +2019,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string UsuariosRestablecerPassword {
             get {
                 return ResourceManager.GetString("UsuariosRestablecerPassword", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Perfiles.
-        /// </summary>
-        public static string UsuariosRoles {
-            get {
-                return ResourceManager.GetString("UsuariosRoles", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Perfiles actualizados..
-        /// </summary>
-        public static string UsuariosRolesGuardados {
-            get {
-                return ResourceManager.GetString("UsuariosRolesGuardados", resourceCulture);
             }
         }
         
