@@ -254,6 +254,8 @@ fase técnica del trabajo. Sus skills están instaladas **dentro del proyecto** 
 2. **Descomposición técnica, con OpenSpec.** A partir de una historia de usuario `Validada`, OpenSpec se usa para
    descomponerla en tickets, tareas y criterio técnico: cada cambio (`openspec/changes/<cambio>/`) parte de una historia y
    genera sus artefactos (`proposal`, `design`, `specs` y `tasks`) antes de implementar.
+3. **Validación humana, manual.** Implementado el cambio, una persona revisa el resultado y pasa la historia a
+   `Implementada` (con su entrada en el historial). Solo entonces se archiva el cambio y se lanza el PR.
 
 **Reglas:**
 - OpenSpec MUST NOT usarse para crear ni modificar el PRD, las épicas, las historias de usuario ni sus criterios de
@@ -273,6 +275,9 @@ fase técnica del trabajo. Sus skills están instaladas **dentro del proyecto** 
   tareas hay, no cómo se programa: las reglas de código son las de `docs/dev-standards/`.
 - La spec viva de `openspec/specs/` es la que contrasta el agente `adversarial-reviewer` al revisar un PR. Un cambio se
   archiva (`openspec-archive-change`) al cerrar su unidad de trabajo, antes de lanzar el PR.
+- El paso de la historia a `Implementada` es manual: lo hace una persona como validación antes de archivar y del PR. El
+  agente MUST NOT cambiar ese estado; al archivar, solo comprueba que la historia ya está en `Implementada` (ver
+  `operations.archive` en `openspec/config.yaml`) y, si no lo está, no archiva y avisa.
 
 ## Reglas de proceso
 
