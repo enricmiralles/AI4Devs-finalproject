@@ -6,7 +6,7 @@
 | Estado | Implementada |
 | Prioridad | Alta |
 | Perfil | Administrador |
-| Validada por | — |
+| Validada por | Enric Miralles (2026-12-13) |
 
 ## Historia
 
