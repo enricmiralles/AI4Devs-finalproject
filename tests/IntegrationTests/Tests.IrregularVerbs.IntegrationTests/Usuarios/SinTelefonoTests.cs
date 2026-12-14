@@ -1,4 +1,4 @@
-using System.Net;
+﻿using System.Net;
 using System.Text;
 using System.Text.Json;
 using IrregularVerbs.Shared;
@@ -45,7 +45,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
             int id = await factory.CrearCuentaAsync(email, nombre: "Ana");
 
             var respuesta = await admin.PutAsync($"/api/usuarios/{id}",
-                new StringContent("""{"nombre":"Anna","apellidos":"Puig","telefono":"600123123"}""", Encoding.UTF8, "application/json"));
+                new StringContent($$"""{"email":"{{email}}","nombre":"Anna","apellidos":"Puig","telefono":"600123123"}""", Encoding.UTF8, "application/json"));
 
             Assert.Equal(HttpStatusCode.OK, respuesta.StatusCode);
             using var scope = factory.Services.CreateScope();

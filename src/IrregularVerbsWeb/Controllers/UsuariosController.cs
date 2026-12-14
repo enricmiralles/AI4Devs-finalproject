@@ -67,14 +67,22 @@ public class UsuariosController : BaseAPIController
     public async Task<RespuestaApi<CrearUsuarioResultadoDTO>> Crear([FromBody] CrearUsuarioRequest request, CancellationToken cancellationToken)
         => this.Respuesta(await this.mediator.Send(new CrearUsuarioCommand(request ?? new CrearUsuarioRequest()), cancellationToken));
 
-    /// <summary>Modifica los datos personales de la cuenta: nombre y apellidos.</summary>
-    /// <remarks>Requiere el rol Administrador. El email, la contraseña, el estado de la cuenta y los roles tienen sus propias operaciones.</remarks>
+    /// <summary>Modifica el nombre, los apellidos y el correo de la cuenta.</summary>
+    /// <remarks>
+    /// Requiere el rol Administrador, que no puede editar su propia cuenta. El correo solo cambia si es distinto del actual; al
+    /// cambiarlo se cierran las sesiones de la cuenta (como mucho en el minuto siguiente) y, si la instalación exige confirmar
+    /// el correo, la cuenta queda pendiente y recibe el correo de confirmación en la dirección nueva. La contraseña, el estado de
+    /// la cuenta y los roles tienen sus propias operaciones.
+    /// </remarks>
     /// <param name="idUsuario">Identificador de la cuenta.</param>
-    /// <param name="request">Datos personales de la cuenta.</param>
+    /// <param name="request">Datos de la cuenta.</param>
     /// <param name="cancellationToken">Token de cancelación de la petición.</param>
     /// <response code="200">Cuenta modificada. Sin datos.</response>
     /// <response code="400">
-    /// Cuenta inexistente (<c>UsuarioNoEncontrado</c>), nombre o apellidos demasiado largos (<c>UsuarioDatosLongitud</c>), o Identity no puede guardar el cambio (<c>UsuarioNoActualizado</c>).
+    /// Cuenta inexistente (<c>UsuarioNoEncontrado</c>), la propia cuenta (<c>UsuarioNoPuedeGestionarSuCuenta</c>), nombre o apellidos sin
+    /// rellenar (<c>UsuarioDatosObligatorios</c>) o demasiado largos (<c>UsuarioDatosLongitud</c>), correo no válido
+    /// (<c>UsuarioEmailInvalido</c>, <c>UsuarioEmailConAcentos</c>) o de otra cuenta (<c>UsuarioEmailEnUso</c>), correo de confirmación que no
+    /// se puede enviar (<c>UsuarioCorreoNoEnviado</c>), o Identity no puede guardar el cambio (<c>UsuarioNoActualizado</c>).
     /// </response>
     /// <response code="401">No hay sesión: ni cookie de Identity ni token Bearer válidos.</response>
     /// <response code="403">La cuenta no tiene el rol Administrador.</response>
@@ -88,6 +96,33 @@ public class UsuariosController : BaseAPIController
     public async Task<RespuestaApi> Editar(int idUsuario, [FromBody] EditarUsuarioRequest request, CancellationToken cancellationToken)
     {
         await this.mediator.Send(new EditarUsuarioCommand(idUsuario, request ?? new EditarUsuarioRequest()), cancellationToken);
+
+        return this.Respuesta();
+    }
+
+    /// <summary>Reenvía el correo de confirmación a una cuenta pendiente de confirmar su correo.</summary>
+    /// <remarks>
+    /// Requiere el rol Administrador, que no puede reenviarse la confirmación a sí mismo. El enlace enviado antes deja de valer.
+    /// </remarks>
+    /// <param name="idUsuario">Identificador de la cuenta.</param>
+    /// <param name="cancellationToken">Token de cancelación de la petición.</param>
+    /// <response code="200">Correo enviado. Sin datos.</response>
+    /// <response code="400">
+    /// Cuenta inexistente (<c>UsuarioNoEncontrado</c>), la propia cuenta (<c>UsuarioNoPuedeGestionarSuCuenta</c>), cuenta que no está pendiente de
+    /// confirmar el correo (<c>UsuarioCorreoNoPendiente</c>) o correo que no se puede enviar (<c>UsuarioCorreoNoEnviado</c>).
+    /// </response>
+    /// <response code="401">No hay sesión: ni cookie de Identity ni token Bearer válidos.</response>
+    /// <response code="403">La cuenta no tiene el rol Administrador.</response>
+    /// <response code="500">Error inesperado; el <c>requestId</c> de la respuesta identifica la petición registrada.</response>
+    [HttpPost("{idUsuario:int}/confirmacion-correo")]
+    [ProducesResponseType<RespuestaApi>(StatusCodes.Status200OK)]
+    [ProducesResponseType<RespuestaApi>(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType<RespuestaApi>(StatusCodes.Status500InternalServerError)]
+    public async Task<RespuestaApi> ReenviarConfirmacionCorreo(int idUsuario, CancellationToken cancellationToken)
+    {
+        await this.mediator.Send(new ReenviarConfirmacionCorreoUsuarioCommand(idUsuario), cancellationToken);
 
         return this.Respuesta();
     }

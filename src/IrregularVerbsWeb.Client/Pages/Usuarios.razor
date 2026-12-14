@@ -123,7 +123,15 @@ else
                         </td>
                         <td>@usuario.FechaAlta.ToString("d")</td>
                         <td class="text-nowrap">
-                            <button type="button" class="btn btn-outline-primary btn-sm me-1" disabled="@ocupado" @onclick="() => AbrirModalEdicion(usuario)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEditar)]</button>
+                            @* E01-HU14 RN6: el Administrador no edita sus propios datos ni se reenvía la confirmación. *@
+                            @if (!usuario.EsCuentaPropia)
+                            {
+                                <button type="button" class="btn btn-outline-primary btn-sm me-1" disabled="@ocupado" @onclick="() => AbrirModalEdicion(usuario)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEditar)]</button>
+                            }
+                            @if (!usuario.EsCuentaPropia && Datos.ExigeConfirmarEmail && !usuario.EmailConfirmado)
+                            {
+                                <button type="button" class="btn btn-outline-secondary btn-sm me-1" disabled="@ocupado" @onclick="() => ReenviarConfirmacionAsync(usuario.IdUsuario)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosReenviarConfirmacion)]</button>
+                            }
                             <button type="button" class="btn btn-outline-primary btn-sm me-1" disabled="@ocupado" @onclick="() => usuarioRoles = usuario">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosRoles)]</button>
                             @if (usuario.Situacion == SituacionCuenta.BloqueadaTemporalmente)
                             {
@@ -271,14 +279,20 @@ else
             <div class="alert alert-danger" role="alert">@mensajeModalEdicion</div>
         }
 
-        @if (usuarioEditando is not null)
-        {
-            <p class="text-body-secondary">@usuarioEditando.Email</p>
-        }
-
         <EditForm Model="formularioEdicion" OnValidSubmit="EditarAsync" id="formularioEditarUsuario">
             <DataAnnotationsValidator />
             <div class="row g-3">
+                <div class="col-12">
+                    <div class="form-floating">
+                        <InputText @bind-Value="formularioEdicion.Email" id="editarEmail" type="email" class="form-control" autocomplete="off" placeholder="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEmailEtiqueta)]" />
+                        <label for="editarEmail">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEmailEtiqueta)]</label>
+                        <ValidationMessage For="() => formularioEdicion.Email" class="text-danger" />
+                    </div>
+                    @if (Datos?.ExigeConfirmarEmail == true)
+                    {
+                        <div class="form-text">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosCorreoCambioAviso)]</div>
+                    }
+                </div>
                 <div class="col-12">
                     <div class="form-floating">
                         <InputText @bind-Value="formularioEdicion.Nombre" id="editarNombre" class="form-control" autocomplete="off" placeholder="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosNombreEtiqueta)]" />
@@ -336,9 +350,11 @@ else
     private string? mensajeModalEdicion;
 
     private IEnumerable<UsuarioAdministracionDTO> UsuariosFiltrados => (Datos?.Usuarios ?? new List<UsuarioAdministracionDTO>())
+        // E01-HU14 R2, RN3: el texto se busca en el correo, el nombre y los apellidos sin distinguir mayúsculas ni acentos.
         .Where(u => string.IsNullOrWhiteSpace(filtro)
-            || u.Email.Contains(filtro.Trim(), StringComparison.OrdinalIgnoreCase)
-            || u.NombreCompleto.Contains(filtro.Trim(), StringComparison.OrdinalIgnoreCase))
+            || TextoBusqueda.Contiene(u.Email, filtro.Trim())
+            || TextoBusqueda.Contiene(u.Nombre, filtro.Trim())
+            || TextoBusqueda.Contiene(u.Apellidos, filtro.Trim()))
         .Where(u => filtroEstado == FiltroTodos || u.Situacion.ToString() == filtroEstado)
         .Where(u => filtroRol switch
         {
@@ -482,7 +498,7 @@ else
 
     private void AbrirModalEdicion(UsuarioAdministracionDTO usuario)
     {
-        formularioEdicion = new EditarUsuarioRequest { Nombre = usuario.Nombre, Apellidos = usuario.Apellidos };
+        formularioEdicion = new EditarUsuarioRequest { Email = usuario.Email, Nombre = usuario.Nombre, Apellidos = usuario.Apellidos };
         mensajeModalEdicion = null;
         mensajeExito = null;
         mensajeError = null;
@@ -502,11 +518,16 @@ else
         mensajeModalEdicion = null;
         ocupado = true;
 
-        var resultado = await UsuariosService.EditarAsync(usuarioEditando!.IdUsuario, formularioEdicion);
+        // El correo solo cambia si es distinto del actual (sin espacios y sin distinguir mayúsculas), como en el servidor.
+        bool cambiaCorreo = !string.Equals(formularioEdicion.Email?.Trim(), usuarioEditando!.Email.Trim(), StringComparison.OrdinalIgnoreCase);
+
+        var resultado = await UsuariosService.EditarAsync(usuarioEditando.IdUsuario, formularioEdicion);
 
         if (resultado.Success)
         {
-            mensajeExito = L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEditado)].Value;
+            mensajeExito = cambiaCorreo && Datos!.ExigeConfirmarEmail
+                ? L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEditadoPendienteConfirmar)].Value
+                : L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEditado)].Value;
             CerrarModalEdicion();
             await CargarAsync();
         }
@@ -524,6 +545,9 @@ else
     private Task ReactivarAsync(int idUsuario) => EjecutarAsync(() => UsuariosService.ReactivarAsync(idUsuario), nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosReactivada));
 
     private Task DesbloquearAsync(int idUsuario) => EjecutarAsync(() => UsuariosService.DesbloquearAsync(idUsuario), nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosDesbloqueado));
+
+    private Task ReenviarConfirmacionAsync(int idUsuario)
+        => EjecutarAsync(() => UsuariosService.ReenviarConfirmacionCorreoAsync(idUsuario), nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosConfirmacionReenviada));
 
     private Task ExigirCambioPasswordAsync(int idUsuario)
         => EjecutarAsync(() => UsuariosService.ExigirCambioPasswordAsync(idUsuario), nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosCambioPasswordExigido));

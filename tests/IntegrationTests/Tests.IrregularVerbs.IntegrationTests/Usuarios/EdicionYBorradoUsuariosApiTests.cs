@@ -10,7 +10,7 @@ using UsuarioDominio = IrregularVerbs.Domain.Usuario.Usuario;
 namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
 {
     /// <summary>
-    /// E1.47: el Administrador edita los datos personales de una cuenta (<c>PUT /api/usuarios/{id}</c>). Las cuentas no se
+    /// E1.47: el Administrador edita los datos de una cuenta (<c>PUT /api/usuarios/{id}</c>). Las cuentas no se
     /// eliminan (E01-HU13 R9): ese endpoint ya no existe.
     /// </summary>
     [Collection(IntegrationCollection.Name)]
@@ -41,6 +41,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
 
             await (await admin.PutAsJsonAsync($"/api/usuarios/{id}", new EditarUsuarioRequest
             {
+                Email = email,
                 Nombre = "Anna",
                 Apellidos = "Puig",
             })).LeerSinDatosAsync();
@@ -59,7 +60,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
         {
             using var admin = await NuevoAdministradorAsync();
 
-            var inexistente = await admin.PutAsJsonAsync("/api/usuarios/999999999", new EditarUsuarioRequest { Nombre = "X" });
+            var inexistente = await admin.PutAsJsonAsync("/api/usuarios/999999999", new EditarUsuarioRequest { Email = "x@ejemplo.es", Nombre = "X", Apellidos = "Y" });
             Assert.Equal("UsuarioNoEncontrado", (await inexistente.LeerPeticionInvalidaAsync()).CodigoError);
         }
 
@@ -71,7 +72,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
             using var persona = await factory.IniciarSesionAsync(email);
             int otra = await factory.CrearCuentaAsync(TestApp.EmailUnico("otra"));
 
-            Assert.Equal(HttpStatusCode.Forbidden, (await persona.PutAsJsonAsync($"/api/usuarios/{otra}", new EditarUsuarioRequest { Nombre = "X" })).StatusCode);
+            Assert.Equal(HttpStatusCode.Forbidden, (await persona.PutAsJsonAsync($"/api/usuarios/{otra}", new EditarUsuarioRequest { Email = "x@ejemplo.es", Nombre = "X", Apellidos = "Y" })).StatusCode);
         }
 
         // E01-HU13 CA11: no hay endpoint para eliminar una cuenta.

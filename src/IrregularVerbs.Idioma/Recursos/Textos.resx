@@ -733,4 +733,25 @@
   <data name="UsuarioNoPuedeDesactivarseASiMismo" xml:space="preserve">
     <value>No puedes desactivar tu propia cuenta.</value>
   </data>
+  <data name="UsuarioNoPuedeGestionarSuCuenta" xml:space="preserve">
+    <value>No puedes editar tus propios datos, cambiar tu correo ni reenviarte la confirmación desde la administración de usuarios.</value>
+  </data>
+  <data name="UsuarioDatosObligatorios" xml:space="preserve">
+    <value>El nombre y los apellidos son obligatorios.</value>
+  </data>
+  <data name="UsuarioCorreoNoPendiente" xml:space="preserve">
+    <value>La cuenta no está pendiente de confirmar el correo.</value>
+  </data>
+  <data name="UsuariosCorreoCambioAviso" xml:space="preserve">
+    <value>Si la instalación exige confirmar el correo, al cambiarlo la cuenta quedará pendiente de confirmar y la persona recibirá un correo de confirmación en la dirección nueva. No podrá entrar hasta confirmarlo y se cerrarán sus sesiones abiertas.</value>
+  </data>
+  <data name="UsuariosReenviarConfirmacion" xml:space="preserve">
+    <value>Reenviar confirmación</value>
+  </data>
+  <data name="UsuariosConfirmacionReenviada" xml:space="preserve">
+    <value>Correo de confirmación enviado.</value>
+  </data>
+  <data name="UsuariosEditadoPendienteConfirmar" xml:space="preserve">
+    <value>Usuario modificado. La cuenta queda pendiente de confirmar el correo nuevo.</value>
+  </data>
 </root>

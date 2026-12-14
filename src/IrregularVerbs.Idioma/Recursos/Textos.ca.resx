@@ -733,4 +733,25 @@
   <data name="UsuarioNoPuedeDesactivarseASiMismo" xml:space="preserve">
     <value>No pots desactivar el teu propi compte.</value>
   </data>
+  <data name="UsuarioNoPuedeGestionarSuCuenta" xml:space="preserve">
+    <value>No pots editar les teves pròpies dades, canviar el teu correu ni reenviar-te la confirmació des de l'administració d'usuaris.</value>
+  </data>
+  <data name="UsuarioDatosObligatorios" xml:space="preserve">
+    <value>El nom i els cognoms són obligatoris.</value>
+  </data>
+  <data name="UsuarioCorreoNoPendiente" xml:space="preserve">
+    <value>El compte no està pendent de confirmar el correu.</value>
+  </data>
+  <data name="UsuariosCorreoCambioAviso" xml:space="preserve">
+    <value>Si la instal·lació exigeix confirmar el correu, en canviar-lo el compte quedarà pendent de confirmar i la persona rebrà un correu de confirmació a l'adreça nova. No podrà entrar fins que el confirmi i es tancaran les seves sessions obertes.</value>
+  </data>
+  <data name="UsuariosReenviarConfirmacion" xml:space="preserve">
+    <value>Reenvia la confirmació</value>
+  </data>
+  <data name="UsuariosConfirmacionReenviada" xml:space="preserve">
+    <value>Correu de confirmació enviat.</value>
+  </data>
+  <data name="UsuariosEditadoPendienteConfirmar" xml:space="preserve">
+    <value>Usuari modificat. El compte queda pendent de confirmar el correu nou.</value>
+  </data>
 </root>

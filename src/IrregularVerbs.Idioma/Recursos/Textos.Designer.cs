@@ -1222,6 +1222,15 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to La cuenta no está pendiente de confirmar el correo..
+        /// </summary>
+        public static string UsuarioCorreoNoPendiente {
+            get {
+                return ResourceManager.GetString("UsuarioCorreoNoPendiente", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to El correo, el nombre y los apellidos no pueden tener más de 200 caracteres..
         /// </summary>
         public static string UsuarioDatoDemasiadoLargo {
@@ -1236,6 +1245,15 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string UsuarioDatosLongitud {
             get {
                 return ResourceManager.GetString("UsuarioDatosLongitud", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to El nombre y los apellidos son obligatorios..
+        /// </summary>
+        public static string UsuarioDatosObligatorios {
+            get {
+                return ResourceManager.GetString("UsuarioDatosObligatorios", resourceCulture);
             }
         }
         
@@ -1317,6 +1335,15 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string UsuarioNoPuedeDesactivarseASiMismo {
             get {
                 return ResourceManager.GetString("UsuarioNoPuedeDesactivarseASiMismo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No puedes editar tus propios datos, cambiar tu correo ni reenviarte la confirmación desde la administración de usuarios..
+        /// </summary>
+        public static string UsuarioNoPuedeGestionarSuCuenta {
+            get {
+                return ResourceManager.GetString("UsuarioNoPuedeGestionarSuCuenta", resourceCulture);
             }
         }
         
@@ -1456,6 +1483,15 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Correo de confirmación enviado..
+        /// </summary>
+        public static string UsuariosConfirmacionReenviada {
+            get {
+                return ResourceManager.GetString("UsuariosConfirmacionReenviada", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Confirmar.
         /// </summary>
         public static string UsuariosConfirmar {
@@ -1479,6 +1515,15 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string UsuariosConfirmarRestablecimiento {
             get {
                 return ResourceManager.GetString("UsuariosConfirmarRestablecimiento", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Si la instalación exige confirmar el correo, al cambiarlo la cuenta quedará pendiente de confirmar y la persona recibirá un correo de confirmación en la dirección nueva. No podrá entrar hasta confirmarlo y se cerrarán sus sesiones abiertas..
+        /// </summary>
+        public static string UsuariosCorreoCambioAviso {
+            get {
+                return ResourceManager.GetString("UsuariosCorreoCambioAviso", resourceCulture);
             }
         }
         
@@ -1560,6 +1605,15 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string UsuariosEditado {
             get {
                 return ResourceManager.GetString("UsuariosEditado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Usuario modificado. La cuenta queda pendiente de confirmar el correo nuevo..
+        /// </summary>
+        public static string UsuariosEditadoPendienteConfirmar {
+            get {
+                return ResourceManager.GetString("UsuariosEditadoPendienteConfirmar", resourceCulture);
             }
         }
         
@@ -1821,6 +1875,15 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string UsuariosReactivar {
             get {
                 return ResourceManager.GetString("UsuariosReactivar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reenviar confirmación.
+        /// </summary>
+        public static string UsuariosReenviarConfirmacion {
+            get {
+                return ResourceManager.GetString("UsuariosReenviarConfirmacion", resourceCulture);
             }
         }
         

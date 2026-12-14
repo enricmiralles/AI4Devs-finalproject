@@ -34,6 +34,19 @@ namespace Tests.IrregularVerbs.UnitTests.Application.AdministracionUsuarios.Quer
             Assert.Equal([nameof(Rol.Administrador), nameof(Rol.Profesor)], dto.RolesDisponibles);
         }
 
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public async Task InformaSiLaInstalacionExigeConfirmarElCorreo(bool exige)
+        {
+            var usuarios = Substitute.For<IRepositoryUsuario>();
+            usuarios.ListarParaAdministracion(Arg.Any<CancellationToken>()).Returns([]);
+
+            AdministracionUsuariosDTO dto = await Handler(usuarios, exige).Handle(new ListarUsuariosAdministracionQuery(), CancellationToken.None);
+
+            Assert.Equal(exige, dto.ExigeConfirmarEmail);
+        }
+
         [Fact]
         public async Task CadaCuentaLlevaSusRolesYMarcaLaPropia()
         {

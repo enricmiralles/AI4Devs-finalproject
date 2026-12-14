@@ -12,6 +12,8 @@ public interface IUsuariosService
 
     Task<RespuestaApi> EditarAsync(int idUsuario, EditarUsuarioRequest datos);
 
+    Task<RespuestaApi> ReenviarConfirmacionCorreoAsync(int idUsuario);
+
     Task<RespuestaApi> DesactivarAsync(int idUsuario);
 
     Task<RespuestaApi> ReactivarAsync(int idUsuario);
