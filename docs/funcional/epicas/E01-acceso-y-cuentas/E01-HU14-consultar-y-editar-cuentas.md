@@ -3,10 +3,10 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E01 — Acceso y cuentas](epica.md) |
-| Estado | Pendiente de validar |
+| Estado | Validada |
 | Prioridad | Alta |
 | Perfil | Administrador |
-| Validada por | — |
+| Validada por | Enric Miralles (2026-12-14) |
 
 ## Historia
 
@@ -31,7 +31,7 @@ apellidos. El administrador no puede editar su propia cuenta (RN6).
 | R6 | Si la instalación no exige confirmar el correo, el cambio se aplica enseguida y la persona entra con el correo nuevo. |
 | R7 | Si la instalación exige confirmar el correo, la cuenta queda pendiente de confirmar, recibe en el correo nuevo el mismo correo de confirmación que una cuenta nueva y no puede entrar hasta confirmarlo. |
 | R8 | El administrador puede reenviar el correo de confirmación a cualquier cuenta pendiente de confirmar el correo, sea nueva o por un cambio de correo. |
-| R9 | Cambiar el correo cierra al momento las sesiones que la cuenta tuviera abiertas, haya o no que confirmarlo. |
+| R9 | Cambiar el correo cierra las sesiones que la cuenta tuviera abiertas, como mucho en el minuto siguiente, haya o no que confirmarlo. |
 | R10 | Solo se pide confirmar el correo y se envía el correo de confirmación si el correo ha cambiado de verdad: guardar la cuenta con otro cambio (por ejemplo, el nombre) no vuelve a pedir la confirmación ni envía ningún correo. |
 | R11 | Si el correo de confirmación no se puede enviar, el correo no se cambia y el administrador ve un mensaje de error. Lo mismo al reenviar el correo de confirmación (R8): no se envía nada y se ve el error. |
 | R12 | Los enlaces de confirmación y de restablecimiento de la contraseña enviados antes de cambiar el correo dejan de ser válidos. Al reenviar el correo de confirmación, el enlace anterior también deja de serlo. |
@@ -123,7 +123,7 @@ apellidos. El administrador no puede editar su propia cuenta (RN6).
 
 - **Dado** que la persona tiene la sesión abierta
 - **Cuando** le cambio el correo
-- **Entonces** su sesión se cierra al momento
+- **Entonces** su sesión se cierra, como mucho en el minuto siguiente
 
 ### CA14: Enlace anterior al cambio de correo
 
@@ -190,3 +190,5 @@ apellidos. El administrador no puede editar su propia cuenta (RN6).
 | 2026-12-10 | Varios administradores: el administrador gestiona las cuentas de otros administradores y no puede quitarse su perfil (RN1, RN6; ADR-N-0015) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Nota en RN1 con lo que el profesor consulta y edita de sus alumnos, resuelto en E03-HU04 y E03-HU06 (ADR-N-0017) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-13 | RN6: darse el perfil de profesor pasa a E01-HU09 (antes E01-HU08) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-14 | El cierre de las sesiones al cambiar el correo pasa de «al momento» a «como mucho en el minuto siguiente» (R9, CA13), como en el resto de historias | Enric Miralles (redacción asistida por IA) |
+| 2026-12-14 | Validada | Enric Miralles |
