@@ -140,6 +140,10 @@ logs y las altas de cuentas guardan la hora local (`GetLocalNow().DateTime`). El
 crea o publica informa la fecha (p. ej. `DomainEventService` con `DomainEvent.MarcarFecha`).
 
 **Logging.** `ILogger<T>` de `Microsoft.Extensions.Logging`, sección `Logging`. No hay otro framework.
+Un request que recibe una contraseña o un código de acceso MUST llevar `[LogPerformanceExcludeContent]`: sin él, si falla,
+`LogPerformanceBehaviour` guarda el cuerpo de la petición y el request en claro en `LogPerformance`
+(`LogPerformance:Errors:SaveContent`). `ConvencionLogContenidoTests` falla si un request con un miembro `*Password*`,
+`TwoFactorCode`, `RecoveryCode` o `*Secret*` (también dentro de su DTO) no lo lleva.
 
 **Feature toggles.** SignalR (`SignalR:Enabled`) y el proveedor de correo (`EmailProvider:Provider`) solo se registran en DI si
 están habilitados. SignalR (`IrregularVerbsHub`, `INotificacionesRealtimeSender`) lo usa la sincronización de la caché (ver
