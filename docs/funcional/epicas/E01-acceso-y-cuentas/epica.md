@@ -89,9 +89,9 @@ Hasta entonces, el acceso con Google no se activa en ninguna instalación.
 | [E01-HU09](E01-HU09-quitar-perfil-de-profesor.md) | Dar y quitar el perfil de profesor | Media | Implementada |
 | [E01-HU13](E01-HU13-desactivar-reactivar-y-desbloquear-cuentas.md) | Desactivar, reactivar y desbloquear cuentas | Alta | Implementada |
 | [E01-HU14](E01-HU14-consultar-y-editar-cuentas.md) | Consultar y editar las cuentas | Alta | Implementada |
-| [E01-HU15](E01-HU15-restablecer-contrasena-o-exigir-cambio.md) | Restablecer o fijar la contraseña, o exigir su cambio | Media | Pendiente de validar |
-| [E01-HU17](E01-HU17-cuenta-pendiente-de-confirmar-el-correo.md) | Cuenta pendiente de confirmar el correo | Media | Pendiente de validar |
-| [E01-HU18](E01-HU18-dar-y-quitar-perfil-de-administrador.md) | Dar y quitar el perfil de administrador | Media | Pendiente de validar |
+| [E01-HU15](E01-HU15-restablecer-contrasena-o-exigir-cambio.md) | Restablecer o fijar la contraseña, o exigir su cambio | Media | Validada |
+| [E01-HU17](E01-HU17-cuenta-pendiente-de-confirmar-el-correo.md) | Cuenta pendiente de confirmar el correo | Media | Validada |
+| [E01-HU18](E01-HU18-dar-y-quitar-perfil-de-administrador.md) | Dar y quitar el perfil de administrador | Media | Validada |
 
 E01-HU10 («Cuentas de los dominios de Google del centro») se eliminó al decidir que todas las cuentas tienen contraseña
 ([ADR-N-0009](../../adr-negocio.md#adr-n-0009-contraseña-propia-en-todas-las-cuentas-y-acceso-con-google-independiente-de-ella)): su único punto vigente, el mensaje del correo de invitación,

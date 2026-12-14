@@ -3,10 +3,10 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E01 — Acceso y cuentas](epica.md) |
-| Estado | Pendiente de validar |
+| Estado | Validada |
 | Prioridad | Media |
 | Perfil | Administrador |
-| Validada por | — |
+| Validada por | Enric Miralles (2026-12-14) |
 
 ## Historia
 
@@ -123,3 +123,4 @@ el perfil ni desactivar su propia cuenta: así, quien actúa siempre sigue siend
 |---|---|---|
 | 2026-12-10 | Creación, al decidir que puede haber varios administradores (ADR-N-0015) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-13 | El perfil se puede dar al crear la cuenta (E01-HU08) y, a una cuenta existente, desde la ventana de perfiles del listado (R1, R2, CA4); darlo y quitarlo cierran las sesiones como mucho en el minuto siguiente (R4, R5, CA2, CA3) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-14 | Validada | Enric Miralles |
