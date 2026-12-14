@@ -114,8 +114,9 @@ seed) no ven pantalla; uno con `ConsentType.Explicit` o `Systematic` pasa por `/
 ## Cuentas de usuario
 
 **Configuración de la autenticación.** La sección `Autenticacion` (`AutenticacionSettings`) decide:
-- `RequiereConfirmarEmail`: exige confirmar el email para iniciar sesión (solo con usuarios locales). Si se exige y no hay
-  proveedor de correo real (`INoOpEmailSender`), la app **no arranca**.
+- `ConfirmarEmail:RequiereConfirmarEmail`: exige confirmar el email para iniciar sesión (solo con usuarios locales). Si se exige
+  y no hay proveedor de correo real (`INoOpEmailSender`), la app **no arranca**. `ConfirmarEmail:MinutosEnlace`: minutos que vale
+  el enlace de confirmación (30 por defecto; el arranque falla si es 0 o menos).
 - `LocalUsers`: si existen usuarios locales. Sin ellos solo se entra con proveedores externos y la app **no arranca** si no hay
   ninguno configurado.
 - `UserRegistration`: si las personas pueden darse de alta por sí mismas. Por defecto `false`
@@ -127,7 +128,8 @@ seed) no ven pantalla; uno con `ConsentType.Explicit` o `Systematic` pasa por `/
   Todo flujo nuevo que fije la contraseña de otra persona o reactive su cuenta MUST llamar a
   `LevantarBloqueo.AplicarAsync` tras el cambio.
 - `RecuperacionPassword:MinutosEnlace`: minutos que vale el enlace de recuperación de contraseña (30 por defecto; el arranque
-  falla si es 0 o menos). Solo afecta a ese enlace: los de confirmación y cambio de correo siguen con la duración de Identity.
+  falla si es 0 o menos). Solo afecta a ese enlace: el de confirmación tiene la suya (`ConfirmarEmail:MinutosEnlace`) y el de cambio de correo sigue con la
+  duración de Identity.
 
 "Hay proveedor de correo real" significa que el `IEmailSender<Usuario>` registrado no es `INoOpEmailSender` (mismo criterio que la
 comprobación de arranque). Las páginas de Identity son estáticas en el servidor, así que lo comprueban inyectando ese servicio y
@@ -167,10 +169,16 @@ alta por invitación, el restablecimiento y la orden del Administrador, y solo s
   `Tokens.PasswordResetTokenProvider`): una sola vez, caduca a los `MinutosEnlace` y usa el `TimeProvider` de la app, que el
   proveedor de Identity no admite. Deja de valer al cambiar el sello de seguridad (usarlo, restablecer el Administrador, cambio
   obligatorio de contraseña o cambio de correo).
+- Los tokens con duración propia (recuperación de contraseña y confirmación del correo) heredan de `ProveedorTokenConDuracion`
+  (`IrregularVerbsWeb/Infrastructure`); uno nuevo hereda de ella, se registra con `AddTokenProvider` y se asigna en
+  `Tokens.<Uso>TokenProvider`. El de confirmación es `ProveedorTokenConfirmacionCorreo`.
 - **Enlace vigente.** Tras enviar el correo, `ForgotPasswordHandler` guarda en `AspNetUserTokens` (`EnlaceRecuperacionVigente`) la
   fecha del envío y el sello. Mientras no haya caducado y el sello sea el mismo, no se envía otro y la página avisa (revela que
   el correo tiene cuenta: excepción aceptada). `ResetPasswordHandler` borra el registro al fijar la contraseña. Sin
   cuenta o con la cuenta pendiente de confirmar no se envía ni se registra nada y el mensaje es el mismo.
+- Todo envío de un enlace de confirmación del correo MUST registrar `EnlaceConfirmacionVigente` **después** de enviar (así un
+  fallo no deja vigente un enlace que nadie recibió). Hoy lo hacen `CorreoCuenta.EnviarConfirmacionAsync`, `RegisterUserCommand`
+  y `ReenviarConfirmacionCorreoCommand`; un envío nuevo los imita.
 - **Dirección del enlace.** Se construye con `IDireccionPublica` (`Server:BaseURL`), no con el host de la petición
   ([ADR-T-0006](adr-tecnico.md#adr-t-0006-los-enlaces-de-los-correos-se-construyen-con-serverbaseurl-no-con-el-host-de-la-petición)).
 - **Enlace no válido.** `ResetPasswordHandler` comprueba el token antes de cambiar nada; un enlace usado, caducado o invalidado,
@@ -201,6 +209,9 @@ también en `ReenviarConfirmacionCorreoCommand` y `SendEmailVerificationCommand`
 `Uri.IsWellFormedUriString(..., UriKind.Relative)`: da por relativa `//otro.com`. Las aplicaciones cliente vuelven por
 `/connect/authorize` (local), así que sus URI MUST NOT admitirse como `ReturnUrl`. Una página de cuenta nueva que redirija a una
 dirección recibida MUST pasar por `DireccionLocal`.
+
+Una página estática a la que se llega por un enlace de un correo y que cambia algo (p. ej. `ConfirmEmail`) MUST NOT hacerlo con
+la petición `GET`: la página muestra un formulario `POST` con el token antifalsificación y es el `POST` el que actúa.
 
 **Restricción del nombre de usuario.** El nombre de usuario es el correo y solo admite letras sin acentos, dígitos y `- . _ @ +`
 (`IrregularVerbs.Shared.NombreUsuario`, los de Identity por defecto, fijados en `AllowedUserNameCharacters`). El registro

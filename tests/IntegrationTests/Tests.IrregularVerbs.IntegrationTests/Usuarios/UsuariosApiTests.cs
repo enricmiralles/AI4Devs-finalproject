@@ -203,7 +203,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
             var cuenta = (await userManager.FindByIdAsync(alta.IdUsuario.ToString()))!;
             Assert.False(await userManager.HasPasswordAsync(cuenta));
 
-            var exigir = await Assert.ThrowsAsync<ValidationException>(() => new ExigirCambioPasswordCommandHandler(userManager, sinLocales)
+            var exigir = await Assert.ThrowsAsync<ValidationException>(() => new ExigirCambioPasswordCommandHandler(userManager, new OtraPersona(), sinLocales)
                 .Handle(new ExigirCambioPasswordCommand(alta.IdUsuario), CancellationToken.None));
             Assert.Equal("UsuarioSinPasswordLocal", exigir.Codigo);
         }
@@ -225,6 +225,24 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
                 ["Input.Password"] = password,
                 ["Input.RememberMe"] = "false",
             });
+        }
+
+        /// <summary>Sesión de una persona distinta de la cuenta que se gestiona (E01-HU15 RN6 solo rechaza la cuenta propia).</summary>
+        private sealed class OtraPersona : global::IrregularVerbs.Application.Interfaces.ICurrentUser
+        {
+            public Task<int> GetUserId(CancellationToken cancellationToken) => Task.FromResult(int.MaxValue);
+
+            public string GetUserName() => "otra.persona@ejemplo.es";
+
+            public bool EstaAutenticado => true;
+
+            public bool EsUsuario => true;
+
+            public Task<bool> CumplePoliticaAsync(string politica) => Task.FromResult(true);
+
+            public string? ObtenerClaim(string tipo) => null;
+
+            public IReadOnlyList<string> ObtenerClaims(string tipo) => [];
         }
     }
 }

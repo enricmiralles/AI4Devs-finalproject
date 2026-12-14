@@ -146,11 +146,16 @@ else
                                 @* Desactivar es reversible (Reactivar), así que no pide confirmación. *@
                                 <button type="button" class="btn btn-outline-danger btn-sm me-1" disabled="@ocupado" @onclick="() => DesactivarAsync(usuario.IdUsuario)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosDesactivar)]</button>
                             }
-                            @if (Datos.UsuariosLocales && usuario.TienePassword && !usuario.DebeCambiarPassword)
+                            @* E01-HU15 RN6: el Administrador cambia su propia contraseña desde «Mi cuenta», no desde aquí. *@
+                            @if (Datos.UsuariosLocales && !usuario.EsCuentaPropia)
+                            {
+                                <button type="button" class="btn btn-outline-secondary btn-sm me-1" disabled="@ocupado" @onclick="() => AbrirModalFijarPassword(usuario)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosFijarPassword)]</button>
+                            }
+                            @if (Datos.UsuariosLocales && usuario.TienePassword && !usuario.DebeCambiarPassword && !usuario.EsCuentaPropia)
                             {
                                 <button type="button" class="btn btn-outline-secondary btn-sm me-1" disabled="@ocupado" @onclick="() => ExigirCambioPasswordAsync(usuario.IdUsuario)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosExigirCambioPassword)]</button>
                             }
-                            @if (Datos.EnvioCorreoDisponible)
+                            @if (Datos.EnvioCorreoDisponible && !usuario.EsCuentaPropia)
                             {
                                 @* Restablecer invalida la contraseña actual: se pide confirmación en la propia fila. *@
                                 @if (idConfirmarRestablecimiento == usuario.IdUsuario)
@@ -316,6 +321,48 @@ else
     </Pie>
 </ModalBootstrap>
 
+<ModalBootstrap Visible="usuarioFijandoPassword is not null" Titulo="@(L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosFijarPassword)])" OnCerrar="CerrarModalFijarPassword">
+    <ChildContent>
+        @if (!string.IsNullOrEmpty(mensajeModalFijarPassword))
+        {
+            <div class="alert alert-danger" role="alert">@mensajeModalFijarPassword</div>
+        }
+
+        <p class="text-muted">@usuarioFijandoPassword?.Email</p>
+        <EditForm Model="formularioFijarPassword" OnValidSubmit="FijarPasswordAsync" id="formularioFijarPassword">
+            <DataAnnotationsValidator />
+            <div class="row g-3">
+                <div class="col-12">
+                    <div class="form-floating">
+                        <InputText @bind-Value="formularioFijarPassword.Password" id="fijarPassword" type="password" class="form-control" autocomplete="new-password" placeholder="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosPasswordEtiqueta)]" />
+                        <label for="fijarPassword">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosPasswordEtiqueta)]</label>
+                        <ValidationMessage For="() => formularioFijarPassword.Password" class="text-danger" />
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="form-floating">
+                        <InputText @bind-Value="formularioFijarPassword.ConfirmarPassword" id="fijarConfirmarPassword" type="password" class="form-control" autocomplete="new-password" placeholder="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosConfirmarPasswordEtiqueta)]" />
+                        <label for="fijarConfirmarPassword">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosConfirmarPasswordEtiqueta)]</label>
+                        <ValidationMessage For="() => formularioFijarPassword.ConfirmarPassword" class="text-danger" />
+                    </div>
+                </div>
+                <div class="col-12">
+                    @* Activado por defecto: la contraseña la conoce el Administrador (E01-HU15 R7). *@
+                    <div class="form-check form-switch">
+                        <InputCheckbox @bind-Value="formularioFijarPassword.ExigirCambio" id="fijarExigirCambio" class="form-check-input" />
+                        <label class="form-check-label" for="fijarExigirCambio">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosFijarPasswordExigirCambio)]</label>
+                    </div>
+                    <div class="form-text">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosFijarPasswordAyuda)]</div>
+                </div>
+            </div>
+        </EditForm>
+    </ChildContent>
+    <Pie>
+        <button type="button" class="btn btn-secondary" disabled="@ocupado" @onclick="CerrarModalFijarPassword">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonCancelar)]</button>
+        <button type="submit" form="formularioFijarPassword" class="btn btn-primary" disabled="@ocupado">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonGuardar)]</button>
+    </Pie>
+</ModalBootstrap>
+
 <HeaderRenderInfo Texto="Usuarios" />
 
 @code {
@@ -348,6 +395,9 @@ else
     private UsuarioAdministracionDTO? usuarioEditando;
     private EditarUsuarioRequest formularioEdicion = new();
     private string? mensajeModalEdicion;
+    private UsuarioAdministracionDTO? usuarioFijandoPassword;
+    private FijarPasswordUsuarioRequest formularioFijarPassword = new();
+    private string? mensajeModalFijarPassword;
 
     private IEnumerable<UsuarioAdministracionDTO> UsuariosFiltrados => (Datos?.Usuarios ?? new List<UsuarioAdministracionDTO>())
         // E01-HU14 R2, RN3: el texto se busca en el correo, el nombre y los apellidos sin distinguir mayúsculas ni acentos.
@@ -535,6 +585,47 @@ else
         {
             // El modal sigue abierto para corregir los datos sin perder lo escrito.
             mensajeModalEdicion = resultado.Mensaje;
+        }
+
+        ocupado = false;
+    }
+
+    private void AbrirModalFijarPassword(UsuarioAdministracionDTO usuario)
+    {
+        formularioFijarPassword = new FijarPasswordUsuarioRequest();
+        mensajeModalFijarPassword = null;
+        mensajeExito = null;
+        mensajeError = null;
+        idConfirmarRestablecimiento = null;
+        usuarioFijandoPassword = usuario;
+    }
+
+    private void CerrarModalFijarPassword()
+    {
+        usuarioFijandoPassword = null;
+        formularioFijarPassword = new FijarPasswordUsuarioRequest();
+        mensajeModalFijarPassword = null;
+    }
+
+    private async Task FijarPasswordAsync()
+    {
+        mensajeExito = null;
+        mensajeError = null;
+        mensajeModalFijarPassword = null;
+        ocupado = true;
+
+        var resultado = await UsuariosService.FijarPasswordAsync(usuarioFijandoPassword!.IdUsuario, formularioFijarPassword);
+
+        if (resultado.Success)
+        {
+            mensajeExito = L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosPasswordFijada)].Value;
+            CerrarModalFijarPassword();
+            await CargarAsync();
+        }
+        else
+        {
+            // El modal sigue abierto para corregir la contraseña sin perder lo escrito.
+            mensajeModalFijarPassword = resultado.Mensaje;
         }
 
         ocupado = false;

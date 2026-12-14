@@ -9,10 +9,12 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
+using IrregularVerbs.Application.Behaviours.LogPerformance;
 
 namespace IrregularVerbs.Application.Usuario.Auth.Registration
 {
     [SinReglasAcceso("Flujo de cuenta anterior a la sesión: lo llaman las páginas de Identity antes de que exista la sesión.")]
+    [LogPerformanceExcludeContent]
     public sealed record RegisterUserCommand(string Email, string Password, string? ReturnUrl) : ICommand<RegisterUserResult>;
 
     public sealed record RegisterUserResult(bool Succeeded, IReadOnlyList<string> Errors, bool RequiresConfirmedAccount);
@@ -54,7 +56,7 @@ namespace IrregularVerbs.Application.Usuario.Auth.Registration
                 return new RegisterUserResult(false, result.Errors.Select(e => e.Description).ToArray(), false);
             }
 
-            // Sin confirmación del email (Autenticacion:RequiereConfirmarEmail = false) no se envía ningún correo: la cuenta
+            // Sin confirmación del email (Autenticacion:ConfirmarEmail:RequiereConfirmarEmail = false) no se envía ningún correo: la cuenta
             // queda con el email sin confirmar e inicia la sesión directamente.
             if (!userManager.Options.SignIn.RequireConfirmedAccount)
             {
@@ -72,6 +74,9 @@ namespace IrregularVerbs.Application.Usuario.Auth.Registration
                 new Dictionary<string, object?> { ["userId"] = userId, ["code"] = code, ["returnUrl"] = string.IsNullOrWhiteSpace(request.ReturnUrl) ? "/" : request.ReturnUrl });
 
             await emailSender.SendConfirmationLinkAsync(user, request.Email, HtmlEncoder.Default.Encode(callbackUrl));
+
+            // Después de enviar: si el envío falla no queda como vigente un enlace que nadie ha recibido (E01-HU17 R7).
+            await EnlaceConfirmacionVigente.RegistrarAsync(userManager, user, timeProvider.GetUtcNow());
 
             return new RegisterUserResult(true, [], true);
         }

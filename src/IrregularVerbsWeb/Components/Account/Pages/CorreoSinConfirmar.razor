@@ -7,8 +7,9 @@
 @inject IStringLocalizer<RecursosApp> L
 
 @*
-    Se llega aquí al intentar iniciar sesión (con contraseña correcta o con un proveedor externo vinculado) con una cuenta
-    que todavía no ha confirmado su email. Es el único sitio desde el que se puede pedir que se reenvíe el enlace.
+    Página «Cuenta pendiente de activación» (E01-HU17). Se llega aquí al intentar iniciar sesión (con contraseña correcta o
+    con un proveedor externo vinculado) con una cuenta que todavía no ha confirmado su email. Es el único sitio desde el que se
+    puede pedir que se reenvíe el enlace, y solo si no hay uno vigente: si lo hay, indica que ya se ha enviado.
 *@
 
 <PageTitle>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CorreoSinConfirmarTitulo)]</PageTitle>
@@ -16,6 +17,10 @@
 <h1>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CorreoSinConfirmarTitulo)]</h1>
 <hr />
 <StatusMessage Message="@message" />
+@if (!string.IsNullOrEmpty(mensajeError))
+{
+    <div class="alert alert-danger" role="alert">@mensajeError</div>
+}
 
 @if (datos is null || !datos.TokenValido)
 {
@@ -29,12 +34,21 @@ else if (datos.YaConfirmado)
 }
 else
 {
-    <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CorreoSinConfirmarExplicacion), datos.Email ?? string.Empty]</p>
-    <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CorreoSinConfirmarAyudaReenvio)]</p>
-    <form method="post" @formname="reenviar-confirmacion" @onsubmit="ReenviarAsync">
-        <AntiforgeryToken />
-        <button type="submit" class="btn btn-primary">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ResendEmailConfirmation)]</button>
-    </form>
+    <p class="text-muted">@datos.Email</p>
+    @if (datos.EnlaceVigente)
+    {
+        @* R3: el enlace del último correo todavía no ha caducado: no se ofrece reenviarlo. *@
+        <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CorreoSinConfirmarEnlaceVigente)]</p>
+    }
+    else
+    {
+        @* R2: no hay ningún enlace vigente (caducó o nunca se envió): se ofrece enviarlo. *@
+        <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CorreoSinConfirmarSinEnlace)]</p>
+        <form method="post" @formname="reenviar-confirmacion" @onsubmit="ReenviarAsync">
+            <AntiforgeryToken />
+            <button type="submit" class="btn btn-primary">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CorreoSinConfirmarEnviar)]</button>
+        </form>
+    }
 }
 
 <HeaderRenderInfo Texto="CorreoSinConfirmar" />
@@ -43,6 +57,7 @@ else
     public const string Ruta = "Account/CorreoSinConfirmar";
 
     private string? message;
+    private string? mensajeError;
     private CorreoSinConfirmarDto? datos;
 
     [SupplyParameterFromQuery(Name = "t")]
@@ -55,9 +70,19 @@ else
 
     private async Task ReenviarAsync()
     {
-        if (await Mediator.Send(new ReenviarConfirmacionCorreoCommand(Token)))
+        var resultado = await Mediator.Send(new ReenviarConfirmacionCorreoCommand(Token));
+
+        if (resultado == ReenvioConfirmacionResultado.Enviado)
         {
             message = LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.VerificationEmailSent)].Value;
         }
+        else if (resultado == ReenvioConfirmacionResultado.FalloEnvio)
+        {
+            // R7: sin enlace vigente, la página sigue ofreciendo enviarlo otra vez.
+            mensajeError = L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CorreoSinConfirmarErrorEnvio)].Value;
+        }
+
+        // El estado de la página (enlace vigente, cuenta ya confirmada...) ha podido cambiar con el envío.
+        datos = await Mediator.Send(new ObtenerCorreoSinConfirmarQuery(Token));
     }
 }

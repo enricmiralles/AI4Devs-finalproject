@@ -19,7 +19,7 @@ namespace Tests.IrregularVerbs.UnitTests.Application.AdministracionUsuarios.Quer
                 usuarios,
                 currentUser,
                 TimeProvider.System,
-                Options.Create(new AutenticacionSettings { LocalUsers = true, RequiereConfirmarEmail = exigeConfirmarEmail }),
+                Options.Create(new AutenticacionSettings { LocalUsers = true, ConfirmarEmail = new ConfirmarEmailSettings { RequiereConfirmarEmail = exigeConfirmarEmail } }),
                 Substitute.For<ICorreoCredenciales>());
         }
 

@@ -43,6 +43,7 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 | RN2 | El bloqueo temporal y la cuenta inactiva son situaciones distintas: reactivar no es lo mismo que desbloquear. |
 | RN3 | No se avisa a la persona. |
 | RN4 | Reactiva una cuenta el administrador o, para sus alumnos, el profesor actual de su curso (E03), aunque la desactivación la hubiera hecho el administrador. |
+| RN5 | Al desactivar una cuenta administradora tiene que quedar al menos otra cuenta administradora activa; si no, se rechaza y la cuenta sigue activa (E01-HU18 RN7). Lo comprueba la plataforma con los datos del momento, no con la sesión de quien actúa, que puede estar desactivada ya. |
 
 ## Criterios de aceptación
 
@@ -110,6 +111,12 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 - **Cuando** busco la opción de eliminar una cuenta
 - **Entonces** no existe; solo puedo desactivarla
 
+### CA12: Desactivar al último administrador activo
+
+- **Dado** dos cuentas administradoras A y B, y que A ha desactivado a B mientras B tenía la sesión abierta
+- **Cuando** B, sin haber vuelto a entrar, intenta desactivar a A
+- **Entonces** se rechaza, A sigue activa y la plataforma sigue teniendo un administrador activo
+
 ## Fuera de alcance
 
 - Que el profesor desactive, reactive y desbloquee a sus alumnos (E03-HU07).
@@ -146,3 +153,4 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 | 2026-12-13 | El cierre de la sesión abierta pasa de «al momento» a «como mucho en el minuto siguiente» (R2, CA2), como en E01-HU03, E01-HU04 y E01-HU18 | Enric Miralles (redacción asistida por IA) |
 | 2026-12-13 | Validada | Enric Miralles |
 | 2026-12-14 | Pasa a Implementada | Enric Miralles (redacción asistida por IA) |
+| 2026-12-14 | Nueva validación, tras la revisión del PR: al desactivar una cuenta administradora tiene que quedar otra administradora activa, comprobado con los datos del momento (RN5, CA12) | Enric Miralles (redacción asistida por IA) |

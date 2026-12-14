@@ -140,6 +140,10 @@ logs y las altas de cuentas guardan la hora local (`GetLocalNow().DateTime`). El
 crea o publica informa la fecha (p. ej. `DomainEventService` con `DomainEvent.MarcarFecha`).
 
 **Logging.** `ILogger<T>` de `Microsoft.Extensions.Logging`, sección `Logging`. No hay otro framework.
+Un request que recibe una contraseña o un código de acceso MUST llevar `[LogPerformanceExcludeContent]`: sin él, si falla,
+`LogPerformanceBehaviour` guarda el cuerpo de la petición y el request en claro en `LogPerformance`
+(`LogPerformance:Errors:SaveContent`). `ConvencionLogContenidoTests` falla si un request con un miembro `*Password*`,
+`TwoFactorCode`, `RecoveryCode` o `*Secret*` (también dentro de su DTO) no lo lleva.
 
 **Feature toggles.** SignalR (`SignalR:Enabled`) y el proveedor de correo (`EmailProvider:Provider`) solo se registran en DI si
 están habilitados. SignalR (`IrregularVerbsHub`, `INotificacionesRealtimeSender`) lo usa la sincronización de la caché (ver
@@ -165,6 +169,11 @@ contraseña inicial si hay usuarios locales), editar los datos de la cuenta (`Ed
 - El listado se filtra en la página por estado ("Activos" por defecto, "Bloqueados", "Todos"), rol y texto.
   `IRepositoryUsuario` solo tiene lo que no ofrece `UserManager` (`Get` por nombre de usuario y `ListarParaAdministracion`);
   altas, modificaciones y borrados usan `UserManager`. Los commands están en `IrregularVerbs.Application/AdministracionUsuarios`.
+- Un command de `AdministracionUsuarios` que no deba aplicarse a la cuenta propia llama primero a
+  `CuentaAdministrada.RechazarCuentaPropiaAsync` (`UsuarioNoPuedeGestionarSuCuenta`), antes de cualquier otra regla.
+- Un envío de correo dentro de un command pasa por `CorreoCuenta.EnviarAsync`, que registra la causa y lanza un
+  `ValidationException` con la clave de error indicada (por defecto `UsuarioCorreoNoEnviado`): la excepción del sender no
+  sale sin traducir, y la transacción deshace el cambio.
 - Las contraseñas enviadas por correo (alta y restablecimiento) las genera `GeneradorPassword` y las envía `ICorreoCredenciales`
   (solo con proveedor de correo real; los tests usan `factory.Correo`, `UltimaPasswordEnviada` y `FallarEnviosA`).
 - **Alta de cuentas** (`CrearUsuarioCommand`): el command repite con `ValidationException` las reglas del DTO; el correo se

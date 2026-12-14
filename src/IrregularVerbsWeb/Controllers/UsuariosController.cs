@@ -201,7 +201,7 @@ public class UsuariosController : BaseAPIController
     /// <param name="idUsuario">Identificador de la cuenta.</param>
     /// <param name="cancellationToken">Token de cancelación de la petición.</param>
     /// <response code="200">Contraseña restablecida y enviada por correo. Sin datos.</response>
-    /// <response code="400">Cuenta inexistente (<c>UsuarioNoEncontrado</c>), sin contraseña local (<c>UsuarioSinPasswordLocal</c>), sin proveedor de correo (<c>UsuarioEnvioCorreoNoDisponible</c>) o Identity no puede guardar el cambio (<c>UsuarioNoActualizado</c>).</response>
+    /// <response code="400">Cuenta inexistente (<c>UsuarioNoEncontrado</c>), la propia cuenta (<c>UsuarioNoPuedeGestionarSuCuenta</c>), sin contraseña local (<c>UsuarioSinPasswordLocal</c>), sin proveedor de correo (<c>UsuarioEnvioCorreoNoDisponible</c>), correo que no se puede enviar y contraseña sin cambiar (<c>UsuarioPasswordCorreoNoEnviado</c>) o Identity no puede guardar el cambio (<c>UsuarioNoActualizado</c>).</response>
     /// <response code="401">No hay sesión: ni cookie de Identity ni token Bearer válidos.</response>
     /// <response code="403">La cuenta no tiene el rol Administrador.</response>
     /// <response code="500">Error inesperado; el <c>requestId</c> de la respuesta identifica la petición registrada.</response>
@@ -245,12 +245,42 @@ public class UsuariosController : BaseAPIController
     public async Task<RespuestaApi<RolesUsuarioDTO>> ActualizarRoles(int idUsuario, [FromBody] ActualizarRolesUsuarioRequest request, CancellationToken cancellationToken)
         => this.Respuesta(await this.mediator.Send(new ActualizarRolesUsuarioCommand(idUsuario, request?.Roles ?? new List<string>()), cancellationToken));
 
+    /// <summary>Fija una contraseña nueva a la cuenta, sin enviar ningún correo.</summary>
+    /// <remarks>
+    /// Requiere el rol Administrador. No se aplica a la cuenta propia ni depende del proveedor de correo. Cierra las sesiones de la cuenta
+    /// y levanta su bloqueo temporal. <c>exigirCambio</c> indica si la persona tendrá que cambiarla en su siguiente acceso con contraseña.
+    /// </remarks>
+    /// <param name="idUsuario">Identificador de la cuenta.</param>
+    /// <param name="request">Contraseña nueva (6 caracteres como mínimo) y si hay que cambiarla en el siguiente acceso.</param>
+    /// <param name="cancellationToken">Token de cancelación de la petición.</param>
+    /// <response code="200">Contraseña fijada. Sin datos.</response>
+    /// <response code="400">
+    /// Cuenta inexistente (<c>UsuarioNoEncontrado</c>), la propia cuenta (<c>UsuarioNoPuedeGestionarSuCuenta</c>), sin usuarios locales
+    /// (<c>UsuarioSinPasswordLocal</c>), contraseña ausente o de longitud no válida (<c>UsuarioPasswordObligatoria</c>,
+    /// <c>UsuarioPasswordLongitud</c>) o Identity no puede guardar el cambio (<c>UsuarioNoActualizado</c>).
+    /// </response>
+    /// <response code="401">No hay sesión: ni cookie de Identity ni token Bearer válidos.</response>
+    /// <response code="403">La cuenta no tiene el rol Administrador.</response>
+    /// <response code="500">Error inesperado; el <c>requestId</c> de la respuesta identifica la petición registrada.</response>
+    [HttpPost("{idUsuario:int}/password")]
+    [ProducesResponseType<RespuestaApi>(StatusCodes.Status200OK)]
+    [ProducesResponseType<RespuestaApi>(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType<RespuestaApi>(StatusCodes.Status500InternalServerError)]
+    public async Task<RespuestaApi> FijarPassword(int idUsuario, [FromBody] FijarPasswordUsuarioRequest request, CancellationToken cancellationToken)
+    {
+        await this.mediator.Send(new FijarPasswordUsuarioCommand(idUsuario, request), cancellationToken);
+
+        return this.Respuesta();
+    }
+
     /// <summary>Exige a la cuenta cambiar su contraseña en el próximo inicio de sesión.</summary>
     /// <remarks>Requiere el rol Administrador. Solo aplica a cuentas con contraseña local.</remarks>
     /// <param name="idUsuario">Identificador de la cuenta.</param>
     /// <param name="cancellationToken">Token de cancelación de la petición.</param>
     /// <response code="200">Cambio de contraseña exigido. Sin datos.</response>
-    /// <response code="400">Cuenta inexistente (<c>UsuarioNoEncontrado</c>), sin contraseña local (<c>UsuarioSinPasswordLocal</c>) o Identity no puede guardar el cambio (<c>UsuarioNoActualizado</c>).</response>
+    /// <response code="400">Cuenta inexistente (<c>UsuarioNoEncontrado</c>), la propia cuenta (<c>UsuarioNoPuedeGestionarSuCuenta</c>), sin contraseña local (<c>UsuarioSinPasswordLocal</c>) o Identity no puede guardar el cambio (<c>UsuarioNoActualizado</c>).</response>
     /// <response code="401">No hay sesión: ni cookie de Identity ni token Bearer válidos.</response>
     /// <response code="403">La cuenta no tiene el rol Administrador.</response>
     /// <response code="500">Error inesperado; el <c>requestId</c> de la respuesta identifica la petición registrada.</response>

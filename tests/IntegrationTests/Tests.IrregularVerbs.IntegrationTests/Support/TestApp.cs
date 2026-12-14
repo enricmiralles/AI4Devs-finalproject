@@ -134,6 +134,13 @@ namespace Tests.IrregularVerbs.IntegrationTests.Support
             return await cliente.PostAsync(ruta, new FormUrlEncodedContent(formulario));
         }
 
+        /// <summary>
+        /// Abre el enlace de confirmación del correo y pulsa su botón (E01-HU17 R5): abrirlo solo (<c>GET</c>) no confirma. Devuelve
+        /// la respuesta de pulsar el botón.
+        /// </summary>
+        public static Task<HttpResponseMessage> ConfirmarCorreoAsync(this HttpClient cliente, string enlace)
+            => cliente.EnviarFormularioAsync(enlace, []);
+
         /// <summary>Respuesta 400 de la API: comprueba el envoltorio y el tipo de error y devuelve el error controlado.</summary>
         public static async Task<RespuestaPeticionInvalida> LeerPeticionInvalidaAsync(this HttpResponseMessage respuesta)
         {

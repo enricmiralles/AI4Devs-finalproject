@@ -48,6 +48,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Support
 
         public Task EnviarPasswordRestablecidaAsync(string email, string nombre, string password, CancellationToken cancellationToken)
         {
+            this.ComprobarFallo(email);
             this.enviados.Enqueue(new CorreoEnviado(email, PasswordRestablecida, password));
             return Task.CompletedTask;
         }

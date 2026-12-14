@@ -74,11 +74,12 @@ Los tests de integración y los E2E ejecutan la app en el entorno de ASP.NET **`
   arranca la app en el entorno `Test` (`builder.UseEnvironment(IrregularVerbsWebFactory.EntornoTests)`), sin User Secrets.
   Al no ser `Production`, OpenIddict usa sus certificados de desarrollo: no hacen falta los `.pfx` ni sus contraseñas.
 - La factoría fuerza `EmailProvider:Provider = None` (no se envían correos reales por Graph),
-  `Autenticacion:RequiereConfirmarEmail = true`, `Autenticacion:UserRegistration = true` (la app lo trae a `false`, pero así se
+  `Autenticacion:ConfirmarEmail:RequiereConfirmarEmail = true`, `Autenticacion:UserRegistration = true` (la app lo trae a `false`, pero así se
   prueba el registro) y `UsuarioAdmin` (administrador inicial). Sustituye el emisor de correos
   de cuenta por `factory.Correo` (`CorreoDePrueba`), que los captura: así la configuración es coherente (la app no arranca
-  si se exige confirmar el email con el emisor que no envía nada) y los tests pueden abrir el enlace con
-  `factory.Correo.UltimoEnlaceDeConfirmacion(email)`. Los tests crean sus cuentas con `UserManager`, ya confirmadas salvo
+  si se exige confirmar el email con el emisor que no envía nada) y los tests obtienen el enlace con
+  `factory.Correo.UltimoEnlaceDeConfirmacion(email)` y lo confirman con `cliente.ConfirmarCorreoAsync(enlace)` (abrirlo con `GET` no
+  confirma). Los tests crean sus cuentas con `UserManager`, ya confirmadas salvo
   que indiquen lo contrario, e inician sesión por el formulario real con `TestApp.IniciarSesionAsync`. OpenIddict solo
   acepta HTTPS: usar `factory.CrearCliente()` (cliente HTTPS con cookies y sin seguir redirecciones).
 - Para probar otra configuración de arranque se usa `factory.WithWebHostBuilder(...)` (otra instancia de la app sobre la

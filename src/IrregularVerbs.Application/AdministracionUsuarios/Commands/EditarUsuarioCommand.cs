@@ -48,6 +48,7 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
         private readonly AutenticacionSettings autenticacionSettings;
         private readonly IEmailSender<UsuarioDominio> emailSender;
         private readonly IDireccionPublica direccionPublica;
+        private readonly TimeProvider timeProvider;
         private readonly ILogger<EditarUsuarioCommandHandler> logger;
 
         public EditarUsuarioCommandHandler(
@@ -56,6 +57,7 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
             IOptions<AutenticacionSettings> autenticacionSettings,
             IEmailSender<UsuarioDominio> emailSender,
             IDireccionPublica direccionPublica,
+            TimeProvider timeProvider,
             ILogger<EditarUsuarioCommandHandler> logger)
         {
             this.userManager = userManager;
@@ -63,16 +65,14 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
             this.autenticacionSettings = autenticacionSettings.Value;
             this.emailSender = emailSender;
             this.direccionPublica = direccionPublica;
+            this.timeProvider = timeProvider;
             this.logger = logger;
         }
 
         public async Task<Unit> Handle(EditarUsuarioCommand request, CancellationToken cancellationToken)
         {
             // E01-HU14 RN6: el Administrador no gestiona los datos de su propia cuenta.
-            if (request.IdUsuario == await this.currentUser.GetUserId(cancellationToken))
-            {
-                throw new ValidationException("UsuarioNoPuedeGestionarSuCuenta", string.Empty, null);
-            }
+            await CuentaAdministrada.RechazarCuentaPropiaAsync(this.currentUser, request.IdUsuario, cancellationToken);
 
             EditarUsuarioRequest datos = request.Datos;
             string nombre = (datos.Nombre ?? string.Empty).Trim();
@@ -118,7 +118,7 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
             // Dentro de la transacción: si el envío falla, la cuenta queda como estaba (R11).
             if (cambiaCorreo && this.autenticacionSettings.ExigeConfirmarEmail)
             {
-                await CorreoCuenta.EnviarConfirmacionAsync(this.userManager, this.emailSender, this.direccionPublica, this.logger, cuenta, email);
+                await CorreoCuenta.EnviarConfirmacionAsync(this.userManager, this.emailSender, this.direccionPublica, this.logger, this.timeProvider, cuenta, email);
             }
 
             return Unit.Value;

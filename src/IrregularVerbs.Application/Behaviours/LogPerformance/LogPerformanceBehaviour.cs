@@ -106,7 +106,8 @@ namespace IrregularVerbs.Application.Behaviours.LogPerformance
                         {
                             List<LogPerformanceExcludeContent> logExcludeContentAttributes = request.GetType().GetCustomAttributes<LogPerformanceExcludeContent>().ToList();
 
-                            if (forceInclude || ((logExcludeContentAttributes?.Count ?? 0) > 0))
+                            // Como en el log de errores: [LogPerformanceExcludeContent] deja el contenido fuera, no dentro.
+                            if (forceInclude || ((logExcludeContentAttributes?.Count ?? 0) == 0))
                             {
                                 bodyStr = await _requestInfo.GetBody();
 

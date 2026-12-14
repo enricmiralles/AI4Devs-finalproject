@@ -1,5 +1,6 @@
 using IrregularVerbs.Application.Behaviours.Authorization;
 using IrregularVerbs.Application.Configuration;
+using IrregularVerbs.Application.Interfaces;
 using IrregularVerbs.Shared;
 using IrregularVerbs.Shared.Exceptions;
 using MediatR;
@@ -28,16 +29,21 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
     public class ExigirCambioPasswordCommandHandler : IRequestHandler<ExigirCambioPasswordCommand, Unit>
     {
         private readonly UserManager<UsuarioDominio> userManager;
+        private readonly ICurrentUser currentUser;
         private readonly AutenticacionSettings autenticacionSettings;
 
-        public ExigirCambioPasswordCommandHandler(UserManager<UsuarioDominio> userManager, IOptions<AutenticacionSettings> autenticacionSettings)
+        public ExigirCambioPasswordCommandHandler(UserManager<UsuarioDominio> userManager, ICurrentUser currentUser, IOptions<AutenticacionSettings> autenticacionSettings)
         {
             this.userManager = userManager;
+            this.currentUser = currentUser;
             this.autenticacionSettings = autenticacionSettings.Value;
         }
 
         public async Task<Unit> Handle(ExigirCambioPasswordCommand request, CancellationToken cancellationToken)
         {
+            // E01-HU15 RN6: el Administrador cambia su contraseña desde «Mi cuenta».
+            await CuentaAdministrada.RechazarCuentaPropiaAsync(this.currentUser, request.IdUsuario, cancellationToken);
+
             UsuarioDominio cuenta = await CuentaAdministrada.ObtenerAsync(this.userManager, request.IdUsuario);
 
             if (!this.autenticacionSettings.LocalUsers || !await this.userManager.HasPasswordAsync(cuenta))

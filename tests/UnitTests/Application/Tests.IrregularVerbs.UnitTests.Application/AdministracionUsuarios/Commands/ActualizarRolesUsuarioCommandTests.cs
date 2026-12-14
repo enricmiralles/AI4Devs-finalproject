@@ -12,6 +12,7 @@ namespace Tests.IrregularVerbs.UnitTests.Application.AdministracionUsuarios.Comm
     {
         private const int IdPropio = 1;
         private const int IdOtro = 2;
+        private const int IdOtroAdministrador = 3;
 
         private readonly UserManager<UsuarioDominio> userManager = Substitute.For<UserManager<UsuarioDominio>>(
             Substitute.For<IUserStore<UsuarioDominio>>(), null, null, null, null, null, null, null, null);
@@ -24,7 +25,13 @@ namespace Tests.IrregularVerbs.UnitTests.Application.AdministracionUsuarios.Comm
             this.userManager.AddToRolesAsync(Arg.Any<UsuarioDominio>(), Arg.Any<IEnumerable<string>>()).Returns(IdentityResult.Success);
             this.userManager.RemoveFromRolesAsync(Arg.Any<UsuarioDominio>(), Arg.Any<IEnumerable<string>>()).Returns(IdentityResult.Success);
             this.userManager.UpdateSecurityStampAsync(Arg.Any<UsuarioDominio>()).Returns(IdentityResult.Success);
+
+            // Por defecto hay otro administrador activo (E01-HU18 RN7).
+            this.Administradores(new UsuarioDominio { Id = IdOtroAdministrador });
         }
+
+        private void Administradores(params UsuarioDominio[] administradores)
+            => this.userManager.GetUsersInRoleAsync(nameof(Rol.Administrador)).Returns(administradores.ToList());
 
         private UsuarioDominio Cuenta(int id, params string[] roles)
         {
@@ -160,6 +167,127 @@ namespace Tests.IrregularVerbs.UnitTests.Application.AdministracionUsuarios.Comm
 
             Assert.Empty(resultado.Roles);
             await this.userManager.Received(1).RemoveFromRolesAsync(cuenta, Arg.Is<IEnumerable<string>>(r => r.SequenceEqual(new[] { nameof(Rol.Administrador) })));
+        }
+
+        // E01-HU18 CA1, CA2, RN4: dar Administrador a un profesor conserva Profesor y renueva el sello
+        [Fact]
+        public async Task DarElPerfilAdministrador_AUnProfesor_ConservaProfesorYRenuevaElSello()
+        {
+            UsuarioDominio cuenta = Cuenta(IdOtro, nameof(Rol.Profesor));
+
+            RolesUsuarioDTO resultado = await this.Ejecutar(IdOtro, nameof(Rol.Administrador), nameof(Rol.Profesor));
+
+            Assert.Equal([nameof(Rol.Administrador), nameof(Rol.Profesor)], resultado.Roles);
+            await this.userManager.Received(1).AddToRolesAsync(cuenta, Arg.Is<IEnumerable<string>>(r => r.SequenceEqual(new[] { nameof(Rol.Administrador) })));
+            await this.userManager.DidNotReceive().RemoveFromRolesAsync(Arg.Any<UsuarioDominio>(), Arg.Any<IEnumerable<string>>());
+            await this.userManager.Received(1).UpdateSecurityStampAsync(cuenta);
+        }
+
+        // E01-HU18 CA3, R5, RN4: quitar Administrador a otro administrador conserva Profesor y renueva el sello
+        [Fact]
+        public async Task QuitarElPerfilAdministrador_AOtroConProfesor_ConservaProfesorYRenuevaElSello()
+        {
+            UsuarioDominio cuenta = Cuenta(IdOtro, nameof(Rol.Administrador), nameof(Rol.Profesor));
+
+            RolesUsuarioDTO resultado = await this.Ejecutar(IdOtro, nameof(Rol.Profesor));
+
+            Assert.Equal([nameof(Rol.Profesor)], resultado.Roles);
+            await this.userManager.Received(1).RemoveFromRolesAsync(cuenta, Arg.Is<IEnumerable<string>>(r => r.SequenceEqual(new[] { nameof(Rol.Administrador) })));
+            await this.userManager.DidNotReceive().AddToRolesAsync(Arg.Any<UsuarioDominio>(), Arg.Any<IEnumerable<string>>());
+            await this.userManager.Received(1).UpdateSecurityStampAsync(cuenta);
+        }
+
+        // E01-HU18 RN1: quitarse Administrador conservando Profesor sigue rechazado
+        [Fact]
+        public async Task AdministradorSeQuitaAdministradorConservandoProfesor_RechazaSinEscribir()
+        {
+            Cuenta(IdPropio, nameof(Rol.Administrador), nameof(Rol.Profesor));
+
+            var ex = await Assert.ThrowsAsync<ValidationException>(() => this.Ejecutar(IdPropio, nameof(Rol.Profesor)));
+
+            AssertClave("RolAdministradorPropio", ex);
+            await this.AssertSinEscrituras();
+            await this.userManager.DidNotReceive().UpdateSecurityStampAsync(Arg.Any<UsuarioDominio>());
+        }
+
+        // ---- Siempre queda un administrador activo (E01-HU18 RN7) ----
+
+        // CA9: no hay ningún otro administrador
+        [Fact]
+        public async Task QuitarAdministrador_SiNoHayOtroAdministrador_RechazaSinEscribir()
+        {
+            Cuenta(IdOtro, nameof(Rol.Administrador));
+            this.Administradores(new UsuarioDominio { Id = IdOtro });
+
+            var ex = await Assert.ThrowsAsync<ValidationException>(() => this.Ejecutar(IdOtro));
+
+            AssertClave("SinAdministradorActivo", ex);
+            await this.AssertSinEscrituras();
+            await this.userManager.DidNotReceive().UpdateSecurityStampAsync(Arg.Any<UsuarioDominio>());
+        }
+
+        // CA9: el otro administrador está inactivo
+        [Fact]
+        public async Task QuitarAdministrador_SiElOtroEstaInactivo_RechazaSinEscribir()
+        {
+            Cuenta(IdOtro, nameof(Rol.Administrador));
+            var inactivo = new UsuarioDominio { Id = IdOtroAdministrador };
+            inactivo.Desactivar();
+            this.Administradores(new UsuarioDominio { Id = IdOtro }, inactivo);
+
+            var ex = await Assert.ThrowsAsync<ValidationException>(() => this.Ejecutar(IdOtro));
+
+            AssertClave("SinAdministradorActivo", ex);
+            await this.AssertSinEscrituras();
+        }
+
+        // CA3: con otro administrador activo se puede
+        [Fact]
+        public async Task QuitarAdministrador_ConOtroActivo_LoRetira()
+        {
+            UsuarioDominio cuenta = Cuenta(IdOtro, nameof(Rol.Administrador));
+            this.Administradores(new UsuarioDominio { Id = IdOtro }, new UsuarioDominio { Id = IdOtroAdministrador });
+
+            RolesUsuarioDTO resultado = await this.Ejecutar(IdOtro);
+
+            Assert.Empty(resultado.Roles);
+            await this.userManager.Received(1).RemoveFromRolesAsync(cuenta, Arg.Is<IEnumerable<string>>(r => r.SequenceEqual(new[] { nameof(Rol.Administrador) })));
+        }
+
+        // CA10: quien actúa conserva la sesión pero ya no es administrador en la BD: no queda otro, se rechaza
+        [Fact]
+        public async Task QuitarAdministrador_SiQuienActuaYaNoEsAdministradorEnLaBD_Rechaza()
+        {
+            Cuenta(IdOtro, nameof(Rol.Administrador));
+            this.Administradores(new UsuarioDominio { Id = IdOtro });
+
+            var ex = await Assert.ThrowsAsync<ValidationException>(() => this.Ejecutar(IdOtro));
+
+            AssertClave("SinAdministradorActivo", ex);
+        }
+
+        // Solo se comprueba al retirar Administrador
+        [Fact]
+        public async Task SoloSeConsultanLosAdministradoresAlRetirarElPerfilAdministrador()
+        {
+            Cuenta(IdOtro, nameof(Rol.Profesor));
+
+            await this.Ejecutar(IdOtro, nameof(Rol.Administrador));
+            await this.Ejecutar(IdOtro);
+
+            await this.userManager.DidNotReceive().GetUsersInRoleAsync(Arg.Any<string>());
+        }
+
+        // RN1 sigue por delante: la cuenta propia da su propio error
+        [Fact]
+        public async Task QuitarseElPerfilAUnoMismo_SigueDandoRolAdministradorPropio()
+        {
+            Cuenta(IdPropio, nameof(Rol.Administrador));
+            this.Administradores(new UsuarioDominio { Id = IdPropio });
+
+            var ex = await Assert.ThrowsAsync<ValidationException>(() => this.Ejecutar(IdPropio));
+
+            AssertClave("RolAdministradorPropio", ex);
         }
 
         // E01-HU09 CA5, CA6

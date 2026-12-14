@@ -187,11 +187,29 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Confirmar mi correo.
+        /// </summary>
+        public static string ConfirmarCorreoBoton {
+            get {
+                return ResourceManager.GetString("ConfirmarCorreoBoton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Continuar.
         /// </summary>
         public static string ConfirmarCorreoContinuar {
             get {
                 return ResourceManager.GetString("ConfirmarCorreoContinuar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pulsa el botón para confirmar tu correo electrónico..
+        /// </summary>
+        public static string ConfirmarCorreoExplicacion {
+            get {
+                return ResourceManager.GetString("ConfirmarCorreoExplicacion", resourceCulture);
             }
         }
         
@@ -349,15 +367,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Si no encuentras el correo, revisa la carpeta de correo no deseado o pide que te lo enviemos de nuevo..
-        /// </summary>
-        public static string CorreoSinConfirmarAyudaReenvio {
-            get {
-                return ResourceManager.GetString("CorreoSinConfirmarAyudaReenvio", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Esta página ha caducado. Vuelve a iniciar sesión para continuar..
         /// </summary>
         public static string CorreoSinConfirmarEnlaceNoValido {
@@ -367,16 +376,43 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Tu cuenta {0} todavía no ha confirmado su correo electrónico. Para poder iniciar sesión, abre el enlace que te enviamos por correo electrónico al registrarte..
+        ///   Looks up a localized string similar to Tu cuenta está pendiente de activación: tienes que confirmar tu correo. Te hemos enviado un correo con un enlace; ábrelo y pulsa el botón para confirmarlo. Si no lo encuentras, revisa la carpeta de correo no deseado. Podrás pedir otro cuando caduque el enlace..
         /// </summary>
-        public static string CorreoSinConfirmarExplicacion {
+        public static string CorreoSinConfirmarEnlaceVigente {
             get {
-                return ResourceManager.GetString("CorreoSinConfirmarExplicacion", resourceCulture);
+                return ResourceManager.GetString("CorreoSinConfirmarEnlaceVigente", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Confirma tu correo electrónico.
+        ///   Looks up a localized string similar to Enviar el correo de confirmación.
+        /// </summary>
+        public static string CorreoSinConfirmarEnviar {
+            get {
+                return ResourceManager.GetString("CorreoSinConfirmarEnviar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No se ha podido enviar el correo de confirmación. Inténtalo de nuevo..
+        /// </summary>
+        public static string CorreoSinConfirmarErrorEnvio {
+            get {
+                return ResourceManager.GetString("CorreoSinConfirmarErrorEnvio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tu cuenta está pendiente de activación: tienes que confirmar tu correo. Pide el correo de confirmación y, cuando te llegue, abre el enlace y pulsa el botón para confirmarlo. Si no lo encuentras, revisa la carpeta de correo no deseado..
+        /// </summary>
+        public static string CorreoSinConfirmarSinEnlace {
+            get {
+                return ResourceManager.GetString("CorreoSinConfirmarSinEnlace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cuenta pendiente de activación.
         /// </summary>
         public static string CorreoSinConfirmarTitulo {
             get {
@@ -1195,6 +1231,15 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to No se puede hacer este cambio: tiene que quedar al menos un administrador activo..
+        /// </summary>
+        public static string SinAdministradorActivo {
+            get {
+                return ResourceManager.GetString("SinAdministradorActivo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to La operación ha tardado demasiado o ha entrado en conflicto con otra. Inténtalo de nuevo..
         /// </summary>
         public static string SQL_Error_Timeout {
@@ -1353,6 +1398,15 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string UsuarioPasswordConEnvioPorCorreo {
             get {
                 return ResourceManager.GetString("UsuarioPasswordConEnvioPorCorreo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No se ha podido enviar el correo electrónico a la persona, así que la contraseña no ha cambiado. Inténtalo de nuevo..
+        /// </summary>
+        public static string UsuarioPasswordCorreoNoEnviado {
+            get {
+                return ResourceManager.GetString("UsuarioPasswordCorreoNoEnviado", resourceCulture);
             }
         }
         
@@ -1717,6 +1771,33 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Fijar contraseña.
+        /// </summary>
+        public static string UsuariosFijarPassword {
+            get {
+                return ResourceManager.GetString("UsuariosFijarPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No se envía ningún correo: comunica la contraseña a la persona por tu cuenta. La actual dejará de servir y se cerrarán sus sesiones..
+        /// </summary>
+        public static string UsuariosFijarPasswordAyuda {
+            get {
+                return ResourceManager.GetString("UsuariosFijarPasswordAyuda", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Que la cambie en su siguiente acceso.
+        /// </summary>
+        public static string UsuariosFijarPasswordExigirCambio {
+            get {
+                return ResourceManager.GetString("UsuariosFijarPasswordExigirCambio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Activas.
         /// </summary>
         public static string UsuariosFiltroActivos {
@@ -1839,6 +1920,15 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string UsuariosPasswordEtiqueta {
             get {
                 return ResourceManager.GetString("UsuariosPasswordEtiqueta", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Contraseña fijada..
+        /// </summary>
+        public static string UsuariosPasswordFijada {
+            get {
+                return ResourceManager.GetString("UsuariosPasswordFijada", resourceCulture);
             }
         }
         

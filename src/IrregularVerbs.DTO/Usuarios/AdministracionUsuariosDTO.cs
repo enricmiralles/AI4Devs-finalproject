@@ -19,7 +19,7 @@ namespace IrregularVerbs.DTO.Usuarios
         public bool EnvioCorreoDisponible { get; set; }
 
         /// <summary>
-        /// La instalación exige confirmar el correo (Autenticacion:RequiereConfirmarEmail): cambiar el correo de una cuenta la
+        /// La instalación exige confirmar el correo (Autenticacion:ConfirmarEmail:RequiereConfirmarEmail): cambiar el correo de una cuenta la
         /// deja pendiente de confirmar y se puede reenviar la confirmación.
         /// </summary>
         public bool ExigeConfirmarEmail { get; set; }
@@ -152,6 +152,30 @@ namespace IrregularVerbs.DTO.Usuarios
         [Required(ErrorMessageResourceName = nameof(Err.Error_Required), ErrorMessageResourceType = typeof(Err))]
         [MaxLength(200, ErrorMessageResourceName = nameof(Err.Error_MaxLength), ErrorMessageResourceType = typeof(Err))]
         public string? Apellidos { get; set; }
+    }
+
+    /// <summary>
+    /// Petición de <c>POST /api/usuarios/{idUsuario}/password</c>: contraseña nueva que fija el Administrador (E01-HU15 R7). No se
+    /// envía ningún correo. La coincidencia de las dos escrituras la comprueba el formulario.
+    /// </summary>
+    public class FijarPasswordUsuarioRequest
+    {
+        [Display(Name = nameof(Res.UsuariosPasswordEtiqueta), ResourceType = typeof(Res))]
+        [Required(ErrorMessageResourceName = nameof(Err.Error_Required), ErrorMessageResourceType = typeof(Err))]
+        [StringLength(100, MinimumLength = 6, ErrorMessageResourceName = nameof(Err.MinMaxValidation), ErrorMessageResourceType = typeof(Err))]
+        [DataType(DataType.Password)]
+        public string Password { get; set; } = string.Empty;
+
+        /// <summary>Repetición de la contraseña: solo existe para validar el formulario. No viaja al servidor.</summary>
+        [Display(Name = nameof(Res.UsuariosConfirmarPasswordEtiqueta), ResourceType = typeof(Res))]
+        [DataType(DataType.Password)]
+        [Compare(nameof(Password), ErrorMessageResourceName = nameof(Err.CompararPassword), ErrorMessageResourceType = typeof(Err))]
+        [JsonIgnore]
+        public string? ConfirmarPassword { get; set; }
+
+        /// <summary>La persona tendrá que cambiarla en su siguiente acceso con contraseña.</summary>
+        [Display(Name = nameof(Res.UsuariosFijarPasswordExigirCambio), ResourceType = typeof(Res))]
+        public bool ExigirCambio { get; set; } = true;
     }
 
     public class CrearUsuarioResultadoDTO

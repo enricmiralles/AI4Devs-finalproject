@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using UsuarioDominio = IrregularVerbs.Domain.Usuario.Usuario;
+using IrregularVerbs.Application.Behaviours.LogPerformance;
 
 namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
 {
@@ -25,6 +26,7 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
     /// Es independiente de Autenticacion:UserRegistration: el Administrador siempre puede dar de alta cuentas.
     /// </summary>
     [AuthorizeActions(Rol.Administrador)]
+    [LogPerformanceExcludeContent]
     public class CrearUsuarioCommand : IRequest<CrearUsuarioResultadoDTO>
     {
         public CrearUsuarioCommand(CrearUsuarioRequest datos)
@@ -149,7 +151,7 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
             // la persona recibe el correo de confirmación, sin la contraseña (E01-HU06 R7, E01-HU07 R2).
             if (this.autenticacionSettings.ExigeConfirmarEmail && !usuario.EmailConfirmed)
             {
-                await CorreoCuenta.EnviarConfirmacionAsync(this.userManager, this.emailSender, this.direccionPublica, this.logger, usuario, email);
+                await CorreoCuenta.EnviarConfirmacionAsync(this.userManager, this.emailSender, this.direccionPublica, this.logger, this.timeProvider, usuario, email);
             }
 
             return new CrearUsuarioResultadoDTO { IdUsuario = usuario.Id };

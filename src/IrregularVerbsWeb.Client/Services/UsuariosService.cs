@@ -33,6 +33,8 @@ public sealed class UsuariosService : ApiServiceBase, IUsuariosService
 
     public Task<RespuestaApi> RestablecerPasswordAsync(int idUsuario) => this.PostAsync($"usuarios/{idUsuario}/restablecimiento-password");
 
+    public Task<RespuestaApi> FijarPasswordAsync(int idUsuario, FijarPasswordUsuarioRequest datos) => this.PostAsync($"usuarios/{idUsuario}/password", datos);
+
     public Task<RespuestaApi<RolesUsuarioDTO>> ActualizarRolesAsync(int idUsuario, IReadOnlyCollection<string> roles)
         => this.PutAsync<RolesUsuarioDTO>($"usuarios/{idUsuario}/roles", new ActualizarRolesUsuarioRequest { Roles = roles.ToList() });
 }

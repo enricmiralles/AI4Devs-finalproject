@@ -152,13 +152,7 @@
     <value>Administración</value>
   </data>
    <data name="CorreoSinConfirmarTitulo" xml:space="preserve">
-    <value>Confirma tu correo electrónico</value>
-  </data>
-  <data name="CorreoSinConfirmarExplicacion" xml:space="preserve">
-    <value>Tu cuenta {0} todavía no ha confirmado su correo electrónico. Para poder iniciar sesión, abre el enlace que te enviamos por correo electrónico al registrarte.</value>
-  </data>
-  <data name="CorreoSinConfirmarAyudaReenvio" xml:space="preserve">
-    <value>Si no encuentras el correo, revisa la carpeta de correo no deseado o pide que te lo enviemos de nuevo.</value>
+    <value>Cuenta pendiente de activación</value>
   </data>
   <data name="CorreoSinConfirmarEnlaceNoValido" xml:space="preserve">
     <value>Esta página ha caducado. Vuelve a iniciar sesión para continuar.</value>
@@ -753,5 +747,41 @@
   </data>
   <data name="UsuariosEditadoPendienteConfirmar" xml:space="preserve">
     <value>Usuario modificado. La cuenta queda pendiente de confirmar el correo nuevo.</value>
+  </data>
+  <data name="UsuariosFijarPassword" xml:space="preserve">
+    <value>Fijar contraseña</value>
+  </data>
+  <data name="UsuariosFijarPasswordExigirCambio" xml:space="preserve">
+    <value>Que la cambie en su siguiente acceso</value>
+  </data>
+  <data name="UsuariosFijarPasswordAyuda" xml:space="preserve">
+    <value>No se envía ningún correo: comunica la contraseña a la persona por tu cuenta. La actual dejará de servir y se cerrarán sus sesiones.</value>
+  </data>
+  <data name="UsuariosPasswordFijada" xml:space="preserve">
+    <value>Contraseña fijada.</value>
+  </data>
+  <data name="UsuarioPasswordCorreoNoEnviado" xml:space="preserve">
+    <value>No se ha podido enviar el correo electrónico a la persona, así que la contraseña no ha cambiado. Inténtalo de nuevo.</value>
+  </data>
+  <data name="CorreoSinConfirmarEnlaceVigente" xml:space="preserve">
+    <value>Tu cuenta está pendiente de activación: tienes que confirmar tu correo. Te hemos enviado un correo con un enlace; ábrelo y pulsa el botón para confirmarlo. Si no lo encuentras, revisa la carpeta de correo no deseado. Podrás pedir otro cuando caduque el enlace.</value>
+  </data>
+  <data name="CorreoSinConfirmarSinEnlace" xml:space="preserve">
+    <value>Tu cuenta está pendiente de activación: tienes que confirmar tu correo. Pide el correo de confirmación y, cuando te llegue, abre el enlace y pulsa el botón para confirmarlo. Si no lo encuentras, revisa la carpeta de correo no deseado.</value>
+  </data>
+  <data name="CorreoSinConfirmarEnviar" xml:space="preserve">
+    <value>Enviar el correo de confirmación</value>
+  </data>
+  <data name="CorreoSinConfirmarErrorEnvio" xml:space="preserve">
+    <value>No se ha podido enviar el correo de confirmación. Inténtalo de nuevo.</value>
+  </data>
+  <data name="ConfirmarCorreoExplicacion" xml:space="preserve">
+    <value>Pulsa el botón para confirmar tu correo electrónico.</value>
+  </data>
+  <data name="ConfirmarCorreoBoton" xml:space="preserve">
+    <value>Confirmar mi correo</value>
+  </data>
+  <data name="SinAdministradorActivo" xml:space="preserve">
+    <value>No se puede hacer este cambio: tiene que quedar al menos un administrador activo.</value>
   </data>
 </root>

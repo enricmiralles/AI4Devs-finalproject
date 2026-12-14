@@ -65,7 +65,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
             }
 
             using var cliente = factory.CrearCliente();
-            Assert.Equal(HttpStatusCode.OK, (await cliente.GetAsync(factory.Correo.UltimoEnlaceDeConfirmacion(email))).StatusCode);
+            Assert.Equal(HttpStatusCode.OK, (await cliente.ConfirmarCorreoAsync(factory.Correo.UltimoEnlaceDeConfirmacion(email))).StatusCode);
             string pagina = await IrAlCambioObligatorioAsync(cliente, email, password);
 
             // Todavía no hay sesión: hasta cambiarla no se usa la plataforma (E01-HU03). Repetir la contraseña recibida se admite

@@ -35,6 +35,7 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
         private readonly AutenticacionSettings autenticacionSettings;
         private readonly IEmailSender<UsuarioDominio> emailSender;
         private readonly IDireccionPublica direccionPublica;
+        private readonly TimeProvider timeProvider;
         private readonly ILogger<ReenviarConfirmacionCorreoUsuarioCommandHandler> logger;
 
         public ReenviarConfirmacionCorreoUsuarioCommandHandler(
@@ -43,6 +44,7 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
             IOptions<AutenticacionSettings> autenticacionSettings,
             IEmailSender<UsuarioDominio> emailSender,
             IDireccionPublica direccionPublica,
+            TimeProvider timeProvider,
             ILogger<ReenviarConfirmacionCorreoUsuarioCommandHandler> logger)
         {
             this.userManager = userManager;
@@ -50,15 +52,13 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
             this.autenticacionSettings = autenticacionSettings.Value;
             this.emailSender = emailSender;
             this.direccionPublica = direccionPublica;
+            this.timeProvider = timeProvider;
             this.logger = logger;
         }
 
         public async Task<Unit> Handle(ReenviarConfirmacionCorreoUsuarioCommand request, CancellationToken cancellationToken)
         {
-            if (request.IdUsuario == await this.currentUser.GetUserId(cancellationToken))
-            {
-                throw new ValidationException("UsuarioNoPuedeGestionarSuCuenta", string.Empty, null);
-            }
+            await CuentaAdministrada.RechazarCuentaPropiaAsync(this.currentUser, request.IdUsuario, cancellationToken);
 
             UsuarioDominio cuenta = await CuentaAdministrada.ObtenerAsync(this.userManager, request.IdUsuario);
 
@@ -71,7 +71,7 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
             CuentaAdministrada.Comprobar(await this.userManager.UpdateSecurityStampAsync(cuenta));
 
             string email = cuenta.Email ?? string.Empty;
-            await CorreoCuenta.EnviarConfirmacionAsync(this.userManager, this.emailSender, this.direccionPublica, this.logger, cuenta, email);
+            await CorreoCuenta.EnviarConfirmacionAsync(this.userManager, this.emailSender, this.direccionPublica, this.logger, this.timeProvider, cuenta, email);
 
             return Unit.Value;
         }

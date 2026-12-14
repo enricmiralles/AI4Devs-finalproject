@@ -31,10 +31,10 @@ namespace Tests.IrregularVerbs.UnitTests.Application.AdministracionUsuarios.Comm
 
         private Task Ejecutar(int id, bool exigeConfirmar = true)
         {
-            var settings = Options.Create(new AutenticacionSettings { LocalUsers = true, RequiereConfirmarEmail = exigeConfirmar });
+            var settings = Options.Create(new AutenticacionSettings { LocalUsers = true, ConfirmarEmail = new ConfirmarEmailSettings { RequiereConfirmarEmail = exigeConfirmar } });
 
             return new ReenviarConfirmacionCorreoUsuarioCommandHandler(this.userManager, this.currentUser, settings, this.emailSender,
-                    this.direccionPublica, Substitute.For<ILogger<ReenviarConfirmacionCorreoUsuarioCommandHandler>>())
+                    this.direccionPublica, TimeProvider.System, Substitute.For<ILogger<ReenviarConfirmacionCorreoUsuarioCommandHandler>>())
                 .Handle(new ReenviarConfirmacionCorreoUsuarioCommand(id), CancellationToken.None);
         }
 

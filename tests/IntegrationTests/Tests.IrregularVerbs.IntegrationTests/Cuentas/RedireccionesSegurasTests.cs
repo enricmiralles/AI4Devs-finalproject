@@ -111,7 +111,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Cuentas
             string email = TestApp.EmailUnico("confirmar-vuelta");
             using var cliente = factory.CrearCliente();
             string vuelta = "/connect/authorize?client_id=app&redirect_uri=miapp%3A%2F%2Fcallback";
-            string html = WebUtility.HtmlDecode(await cliente.GetStringAsync(await EnlaceConfirmacionAsync(email, vuelta)));
+            string html = WebUtility.HtmlDecode(await (await cliente.ConfirmarCorreoAsync(await EnlaceConfirmacionAsync(email, vuelta))).Content.ReadAsStringAsync());
 
             Assert.Contains($"href=\"https://localhost{vuelta}\"", html);
         }
@@ -121,7 +121,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Cuentas
         {
             string email = TestApp.EmailUnico("confirmar-ajena");
             using var cliente = factory.CrearCliente();
-            string html = WebUtility.HtmlDecode(await cliente.GetStringAsync(await EnlaceConfirmacionAsync(email, "//evil.com")));
+            string html = WebUtility.HtmlDecode(await (await cliente.ConfirmarCorreoAsync(await EnlaceConfirmacionAsync(email, "//evil.com"))).Content.ReadAsStringAsync());
 
             Assert.DoesNotContain("evil.com", html);
         }

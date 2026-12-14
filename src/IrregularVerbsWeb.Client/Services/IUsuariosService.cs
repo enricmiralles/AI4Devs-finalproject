@@ -24,6 +24,8 @@ public interface IUsuariosService
 
     Task<RespuestaApi> RestablecerPasswordAsync(int idUsuario);
 
+    Task<RespuestaApi> FijarPasswordAsync(int idUsuario, FijarPasswordUsuarioRequest datos);
+
     /// <summary>Fija el conjunto de roles de la cuenta y devuelve los roles resultantes.</summary>
     Task<RespuestaApi<RolesUsuarioDTO>> ActualizarRolesAsync(int idUsuario, IReadOnlyCollection<string> roles);
 }

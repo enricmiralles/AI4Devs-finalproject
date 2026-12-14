@@ -14,6 +14,17 @@
 <h1>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ConfirmEmail)]</h1>
 <StatusMessage Message="@statusMessage" />
 
+@* E01-HU17 R5: abrir el enlace no confirma el correo; solo lo confirma pulsar el botón. Así un rastreador de enlaces o una
+   previsualización del correo no confirma por la persona. *@
+@if (!confirmando)
+{
+    <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ConfirmarCorreoExplicacion)]</p>
+    <form method="post" @formname="confirmar-correo" @onsubmit="ConfirmarAsync">
+        <AntiforgeryToken />
+        <button type="submit" class="btn btn-primary">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ConfirmarCorreoBoton)]</button>
+    </form>
+}
+
 @* Registro iniciado desde otra aplicación (ReturnUrl = /connect/authorize?...): tras confirmar, la persona sigue el flujo y
    vuelve a la aplicación. Solo direcciones del propio sitio (DireccionLocal). *@
 @if (urlContinuar is not null)
@@ -26,6 +37,7 @@
 @code {
     private string? statusMessage;
     private string? urlContinuar;
+    private bool confirmando;
 
     [CascadingParameter]
     private HttpContext HttpContext { get; set; } = default!;
@@ -39,15 +51,19 @@
     [SupplyParameterFromQuery]
     private string? ReturnUrl { get; set; }
 
-    protected override async Task OnInitializedAsync()
+    protected override void OnInitialized()
     {
         if (UserId is null || Code is null)
         {
             RedirectManager.RedirectTo("");
-            return;
         }
+    }
 
-        var result = await Mediator.Send(new ConfirmEmailCommand(UserId, Code));
+    private async Task ConfirmarAsync()
+    {
+        confirmando = true;
+
+        var result = await Mediator.Send(new ConfirmEmailCommand(UserId!, Code!));
         if (!result.UserFound)
         {
             HttpContext.Response.StatusCode = StatusCodes.Status404NotFound;

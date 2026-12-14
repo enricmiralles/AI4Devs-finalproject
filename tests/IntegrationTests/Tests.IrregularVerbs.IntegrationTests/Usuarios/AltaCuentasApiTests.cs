@@ -91,7 +91,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
             Assert.Contains("Account/CorreoSinConfirmar", antes.Headers.Location!.OriginalString);
             Assert.Equal(HttpStatusCode.Unauthorized, (await cliente.GetAsync("/api/mi-cuenta")).StatusCode);
 
-            Assert.Equal(HttpStatusCode.OK, (await cliente.GetAsync(factory.Correo.UltimoEnlaceDeConfirmacion(email))).StatusCode);
+            Assert.Equal(HttpStatusCode.OK, (await cliente.ConfirmarCorreoAsync(factory.Correo.UltimoEnlaceDeConfirmacion(email))).StatusCode);
             var despues = await cliente.EnviarFormularioAsync("/Account/Login", new Dictionary<string, string>
             {
                 ["Input.Email"] = email, ["Input.Password"] = password, ["Input.RememberMe"] = "false",
@@ -247,7 +247,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
             var antes = await IniciarSesionAsync(cliente, email, "Permanente1");
             Assert.Contains("Account/CorreoSinConfirmar", antes.Headers.Location!.OriginalString);
 
-            Assert.Equal(HttpStatusCode.OK, (await cliente.GetAsync(factory.Correo.UltimoEnlaceDeConfirmacion(email))).StatusCode);
+            Assert.Equal(HttpStatusCode.OK, (await cliente.ConfirmarCorreoAsync(factory.Correo.UltimoEnlaceDeConfirmacion(email))).StatusCode);
             var despues = await IniciarSesionAsync(cliente, email, "Permanente1");
 
             Assert.DoesNotContain("Account/", despues.Headers.Location!.OriginalString);
@@ -307,7 +307,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
         {
             using var app = factory.WithWebHostBuilder(b =>
             {
-                b.UseSetting("Autenticacion:RequiereConfirmarEmail", "false");
+                b.UseSetting("Autenticacion:ConfirmarEmail:RequiereConfirmarEmail", "false");
                 b.ConfigureTestServices(services =>
                 {
                     services.RemoveAll<ICorreoCredenciales>();
@@ -465,7 +465,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
             var antes = await IniciarSesionAsync(cliente, email, "Permanente1");
             Assert.Contains("Account/CorreoSinConfirmar", antes.Headers.Location!.OriginalString);
 
-            await cliente.GetAsync(factory.Correo.UltimoEnlaceDeConfirmacion(email));
+            await cliente.ConfirmarCorreoAsync(factory.Correo.UltimoEnlaceDeConfirmacion(email));
             await IniciarSesionAsync(cliente, email, "Permanente1");
 
             var miCuenta = await (await cliente.GetAsync("/api/mi-cuenta")).LeerAsync<MiCuentaDTO>();

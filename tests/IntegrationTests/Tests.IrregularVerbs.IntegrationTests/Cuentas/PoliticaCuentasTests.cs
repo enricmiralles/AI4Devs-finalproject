@@ -84,7 +84,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Cuentas
 
             Assert.False(await cliente.IntentarIniciarSesionAsync(email, TestApp.PasswordPorDefecto));
 
-            var confirmacion = await cliente.GetAsync(factory.Correo.UltimoEnlaceDeConfirmacion(email));
+            var confirmacion = await cliente.ConfirmarCorreoAsync(factory.Correo.UltimoEnlaceDeConfirmacion(email));
             Assert.Equal(HttpStatusCode.OK, confirmacion.StatusCode);
             // Registro sin otra operación que retomar: "Continuar" lleva a la página de inicio.
             Assert.Contains("href=\"https://localhost/\"", await confirmacion.Content.ReadAsStringAsync());

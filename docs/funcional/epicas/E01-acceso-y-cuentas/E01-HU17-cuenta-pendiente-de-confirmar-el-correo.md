@@ -3,10 +3,10 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E01 — Acceso y cuentas](epica.md) |
-| Estado | Pendiente de validar |
+| Estado | Implementada |
 | Prioridad | Media |
 | Perfil | Administrador, Profesor, Alumno |
-| Validada por | — |
+| Validada por | Enric Miralles (2026-12-14) |
 
 ## Historia
 
@@ -45,6 +45,8 @@ el correo ya confirmado.
 | RN4 | El administrador también puede reenviar el correo de confirmación (E01-HU14). |
 | RN5 | La cuenta del administrador inicial se crea con el correo confirmado: nunca está pendiente. |
 | RN6 | *Movido a [E10-HU01](../E10-acceso-con-google/E10-HU01-entrar-con-google.md) (RN4): la verificación del correo que hace Google no cuenta como correo confirmado.* |
+| RN7 | Confirmar el correo de una cuenta inactiva no la reactiva: sigue inactiva hasta que el administrador la reactive (E01-HU13). |
+| RN8 | El administrador que restablece la contraseña de una cuenta pendiente le confirma el correo (E01-HU15 RN8): no tiene que abrir el enlace. |
 
 ## Criterios de aceptación
 
@@ -123,10 +125,10 @@ el correo ya confirmado.
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| Texto de la página de cuenta pendiente de activación. | Responsable de producto | |
+| Texto de la página de cuenta pendiente de activación. | Responsable de producto | Depende de la situación. Con un enlace vigente (R3, CA4): «Tu cuenta está pendiente de activación: tienes que confirmar tu correo. Te hemos enviado un correo con un enlace; ábrelo y pulsa el botón para confirmarlo. Si no lo encuentras, revisa la carpeta de correo no deseado. Podrás pedir otro cuando caduque el enlace.» Sin un enlace vigente (R2, CA3, CA9): «Tu cuenta está pendiente de activación: tienes que confirmar tu correo. Pide el correo de confirmación y, cuando te llegue, abre el enlace y pulsa el botón para confirmarlo. Si no lo encuentras, revisa la carpeta de correo no deseado.», con el botón «Enviar el correo de confirmación». |
 | Si la instalación empieza a exigir confirmar el correo con cuentas ya en uso, ¿qué pasa con las que no lo habían confirmado? | Responsable de producto | Quedan pendientes y no pueden entrar hasta confirmarlo (R2, CA9). |
 | ¿La verificación de Google cuenta como correo confirmado? | Responsable de producto | No. Se ha movido a E10-HU01 (RN4). |
-| Confirmar el correo de una cuenta inactiva, ¿la reactiva? | Responsable de producto | |
+| Confirmar el correo de una cuenta inactiva, ¿la reactiva? | Responsable de producto | No (RN7). |
 
 ## Historial
 
@@ -137,3 +139,8 @@ el correo ya confirmado.
 | 2026-12-09 | Revisión de casos límite: el enlace abre una página con un botón y solo el botón confirma (R5, CA7); enlaces obsoletos (R4, CA8); cuentas anteriores a exigir la confirmación (R2, CA9); el primer acceso con Google vincula la cuenta pero no confirma el correo (R1, RN6, CA6); fallo al enviar (R7, CA10); el administrador inicial nace confirmado (RN5, CA11) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Solo cuentas locales: el acceso con Google de una cuenta pendiente se mueve a E09-HU01 (R1, RN2, RN6, CA2, CA6; ADR-N-0013) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Enlace a la decisión vigente (ADR-N-0012 sustituye a ADR-N-0011) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-14 | Duda resuelta: confirmar el correo no reactiva una cuenta inactiva (RN7) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-14 | Validada | Enric Miralles |
+| 2026-12-14 | Duda resuelta: texto de la página de cuenta pendiente, uno con un enlace vigente y otro sin él (validado por el responsable de producto) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-14 | Se anota que restablecer la contraseña confirma el correo (RN8; E01-HU15 RN8) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-14 | Pasa a Implementada | Enric Miralles (redacción asistida por IA) |
