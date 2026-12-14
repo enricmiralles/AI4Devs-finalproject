@@ -59,5 +59,5 @@ distingue los acentos y puede editar su propia cuenta, al contrario de lo que pi
 - Del resto de RN6, restablecer, fijar o exigir el cambio de la propia contraseña (E01-HU15), desactivarse (ya en
   `estado-de-cuentas`, E01-HU13) y quitarse perfiles (E01-HU09, E01-HU18).
 - Que cada persona cambie su propio correo (E01-HU05) o se reenvíe la confirmación (E01-HU17).
-- Avisar a la persona o a su correo anterior del cambio de correo: la duda sigue abierta en la historia, sin respuesta. Hueco
-  funcional señalado; no se avisa mientras no se resuelva.
+- Avisar a la persona o a su correo anterior del cambio de correo: no se avisa (duda resuelta en la historia; el cambio es para
+  corregir errores puntuales).

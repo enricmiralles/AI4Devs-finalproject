@@ -64,7 +64,8 @@ nombre y los apellidos (R4, RN2).
 
 ### Requirement: Cambio del correo sin confirmación
 El administrador SHALL poder cambiar el correo de una cuenta (R5). Si la instalación no exige confirmar el correo, el cambio
-SHALL aplicarse enseguida y la persona SHALL entrar con el correo nuevo y no con el anterior (R6).
+SHALL aplicarse enseguida y la persona SHALL entrar con el correo nuevo y no con el anterior (R6). Cambiar el correo SHALL NOT
+enviar ningún aviso a la persona ni al correo anterior (duda resuelta de la historia).
 
 #### Scenario: CA6 Cambiar el correo
 - **GIVEN** que la instalación no exige confirmar el correo

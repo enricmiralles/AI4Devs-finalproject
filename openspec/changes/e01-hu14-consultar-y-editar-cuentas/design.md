@@ -31,7 +31,8 @@ Motivación y alcance: `proposal.md`; requisitos: `specs/datos-de-cuentas`.
 **Goals:** cambio de correo atómico dentro de la edición; reenvío de la confirmación por el administrador; búsqueda sin acentos;
 rechazo de la cuenta propia en estas acciones, en el servidor y en la pantalla.
 
-**Non-Goals:** página o flujo nuevo para la persona (E01-HU17); aviso al correo anterior (duda abierta de la historia); usar el
+**Non-Goals:** página o flujo nuevo para la persona (E01-HU17); aviso del cambio a la persona o al correo anterior (la historia
+decide que no hay); usar el
 flujo `ChangeEmail` de Identity (`ConfirmEmailChangeCommand`), que no se toca.
 
 ## Decisions
