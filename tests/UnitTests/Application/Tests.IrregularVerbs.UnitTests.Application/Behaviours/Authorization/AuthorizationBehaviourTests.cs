@@ -166,12 +166,12 @@ namespace Tests.IrregularVerbs.UnitTests.Application.Behaviours.Authorization
         // ---- Requests reales ----
 
         [Fact]
-        public async Task ActualizarRoles_UsaLaPoliticaDelRol()
+        public async Task EditarUsuario_UsaLaPoliticaDelRol()
         {
-            var request = new ActualizarRolesUsuarioCommand(1, [nameof(Rol.Administrador)]);
+            var request = new EditarUsuarioCommand(1, new EditarUsuarioRequest());
 
-            Assert.True(await SePermite<ActualizarRolesUsuarioCommand, RolesUsuarioDTO>(Usuario(true, nameof(Rol.Administrador)), request));
-            await Assert.ThrowsAsync<ForbidenException>(() => SePermite<ActualizarRolesUsuarioCommand, RolesUsuarioDTO>(Usuario(true), request));
+            Assert.True(await SePermite<EditarUsuarioCommand, Unit>(Usuario(true, nameof(Rol.Administrador)), request));
+            await Assert.ThrowsAsync<ForbidenException>(() => SePermite<EditarUsuarioCommand, Unit>(Usuario(true), request));
         }
 
         [Fact]

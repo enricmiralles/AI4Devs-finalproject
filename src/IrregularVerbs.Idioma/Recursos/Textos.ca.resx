@@ -295,9 +295,6 @@
   <data name="RolProfesor" xml:space="preserve">
     <value>Professor</value>
   </data>
-  <data name="UsuariosRoles" xml:space="preserve">
-    <value>Perfils</value>
-  </data>
   <data name="UsuariosSinRoles" xml:space="preserve">
     <value>Sense rol</value>
   </data>
@@ -310,17 +307,11 @@
   <data name="UsuariosFiltroSinRol" xml:space="preserve">
     <value>Sense rol</value>
   </data>
-  <data name="RolesModalTitulo" xml:space="preserve">
-    <value>Perfils de {0}</value>
-  </data>
   <data name="RolesModalAviso" xml:space="preserve">
     <value>Si canvies algun perfil, les seves sessions obertes es tancaran com a molt en un minut i haurà de tornar a iniciar sessió.</value>
   </data>
   <data name="RolesAdministradorPropioAyuda" xml:space="preserve">
     <value>No et pots retirar a tu mateix el rol d&apos;administrador.</value>
-  </data>
-  <data name="UsuariosRolesGuardados" xml:space="preserve">
-    <value>Perfils actualitzats.</value>
   </data>
   <data name="UsuarioSinPasswordLocal" xml:space="preserve">
     <value>Aquest compte no té una contrasenya que es pugui canviar.</value>
@@ -444,9 +435,6 @@
   </data>
   <data name="ErrorUsuarioNoCargado" xml:space="preserve">
     <value>Error: no s'ha pogut carregar l'usuari amb l'identificador '{0}'.</value>
-  </data>
-  <data name="ErrorConMensaje" xml:space="preserve">
-    <value>Error: {0}</value>
   </data>
   <data name="ErrorTituloPagina" xml:space="preserve">
     <value>Error</value>
@@ -783,5 +771,23 @@
   </data>
   <data name="SinAdministradorActivo" xml:space="preserve">
     <value>No es pot fer aquest canvi: ha de quedar almenys un administrador actiu.</value>
+  </data>
+  <data name="UsuariosPestanaCuenta" xml:space="preserve">
+    <value>Compte</value>
+  </data>
+  <data name="UsuariosPestanaSituacion" xml:space="preserve">
+    <value>Situació</value>
+  </data>
+  <data name="UsuariosPestanaPassword" xml:space="preserve">
+    <value>Contrasenya</value>
+  </data>
+  <data name="UsuariosPerfilesTitulo" xml:space="preserve">
+    <value>Perfils</value>
+  </data>
+  <data name="UsuariosEditarAccionesAviso" xml:space="preserve">
+    <value>Les accions de «Situació» i «Contrasenya» s'apliquen en prémer-les, sense prémer Desa.</value>
+  </data>
+  <data name="UsuariosEmailPropioAyuda" xml:space="preserve">
+    <value>No pots canviar el teu propi correu.</value>
   </data>
 </root>

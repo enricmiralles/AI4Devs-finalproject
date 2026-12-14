@@ -10,7 +10,7 @@ using UsuarioDominio = IrregularVerbs.Domain.Usuario.Usuario;
 
 namespace Tests.IrregularVerbs.UnitTests.Application.AdministracionUsuarios.Commands
 {
-    /// <summary>E01-HU14: corrección de nombre, apellidos y correo por el Administrador.</summary>
+    /// <summary>E01-HU14: corrección de nombre, apellidos y correo por el Administrador (los perfiles, en <c>EditarUsuarioPerfilesTests</c>).</summary>
     public class EditarUsuarioCommandTests
     {
         private readonly UserManager<UsuarioDominio> userManager = Substitute.For<UserManager<UsuarioDominio>>(
@@ -109,13 +109,25 @@ namespace Tests.IrregularVerbs.UnitTests.Application.AdministracionUsuarios.Comm
 
         // RN6, CA11
         [Fact]
-        public async Task Rechaza_la_cuenta_propia()
+        public async Task Rechaza_cambiar_el_correo_de_la_cuenta_propia()
         {
             this.currentUser.GetUserId(Arg.Any<CancellationToken>()).Returns(5);
 
             await AssertClave("UsuarioNoPuedeGestionarSuCuenta", Ejecutar(5, Datos(email: "otro@ejemplo.es")));
 
             await this.userManager.DidNotReceiveWithAnyArgs().UpdateAsync(default!);
+        }
+
+        // RN6, CA11: el Administrador sí corrige su propio nombre y apellidos.
+        [Fact]
+        public async Task La_cuenta_propia_corrige_su_nombre_y_apellidos()
+        {
+            this.currentUser.GetUserId(Arg.Any<CancellationToken>()).Returns(5);
+
+            await Ejecutar(5, Datos(nombre: "Anna", apellidos: "Puig"));
+
+            Assert.Equal(("Anna", "Puig"), (this.cuenta.Nombre, this.cuenta.Apellidos));
+            await this.userManager.Received(1).UpdateAsync(this.cuenta);
         }
 
         [Fact]

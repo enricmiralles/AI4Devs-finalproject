@@ -35,6 +35,7 @@ apellidos. El administrador no puede editar su propia cuenta (RN6).
 | R10 | Solo se pide confirmar el correo y se envía el correo de confirmación si el correo ha cambiado de verdad: guardar la cuenta con otro cambio (por ejemplo, el nombre) no vuelve a pedir la confirmación ni envía ningún correo. |
 | R11 | Si el correo de confirmación no se puede enviar, el correo no se cambia y el administrador ve un mensaje de error. Lo mismo al reenviar el correo de confirmación (R8): no se envía nada y se ve el error. |
 | R12 | Los enlaces de confirmación y de restablecimiento de la contraseña enviados antes de cambiar el correo dejan de ser válidos. Al reenviar el correo de confirmación, el enlace anterior también deja de serlo. |
+| R13 | La edición de una cuenta reúne en un mismo sitio el nombre, los apellidos, el correo y los perfiles (E01-HU09, E01-HU18), y se guardan juntos, en una sola acción: si algo no es válido o no se puede aplicar, no se guarda nada. |
 
 ## Reglas de negocio
 
@@ -45,7 +46,7 @@ apellidos. El administrador no puede editar su propia cuenta (RN6).
 | RN3 | La búsqueda por texto no distingue mayúsculas de minúsculas ni palabras con o sin acento (buscar «nuria» encuentra «Núria», y al revés). |
 | RN4 | *Movido a [E10-HU04](../E10-acceso-con-google/E10-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (R4): el correo de una cuenta con Google vinculado no se puede cambiar.* |
 | RN5 | El correo nuevo tiene que tener un formato válido, con las mismas reglas que al crear la cuenta (E01-HU06), y no puede ser el de otra cuenta, aunque difiera en mayúsculas o en espacios (E01-HU06 RN7). |
-| RN6 | El administrador no puede aplicar a su propia cuenta ninguna acción de gestión: editar sus datos, cambiar su correo, desactivarla, restablecer o fijar su contraseña, exigir su cambio ni reenviar la confirmación del correo. Solo puede cambiar su contraseña, desde «Mi cuenta» (E01-HU05). Excepción: puede darse y quitarse el perfil de profesor (E01-HU09), porque en el piloto es la misma persona. Tampoco puede quitarse el perfil de administrador (E01-HU18). Sí puede aplicar todas estas acciones a las cuentas de otros administradores ([ADR-N-0015](../../adr-negocio.md#adr-n-0015-varios-administradores)). |
+| RN6 | El administrador no puede aplicar a su propia cuenta ninguna acción de gestión: cambiar su correo, desactivarla, restablecer o fijar su contraseña, exigir su cambio ni reenviar la confirmación del correo. Solo puede cambiar su contraseña, desde «Mi cuenta» (E01-HU05). Excepción: desde la edición de su cuenta puede corregir su nombre y sus apellidos y darse y quitarse el perfil de profesor (E01-HU09 RN4), porque en el piloto es la misma persona. Tampoco puede quitarse el perfil de administrador (E01-HU18). Sí puede aplicar todas estas acciones a las cuentas de otros administradores ([ADR-N-0015](../../adr-negocio.md#adr-n-0015-varios-administradores)). |
 
 ## Criterios de aceptación
 
@@ -111,7 +112,7 @@ apellidos. El administrador no puede editar su propia cuenta (RN6).
 
 - **Dado** que soy administrador y estoy en el listado de usuarios
 - **Cuando** busco las acciones de mi propia cuenta
-- **Entonces** no puedo editar mis datos ni cambiar mi correo, ni desactivarla, restablecer o fijar mi contraseña, exigir su cambio ni reenviar la confirmación
+- **Entonces** no puedo cambiar mi correo, ni desactivarla, restablecer o fijar mi contraseña, exigir su cambio ni reenviar la confirmación; sí puedo abrir su edición para corregir mi nombre y mis apellidos y cambiar mi perfil de profesor
 
 ### CA12: Guardar sin cambiar el correo
 
@@ -148,6 +149,12 @@ apellidos. El administrador no puede editar su propia cuenta (RN6).
 - **Dado** una cuenta con el nombre «Núria»
 - **Cuando** busco «nuria»
 - **Entonces** la cuenta aparece en el listado
+### CA18: Datos y perfiles en una sola acción
+
+- **Dado** una cuenta cuya edición tengo abierta
+- **Cuando** corrijo el nombre y cambio un perfil, y guardo
+- **Entonces** se guardan los dos cambios a la vez; si alguno no se puede aplicar (por ejemplo, un nombre vacío), no se guarda ninguno
+
 
 ## Fuera de alcance
 
@@ -170,7 +177,7 @@ apellidos. El administrador no puede editar su propia cuenta (RN6).
 | Si una persona cambia de correo, ¿el administrador puede cambiárselo, o se le crea una cuenta nueva? | Responsable de producto | Puede cambiarlo; si la instalación exige confirmar el correo, hay que confirmarlo de nuevo (R5 a R7). |
 | ¿Se separa el cambio de correo en otra historia? ¿El correo nuevo puede ser el de otra cuenta? | Responsable de producto | Se mantiene una única historia. El correo nuevo no puede ser el de otra cuenta y sigue las reglas de formato del alta (RN5). |
 | Como ya no se puede desvincular Google, el correo de una cuenta con Google vinculado no se podrá cambiar nunca. ¿Se acepta, o el administrador puede quitar la vinculación con Google? | Responsable de producto | Se acepta: el correo de una cuenta vinculada no lo cambia nadie, tampoco el administrador (RN4). Solo desactivar la cuenta quita la vinculación. Se ha movido a E10-HU04 (R3, R4). |
-| ¿Puede el administrador gestionar su propia cuenta (cambiar su correo, restablecer su contraseña...)? | Responsable de producto | No: solo cambia su contraseña desde «Mi cuenta» y puede darse el perfil de profesor (RN6). |
+| ¿Puede el administrador gestionar su propia cuenta (cambiar su correo, restablecer su contraseña...)? | Responsable de producto | No: solo cambia su contraseña desde «Mi cuenta» y, desde la edición de su cuenta, corrige su nombre y apellidos y se da o se quita el perfil de profesor (RN6). |
 | ¿Guardar una cuenta sin cambiar el correo vuelve a pedir la confirmación? | Responsable de producto | No: solo si el correo ha cambiado de verdad (R10). |
 | ¿Se avisa a la persona, o al correo anterior, de que se le ha cambiado el correo? | Responsable de producto | No: no se envía ningún aviso. El cambio de correo está pensado para casos muy puntuales, para corregir un error. |
 | ¿La búsqueda por texto ignora los acentos (buscar «nuria» y encontrar «Núria»)? | Responsable de producto | Sí: las búsquedas no distinguen las palabras con o sin acento (RN3, CA17). |
@@ -194,4 +201,7 @@ apellidos. El administrador no puede editar su propia cuenta (RN6).
 | 2026-12-14 | El cierre de las sesiones al cambiar el correo pasa de «al momento» a «como mucho en el minuto siguiente» (R9, CA13), como en el resto de historias | Enric Miralles (redacción asistida por IA) |
 | 2026-12-14 | Validada | Enric Miralles |
 | 2026-12-14 | Duda resuelta: el cambio de correo no envía ningún aviso a la persona ni al correo anterior | Enric Miralles (redacción asistida por IA) |
+| 2026-12-14 | Pasa a Implementada | Enric Miralles (redacción asistida por IA) |
+| 2026-12-14 | La edición de la cuenta reúne datos y perfiles y se guarda en una sola acción (R13, CA18); el administrador puede corregir su propio nombre y apellidos desde la edición de su cuenta (RN6, CA11) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-14 | Vuelve a Validada tras la nueva validación de la edición unificada de la cuenta (datos y perfiles en una sola acción, edición de la cuenta propia) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-14 | Pasa a Implementada | Enric Miralles (redacción asistida por IA) |

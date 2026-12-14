@@ -14,7 +14,7 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
     /// <c>SignInManagerPlataforma</c> rechaza la cuenta inactiva, así que sus refresh tokens dejan de valer al instante y su
     /// cookie en la siguiente revalidación (1 minuto). El Administrador no puede desactivarse a sí mismo, pero sí a otro
     /// administrador, siempre que quede otra cuenta administradora activa (E01-HU13 RN5). Es idempotente. Se ejecuta serializable,
-    /// como <c>ActualizarRolesUsuarioCommand</c>, para que una desactivación y una retirada del perfil simultáneas no dejen la
+    /// como <c>EditarUsuarioCommand</c>, para que una desactivación y una retirada del perfil simultáneas no dejen la
     /// plataforma sin administrador.
     /// </summary>
     [AuthorizeActions(Rol.Administrador)]

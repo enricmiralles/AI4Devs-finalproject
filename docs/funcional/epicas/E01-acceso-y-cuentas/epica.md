@@ -44,7 +44,7 @@ Hasta entonces, el acceso con Google no se activa en ninguna instalación.
 - El administrador quita el perfil de profesor, desactiva (las cuentas no se eliminan: desactivar es darlas de baja),
   reactiva, desbloquea, edita (también el correo), restablece o fija la contraseña, exige su cambio y reenvía el correo de confirmación. Puede hacerlo también con las cuentas de
   otros administradores. No puede hacer nada de esto sobre su propia cuenta: solo cambiar su contraseña desde «Mi
-  cuenta» y darse o quitarse el perfil de profesor.
+  cuenta» y, desde la edición de su cuenta, corregir su nombre y apellidos y darse o quitarse el perfil de profesor.
 - Las acciones que cambian cómo se entra (desactivar, restablecer o fijar la contraseña, exigir su cambio, cambiar el
   correo y quitar el perfil de profesor o de administrador) cierran al momento las sesiones abiertas de la cuenta; cambiar la contraseña
   cierra las demás sesiones. Recuperar, restablecer o fijar la contraseña y reactivar la cuenta levantan el bloqueo

@@ -1,4 +1,5 @@
 using IrregularVerbs.Application.Behaviours.Authorization;
+using IrregularVerbs.Application.Behaviours.Transaction;
 using IrregularVerbs.Application.Configuration;
 using IrregularVerbs.Application.Interfaces;
 using IrregularVerbs.DTO.Usuarios;
@@ -13,9 +14,17 @@ using ValidationException = IrregularVerbs.Shared.Exceptions.ValidationException
 namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
 {
     /// <summary>
-    /// El Administrador corrige el nombre, los apellidos y el correo de una cuenta (E01-HU14). El Administrador no puede editar su
-    /// propia cuenta. La contraseña, el bloqueo y los roles tienen sus propias operaciones.
+    /// El Administrador corrige el nombre, los apellidos, el correo y los perfiles (roles) de una cuenta, todo en una sola acción
+    /// (E01-HU14 R13): se comprueban todas las reglas antes de escribir y, si alguna falla, no se guarda nada. La contraseña y el
+    /// estado de la cuenta tienen sus propias operaciones.
     /// <list type="bullet">
+    /// <item>En su propia cuenta el Administrador corrige su nombre y apellidos y se da o se quita el perfil de profesor (E01-HU14
+    /// RN6, E01-HU09 RN4), pero no cambia su correo (<c>UsuarioNoPuedeGestionarSuCuenta</c>) ni se quita el perfil de administrador
+    /// (<c>RolAdministradorPropio</c>).</item>
+    /// <item>Los perfiles (<see cref="EditarUsuarioRequest.Roles"/>) son el conjunto final que tendrá la cuenta; con <c>null</c> no
+    /// se tocan. Quitar el de administrador exige que quede otra cuenta administradora activa (E01-HU18 RN7), así que el command se
+    /// ejecuta serializable: dos retiradas simultáneas no pueden dejar la plataforma sin administrador. Si cambia algún perfil se
+    /// renueva el sello de seguridad y se cierran las sesiones de la cuenta; sin cambios, no.</item>
     /// <item>El correo solo cambia si es distinto del actual (sin espacios y sin distinguir mayúsculas): tiene las mismas reglas
     /// que en el alta y no puede ser el de otra cuenta. Es también el nombre de usuario.</item>
     /// <item>Al cambiarlo se renueva el sello de seguridad: se cierran las sesiones de la cuenta y dejan de valer los enlaces de
@@ -26,6 +35,7 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
     /// </list>
     /// </summary>
     [AuthorizeActions(Rol.Administrador)]
+    [TransactionLevel(Level = TransactionLevel.Serializable)]
     public class EditarUsuarioCommand : IRequest<Unit>
     {
         public EditarUsuarioCommand(int idUsuario, EditarUsuarioRequest datos)
@@ -71,9 +81,6 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
 
         public async Task<Unit> Handle(EditarUsuarioCommand request, CancellationToken cancellationToken)
         {
-            // E01-HU14 RN6: el Administrador no gestiona los datos de su propia cuenta.
-            await CuentaAdministrada.RechazarCuentaPropiaAsync(this.currentUser, request.IdUsuario, cancellationToken);
-
             EditarUsuarioRequest datos = request.Datos;
             string nombre = (datos.Nombre ?? string.Empty).Trim();
             string apellidos = (datos.Apellidos ?? string.Empty).Trim();
@@ -95,11 +102,20 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
             // Solo es un cambio de correo si es distinto del actual (R10): guardar sin cambiarlo no toca la confirmación ni las sesiones.
             bool cambiaCorreo = !string.Equals(email, CorreoCuenta.Normalizar(cuenta.Email), StringComparison.Ordinal);
 
+            // E01-HU14 RN6: el Administrador corrige su nombre y sus apellidos, pero no cambia su propio correo.
+            if (cambiaCorreo && cuenta.Id == await this.currentUser.GetUserId(cancellationToken))
+            {
+                throw new ValidationException("UsuarioNoPuedeGestionarSuCuenta", string.Empty, null);
+            }
+
             if (cambiaCorreo)
             {
                 CorreoCuenta.Validar(email);
                 await CorreoCuenta.ComprobarLibreAsync(this.userManager, email, cuenta.Id);
             }
+
+            // Todas las reglas de los perfiles, antes de escribir nada.
+            PerfilesCuenta.Cambio perfiles = await PerfilesCuenta.PrepararAsync(this.userManager, this.currentUser, cuenta, datos.Roles, cancellationToken);
 
             cuenta.ActualizarDatos(nombre, apellidos);
 
@@ -114,6 +130,9 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
             }
 
             CuentaAdministrada.Comprobar(await this.userManager.UpdateAsync(cuenta));
+
+            // El cambio de correo ya renovó el sello de seguridad: no hace falta una segunda vez.
+            await PerfilesCuenta.AplicarAsync(this.userManager, cuenta, perfiles, renovarSello: !cambiaCorreo);
 
             // Dentro de la transacción: si el envío falla, la cuenta queda como estaba (R11).
             if (cambiaCorreo && this.autenticacionSettings.ExigeConfirmarEmail)

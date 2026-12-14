@@ -67,19 +67,23 @@ public class UsuariosController : BaseAPIController
     public async Task<RespuestaApi<CrearUsuarioResultadoDTO>> Crear([FromBody] CrearUsuarioRequest request, CancellationToken cancellationToken)
         => this.Respuesta(await this.mediator.Send(new CrearUsuarioCommand(request ?? new CrearUsuarioRequest()), cancellationToken));
 
-    /// <summary>Modifica el nombre, los apellidos y el correo de la cuenta.</summary>
+    /// <summary>Modifica el nombre, los apellidos, el correo y los perfiles (roles) de la cuenta, todo en una sola acción.</summary>
     /// <remarks>
-    /// Requiere el rol Administrador, que no puede editar su propia cuenta. El correo solo cambia si es distinto del actual; al
-    /// cambiarlo se cierran las sesiones de la cuenta (como mucho en el minuto siguiente) y, si la instalación exige confirmar
-    /// el correo, la cuenta queda pendiente y recibe el correo de confirmación en la dirección nueva. La contraseña, el estado de
-    /// la cuenta y los roles tienen sus propias operaciones.
+    /// Requiere el rol Administrador. Se comprueban todas las reglas antes de escribir: si alguna falla, no se guarda nada. En su propia
+    /// cuenta el Administrador corrige su nombre y apellidos y se da o se quita el perfil de profesor, pero no cambia su correo ni se
+    /// quita el perfil de administrador. El correo solo cambia si es distinto del actual; al cambiarlo, o al cambiar algún perfil
+    /// (<c>roles</c>, el conjunto final; <c>null</c> los deja como están), se cierran las sesiones de la cuenta (como mucho en el minuto
+    /// siguiente) y, si la instalación exige confirmar el correo, la cuenta queda pendiente y recibe el correo de confirmación en la
+    /// dirección nueva. La contraseña y el estado de la cuenta tienen sus propias operaciones.
     /// </remarks>
     /// <param name="idUsuario">Identificador de la cuenta.</param>
     /// <param name="request">Datos de la cuenta.</param>
     /// <param name="cancellationToken">Token de cancelación de la petición.</param>
     /// <response code="200">Cuenta modificada. Sin datos.</response>
     /// <response code="400">
-    /// Cuenta inexistente (<c>UsuarioNoEncontrado</c>), la propia cuenta (<c>UsuarioNoPuedeGestionarSuCuenta</c>), nombre o apellidos sin
+    /// Cuenta inexistente (<c>UsuarioNoEncontrado</c>), cambio del correo de la propia cuenta (<c>UsuarioNoPuedeGestionarSuCuenta</c>),
+    /// perfil desconocido (<c>RolDesconocido</c>), el Administrador se quita su propio perfil de administrador (<c>RolAdministradorPropio</c>)
+    /// o no queda otra cuenta administradora activa (<c>SinAdministradorActivo</c>), nombre o apellidos sin
     /// rellenar (<c>UsuarioDatosObligatorios</c>) o demasiado largos (<c>UsuarioDatosLongitud</c>), correo no válido
     /// (<c>UsuarioEmailInvalido</c>, <c>UsuarioEmailConAcentos</c>) o de otra cuenta (<c>UsuarioEmailEnUso</c>), correo de confirmación que no
     /// se puede enviar (<c>UsuarioCorreoNoEnviado</c>), o Identity no puede guardar el cambio (<c>UsuarioNoActualizado</c>).
@@ -217,33 +221,6 @@ public class UsuariosController : BaseAPIController
 
         return this.Respuesta();
     }
-
-    /// <summary>
-    /// Fija el conjunto de roles de la cuenta (asigna los nuevos y retira los que faltan) y devuelve los roles resultantes.
-    /// </summary>
-    /// <remarks>
-    /// Requiere el rol Administrador. Se comprueban todas las reglas antes de escribir: si alguna falla, la cuenta conserva todos sus roles.
-    /// Los cambios se aplican en el siguiente inicio de sesión o renovación de token de la persona.
-    /// </remarks>
-    /// <param name="idUsuario">Identificador de la cuenta.</param>
-    /// <param name="request">Conjunto final de roles que tendrá la cuenta.</param>
-    /// <param name="cancellationToken">Token de cancelación de la petición.</param>
-    /// <response code="200">Roles resultantes de la cuenta.</response>
-    /// <response code="400">
-    /// Cuenta inexistente (<c>UsuarioNoEncontrado</c>), rol desconocido (<c>RolDesconocido</c>) o el Administrador se retira su propio rol
-    /// (<c>RolAdministradorPropio</c>).
-    /// </response>
-    /// <response code="401">No hay sesión: ni cookie de Identity ni token Bearer válidos.</response>
-    /// <response code="403">La cuenta no tiene el rol Administrador.</response>
-    /// <response code="500">Error inesperado; el <c>requestId</c> de la respuesta identifica la petición registrada.</response>
-    [HttpPut("{idUsuario:int}/roles")]
-    [ProducesResponseType<RespuestaApi<RolesUsuarioDTO>>(StatusCodes.Status200OK)]
-    [ProducesResponseType<RespuestaApi>(StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    [ProducesResponseType(StatusCodes.Status403Forbidden)]
-    [ProducesResponseType<RespuestaApi>(StatusCodes.Status500InternalServerError)]
-    public async Task<RespuestaApi<RolesUsuarioDTO>> ActualizarRoles(int idUsuario, [FromBody] ActualizarRolesUsuarioRequest request, CancellationToken cancellationToken)
-        => this.Respuesta(await this.mediator.Send(new ActualizarRolesUsuarioCommand(idUsuario, request?.Roles ?? new List<string>()), cancellationToken));
 
     /// <summary>Fija una contraseña nueva a la cuenta, sin enviar ningún correo.</summary>
     /// <remarks>

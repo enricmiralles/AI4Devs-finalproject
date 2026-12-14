@@ -19,7 +19,7 @@ Puede haber varios administradores
 ([ADR-N-0015](../../adr-negocio.md#adr-n-0015-varios-administradores)). El administrador inicial se crea al instalar la
 plataforma y, a partir de ahí, cualquier administrador puede dar el perfil al crear una cuenta (E01-HU08) o a otra
 cuenta que ya exista, sea de un profesor, de un alumno o de ninguno de los dos, y quitárselo a otro administrador. Los
-perfiles de una cuenta que ya existe se cambian desde la ventana de perfiles del listado de usuarios (E01-HU09). El
+perfiles de una cuenta que ya existe se cambian desde la edición de la cuenta en el listado de usuarios (E01-HU09). El
 perfil de administrador es independiente del de profesor y de tener cursos como alumno.
 
 Un administrador gestiona las cuentas de los demás administradores como cualquier otra, pero no puede quitarse a sí mismo
@@ -29,8 +29,8 @@ el perfil ni desactivar su propia cuenta: así, quien actúa siempre sigue siend
 
 | ID | Requerimiento |
 |---|---|
-| R1 | Desde la ventana de perfiles de la cuenta en el listado de usuarios (E01-HU09 R1), el administrador puede dar el perfil de administrador a cualquier cuenta que ya exista y no lo tenga. Si la persona no tiene cuenta, se le puede dar al crearla (E01-HU08). |
-| R2 | Desde la misma ventana, el administrador puede quitar el perfil de administrador a cualquier otra cuenta que lo tenga, también a la del administrador inicial. |
+| R1 | Desde la edición de la cuenta en el listado de usuarios (E01-HU09 R1), el administrador puede dar el perfil de administrador a cualquier cuenta que ya exista y no lo tenga. Si la persona no tiene cuenta, se le puede dar al crearla (E01-HU08). |
+| R2 | Desde esa misma edición, el administrador puede quitar el perfil de administrador a cualquier otra cuenta que lo tenga, también a la del administrador inicial. |
 | R3 | El listado de usuarios muestra qué cuentas tienen el perfil de administrador y se puede filtrar por él (E01-HU14, R1 y R2). |
 | R4 | Dar el perfil a una cuenta que ya existe cierra las sesiones que tuviera abiertas como mucho en el minuto siguiente, como cualquier cambio de perfiles (E01-HU09 R3): al volver a iniciar sesión, la persona tiene las opciones de administrador. |
 | R5 | Quitar el perfil cierra las sesiones que la cuenta tuviera abiertas como mucho en el minuto siguiente. La cuenta se conserva con sus datos, su contraseña, su perfil de profesor, si lo tiene, y sus cursos como alumno. |
@@ -41,7 +41,7 @@ el perfil ni desactivar su propia cuenta: así, quien actúa siempre sigue siend
 
 | ID | Regla |
 |---|---|
-| RN1 | Un administrador no puede quitarse a sí mismo el perfil de administrador ni desactivar su propia cuenta. El resto de acciones sobre su propia cuenta siguen como en E01-HU14 RN6: solo cambia su contraseña desde «Mi cuenta» y puede darse o quitarse el perfil de profesor. |
+| RN1 | Un administrador no puede quitarse a sí mismo el perfil de administrador ni desactivar su propia cuenta. El resto de acciones sobre su propia cuenta siguen como en E01-HU14 RN6: solo cambia su contraseña desde «Mi cuenta» y, desde la edición de su cuenta, corrige su nombre y apellidos y puede darse o quitarse el perfil de profesor. |
 | RN2 | Como quien actúa no puede quitarse el perfil ni desactivarse, siempre queda al menos un administrador con acceso. |
 | RN7 | Al quitar el perfil de administrador a una cuenta tiene que quedar al menos otra cuenta administradora activa (no desactivada); si no, se rechaza y la cuenta conserva el perfil. Lo comprueba la plataforma con los datos del momento, no con la sesión de quien actúa, que puede tener el perfil ya retirado. Lo mismo al desactivar una cuenta administradora (E01-HU13 RN5). |
 | RN3 | El administrador inicial no tiene ninguna protección especial: una vez instalada la plataforma es un administrador como los demás. |
@@ -72,7 +72,7 @@ el perfil ni desactivar su propia cuenta: así, quien actúa siempre sigue siend
 ### CA4: Mi propio perfil
 
 - **Dado** que soy administrador y estoy en el listado de usuarios
-- **Cuando** busco las acciones de mi propia cuenta o abro mis perfiles
+- **Cuando** busco las acciones de mi propia cuenta o abro mi edición y miro mis perfiles
 - **Entonces** no puedo quitarme el perfil de administrador ni desactivar mi cuenta
 
 ### CA5: Desactivar a otro administrador
@@ -126,7 +126,7 @@ el perfil ni desactivar su propia cuenta: así, quien actúa siempre sigue siend
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| ¿Cómo se da el perfil de administrador? | Responsable de producto | Al crear la cuenta (E01-HU08) o, a una cuenta que ya existe, desde la ventana de perfiles del listado (R1). *Respuesta cambiada el 2026-12-13: antes no se daba al crearla.* |
+| ¿Cómo se da el perfil de administrador? | Responsable de producto | Al crear la cuenta (E01-HU08) o, a una cuenta que ya existe, desde la edición de la cuenta en el listado (R1). *Respuesta cambiada el 2026-12-13: antes no se daba al crearla.* |
 | ¿Qué puede hacer un administrador con la cuenta de otro administrador? | Responsable de producto | Todo, como con cualquier cuenta (R7). |
 | ¿El administrador inicial tiene alguna protección especial? | Responsable de producto | No: es un administrador como los demás (RN3). |
 
@@ -140,3 +140,6 @@ el perfil ni desactivar su propia cuenta: así, quien actúa siempre sigue siend
 | 2026-12-14 | Pasa a Implementada | Enric Miralles (redacción asistida por IA) |
 | 2026-12-14 | Nueva validación, tras la revisión del PR: al quitar el perfil de administrador tiene que quedar al menos otra cuenta administradora activa, comprobado con los datos del momento (RN7, CA9, CA10) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-14 | La misma comprobación de RN7 se aplica al desactivar una cuenta administradora (E01-HU13 RN5, CA12) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-14 | Ajuste de redacción: los perfiles se cambian desde la edición de la cuenta, no desde una ventana propia (descripción, R1, R2, CA4, dudas); el comportamiento no cambia | Enric Miralles (redacción asistida por IA) |
+| 2026-12-14 | Vuelve a Validada tras la nueva validación de la edición unificada de la cuenta (datos y perfiles en una sola acción, edición de la cuenta propia) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-14 | Pasa a Implementada | Enric Miralles (redacción asistida por IA) |

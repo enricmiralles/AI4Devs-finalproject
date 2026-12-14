@@ -430,15 +430,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Error: {0}.
-        /// </summary>
-        public static string ErrorConMensaje {
-            get {
-                return ResourceManager.GetString("ErrorConMensaje", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Identificador de la solicitud:.
         /// </summary>
         public static string ErrorIdSolicitud {
@@ -1123,15 +1114,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Perfiles de {0}.
-        /// </summary>
-        public static string RolesModalTitulo {
-            get {
-                return ResourceManager.GetString("RolesModalTitulo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Profesor.
         /// </summary>
         public static string RolProfesor {
@@ -1681,6 +1663,15 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Las acciones de «Situación» y «Contraseña» se aplican en cuanto se pulsan, sin pulsar Guardar..
+        /// </summary>
+        public static string UsuariosEditarAccionesAviso {
+            get {
+                return ResourceManager.GetString("UsuariosEditarAccionesAviso", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Editar usuario.
         /// </summary>
         public static string UsuariosEditarTitulo {
@@ -1695,6 +1686,15 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string UsuariosEmailEtiqueta {
             get {
                 return ResourceManager.GetString("UsuariosEmailEtiqueta", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No puedes cambiar tu propio correo..
+        /// </summary>
+        public static string UsuariosEmailPropioAyuda {
+            get {
+                return ResourceManager.GetString("UsuariosEmailPropioAyuda", resourceCulture);
             }
         }
         
@@ -1951,6 +1951,42 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Perfiles.
+        /// </summary>
+        public static string UsuariosPerfilesTitulo {
+            get {
+                return ResourceManager.GetString("UsuariosPerfilesTitulo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cuenta.
+        /// </summary>
+        public static string UsuariosPestanaCuenta {
+            get {
+                return ResourceManager.GetString("UsuariosPestanaCuenta", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Contraseña.
+        /// </summary>
+        public static string UsuariosPestanaPassword {
+            get {
+                return ResourceManager.GetString("UsuariosPestanaPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Situación.
+        /// </summary>
+        public static string UsuariosPestanaSituacion {
+            get {
+                return ResourceManager.GetString("UsuariosPestanaSituacion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Cuenta reactivada..
         /// </summary>
         public static string UsuariosReactivada {
@@ -1983,24 +2019,6 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string UsuariosRestablecerPassword {
             get {
                 return ResourceManager.GetString("UsuariosRestablecerPassword", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Perfiles.
-        /// </summary>
-        public static string UsuariosRoles {
-            get {
-                return ResourceManager.GetString("UsuariosRoles", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Perfiles actualizados..
-        /// </summary>
-        public static string UsuariosRolesGuardados {
-            get {
-                return ResourceManager.GetString("UsuariosRolesGuardados", resourceCulture);
             }
         }
         
