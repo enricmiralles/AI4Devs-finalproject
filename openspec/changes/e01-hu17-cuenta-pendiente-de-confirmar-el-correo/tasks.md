@@ -29,7 +29,7 @@ usuario (AGENTS.md). Las páginas de Identity son estáticas: no hay API ni camb
 
 - [x] 4.1 Integración (`Cuentas/ConfirmacionCorreoTests`): CA11 (administrador inicial entra sin pasar por la página), idioma del correo (R6: ya lo cubre `Idioma/IdiomaCorreosTests`, que prueba el correo de confirmación), el enlace de una cuenta cambiada de correo deja de valer (ya lo cubre `DatosCuentasApiTests`), `MinutosEnlace` a 0 impide arrancar. Verificación: `dotnet test tests/IntegrationTests/Tests.IrregularVerbs.IntegrationTests --filter "FullyQualifiedName~Cuentas"`.
 - [ ] 4.2 Docs: `autenticacion.md` ("Configuración de la autenticación": sección `ConfirmarEmail` con `RequiereConfirmarEmail` y `MinutosEnlace`; "Cuentas de usuario": enlace de confirmación con duración propia, un solo enlace vigente, botón de confirmar y registro de vigencia), `tests.md` (la clave renombrada, en la factoría) y `adr-tecnico.md` solo si cita la clave en vivo: un ADR aceptado no se modifica, así que su mención de la clave antigua se deja tal cual. Verificación: revisión del diff con el usuario.
-- [ ] 4.3 Suites completas: `dotnet test IrregularVerbs.slnx --filter "Category!=Integration&Category!=E2E"` y `dotnet test tests/IntegrationTests/Tests.IrregularVerbs.IntegrationTests` en verde.
+- [x] 4.3 Suites completas: `dotnet test IrregularVerbs.slnx --filter "Category!=Integration&Category!=E2E"` y `dotnet test tests/IntegrationTests/Tests.IrregularVerbs.IntegrationTests` en verde.
 
 ## Workflow follow-up
 

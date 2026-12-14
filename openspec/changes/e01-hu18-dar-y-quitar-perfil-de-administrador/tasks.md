@@ -23,7 +23,7 @@ revela una diferencia con la historia, se corrige y se anota aquí (design, deci
 
 ## 4. Cierre
 
-- [ ] 4.1 Suites completas: `dotnet test IrregularVerbs.slnx --filter "Category!=Integration&Category!=E2E"` y `dotnet test tests/IntegrationTests/Tests.IrregularVerbs.IntegrationTests` en verde.
+- [x] 4.1 Suites completas: `dotnet test IrregularVerbs.slnx --filter "Category!=Integration&Category!=E2E"` y `dotnet test tests/IntegrationTests/Tests.IrregularVerbs.IntegrationTests` en verde.
 
 ## Workflow follow-up
 

@@ -31,7 +31,7 @@ usuario (AGENTS.md). Todos los commands de `AdministracionUsuarios` llevan `[Aut
 ## 5. Documentación y comprobación de conjunto
 
 - [ ] 5.1 Docs: `backend.md` ("Administración de usuarios y roles": fijar contraseña a mano y que las tres acciones no se aplican a la cuenta propia). Verificación: revisión del diff con el usuario.
-- [ ] 5.2 Suites completas: `dotnet test IrregularVerbs.slnx --filter "Category!=Integration&Category!=E2E"` y `dotnet test tests/IntegrationTests/Tests.IrregularVerbs.IntegrationTests` en verde.
+- [x] 5.2 Suites completas: `dotnet test IrregularVerbs.slnx --filter "Category!=Integration&Category!=E2E"` y `dotnet test tests/IntegrationTests/Tests.IrregularVerbs.IntegrationTests` en verde.
 
 ## Workflow follow-up
 
