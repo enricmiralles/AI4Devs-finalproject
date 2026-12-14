@@ -132,7 +132,7 @@ namespace IrregularVerbs.DTO.Usuarios
         public List<string> Roles { get; set; } = new();
     }
 
-    /// <summary>Petición de <c>PUT /api/usuarios/{idUsuario}</c>: nombre, apellidos y correo de la cuenta que edita el Administrador.</summary>
+    /// <summary>Petición de <c>PUT /api/usuarios/{idUsuario}</c>: nombre, apellidos, correo y perfiles de la cuenta que edita el Administrador.</summary>
     public class EditarUsuarioRequest
     {
         [Display(Name = nameof(Res.UsuariosEmailEtiqueta), ResourceType = typeof(Res))]
@@ -152,6 +152,12 @@ namespace IrregularVerbs.DTO.Usuarios
         [Required(ErrorMessageResourceName = nameof(Err.Error_Required), ErrorMessageResourceType = typeof(Err))]
         [MaxLength(200, ErrorMessageResourceName = nameof(Err.Error_MaxLength), ErrorMessageResourceType = typeof(Err))]
         public string? Apellidos { get; set; }
+
+        /// <summary>
+        /// Conjunto final de perfiles (roles) que tendrá la cuenta, que se guardan junto con los datos en una sola acción
+        /// (E01-HU14 R13). <c>null</c> deja los perfiles como están.
+        /// </summary>
+        public List<string>? Roles { get; set; }
     }
 
     /// <summary>
@@ -181,17 +187,5 @@ namespace IrregularVerbs.DTO.Usuarios
     public class CrearUsuarioResultadoDTO
     {
         public int IdUsuario { get; set; }
-    }
-
-    /// <summary>Petición de <c>PUT /api/usuarios/{idUsuario}/roles</c>: el conjunto final de roles de la cuenta.</summary>
-    public class ActualizarRolesUsuarioRequest
-    {
-        public List<string> Roles { get; set; } = new();
-    }
-
-    /// <summary>Roles que tiene una cuenta tras actualizarlos.</summary>
-    public class RolesUsuarioDTO
-    {
-        public List<string> Roles { get; set; } = new();
     }
 }

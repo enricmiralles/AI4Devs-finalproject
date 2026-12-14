@@ -159,13 +159,12 @@ fuera, `/swagger-info` solo muestra el documento `public` (controllers o accione
 ## Administración de usuarios y roles
 
 **Usuarios.** `/usuarios` (solo Administrador) y `UsuariosController` (`/api/usuarios`) listan las cuentas y permiten crear (con
-contraseña inicial si hay usuarios locales), editar los datos de la cuenta (`EditarUsuarioCommand`), bloquear, desbloquear, eliminar
-(`EliminarUsuarioCommand`), exigir el cambio de contraseña (`Usuario.DebeCambiarPassword`) y restablecerla.
-- Bloquear conserva la cuenta; eliminar la borra con sus roles, claims, logins y tokens de Identity (en cascada). El
-  Administrador no puede bloquearse ni eliminarse a sí mismo.
-- Antes de borrar una cuenta (solo la borra el Administrador), `Usuario.PrepararBorrado` registra
-  `UsuarioEliminadoEvent` (se publica antes del `DELETE`). Un agregado con relación real con la cuenta lo
-  atenderá para rechazar el borrado con su propia clave.
+contraseña inicial si hay usuarios locales), editar la cuenta (`EditarUsuarioCommand`: datos, correo y perfiles, ver "Roles"),
+desactivar, reactivar, desbloquear, exigir el cambio de contraseña (`Usuario.DebeCambiarPassword`) y restablecerla o fijarla.
+Las cuentas no se eliminan: se desactivan. Todo ello se hace desde la edición de la cuenta (`EdicionUsuarioModal`, un
+`ModalBootstrap` con pestañas: «Cuenta» guarda con el botón del pie y «Situación» y «Contraseña» actúan al pulsarlas).
+- El Administrador no puede desactivarse a sí mismo; en su propia cuenta solo corrige el nombre y los apellidos y cambia sus
+  perfiles (nunca se quita el de Administrador), y no cambia su correo.
 - El listado se filtra en la página por estado ("Activos" por defecto, "Bloqueados", "Todos"), rol y texto.
   `IRepositoryUsuario` solo tiene lo que no ofrece `UserManager` (`Get` por nombre de usuario y `ListarParaAdministracion`);
   altas, modificaciones y borrados usan `UserManager`. Los commands están en `IrregularVerbs.Application/AdministracionUsuarios`.
@@ -186,10 +185,13 @@ contraseña inicial si hay usuarios locales), editar los datos de la cuenta (`Ed
 - Las páginas a las que se llega tras demostrar ser titular de la cuenta ("Confirma tu correo", "Cambia tu contraseña") usan un
   token cifrado de 30 minutos que hereda de `TokenCuenta`, con un propósito distinto por página.
 
-**Roles.** El catálogo es el enum `IrregularVerbs.Shared.Rol` (en la interfaz se llaman «perfiles»). Se gestionan solo desde `/usuarios`: el
-botón "Roles" abre `RolesUsuarioModal` (sobre `ModalBootstrap`) con un switch por rol y guarda el conjunto final con
-`PUT /api/usuarios/{idUsuario}/roles` (`ActualizarRolesUsuarioCommand`), que comprueba todas las reglas antes de escribir y, si
-alguna rechaza, deja los roles intactos. Si cambia algún rol, el command renueva el sello de seguridad y cierra las sesiones de la cuenta (ver "Revocación de sesiones" en [autenticacion.md](autenticacion.md)); sin cambios no toca nada. Vale también para la cuenta propia.
+**Roles.** El catálogo es el enum `IrregularVerbs.Shared.Rol` (en la interfaz se llaman «perfiles»). Se gestionan solo desde `/usuarios`: la
+pestaña «Cuenta» de la edición de la cuenta (`EdicionUsuarioModal`) tiene un switch por rol (`PerfilesUsuarioSeccion`), y los perfiles
+se guardan **junto con los datos de la cuenta, en una sola acción**: `PUT /api/usuarios/{idUsuario}` (`EditarUsuarioCommand`, con
+`EditarUsuarioRequest.Roles`, el conjunto final; `null` los deja como están). El command, serializable, comprueba todas las reglas
+antes de escribir (`PerfilesCuenta.PrepararAsync`) y, si alguna rechaza, no guarda nada. Si cambia algún rol renueva el sello de
+seguridad y cierra las sesiones de la cuenta (ver "Revocación de sesiones" en [autenticacion.md](autenticacion.md)); sin cambios no
+toca nada. Vale también para la cuenta propia.
 - Quien opera no puede retirarse el rol Administrador (`RolAdministradorPropio`; el switch sale desactivado), así que siempre
   queda un administrador. Un rol desconocido rechaza todo el conjunto (`RolDesconocido`).
 - **Añadir un rol:** un valor en `Rol` (su nombre es el del rol de Identity) y la clave `Rol<Nombre>` en `Textos.resx`,
@@ -197,7 +199,7 @@ alguna rechaza, deja los roles intactos. Si cambia algún rol, el command renuev
   `RolesConocidos`, `RolesDisponibles` y la política salen de `RolesPlataforma.Todos` y del enum. `Rol.Administrador` es
   obligatorio. Quitar un valor del enum no borra el rol de la BD: deja de ofrecerse y se retira al guardar los roles de una
   cuenta que lo tenga.
-- Si un rol no puede retirarse mientras la cuenta tenga datos de otro agregado, se comprueba en `ActualizarRolesUsuarioCommand`
+- Si un rol no puede retirarse mientras la cuenta tenga datos de otro agregado, se comprueba en `PerfilesCuenta.PrepararAsync`
   con una lectura directa del repositorio de ese agregado (sin evento: no se modifica el otro agregado).
 
 ## Configuración e integraciones

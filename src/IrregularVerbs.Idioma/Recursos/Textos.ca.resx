@@ -784,4 +784,22 @@
   <data name="SinAdministradorActivo" xml:space="preserve">
     <value>No es pot fer aquest canvi: ha de quedar almenys un administrador actiu.</value>
   </data>
+  <data name="UsuariosPestanaCuenta" xml:space="preserve">
+    <value>Compte</value>
+  </data>
+  <data name="UsuariosPestanaSituacion" xml:space="preserve">
+    <value>Situació</value>
+  </data>
+  <data name="UsuariosPestanaPassword" xml:space="preserve">
+    <value>Contrasenya</value>
+  </data>
+  <data name="UsuariosPerfilesTitulo" xml:space="preserve">
+    <value>Perfils</value>
+  </data>
+  <data name="UsuariosEditarAccionesAviso" xml:space="preserve">
+    <value>Les accions de «Situació» i «Contrasenya» s'apliquen en prémer-les, sense prémer Desa.</value>
+  </data>
+  <data name="UsuariosEmailPropioAyuda" xml:space="preserve">
+    <value>No pots canviar el teu propi correu.</value>
+  </data>
 </root>

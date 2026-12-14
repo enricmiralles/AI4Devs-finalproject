@@ -784,4 +784,22 @@
   <data name="SinAdministradorActivo" xml:space="preserve">
     <value>No se puede hacer este cambio: tiene que quedar al menos un administrador activo.</value>
   </data>
+  <data name="UsuariosPestanaCuenta" xml:space="preserve">
+    <value>Cuenta</value>
+  </data>
+  <data name="UsuariosPestanaSituacion" xml:space="preserve">
+    <value>Situación</value>
+  </data>
+  <data name="UsuariosPestanaPassword" xml:space="preserve">
+    <value>Contraseña</value>
+  </data>
+  <data name="UsuariosPerfilesTitulo" xml:space="preserve">
+    <value>Perfiles</value>
+  </data>
+  <data name="UsuariosEditarAccionesAviso" xml:space="preserve">
+    <value>Las acciones de «Situación» y «Contraseña» se aplican en cuanto se pulsan, sin pulsar Guardar.</value>
+  </data>
+  <data name="UsuariosEmailPropioAyuda" xml:space="preserve">
+    <value>No puedes cambiar tu propio correo.</value>
+  </data>
 </root>

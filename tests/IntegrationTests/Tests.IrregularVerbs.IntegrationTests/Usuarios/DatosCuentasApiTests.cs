@@ -106,18 +106,52 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
             Assert.Equal("Original", (await BuscarAsync(admin, email))!.Nombre);
         }
 
-        // CA11, RN6
+        // CA11, RN6: el administrador corrige su nombre y apellidos y se da el perfil de profesor, pero no cambia su correo ni se reenvía la confirmación.
         [Fact]
-        public async Task El_administrador_no_puede_editar_ni_reenviarse_la_confirmacion_de_su_cuenta()
+        public async Task El_administrador_edita_su_nombre_y_perfiles_pero_no_su_correo_ni_se_reenvia_la_confirmacion()
         {
             var (id, admin, email) = await NuevoAdministradorAsync();
             using var _admin = admin;
 
-            var edicion = await admin.PutAsJsonAsync($"/api/usuarios/{id}", Datos(email));
-            Assert.Equal("UsuarioNoPuedeGestionarSuCuenta", (await edicion.LeerPeticionInvalidaAsync()).CodigoError);
+            var cambioCorreo = await admin.PutAsJsonAsync($"/api/usuarios/{id}", Datos(TestApp.EmailUnico("otro")));
+            Assert.Equal("UsuarioNoPuedeGestionarSuCuenta", (await cambioCorreo.LeerPeticionInvalidaAsync()).CodigoError);
+
+            var edicion = await admin.PutAsJsonAsync($"/api/usuarios/{id}", new EditarUsuarioRequest
+            {
+                Email = email,
+                Nombre = "Anna",
+                Apellidos = "Puig",
+                Roles = [nameof(Rol.Administrador), nameof(Rol.Profesor)],
+            });
+            Assert.Equal(HttpStatusCode.OK, edicion.StatusCode);
+
+            var propia = (await (await admin.GetAsync("/api/usuarios")).LeerAsync<AdministracionUsuariosDTO>()).Usuarios.Single(u => u.EsCuentaPropia);
+            Assert.Equal(("Anna", "Puig"), (propia.Nombre, propia.Apellidos));
+            Assert.Equal([nameof(Rol.Administrador), nameof(Rol.Profesor)], propia.Roles.OrderBy(r => r).ToList());
 
             var reenvio = await admin.PostAsync($"/api/usuarios/{id}/confirmacion-correo", null);
             Assert.Equal("UsuarioNoPuedeGestionarSuCuenta", (await reenvio.LeerPeticionInvalidaAsync()).CodigoError);
+        }
+
+        // E01-HU14 R13, CA18: datos y perfiles se guardan juntos; si uno falla, no se guarda ninguno.
+        [Fact]
+        public async Task Datos_y_perfiles_se_guardan_juntos_y_un_perfil_rechazado_no_guarda_tampoco_los_datos()
+        {
+            var (_, admin, _) = await NuevoAdministradorAsync();
+            using var _admin = admin;
+            string email = TestApp.EmailUnico("juntos");
+            int id = await factory.CrearCuentaAsync(email);
+
+            var rechazada = await admin.PutAsJsonAsync($"/api/usuarios/{id}", new EditarUsuarioRequest { Email = email, Nombre = "Nuevo", Apellidos = "Apellido", Roles = [nameof(Rol.Profesor), "Director"] });
+            Assert.Equal("RolDesconocido", (await rechazada.LeerPeticionInvalidaAsync()).CodigoError);
+            Assert.NotEqual("Nuevo", (await BuscarAsync(admin, email))!.Nombre);
+
+            var guardada = await admin.PutAsJsonAsync($"/api/usuarios/{id}", new EditarUsuarioRequest { Email = email, Nombre = "Nuevo", Apellidos = "Apellido", Roles = [nameof(Rol.Profesor)] });
+            Assert.Equal(HttpStatusCode.OK, guardada.StatusCode);
+
+            var cuenta = (await BuscarAsync(admin, email))!;
+            Assert.Equal(("Nuevo", "Apellido"), (cuenta.Nombre, cuenta.Apellidos));
+            Assert.Equal([nameof(Rol.Profesor)], cuenta.Roles);
         }
 
         // CA11: otro administrador sí.

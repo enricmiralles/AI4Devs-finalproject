@@ -7,7 +7,7 @@ using Tests.IrregularVerbs.IntegrationTests.Support;
 namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
 {
     /// <summary>
-    /// specs/roles-usuario: gestión de los roles de una cuenta (<c>PUT /api/usuarios/{id}/roles</c>) y protección del rol
+    /// specs/roles-usuario: gestión de los roles de una cuenta (edición de la cuenta, <c>PUT /api/usuarios/{id}</c>) y protección del rol
     /// Administrador propio. Cada test usa su propio administrador.
     /// </summary>
     [Collection(IntegrationCollection.Name)]
@@ -23,7 +23,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
         }
 
         private static Task<HttpResponseMessage> ActualizarRolesAsync(HttpClient admin, int idUsuario, params string[] roles)
-            => admin.PutAsJsonAsync($"/api/usuarios/{idUsuario}/roles", new ActualizarRolesUsuarioRequest { Roles = roles.ToList() });
+            => TestApp.EditarPerfilesAsync(admin, idUsuario, roles);
 
         private static async Task<List<string>> RolesDeAsync(HttpClient admin, string email)
         {
@@ -42,7 +42,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
 
             var respuesta = await ActualizarRolesAsync(admin, id, nameof(Rol.Administrador));
 
-            Assert.Equal([nameof(Rol.Administrador)], (await respuesta.LeerAsync<RolesUsuarioDTO>()).Roles);
+            Assert.Equal(HttpStatusCode.OK, respuesta.StatusCode);
             Assert.Equal([nameof(Rol.Administrador)], await RolesDeAsync(admin, email));
         }
 

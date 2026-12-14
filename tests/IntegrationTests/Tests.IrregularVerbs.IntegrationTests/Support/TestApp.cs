@@ -6,6 +6,7 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using IrregularVerbs.DTO.Errores;
 using IrregularVerbs.DTO.Respuestas;
+using IrregularVerbs.DTO.Usuarios;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.Configuration;
@@ -153,6 +154,27 @@ namespace Tests.IrregularVerbs.IntegrationTests.Support
             Assert.False(string.IsNullOrWhiteSpace(cuerpo.RequestId));
 
             return Assert.IsType<RespuestaPeticionInvalida>(cuerpo.Error);
+        }
+
+        /// <summary>
+        /// Fija los perfiles de una cuenta con la edición de la cuenta (<c>PUT /api/usuarios/{id}</c>): lee antes los datos actuales de la
+        /// cuenta (correo, nombre y apellidos) para reenviarlos sin cambios y así solo cambian los perfiles (si la cuenta de prueba no tiene nombre o apellidos, que son obligatorios, envía unos de relleno). Con una cuenta que no existe
+        /// envía datos de relleno, para que la API responda como ante cualquier cuenta inexistente.
+        /// </summary>
+        public static async Task<HttpResponseMessage> EditarPerfilesAsync(HttpClient admin, int idUsuario, params string[] roles)
+        {
+            var listado = await admin.GetAsync("/api/usuarios");
+            var cuenta = listado.IsSuccessStatusCode
+                ? (await listado.LeerAsync<AdministracionUsuariosDTO>()).Usuarios.FirstOrDefault(u => u.IdUsuario == idUsuario)
+                : null;
+
+            return await admin.PutAsJsonAsync($"/api/usuarios/{idUsuario}", new EditarUsuarioRequest
+            {
+                Email = cuenta?.Email ?? "inexistente@ejemplo.es",
+                Nombre = string.IsNullOrWhiteSpace(cuenta?.Nombre) ? "Nombre" : cuenta.Nombre,
+                Apellidos = string.IsNullOrWhiteSpace(cuenta?.Apellidos) ? "Apellidos" : cuenta.Apellidos,
+                Roles = roles.ToList(),
+            });
         }
 
         /// <summary>Respuesta correcta de la API con datos: comprueba el envoltorio y devuelve <c>data</c>.</summary>

@@ -11,7 +11,7 @@ using UsuarioDominio = IrregularVerbs.Domain.Usuario.Usuario;
 namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
 {
     /// <summary>
-    /// E01-HU18 (spec perfiles-de-cuenta): dar y quitar el perfil de administrador (<c>PUT /api/usuarios/{id}/roles</c>), sus
+    /// E01-HU18 (spec perfiles-de-cuenta): dar y quitar el perfil de administrador (edición de la cuenta, <c>PUT /api/usuarios/{id}</c>), sus
     /// efectos en las sesiones, el administrador inicial sin protección y la gestión de otro administrador.
     /// </summary>
     [Collection(IntegrationCollection.Name)]
@@ -27,7 +27,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
         }
 
         private static Task<HttpResponseMessage> ActualizarRolesAsync(HttpClient admin, int idUsuario, params string[] roles)
-            => admin.PutAsJsonAsync($"/api/usuarios/{idUsuario}/roles", new ActualizarRolesUsuarioRequest { Roles = roles.ToList() });
+            => TestApp.EditarPerfilesAsync(admin, idUsuario, roles);
 
         private static async Task<List<string>> RolesDeAsync(HttpClient admin, string email)
         {
