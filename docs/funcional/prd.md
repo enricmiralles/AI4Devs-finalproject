@@ -85,7 +85,7 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
   profesor, para sus alumnos) puede desactivar una cuenta: no se puede entrar hasta que se reactive. Los dos pueden
   reactivarla.
 - Las cuentas no se eliminan: dar de baja a alguien es desactivar su cuenta, que conserva sus datos, sus cursos y sus
-  resultados. Un administrador no puede gestionar su propia cuenta (solo cambia su contraseña desde «Mi cuenta» y puede
+  resultados. Un administrador no puede gestionar su propia cuenta (solo cambia su contraseña desde «Mi cuenta» y, desde la edición de su cuenta, corrige su nombre y apellidos y puede
   darse o quitarse el perfil de profesor), pero sí las de los demás administradores, como cualquier otra.
 - Las acciones que cambian cómo se entra en una cuenta (desactivarla, restablecer o fijar su contraseña, exigir su
   cambio, cambiar su correo o quitarle el perfil de profesor o de administrador) cierran al momento sus sesiones abiertas. La contraseña
@@ -330,3 +330,4 @@ historia.
 | 0.15 | 2026-12-10 | La corrección con IA sale de E05 y pasa a la nueva E09, que solo actúa cuando la corrección con los datos existentes da la traducción por incorrecta; el acceso con Google pasa de E09 a E10 | [ADR-N-0021](adr-negocio.md#adr-n-0021-la-corrección-con-ia-pasa-a-una-épica-propia-e09-y-solo-actúa-sobre-lo-incorrecto) |
 | 0.16 | 2026-12-10 | Prueba detallada al redactar las historias de E07: verbo a verbo y en orden aleatorio, sin corrección intermedia, nota y detalle de errores por verbo al terminar, descarte de la prueba no enviada o enviada con la ronda caducada, corrección con el catálogo vigente al enviar; el aviso en tiempo real pasa a la nueva E11, fuera del MVP | [ADR-N-0022](adr-negocio.md#adr-n-0022-la-prueba-se-responde-verbo-a-verbo-con-detalle-de-errores-al-terminar-y-se-descarta-si-no-se-envía-a-tiempo) |
 | 0.17 | 2026-12-10 | Seguimiento e historial detallados al redactar las historias de E08: el alumno sin curso activo ve sus cursos pasados, resultados por ronda y por alumno para el profesor, alumnos de baja ocultos por defecto y nota máxima entera o «sin pruebas» | [ADR-N-0023](adr-negocio.md#adr-n-0023-seguimiento-e-historial-vistas-del-alumno-y-del-profesor) |
+| 0.18 | 2026-12-14 | Edición unificada de la cuenta: datos y perfiles se editan y guardan juntos, y el administrador corrige también su propio nombre y apellidos (E01-HU09, E01-HU14, E01-HU18) | — |
