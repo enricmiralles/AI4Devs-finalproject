@@ -781,4 +781,7 @@
   <data name="ConfirmarCorreoBoton" xml:space="preserve">
     <value>Confirmar mi correo</value>
   </data>
+  <data name="SinAdministradorActivo" xml:space="preserve">
+    <value>No se puede quitar el perfil de administrador: tiene que quedar al menos un administrador activo.</value>
+  </data>
 </root>

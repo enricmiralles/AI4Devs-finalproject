@@ -210,6 +210,136 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
             Assert.DoesNotContain(nameof(Rol.Administrador), Assert.Single(datos.Usuarios, u => u.Email == emailProfesor).Roles);
         }
 
+        /// <summary>
+        /// La BD se comparte con el resto de tests, que dejan administradores activos: para probar «queda otro administrador activo»
+        /// se desactivan todos los demás durante el test y se reactivan al terminar (la colección se ejecuta en serie).
+        /// </summary>
+        private async Task<IAsyncDisposable> AislarAdministradoresAsync(params int[] conservar)
+        {
+            var desactivados = new List<int>();
+            using (var scope = factory.Services.CreateScope())
+            {
+                var userManager = scope.ServiceProvider.GetRequiredService<UserManager<UsuarioDominio>>();
+                foreach (var otro in await userManager.GetUsersInRoleAsync(nameof(Rol.Administrador)))
+                {
+                    if (!conservar.Contains(otro.Id) && otro.Activa)
+                    {
+                        otro.Desactivar();
+                        Assert.True((await userManager.UpdateAsync(otro)).Succeeded);
+                        desactivados.Add(otro.Id);
+                    }
+                }
+            }
+
+            return new Restaurar(factory, desactivados);
+        }
+
+        private sealed class Restaurar(IrregularVerbsWebFactory factory, List<int> ids) : IAsyncDisposable
+        {
+            public async ValueTask DisposeAsync()
+            {
+                using var scope = factory.Services.CreateScope();
+                var userManager = scope.ServiceProvider.GetRequiredService<UserManager<UsuarioDominio>>();
+                foreach (int id in ids)
+                {
+                    var cuenta = (await userManager.FindByIdAsync(id.ToString()))!;
+                    cuenta.Reactivar();
+                    await userManager.UpdateAsync(cuenta);
+                }
+            }
+        }
+
+        private async Task<bool> EsAdministradorAsync(int id)
+        {
+            using var scope = factory.Services.CreateScope();
+            var userManager = scope.ServiceProvider.GetRequiredService<UserManager<UsuarioDominio>>();
+
+            return await userManager.IsInRoleAsync((await userManager.FindByIdAsync(id.ToString()))!, nameof(Rol.Administrador));
+        }
+
+        // CA9, CA10, RN7: B conserva la sesión tras perder el perfil; el único otro administrador (A) no puede quedarse sin él
+        [Fact]
+        public async Task Un_administrador_desposeido_con_la_sesion_abierta_no_puede_dejar_la_plataforma_sin_administrador_activo()
+        {
+            var (a, idA, _) = await NuevoAdministradorAsync("admin-a");
+            var (b, idB, _) = await NuevoAdministradorAsync("admin-b");
+            using var _a = a;
+            using var _b = b;
+            await using var aislados = await this.AislarAdministradoresAsync(idA, idB);
+
+            Assert.Equal(HttpStatusCode.OK, (await ActualizarRolesAsync(a, idB)).StatusCode);
+            Assert.False(await this.EsAdministradorAsync(idB));
+
+            // B no ha vuelto a entrar: su sesión todavía lo autoriza como administrador.
+            var respuesta = await ActualizarRolesAsync(b, idA);
+
+            Assert.Equal("SinAdministradorActivo", (await respuesta.LeerPeticionInvalidaAsync()).CodigoError);
+            Assert.True(await this.EsAdministradorAsync(idA));
+        }
+
+        // CA9: el otro administrador está inactivo
+        [Fact]
+        public async Task No_se_quita_el_perfil_si_el_unico_otro_administrador_esta_inactivo()
+        {
+            var (a, idA, _) = await NuevoAdministradorAsync("admin-a2");
+            using var _a = a;
+            var (b, idB, _) = await NuevoAdministradorAsync("admin-b2");
+            using var _b = b;
+            await using var aislados = await this.AislarAdministradoresAsync(idA, idB);
+
+            // A (administrador activo) deja a B sin perfil; después A se desactiva por la base de datos y B, con la sesión aún
+            // abierta pero ya sin el perfil en la BD, intenta quitárselo a A: A está inactiva, así que no queda ningún administrador
+            // activo.
+            Assert.Equal(HttpStatusCode.OK, (await ActualizarRolesAsync(a, idB)).StatusCode);
+            using (var scope = factory.Services.CreateScope())
+            {
+                var userManager = scope.ServiceProvider.GetRequiredService<UserManager<UsuarioDominio>>();
+                var cuentaA = (await userManager.FindByIdAsync(idA.ToString()))!;
+                cuentaA.Desactivar();
+                Assert.True((await userManager.UpdateAsync(cuentaA)).Succeeded);
+            }
+
+            var respuesta = await ActualizarRolesAsync(b, idA);
+
+            Assert.Equal("SinAdministradorActivo", (await respuesta.LeerPeticionInvalidaAsync()).CodigoError);
+            Assert.True(await this.EsAdministradorAsync(idA));
+        }
+
+        // Retiradas simultáneas: al menos una cuenta conserva el perfil y ninguna petición sale como error inesperado
+        [Fact]
+        public async Task Dos_administradores_que_se_quitan_el_perfil_a_la_vez_no_dejan_la_plataforma_sin_administrador()
+        {
+            var (a, idA, _) = await NuevoAdministradorAsync("admin-a3");
+            var (b, idB, _) = await NuevoAdministradorAsync("admin-b3");
+            using var _a = a;
+            using var _b = b;
+            await using var aislados = await this.AislarAdministradoresAsync(idA, idB);
+
+            for (int vuelta = 0; vuelta < 5; vuelta++)
+            {
+                using (var scope = factory.Services.CreateScope())
+                {
+                    var userManager = scope.ServiceProvider.GetRequiredService<UserManager<UsuarioDominio>>();
+                    foreach (int id in new[] { idA, idB })
+                    {
+                        var cuenta = (await userManager.FindByIdAsync(id.ToString()))!;
+                        if (!await userManager.IsInRoleAsync(cuenta, nameof(Rol.Administrador)))
+                        {
+                            Assert.True((await userManager.AddToRoleAsync(cuenta, nameof(Rol.Administrador))).Succeeded);
+                        }
+                    }
+                }
+
+                var quitaAB = ActualizarRolesAsync(a, idB);
+                var quitaBA = ActualizarRolesAsync(b, idA);
+                var respuestas = await Task.WhenAll(quitaAB, quitaBA);
+
+                Assert.All(respuestas, r => Assert.True(r.StatusCode is HttpStatusCode.OK or HttpStatusCode.BadRequest, $"Estado inesperado: {r.StatusCode}"));
+                Assert.False(respuestas.All(r => r.StatusCode == HttpStatusCode.OK), "Las dos retiradas han tenido éxito");
+                Assert.True(await this.EsAdministradorAsync(idA) || await this.EsAdministradorAsync(idB));
+            }
+        }
+
         // CA6, RN3: el administrador inicial no tiene protección y el seed no se lo devuelve al reiniciar
         [Fact]
         public async Task El_administrador_inicial_pierde_el_perfil_como_cualquier_cuenta_y_el_reinicio_no_se_lo_devuelve()

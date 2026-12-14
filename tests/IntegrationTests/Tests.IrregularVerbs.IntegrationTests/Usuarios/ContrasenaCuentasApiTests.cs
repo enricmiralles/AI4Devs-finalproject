@@ -2,8 +2,10 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using IrregularVerbs.DTO.Usuarios;
+using IrregularVerbs.Infrastructure.Persistence.LogDBContext;
 using IrregularVerbs.Shared;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Tests.IrregularVerbs.IntegrationTests.Support;
 using UsuarioDominio = IrregularVerbs.Domain.Usuario.Usuario;
@@ -295,6 +297,24 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
             };
             using var cliente = factory.CrearCliente();
             Assert.False(await cliente.IntentarIniciarSesionAsync(email, password));
+        }
+
+        // La contraseña fijada no acaba en el log de errores aunque la petición se rechace
+        [Fact]
+        public async Task Una_peticion_de_fijar_rechazada_no_guarda_la_contrasena_en_el_log_de_errores()
+        {
+            var (admin, idPropio, _) = await NuevoAdministradorAsync();
+            using var _ = admin;
+            string secreta = $"Secreta-{Guid.NewGuid():N}";
+
+            // La propia cuenta se rechaza (ValidationException), que el log de errores registra con el contenido de la petición.
+            var respuesta = await admin.PostAsJsonAsync($"/api/usuarios/{idPropio}/password", new FijarPasswordUsuarioRequest { Password = secreta });
+            Assert.Equal("UsuarioNoPuedeGestionarSuCuenta", (await respuesta.LeerPeticionInvalidaAsync()).CodigoError);
+
+            using var scope = factory.Services.CreateScope();
+            var logs = scope.ServiceProvider.GetRequiredService<LogDbContext>();
+            Assert.True(await logs.LogAcciones.AnyAsync(l => l.Accion == "FijarPasswordUsuarioCommand"), "El rechazo no se ha registrado");
+            Assert.False(await logs.LogAcciones.AnyAsync(l => l.RequestBody.Contains(secreta) || l.ActionObject.Contains(secreta) || l.Error.Contains(secreta)));
         }
 
         // RN5 de E01-HU18 y autorización

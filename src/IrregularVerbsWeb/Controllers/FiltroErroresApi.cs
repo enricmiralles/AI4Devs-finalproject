@@ -124,14 +124,14 @@ public class FiltroErroresApi : IAsyncExceptionFilter
 
     /// <summary>
     /// Un timeout (de la conexión o del comando: Npgsql lo envuelve con un <see cref="TimeoutException"/> interno, o
-    /// <c>statement_timeout</c> del servidor) o un interbloqueo de PostgreSQL, directo o como causa de un
-    /// <see cref="DbUpdateException"/>.
+    /// <c>statement_timeout</c> del servidor), un interbloqueo o un fallo de serialización de PostgreSQL (conflicto con otra
+    /// operación simultánea en una transacción serializable), directo o como causa de un <see cref="DbUpdateException"/>.
     /// </summary>
     private static bool EsTimeoutOInterbloqueo(Exception excepcion)
     {
         var candidata = excepcion is DbUpdateException actualizacion ? actualizacion.InnerException : excepcion;
 
-        return candidata is PostgresException { SqlState: PostgresErrorCodes.DeadlockDetected or PostgresErrorCodes.QueryCanceled }
+        return candidata is PostgresException { SqlState: PostgresErrorCodes.DeadlockDetected or PostgresErrorCodes.QueryCanceled or PostgresErrorCodes.SerializationFailure }
             || candidata is NpgsqlException { InnerException: TimeoutException };
     }
 }

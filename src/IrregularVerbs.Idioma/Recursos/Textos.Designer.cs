@@ -1231,6 +1231,15 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to No se puede quitar el perfil de administrador: tiene que quedar al menos un administrador activo..
+        /// </summary>
+        public static string SinAdministradorActivo {
+            get {
+                return ResourceManager.GetString("SinAdministradorActivo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to La operación ha tardado demasiado o ha entrado en conflicto con otra. Inténtalo de nuevo..
         /// </summary>
         public static string SQL_Error_Timeout {

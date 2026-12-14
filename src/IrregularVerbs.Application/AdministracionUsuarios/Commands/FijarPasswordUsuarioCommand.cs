@@ -1,4 +1,5 @@
 using IrregularVerbs.Application.Behaviours.Authorization;
+using IrregularVerbs.Application.Behaviours.LogPerformance;
 using IrregularVerbs.Application.Configuration;
 using IrregularVerbs.Application.Interfaces;
 using IrregularVerbs.Application.Usuario;
@@ -17,8 +18,11 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
     /// cambiarla en su siguiente acceso con contraseña. No envía ningún correo (RN4): el Administrador se la comunica por su cuenta.
     /// La contraseña anterior deja de servir, se cierran las sesiones abiertas (el sello de seguridad se renueva) y se levanta el
     /// bloqueo temporal (R8). No cambia la situación de la cuenta ni confirma su correo (RN3). No se aplica a la cuenta propia (RN6).
+    /// Lleva una contraseña en claro: <see cref="LogPerformanceExcludeContent"/> evita que el cuerpo de la petición y el command
+    /// acaben en el log de errores si falla.
     /// </summary>
     [AuthorizeActions(Rol.Administrador)]
+    [LogPerformanceExcludeContent]
     public class FijarPasswordUsuarioCommand : IRequest<Unit>
     {
         public FijarPasswordUsuarioCommand(int idUsuario, FijarPasswordUsuarioRequest datos)

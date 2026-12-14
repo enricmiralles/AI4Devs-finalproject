@@ -43,6 +43,7 @@ el perfil ni desactivar su propia cuenta: así, quien actúa siempre sigue siend
 |---|---|
 | RN1 | Un administrador no puede quitarse a sí mismo el perfil de administrador ni desactivar su propia cuenta. El resto de acciones sobre su propia cuenta siguen como en E01-HU14 RN6: solo cambia su contraseña desde «Mi cuenta» y puede darse o quitarse el perfil de profesor. |
 | RN2 | Como quien actúa no puede quitarse el perfil ni desactivarse, siempre queda al menos un administrador con acceso. |
+| RN7 | Al quitar el perfil de administrador a una cuenta tiene que quedar al menos otra cuenta administradora activa (no desactivada); si no, se rechaza y la cuenta conserva el perfil. Lo comprueba la plataforma con los datos del momento, no con la sesión de quien actúa, que puede tener el perfil ya retirado. |
 | RN3 | El administrador inicial no tiene ninguna protección especial: una vez instalada la plataforma es un administrador como los demás. |
 | RN4 | El perfil de administrador es independiente del de profesor y de ser alumno: darlo o quitarlo no cambia los otros ([ADR-N-0007](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)). |
 | RN5 | Solo un administrador da y quita el perfil de administrador. |
@@ -98,6 +99,18 @@ el perfil ni desactivar su propia cuenta: así, quien actúa siempre sigue siend
 - **Cuando** filtro el listado por el perfil de administrador
 - **Entonces** solo veo las cuentas que lo tienen
 
+### CA9: Quitar el perfil al último administrador activo
+
+- **Dado** que la única otra cuenta administradora está inactiva, o que no hay ninguna otra
+- **Cuando** le quito el perfil de administrador a una cuenta
+- **Entonces** veo un mensaje que explica que tiene que quedar al menos un administrador activo y la cuenta conserva el perfil
+
+### CA10: Administrador al que ya le han quitado el perfil
+
+- **Dado** dos cuentas administradoras A y B, y que A le ha quitado el perfil a B mientras B tenía la sesión abierta
+- **Cuando** B, sin haber vuelto a entrar, intenta quitarle el perfil a A
+- **Entonces** se rechaza, A conserva el perfil y la plataforma sigue teniendo un administrador activo
+
 ## Fuera de alcance
 
 - Que un profesor dé o quite el perfil de administrador o gestione cuentas de administradores (E03).
@@ -125,3 +138,4 @@ el perfil ni desactivar su propia cuenta: así, quien actúa siempre sigue siend
 | 2026-12-13 | El perfil se puede dar al crear la cuenta (E01-HU08) y, a una cuenta existente, desde la ventana de perfiles del listado (R1, R2, CA4); darlo y quitarlo cierran las sesiones como mucho en el minuto siguiente (R4, R5, CA2, CA3) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-14 | Validada | Enric Miralles |
 | 2026-12-14 | Pasa a Implementada | Enric Miralles (redacción asistida por IA) |
+| 2026-12-14 | Nueva validación, tras la revisión del PR: al quitar el perfil de administrador tiene que quedar al menos otra cuenta administradora activa, comprobado con los datos del momento (RN7, CA9, CA10) | Enric Miralles (redacción asistida por IA) |

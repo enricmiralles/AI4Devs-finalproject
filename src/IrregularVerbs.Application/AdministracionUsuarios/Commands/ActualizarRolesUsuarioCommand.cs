@@ -1,4 +1,5 @@
 using IrregularVerbs.Application.Behaviours.Authorization;
+using IrregularVerbs.Application.Behaviours.Transaction;
 using IrregularVerbs.Application.Interfaces;
 using IrregularVerbs.DTO.Usuarios;
 using IrregularVerbs.Shared;
@@ -13,9 +14,12 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
     /// Fija el conjunto de roles de una cuenta: asigna los que no tenía y retira los que ya no figuran. Todas las
     /// reglas se comprueban antes de escribir nada, así que un rechazo deja la cuenta como estaba. Si cambia algún
     /// rol se renueva el sello de seguridad: las sesiones de la cuenta se cierran (ver "Revocación de sesiones") y la
-    /// persona tiene los roles nuevos al volver a entrar.
+    /// persona tiene los roles nuevos al volver a entrar. Quitar el perfil de administrador exige que quede otra cuenta
+    /// administradora activa (E01-HU18 RN7); como lee y escribe, se ejecuta serializable para que dos retiradas simultáneas no
+    /// dejen la plataforma sin administrador.
     /// </summary>
     [AuthorizeActions(Rol.Administrador)]
+    [TransactionLevel(Level = TransactionLevel.Serializable)]
     public class ActualizarRolesUsuarioCommand : IRequest<RolesUsuarioDTO>
     {
         public ActualizarRolesUsuarioCommand(int idUsuario, IReadOnlyCollection<string> roles)
@@ -58,6 +62,17 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
                 && cuenta.Id == await this.currentUser.GetUserId(cancellationToken))
             {
                 throw new ValidationException("RolAdministradorPropio", string.Empty, null);
+            }
+
+            // E01-HU18 RN7: con los datos de la BD y no con la sesión de quien actúa, que puede tener el perfil ya retirado.
+            if (aRetirar.Contains(nameof(Rol.Administrador), StringComparer.OrdinalIgnoreCase))
+            {
+                IList<UsuarioDominio> administradores = await this.userManager.GetUsersInRoleAsync(nameof(Rol.Administrador));
+
+                if (!administradores.Any(a => a.Id != cuenta.Id && a.Activa))
+                {
+                    throw new ValidationException("SinAdministradorActivo", string.Empty, null);
+                }
             }
 
             if (aRetirar.Count > 0)
