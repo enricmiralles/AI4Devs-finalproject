@@ -10,7 +10,6 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using UsuarioDominio = IrregularVerbs.Domain.Usuario.Usuario;
-using ValidadorEmail = IrregularVerbs.Domain.Usuario.ValidadorEmail;
 
 namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
 {
@@ -75,7 +74,7 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
         {
             CrearUsuarioRequest datos = request.Datos;
             // E01-HU06 RN7: el correo se compara y se guarda sin espacios y en minúsculas.
-            string email = (datos.Email ?? string.Empty).Trim().ToLowerInvariant();
+            string email = CorreoCuenta.Normalizar(datos.Email);
             string nombre = (datos.Nombre ?? string.Empty).Trim();
             string apellidos = (datos.Apellidos ?? string.Empty).Trim();
 
@@ -95,26 +94,14 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
                 throw new ValidationException("UsuarioDatoDemasiadoLargo", string.Empty, null);
             }
 
-            if (!ValidadorEmail.EsValido(email))
-            {
-                throw new ValidationException("UsuarioEmailInvalido", string.Empty, null);
-            }
-
-            // El correo es el nombre de usuario, que no admite acentos ni otros caracteres especiales.
-            if (!IrregularVerbs.Shared.NombreUsuario.CaracteresValidos(email))
-            {
-                throw new ValidationException("UsuarioEmailConAcentos", string.Empty, null);
-            }
+            CorreoCuenta.Validar(email);
 
             this.ValidarPassword(datos);
 
             // E01-HU08: un perfil desconocido rechaza el alta antes de crear nada.
             List<string> roles = RolesSolicitados.Normalizar(datos.Roles);
 
-            if (await this.userManager.FindByEmailAsync(email) != null || await this.userManager.FindByNameAsync(email) != null)
-            {
-                throw new ValidationException("UsuarioEmailEnUso", string.Empty, null);
-            }
+            await CorreoCuenta.ComprobarLibreAsync(this.userManager, email);
 
             var usuario = new UsuarioDominio(email, email, this.timeProvider.GetLocalNow().DateTime, nombre, apellidos);
 
@@ -154,7 +141,7 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
             // Los correos se envían dentro de la transacción: si alguno falla, la cuenta no llega a crearse (R10).
             if (datos.EnviarCredencialesPorCorreo)
             {
-                await this.EnviarAsync(email, () => this.correoCredenciales.EnviarCuentaCreadaAsync(
+                await CorreoCuenta.EnviarAsync(this.logger, email, () => this.correoCredenciales.EnviarCuentaCreadaAsync(
                     email, NombrePersona.Mostrar(usuario.Nombre, usuario.Apellidos, email), password!, cancellationToken));
             }
 
@@ -162,26 +149,10 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
             // la persona recibe el correo de confirmación, sin la contraseña (E01-HU06 R7, E01-HU07 R2).
             if (this.autenticacionSettings.ExigeConfirmarEmail && !usuario.EmailConfirmed)
             {
-                string enlace = await EnlaceConfirmacionCorreo.ConstruirAsync(this.userManager, this.direccionPublica, usuario);
-                await this.EnviarAsync(email, () => this.emailSender.SendConfirmationLinkAsync(
-                    usuario, email, System.Text.Encodings.Web.HtmlEncoder.Default.Encode(enlace)));
+                await CorreoCuenta.EnviarConfirmacionAsync(this.userManager, this.emailSender, this.direccionPublica, this.logger, usuario, email);
             }
 
             return new CrearUsuarioResultadoDTO { IdUsuario = usuario.Id };
-        }
-
-        /// <summary>Un fallo al enviar un correo se registra y llega a la persona como un error entendible; sin detalle técnico.</summary>
-        private async Task EnviarAsync(string email, Func<Task> envio)
-        {
-            try
-            {
-                await envio();
-            }
-            catch (Exception ex)
-            {
-                this.logger.LogError(ex, "No se pudo enviar el correo de alta de la cuenta {Email}", email);
-                throw new ValidationException("UsuarioCorreoNoEnviado", string.Empty, null);
-            }
         }
 
         private void ValidarPassword(CrearUsuarioRequest datos)

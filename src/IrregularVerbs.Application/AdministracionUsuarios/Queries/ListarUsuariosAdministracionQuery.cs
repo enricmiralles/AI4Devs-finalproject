@@ -54,6 +54,7 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Queries
             {
                 UsuariosLocales = this.autenticacionSettings.LocalUsers,
                 EnvioCorreoDisponible = this.autenticacionSettings.LocalUsers && this.correoCredenciales.Disponible,
+                ExigeConfirmarEmail = this.autenticacionSettings.ExigeConfirmarEmail,
                 RolesDisponibles = RolesPlataforma.Todos.ToList(),
                 Usuarios = cuentas
                     .Select(c =>

@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E01 — Acceso y cuentas](epica.md) |
-| Estado | Validada |
+| Estado | Implementada |
 | Prioridad | Alta |
 | Perfil | Administrador |
 | Validada por | Enric Miralles (2026-12-14) |
@@ -194,3 +194,4 @@ apellidos. El administrador no puede editar su propia cuenta (RN6).
 | 2026-12-14 | El cierre de las sesiones al cambiar el correo pasa de «al momento» a «como mucho en el minuto siguiente» (R9, CA13), como en el resto de historias | Enric Miralles (redacción asistida por IA) |
 | 2026-12-14 | Validada | Enric Miralles |
 | 2026-12-14 | Duda resuelta: el cambio de correo no envía ningún aviso a la persona ni al correo anterior | Enric Miralles (redacción asistida por IA) |
+| 2026-12-14 | Pasa a Implementada | Enric Miralles (redacción asistida por IA) |

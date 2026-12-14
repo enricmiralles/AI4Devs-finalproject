@@ -46,7 +46,7 @@ el log: los roles salen solo de la asignación de roles de la cuenta.
   el dominio. Los claims deben ser pocos y pequeños (identificadores): viajan en la cookie y en cada token.
 - No hay catálogo de claims ni pantalla para gestionarlos: cada proyecto decide cuáles usa.
 
-**Revocación de sesiones.** Bloquear una cuenta, exigir el cambio de contraseña, restablecerla, cambiarle los roles (solo si cambia alguno) y todo lo que renueva el sello de
+**Revocación de sesiones.** Bloquear una cuenta, exigir el cambio de contraseña, restablecerla, cambiarle los roles (solo si cambia alguno), cambiarle el correo (el Administrador, solo si cambia) y todo lo que renueva el sello de
 seguridad (cambio de contraseña, 2FA, quitar un login externo...) cierra sus sesiones:
 - **Cuenta inactiva** (`Usuario.Activa = false`, ver "Cuenta inactiva y orden de los mensajes de acceso"): mismo efecto que un
   bloqueo, pero sin renovar el sello; la rechaza `SignInManagerPlataforma`, de modo que la cookie cae en la siguiente

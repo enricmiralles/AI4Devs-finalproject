@@ -155,7 +155,7 @@ fuera, `/swagger-info` solo muestra el documento `public` (controllers o accione
 ## Administración de usuarios y roles
 
 **Usuarios.** `/usuarios` (solo Administrador) y `UsuariosController` (`/api/usuarios`) listan las cuentas y permiten crear (con
-contraseña inicial si hay usuarios locales), editar el nombre y los apellidos (`EditarUsuarioCommand`), bloquear, desbloquear, eliminar
+contraseña inicial si hay usuarios locales), editar los datos de la cuenta (`EditarUsuarioCommand`), bloquear, desbloquear, eliminar
 (`EliminarUsuarioCommand`), exigir el cambio de contraseña (`Usuario.DebeCambiarPassword`) y restablecerla.
 - Bloquear conserva la cuenta; eliminar la borra con sus roles, claims, logins y tokens de Identity (en cascada). El
   Administrador no puede bloquearse ni eliminarse a sí mismo.

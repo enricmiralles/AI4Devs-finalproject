@@ -18,6 +18,12 @@ namespace IrregularVerbs.DTO.Usuarios
         /// </summary>
         public bool EnvioCorreoDisponible { get; set; }
 
+        /// <summary>
+        /// La instalación exige confirmar el correo (Autenticacion:RequiereConfirmarEmail): cambiar el correo de una cuenta la
+        /// deja pendiente de confirmar y se puede reenviar la confirmación.
+        /// </summary>
+        public bool ExigeConfirmarEmail { get; set; }
+
         /// <summary>Todos los roles de la plataforma (ver <c>Rol</c>), para el modal de gestión de roles.</summary>
         public List<string> RolesDisponibles { get; set; } = new();
 
@@ -126,15 +132,25 @@ namespace IrregularVerbs.DTO.Usuarios
         public List<string> Roles { get; set; } = new();
     }
 
-    /// <summary>Petición de <c>PUT /api/usuarios/{idUsuario}</c>: datos personales de la cuenta que edita el Administrador.</summary>
+    /// <summary>Petición de <c>PUT /api/usuarios/{idUsuario}</c>: nombre, apellidos y correo de la cuenta que edita el Administrador.</summary>
     public class EditarUsuarioRequest
     {
+        [Display(Name = nameof(Res.UsuariosEmailEtiqueta), ResourceType = typeof(Res))]
+        [Required(ErrorMessageResourceName = nameof(Err.Error_Required), ErrorMessageResourceType = typeof(Err))]
+        [EmailAddress(ErrorMessageResourceName = nameof(Err.Error_Email), ErrorMessageResourceType = typeof(Err))]
+        // El correo es el nombre de usuario: sin acentos ni otros caracteres que Identity no admite (NombreUsuario).
+        [RegularExpression(IrregularVerbs.Shared.NombreUsuario.Patron, ErrorMessageResourceName = nameof(Err.Error_SinAcentos), ErrorMessageResourceType = typeof(Err))]
+        [MaxLength(200, ErrorMessageResourceName = nameof(Err.Error_MaxLength), ErrorMessageResourceType = typeof(Err))]
+        public string Email { get; set; } = string.Empty;
+
         [Display(Name = nameof(Res.UsuariosNombreEtiqueta), ResourceType = typeof(Res))]
+        [Required(ErrorMessageResourceName = nameof(Err.Error_Required), ErrorMessageResourceType = typeof(Err))]
         [MaxLength(200, ErrorMessageResourceName = nameof(Err.Error_MaxLength), ErrorMessageResourceType = typeof(Err))]
         public string Nombre { get; set; } = string.Empty;
 
         [Display(Name = nameof(Res.UsuariosApellidosEtiqueta), ResourceType = typeof(Res))]
-        [MaxLength(500, ErrorMessageResourceName = nameof(Err.Error_MaxLength), ErrorMessageResourceType = typeof(Err))]
+        [Required(ErrorMessageResourceName = nameof(Err.Error_Required), ErrorMessageResourceType = typeof(Err))]
+        [MaxLength(200, ErrorMessageResourceName = nameof(Err.Error_MaxLength), ErrorMessageResourceType = typeof(Err))]
         public string? Apellidos { get; set; }
     }
 
