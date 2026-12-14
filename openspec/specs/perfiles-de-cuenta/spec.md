@@ -26,8 +26,8 @@ el de administrador (E01-HU08 R6).
 - **THEN** solo ve las cuentas que lo tienen
 
 ### Requirement: Cambio de perfiles de una cuenta existente
-Desde el listado de usuarios, el administrador SHALL abrir la ventana de perfiles de una cuenta y darle o quitarle el perfil
-de profesor (E01-HU09 R1). El listado SHALL NOT ofrecer otra forma de cambiar los perfiles. La cuenta SHALL conservar sus
+Desde el listado de usuarios, el administrador SHALL abrir la edición de una cuenta y, en ella, darle o quitarle el perfil
+de profesor (E01-HU09 R1); los perfiles SHALL guardarse junto con los datos de la cuenta, en una sola acción. El listado SHALL NOT ofrecer otra forma de cambiar los perfiles. La cuenta SHALL conservar sus
 datos, su contraseña, su marca de cambio obligatorio y sus cursos como alumno (R2), SHALL NOT avisarse a la persona (R4) y el
 listado SHALL mostrar al momento los perfiles nuevos (R5).
 
@@ -58,11 +58,11 @@ R3). Si se guarda sin ningún cambio, SHALL NOT cerrarse ninguna sesión.
 
 #### Scenario: CA7 Guardar sin cambios
 - **GIVEN** una cuenta con la sesión abierta
-- **WHEN** el administrador abre sus perfiles y guarda sin cambiar ninguno
+- **WHEN** el administrador abre su edición y guarda sin cambiar ninguno de sus perfiles
 - **THEN** no cambia nada y su sesión sigue abierta
 
 ### Requirement: Perfil de profesor del propio administrador
-El administrador SHALL poder darse y quitarse a sí mismo el perfil de profesor, y como cualquier cambio de perfiles SHALL
+El administrador SHALL poder darse y quitarse a sí mismo el perfil de profesor desde la edición de su propia cuenta, y como cualquier cambio de perfiles SHALL
 cerrar su propia sesión (E01-HU09 RN4). Dar o quitar el perfil de profesor SHALL NOT afectar al perfil de administrador (RN3).
 
 #### Scenario: CA3 Administrador que también es profesor
@@ -72,7 +72,7 @@ cerrar su propia sesión (E01-HU09 RN4). Dar o quitar el perfil de profesor SHAL
 
 #### Scenario: CA6 El administrador se da el perfil de profesor
 - **GIVEN** un administrador sin el perfil de profesor
-- **WHEN** se da el perfil de profesor desde el listado
+- **WHEN** se da el perfil de profesor desde la edición de su cuenta
 - **THEN** su sesión se cierra como mucho en el minuto siguiente y, al volver a entrar, tiene las opciones de profesor
 
 ### Requirement: Perfiles de cuentas inactivas o pendientes
@@ -85,7 +85,7 @@ cuenta SHALL seguir sin poder entrar hasta que se reactive o confirme el correo 
 - **THEN** el listado la muestra como profesor, pero la persona no puede entrar hasta que se reactive la cuenta
 
 ### Requirement: Dar el perfil de administrador
-Desde la ventana de perfiles de una cuenta en el listado de usuarios, el administrador SHALL poder dar el perfil de
+Desde la edición de una cuenta en el listado de usuarios, el administrador SHALL poder dar el perfil de
 administrador a cualquier cuenta que ya exista y no lo tenga, sea de un profesor, de un alumno o de ninguno de los dos
 (E01-HU18 R1). Darlo SHALL NOT cambiar el perfil de profesor ni los cursos como alumno de la cuenta (RN4) y SHALL cerrar sus
 sesiones abiertas como mucho en el minuto siguiente (R4). No SHALL avisarse a la persona (R6). Se SHALL poder dar a una cuenta
@@ -107,7 +107,7 @@ inactiva o pendiente de confirmar el correo, que no podrá entrar hasta reactiva
 - **THEN** el listado la muestra como administradora y la persona no puede entrar hasta que se reactive la cuenta o confirme el correo
 
 ### Requirement: Quitar el perfil de administrador a otro administrador
-Desde la misma ventana, el administrador SHALL poder quitar el perfil de administrador a cualquier otra cuenta que lo tenga
+Desde esa misma edición, el administrador SHALL poder quitar el perfil de administrador a cualquier otra cuenta que lo tenga
 (E01-HU18 R2). La cuenta SHALL conservar sus datos, su contraseña, su perfil de profesor y sus cursos como alumno, y sus
 sesiones abiertas SHALL cerrarse como mucho en el minuto siguiente (R5). No SHALL avisarse a la persona (R6).
 
@@ -135,7 +135,7 @@ de quien actúa, y SHALL ser segura ante peticiones simultáneas.
 
 #### Scenario: CA4 Mi propio perfil
 - **GIVEN** que soy administrador y estoy en el listado de usuarios
-- **WHEN** busco las acciones de mi propia cuenta o abro mis perfiles
+- **WHEN** busco las acciones de mi propia cuenta o abro su edición y miro mis perfiles
 - **THEN** no puedo quitarme el perfil de administrador ni desactivar mi cuenta
 
 #### Scenario: El servidor también lo rechaza

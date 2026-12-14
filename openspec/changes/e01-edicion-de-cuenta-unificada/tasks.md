@@ -29,5 +29,5 @@
 ## 5. Verificación
 
 - [x] 5.1 Actualizar los E2E que localizan los botones de la fila o el modal de perfiles.
-- [ ] 5.2 Comprobar a mano con la app en marcha: cuenta propia, otra administradora, inactiva, bloqueada, pendiente de confirmar y sin correo configurado, en español y catalán.
+- [x] 5.2 Comprobar a mano con la app en marcha: cuenta propia, otra administradora, inactiva, bloqueada, pendiente de confirmar y sin correo configurado, en español y catalán.
 - [x] 5.3 Ejecutar los unit tests (`--filter "Category!=Integration&Category!=E2E"`) y los de integración.

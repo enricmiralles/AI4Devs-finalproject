@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E01 — Acceso y cuentas](epica.md) |
-| Estado | Validada |
+| Estado | Implementada |
 | Prioridad | Media |
 | Perfil | Administrador |
 | Validada por | Enric Miralles (2026-12-14) |
@@ -142,3 +142,4 @@ el perfil ni desactivar su propia cuenta: así, quien actúa siempre sigue siend
 | 2026-12-14 | La misma comprobación de RN7 se aplica al desactivar una cuenta administradora (E01-HU13 RN5, CA12) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-14 | Ajuste de redacción: los perfiles se cambian desde la edición de la cuenta, no desde una ventana propia (descripción, R1, R2, CA4, dudas); el comportamiento no cambia | Enric Miralles (redacción asistida por IA) |
 | 2026-12-14 | Vuelve a Validada tras la nueva validación de la edición unificada de la cuenta (datos y perfiles en una sola acción, edición de la cuenta propia) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-14 | Pasa a Implementada | Enric Miralles (redacción asistida por IA) |

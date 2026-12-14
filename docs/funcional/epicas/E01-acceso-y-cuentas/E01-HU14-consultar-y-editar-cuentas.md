@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E01 — Acceso y cuentas](epica.md) |
-| Estado | Validada |
+| Estado | Implementada |
 | Prioridad | Alta |
 | Perfil | Administrador |
 | Validada por | Enric Miralles (2026-12-14) |
@@ -204,3 +204,4 @@ apellidos. El administrador no puede editar su propia cuenta (RN6).
 | 2026-12-14 | Pasa a Implementada | Enric Miralles (redacción asistida por IA) |
 | 2026-12-14 | La edición de la cuenta reúne datos y perfiles y se guarda en una sola acción (R13, CA18); el administrador puede corregir su propio nombre y apellidos desde la edición de su cuenta (RN6, CA11) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-14 | Vuelve a Validada tras la nueva validación de la edición unificada de la cuenta (datos y perfiles en una sola acción, edición de la cuenta propia) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-14 | Pasa a Implementada | Enric Miralles (redacción asistida por IA) |

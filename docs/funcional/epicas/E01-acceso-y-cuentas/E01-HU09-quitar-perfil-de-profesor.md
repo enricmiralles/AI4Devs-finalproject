@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E01 — Acceso y cuentas](epica.md) |
-| Estado | Validada |
+| Estado | Implementada |
 | Prioridad | Media |
 | Perfil | Administrador |
 | Validada por | Enric Miralles (2026-12-14) |
@@ -125,3 +125,4 @@ cuenta se conserva y la persona puede seguir siendo alumno.
 | 2026-12-14 | Ajuste de redacción: los perfiles se cambian desde la edición de la cuenta, no desde una ventana propia (descripción, R1, CA7); el comportamiento no cambia | Enric Miralles (redacción asistida por IA) |
 | 2026-12-14 | Ajuste: la edición de la cuenta incluye los perfiles y se guardan juntos (R1); RN4 se reformula: el administrador se da o se quita el perfil de profesor desde la edición de su propia cuenta, donde también corrige su nombre y apellidos | Enric Miralles (redacción asistida por IA) |
 | 2026-12-14 | Vuelve a Validada tras la nueva validación de la edición unificada de la cuenta (datos y perfiles en una sola acción, edición de la cuenta propia) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-14 | Pasa a Implementada | Enric Miralles (redacción asistida por IA) |
