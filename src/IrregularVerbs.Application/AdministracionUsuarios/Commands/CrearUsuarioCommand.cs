@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using UsuarioDominio = IrregularVerbs.Domain.Usuario.Usuario;
+using IrregularVerbs.Application.Behaviours.LogPerformance;
 
 namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
 {
@@ -25,6 +26,7 @@ namespace IrregularVerbs.Application.AdministracionUsuarios.Commands
     /// Es independiente de Autenticacion:UserRegistration: el Administrador siempre puede dar de alta cuentas.
     /// </summary>
     [AuthorizeActions(Rol.Administrador)]
+    [LogPerformanceExcludeContent]
     public class CrearUsuarioCommand : IRequest<CrearUsuarioResultadoDTO>
     {
         public CrearUsuarioCommand(CrearUsuarioRequest datos)

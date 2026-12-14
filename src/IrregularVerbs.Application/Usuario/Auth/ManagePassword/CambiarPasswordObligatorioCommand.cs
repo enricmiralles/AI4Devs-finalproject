@@ -3,6 +3,7 @@ using IrregularVerbs.Application.Interfaces;
 using IrregularVerbs.Application.Usuario.Auth.Registration;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
+using IrregularVerbs.Application.Behaviours.LogPerformance;
 
 namespace IrregularVerbs.Application.Usuario.Auth.ManagePassword
 {
@@ -12,6 +13,7 @@ namespace IrregularVerbs.Application.Usuario.Auth.ManagePassword
     /// exigencia y se inicia la sesión (o se pide la verificación en dos pasos, si la tiene activa).
     /// </summary>
     [SinReglasAcceso("Flujo de cuenta anterior a la sesión: lo llaman las páginas de Identity antes de que exista la sesión.")]
+    [LogPerformanceExcludeContent]
     public sealed record CambiarPasswordObligatorioCommand(string? Token, string NuevaPassword, bool RememberMe) : ICommand<CambiarPasswordObligatorioResult>;
 
     /// <param name="TokenValido">False si el token no es válido, ha caducado o la cuenta ya no tiene que cambiar la contraseña.</param>

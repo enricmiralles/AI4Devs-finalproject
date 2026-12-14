@@ -3,10 +3,12 @@ using System.Security.Claims;
 using IrregularVerbs.Application.Interfaces;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
+using IrregularVerbs.Application.Behaviours.LogPerformance;
 
 namespace IrregularVerbs.Application.Usuario.Auth.ManagePassword
 {
     [SinReglasAcceso("Flujo de cuenta: lo llaman las páginas de Identity, que ya exigen sesión cuando hace falta.")]
+    [LogPerformanceExcludeContent]
     public sealed record ChangePasswordCommand(ClaimsPrincipal User, string OldPassword, string NewPassword)
         : ICommand<ChangePasswordResult>;
 

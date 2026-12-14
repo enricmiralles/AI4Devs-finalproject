@@ -2,10 +2,12 @@ using IrregularVerbs.Application.Behaviours.Authorization;
 using IrregularVerbs.Application.Interfaces;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
+using IrregularVerbs.Application.Behaviours.LogPerformance;
 
 namespace IrregularVerbs.Application.Usuario.Auth.PasswordRecovery
 {
     [SinReglasAcceso("Flujo de cuenta anterior a la sesión: lo llaman las páginas de Identity antes de que exista la sesión.")]
+    [LogPerformanceExcludeContent]
     public sealed record ResetPasswordCommand(string Email, string Code, string Password) : ICommand<ResetPasswordResult>;
 
     /// <param name="EnlaceValido">

@@ -5,10 +5,12 @@ using Microsoft.AspNetCore.Identity;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using IrregularVerbs.Application.Behaviours.LogPerformance;
 
 namespace IrregularVerbs.Application.Usuario.Auth.Login
 {
     [SinReglasAcceso("Flujo de cuenta anterior a la sesión: lo llaman las páginas de Identity antes de que exista la sesión.")]
+    [LogPerformanceExcludeContent]
     public sealed record LoginWithRecoveryCodeCommand(string RecoveryCode) : ICommand<TwoFactorSignInResult>;
 
     public sealed class LoginWithRecoveryCodeHandler(SignInManager<Domain.Usuario.Usuario> signInManager)

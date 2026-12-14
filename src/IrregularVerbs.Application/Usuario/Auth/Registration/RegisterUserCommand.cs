@@ -9,10 +9,12 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
+using IrregularVerbs.Application.Behaviours.LogPerformance;
 
 namespace IrregularVerbs.Application.Usuario.Auth.Registration
 {
     [SinReglasAcceso("Flujo de cuenta anterior a la sesión: lo llaman las páginas de Identity antes de que exista la sesión.")]
+    [LogPerformanceExcludeContent]
     public sealed record RegisterUserCommand(string Email, string Password, string? ReturnUrl) : ICommand<RegisterUserResult>;
 
     public sealed record RegisterUserResult(bool Succeeded, IReadOnlyList<string> Errors, bool RequiresConfirmedAccount);

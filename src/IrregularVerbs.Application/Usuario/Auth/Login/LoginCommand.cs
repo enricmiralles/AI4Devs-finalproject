@@ -5,10 +5,12 @@ using IrregularVerbs.Application.Usuario.Auth.Registration;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
+using IrregularVerbs.Application.Behaviours.LogPerformance;
 
 namespace IrregularVerbs.Application.Usuario.Auth.Login
 {
     [SinReglasAcceso("Flujo de cuenta anterior a la sesión: lo llaman las páginas de Identity antes de que exista la sesión.")]
+    [LogPerformanceExcludeContent]
     public sealed record LoginCommand(string Email, string Password, bool RememberMe) : ICommand<LoginResult>;
 
     /// <param name="CuentaInactiva">
