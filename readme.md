@@ -512,6 +512,37 @@ Este entorno es independiente del de desarrollo (`docker-compose.yml`) y puede e
 
 ## 4. Especificación de la API
 
+### **4.1. Uso de la API con Swagger**
+
+En desarrollo, la documentación interactiva de la API está en **https://localhost:7087/swagger**. Desde ella se puede iniciar sesión con una cuenta de la plataforma y probar los endpoints.
+
+**Iniciar sesión**
+
+1. Abrir https://localhost:7087/swagger y pulsar **Authorize**.
+2. Dejar los valores que ya vienen puestos (`client_id` = `irregularverbs`, `client_secret` vacío y el scope `api` marcado) y pulsar **Authorize**.
+3. Se abre una ventana con el inicio de sesión de la plataforma. Entrar con una cuenta, por ejemplo la administradora (`Autenticacion__UsuarioAdmin` del `.env`). Si el navegador ya tiene la sesión iniciada, este paso se omite.
+4. La ventana se cierra sola y Swagger queda autorizado (**Authorized**). Pulsar **Close**.
+
+**Probar un endpoint**
+
+Desplegarlo y pulsar **Try it out** y **Execute**. Para comprobar la sesión, `GET /api/mi-cuenta` devuelve los datos de la cuenta con la que se ha entrado:
+
+| Respuesta | Significado |
+|---|---|
+| 200 | Correcta |
+| 401 | No hay sesión: repetir **Authorize** |
+| 403 | La cuenta no tiene el perfil necesario (p. ej. `/api/usuarios` exige Administrador) |
+
+**A tener en cuenta**
+
+- Hay que entrar por la dirección HTTPS. Desde `http://localhost:5096/swagger`, **Authorize** falla porque esa dirección de retorno no está registrada.
+- Al recargar la página, Swagger olvida el token. Al pulsar **Authorize** de nuevo no se vuelve a pedir la contraseña si la sesión del navegador sigue abierta.
+- El **Logout** de Swagger solo descarta su token: la sesión de la plataforma sigue abierta en el navegador y la API la acepta también. Para probar sin sesión o con otra cuenta, cerrar antes la sesión en la plataforma.
+
+**Cómo funciona.** Swagger usa la aplicación cliente `irregularverbs`, que la plataforma registra al arrancar. Es un cliente público de OpenIddict con el flujo `authorization_code` y PKCE, por lo que no necesita secreto, y tiene registrada como retorno `/swagger/oauth2-redirect.html`. Con el token que recibe, Swagger añade la cabecera `Authorization: Bearer` a cada llamada.
+
+### **4.2. Endpoints principales**
+
 > Si tu backend se comunica a través de API, describe los endpoints principales (máximo 3) en formato OpenAPI. Opcionalmente puedes añadir un ejemplo de petición y de respuesta para mayor claridad
 
 ---

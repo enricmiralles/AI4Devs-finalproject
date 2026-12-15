@@ -526,6 +526,8 @@ builder.Services.AddSwaggerGen(options =>
     options.AddSecurityDefinition("OAuth2", new OpenApiSecurityScheme
     {
         Type = SecuritySchemeType.OAuth2,
+        // Solo el flujo interactivo: con ClientCredentials, "Authorize" mostraría antes un formulario que falla con el cliente
+        // público del seed. El servidor sigue admitiendo client_credentials para los clientes de servicio.
         Flows = new OpenApiOAuthFlows
         {
             AuthorizationCode = new OpenApiOAuthFlow
@@ -537,11 +539,6 @@ builder.Services.AddSwaggerGen(options =>
                     ["api"] = "Access to the sample API",
                     ["offline_access"] = "Refresh tokens",
                 },
-            },
-            ClientCredentials = new OpenApiOAuthFlow
-            {
-                TokenUrl = new Uri($"{authority}/connect/token"),
-                Scopes = new Dictionary<string, string> { ["api"] = "Access to the sample API" },
             },
         },
     });
