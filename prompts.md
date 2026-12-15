@@ -53,6 +53,7 @@ Trata de ser lo mas conciso y breve posible en los adr.
 Propon un una distribucion en epicas
 Prioriza agrupacion por capabilities.
 ```
+
 ---
 
 ## 2. Arquitectura del Sistema
@@ -148,7 +149,7 @@ En la sección de ADR añade una sección con la excplicación del salto, y moti
 
 **Prompt 1:**
 
-**Modelo:** laude-sonnet-5-5 · Effort: high · Modo: auto
+**Modelo:** claude-sonnet-5-5 · Effort: high · Modo: auto
 **Herramienta:** Claude Code
 
 ```
@@ -157,7 +158,7 @@ en el documento readme.md, sección 2.6. Tests, añade una cabecera indicando co
 
 **Prompt 2:**
 
-**Modelo:** laude-sonnet-5-5 · Effort: high · Modo: auto
+**Modelo:** claude-sonnet-5-5 · Effort: high · Modo: auto
 **Herramienta:** Claude Code
 
 ```
@@ -236,6 +237,7 @@ Historia HU15. cambia que las sesiones se cierran al momento por menos de un min
 
 Márcala como validada.
 ```
+
 ---
 
 ### 6. Tickets de Trabajo
@@ -265,7 +267,7 @@ aplica esos tres cambios
 **Modelo:** claude-sonnet-5-5 · Effort: high · Modo: auto
 **Herramienta:** Claude Code
 
-(Prompt consecutivo a la implementación de una historia de usuario con openSpec.
+(Prompt consecutivo a la implementación de una historia de usuario con openSpec.)
 
 ```
 Haz commit sin PR.
