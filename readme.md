@@ -431,6 +431,68 @@ flowchart LR
 
 ### **2.6. Tests**
 
+El proyecto tiene tres niveles de tests. Para cada uno se indica si necesita configuración en `.env.tests` y si hay que arrancar un entorno de Docker.
+
+| Tipo | Proyecto | ¿Necesita `.env.tests`? | ¿Necesita Docker? |
+|---|---|---|---|
+| Unitarios | `tests/UnitTests/Domain` y `tests/UnitTests/Application` | No | No |
+| Integración | `tests/IntegrationTests/Tests.IrregularVerbs.IntegrationTests` | Opcional | Sí (salvo que se use un PostgreSQL existente) |
+| E2E | `tests/E2E/Tests.IrregularVerbs.E2E` | Sí | Sí: hay que levantar el entorno `docker-compose.tests.yml` antes |
+
+Todos los comandos se lanzan desde la raíz del repositorio y requieren el SDK de .NET 10. El fichero `.env.tests` se crea una sola vez copiando `.env.tests.example` y sustituyendo las contraseñas (ver `docs/dev-standards/tests.md`).
+
+**Tests unitarios.** No necesitan configuración ni Docker.
+
+```bash
+dotnet test IrregularVerbs.slnx --filter "Category!=Integration&Category!=E2E"
+```
+
+Para un solo proyecto: `dotnet test tests/UnitTests/Domain/Tests.IrregularVerbs.UnitTests.Domain` (o el de `Application`).
+
+**Tests de integración.** Levantan solos un PostgreSQL (con pgvector) mediante Testcontainers, así que no hay que arrancar ningún entorno a mano. Solo requieren Docker en ejecución. Como alternativa, sin Docker, se puede indicar un PostgreSQL existente en `.env.tests` con la variable `IRREGULARVERBS_TESTS_POSTGRESQL=Host=localhost;Username=postgres;Password=<password>` (con pgvector instalado; el test crea y borra una base de datos temporal).
+
+```bash
+dotnet test tests/IntegrationTests/Tests.IrregularVerbs.IntegrationTests
+```
+
+**Tests E2E.** Prueban la aplicación completa en un navegador real (Playwright), así que la aplicación tiene que estar en marcha antes. Requieren:
+
+1. **`.env.tests`** configurado (las cadenas de conexión, la cuenta administradora y `POSTGRES_PASSWORD` se leen de ahí, y `docker-compose.tests.yml` también).
+2. **Certificado HTTPS de desarrollo**, exportado una vez a `~/.aspnet/https/IrregularVerbsWeb.pfx` (ver "Entorno Docker" en `AGENTS.md`):
+   ```bash
+   dotnet dev-certs https --trust
+   mkdir -p ~/.aspnet/https
+   dotnet dev-certs https -ep ~/.aspnet/https/IrregularVerbsWeb.pfx -p IrregularVerbsDevCert
+   chmod a+r ~/.aspnet/https/IrregularVerbsWeb.pfx
+   ```
+3. **Navegadores de Playwright**, instalados una vez (y tras actualizar el paquete de Playwright):
+   ```bash
+   dotnet build tests/E2E/Tests.IrregularVerbs.E2E
+   pwsh tests/E2E/Tests.IrregularVerbs.E2E/bin/Debug/net10.0/playwright.ps1 install
+   ```
+   Sin PowerShell (Linux), con el Node que trae el paquete:
+   `tests/E2E/Tests.IrregularVerbs.E2E/bin/Debug/net10.0/.playwright/node/linux-x64/node tests/E2E/Tests.IrregularVerbs.E2E/bin/Debug/net10.0/.playwright/package/cli.js install`
+
+Levantar el entorno (aplicación y PostgreSQL, en `https://localhost:7187`, con una base de datos vacía en memoria):
+
+```bash
+docker compose -f docker-compose.tests.yml up -d --build --wait
+```
+
+Ejecutar los tests:
+
+```bash
+dotnet test tests/E2E/Tests.IrregularVerbs.E2E
+```
+
+Parar el entorno (se descartan sus datos, porque la base de datos vive en `tmpfs`):
+
+```bash
+docker compose -f docker-compose.tests.yml down
+```
+
+Este entorno es independiente del de desarrollo (`docker-compose.yml`) y puede estar en marcha a la vez. Más detalle en `docs/dev-standards/tests.md`.
+
 > Describe brevemente algunos de los tests realizados
 
 ---

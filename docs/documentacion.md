@@ -41,6 +41,8 @@ docs/
 
 | Documento | Para qué | Quién lo lee | Lenguaje | ¿Se modifica? |
 |---|---|---|---|---|
+| `documentacion.md` | Qué documentación mantiene el proyecto, dónde está y qué reglas sigue | Equipo, agentes IA | Técnico | Sí; se actualiza cuando cambia la estructura o las reglas de la documentación |
+| `registro-prompts/` | Prompts de cada sesión con la IA, guardados por un hook (ver "Registro de prompts") | Equipo | Técnico | No se edita a mano; no se sube a git |
 | `funcional/prd.md` | Visión del producto: problema, usuarios, objetivos, alcance y épicas | Negocio, producto, equipo | No técnico | Sí; es un documento vivo con historial de cambios |
 | `funcional/adr-negocio.md` | Decisiones funcionales y de negocio tomadas durante la vida del producto | Negocio, producto, equipo | No técnico | Solo se añaden entradas (ver "Reglas de los ADR") |
 | `dev-standards/adr-tecnico.md` | Decisiones técnicas y de arquitectura | Equipo técnico | Técnico | Solo se añaden entradas (ver "Reglas de los ADR") |
@@ -50,8 +52,10 @@ docs/
 | `dev-standards/localizacion.md` | Textos e idioma: recursos `.resx`, claves con `nameof`, cultura del servidor y de WebAssembly, idioma de la API | Equipo técnico, agentes IA | Técnico | Sí; se actualiza con cada cambio de su ámbito |
 | `dev-standards/frontend.md` | Cliente Blazor: modos de render, errores y navegación, formularios, carga de datos y caché | Equipo técnico, agentes IA | Técnico | Sí; se actualiza con cada cambio de su ámbito |
 | `dev-standards/tests.md` | Proyectos de test (unit, integración, E2E), entorno `Test` y comandos | Equipo técnico, agentes IA | Técnico | Sí; se actualiza con cada cambio de su ámbito |
+| `funcional/epicas/README.md` | Índice de las épicas: objetivo, número de historias, estado y orden de dependencia | Negocio, producto, equipo | No técnico | Sí; se actualiza al añadir una épica o cambiar su estado |
 | `funcional/epicas/<épica>/epica.md` | Objetivo y alcance de una épica e índice de sus historias | Negocio, producto, equipo | No técnico | Sí |
 | `funcional/epicas/<épica>/<historia>.md` | Una historia de usuario: descripción, requerimientos y criterios de aceptación | Negocio (para validarla), equipo | No técnico | Sí, hasta que se valida (ver "Historias de usuario") |
+| `funcional/plantillas/` | Repositorio de plantillas para crear épicas e historias de usuario | Negocio, producto, equipo | No técnico | Sí, cuando cambia el formato de las épicas o historias |
 
 ## Registro de prompts
 
@@ -122,6 +126,20 @@ de duda, se pregunta al usuario.
 - Todo ADR nuevo se registra en el índice de su documento, con enlace a su sección.
 - Una decisión de negocio que tenga consecuencias técnicas se registra en `funcional/adr-negocio.md` y la decisión técnica
   que la implementa, en `dev-standards/adr-tecnico.md`, enlazándose entre sí ("Relacionadas", en "Más información").
+
+**Saltos en la numeración de los ADR de negocio y ADR borrados.** El registro de `funcional/adr-negocio.md` no es
+correlativo: faltan ADR-N-0004, ADR-N-0010, ADR-N-0011, ADR-N-0012 y ADR-N-0024. Se borraron el 2026-12-13 (commit
+`247da61`) por este motivo:
+- En las primeras versiones del *harness*, la IA proponía y registraba como ADR de negocio decisiones que eran propias de
+  las historias de usuario (reglas, casos límite, mensajes, etc.). De ahí que se generaran ADR en exceso y sin
+  justificación: no recogían alternativas valoradas de verdad o solo precisaban reglas que ya estaban en las historias.
+- Como **excepción consciente a la regla de solo añadir**, se decidió hacer una limpieza y ajustar las reglas de los
+  ADR (el criterio de "Cuándo se registra un ADR de negocio" y la brevedad y fidelidad de "Brevedad y fidelidad"), para
+  que no vuelva a ocurrir.
+- Los identificadores borrados no se reutilizan: el siguiente ADR de negocio es el ADR-N-0025. Las filas de historial de
+  algunas historias, y los artefactos ya archivados de OpenSpec, todavía citan esos identificadores: se conservan como
+  registro de lo ocurrido en su momento.
+- Esta excepción no cambia la regla: a partir de aquí, un ADR aceptado sigue sin poder modificarse ni borrarse.
 
 ## Épicas e historias de usuario
 
