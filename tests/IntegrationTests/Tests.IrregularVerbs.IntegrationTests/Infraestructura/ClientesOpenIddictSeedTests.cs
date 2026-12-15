@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -123,6 +124,17 @@ namespace Tests.IrregularVerbs.IntegrationTests.Infraestructura
 
             Assert.Contains("\"clientId\":\"irregularverbs\"", configuracion);
             Assert.Contains("\"usePkceWithAuthorizationCodeGrant\":true", configuracion);
+        }
+
+        [Fact]
+        public async Task Swagger_solo_ofrece_el_inicio_de_sesion_interactivo()
+        {
+            using var cliente = factory.CrearCliente();
+
+            using JsonDocument documento = JsonDocument.Parse(await cliente.GetStringAsync("/swagger/api/swagger.json"));
+            JsonElement flujos = documento.RootElement.GetProperty("components").GetProperty("securitySchemes").GetProperty("OAuth2").GetProperty("flows");
+
+            Assert.Equal(["authorizationCode"], flujos.EnumerateObject().Select(f => f.Name));
         }
     }
 }

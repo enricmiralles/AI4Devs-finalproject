@@ -280,7 +280,7 @@ Frontend, identidad, API y hub de SignalR forman un único contenedor de desplie
 | Componente | Responsabilidad |
 |---|---|
 | Frontend Blazor (`IrregularVerbsWeb.Client`) | Páginas de la plataforma (práctica, pruebas, gestión de cursos y rondas). La aplicación web las prerenderiza y las ejecuta en modo Server en la primera visita; después se ejecutan en el navegador como WebAssembly. No accede nunca a la base de datos: usa un servicio por controller de la API. |
-| Identidad | Páginas de cuenta (login, 2FA, recuperación de contraseña) en HTML estático, cookie de sesión de ASP.NET Core Identity y servidor OAuth2/OpenID Connect de OpenIddict, que emite los tokens para sistemas externos y gestiona el login con Google. |
+| Identidad | Páginas de cuenta (login, recuperación y cambio de contraseña) en HTML estático, cookie de sesión de ASP.NET Core Identity y servidor OAuth2/OpenID Connect de OpenIddict, que emite los tokens para sistemas externos y gestiona el login con Google. |
 | API REST (`/api/*`) | Casos de uso de la plataforma como commands y queries de MediatR, con las reglas de negocio, la autorización y el acceso a datos con EF Core. Todas las respuestas usan el mismo envoltorio. |
 | Hub SignalR | Avisa a los clientes conectados de los cambios de los datos que guardan en caché, para que la invaliden. |
 | Base de datos principal (PostgreSQL) | Cuentas y roles (Identity), aplicaciones y tokens de OpenIddict y datos del dominio. |
@@ -392,7 +392,7 @@ flowchart LR
   options.TokenValidationParameters.ValidTypes = [OpenIddictConstants.JsonWebTokenTypes.AccessToken];
   ```
 - **Revocación de sesiones.** Bloquear una cuenta, cambiar o restablecer la contraseña, o cualquier otra acción que renueve el sello de seguridad, cierra las sesiones de esa cuenta. Los refresh tokens se rechazan al instante y la cookie, en la siguiente revalidación (como mucho, 1 minuto). Los access tokens ya emitidos son válidos hasta que caducan.
-- **Protección de las cuentas.** Hay bloqueo temporal tras 5 intentos fallidos (15 minutos, configurable), doble factor opcional con una app TOTP y códigos de recuperación, y cambio de contraseña obligatorio tras un alta con contraseña provisional o tras un restablecimiento. No hay autorregistro: las cuentas las crea quien tiene permiso, y la contraseña provisional la genera el sistema y se envía por correo.
+- **Protección de las cuentas.** Hay bloqueo temporal tras 5 intentos fallidos (15 minutos, configurable) y cambio de contraseña obligatorio tras un alta con contraseña provisional o tras un restablecimiento. No hay autorregistro: las cuentas las crea quien tiene permiso, y la contraseña provisional la genera el sistema y se envía por correo.
 - **Login externo seguro.** Una identidad de Google solo se vincula a una cuenta existente si Google indica que el correo está verificado (`email_verified`). Si no, quien registrara en Google el correo de otra persona podría entrar en su cuenta.
 - **Redirecciones solo locales.** Las direcciones de vuelta (`ReturnUrl`) de las páginas de cuenta se resuelven contra la dirección base y se descartan si no son del propio sitio. Esto evita el *open redirect*, también con trucos como `//otro.com` o `/\otro.com`:
 
@@ -431,6 +431,68 @@ flowchart LR
 
 ### **2.6. Tests**
 
+El proyecto tiene tres niveles de tests. Para cada uno se indica si necesita configuración en `.env.tests` y si hay que arrancar un entorno de Docker.
+
+| Tipo | Proyecto | ¿Necesita `.env.tests`? | ¿Necesita Docker? |
+|---|---|---|---|
+| Unitarios | `tests/UnitTests/Domain` y `tests/UnitTests/Application` | No | No |
+| Integración | `tests/IntegrationTests/Tests.IrregularVerbs.IntegrationTests` | Opcional | Sí (salvo que se use un PostgreSQL existente) |
+| E2E | `tests/E2E/Tests.IrregularVerbs.E2E` | Sí | Sí: hay que levantar el entorno `docker-compose.tests.yml` antes |
+
+Todos los comandos se lanzan desde la raíz del repositorio y requieren el SDK de .NET 10. El fichero `.env.tests` se crea una sola vez copiando `.env.tests.example` y sustituyendo las contraseñas (ver `docs/dev-standards/tests.md`).
+
+**Tests unitarios.** No necesitan configuración ni Docker.
+
+```bash
+dotnet test IrregularVerbs.slnx --filter "Category!=Integration&Category!=E2E"
+```
+
+Para un solo proyecto: `dotnet test tests/UnitTests/Domain/Tests.IrregularVerbs.UnitTests.Domain` (o el de `Application`).
+
+**Tests de integración.** Levantan solos un PostgreSQL (con pgvector) mediante Testcontainers, así que no hay que arrancar ningún entorno a mano. Solo requieren Docker en ejecución. Como alternativa, sin Docker, se puede indicar un PostgreSQL existente en `.env.tests` con la variable `IRREGULARVERBS_TESTS_POSTGRESQL=Host=localhost;Username=postgres;Password=<password>` (con pgvector instalado; el test crea y borra una base de datos temporal).
+
+```bash
+dotnet test tests/IntegrationTests/Tests.IrregularVerbs.IntegrationTests
+```
+
+**Tests E2E.** Prueban la aplicación completa en un navegador real (Playwright), así que la aplicación tiene que estar en marcha antes. Requieren:
+
+1. **`.env.tests`** configurado (las cadenas de conexión, la cuenta administradora y `POSTGRES_PASSWORD` se leen de ahí, y `docker-compose.tests.yml` también).
+2. **Certificado HTTPS de desarrollo**, exportado una vez a `~/.aspnet/https/IrregularVerbsWeb.pfx` (ver "Entorno Docker" en `AGENTS.md`):
+   ```bash
+   dotnet dev-certs https --trust
+   mkdir -p ~/.aspnet/https
+   dotnet dev-certs https -ep ~/.aspnet/https/IrregularVerbsWeb.pfx -p IrregularVerbsDevCert
+   chmod a+r ~/.aspnet/https/IrregularVerbsWeb.pfx
+   ```
+3. **Navegadores de Playwright**, instalados una vez (y tras actualizar el paquete de Playwright):
+   ```bash
+   dotnet build tests/E2E/Tests.IrregularVerbs.E2E
+   pwsh tests/E2E/Tests.IrregularVerbs.E2E/bin/Debug/net10.0/playwright.ps1 install
+   ```
+   Sin PowerShell (Linux), con el Node que trae el paquete:
+   `tests/E2E/Tests.IrregularVerbs.E2E/bin/Debug/net10.0/.playwright/node/linux-x64/node tests/E2E/Tests.IrregularVerbs.E2E/bin/Debug/net10.0/.playwright/package/cli.js install`
+
+Levantar el entorno (aplicación y PostgreSQL, en `https://localhost:7187`, con una base de datos vacía en memoria):
+
+```bash
+docker compose -f docker-compose.tests.yml up -d --build --wait
+```
+
+Ejecutar los tests:
+
+```bash
+dotnet test tests/E2E/Tests.IrregularVerbs.E2E
+```
+
+Parar el entorno (se descartan sus datos, porque la base de datos vive en `tmpfs`):
+
+```bash
+docker compose -f docker-compose.tests.yml down
+```
+
+Este entorno es independiente del de desarrollo (`docker-compose.yml`) y puede estar en marcha a la vez. Más detalle en `docs/dev-standards/tests.md`.
+
 > Describe brevemente algunos de los tests realizados
 
 ---
@@ -449,6 +511,37 @@ flowchart LR
 ---
 
 ## 4. Especificación de la API
+
+### **4.1. Uso de la API con Swagger**
+
+En desarrollo, la documentación interactiva de la API está en **https://localhost:7087/swagger**. Desde ella se puede iniciar sesión con una cuenta de la plataforma y probar los endpoints.
+
+**Iniciar sesión**
+
+1. Abrir https://localhost:7087/swagger y pulsar **Authorize**.
+2. Dejar los valores que ya vienen puestos (`client_id` = `irregularverbs`, `client_secret` vacío y el scope `api` marcado) y pulsar **Authorize**.
+3. Se abre una ventana con el inicio de sesión de la plataforma. Entrar con una cuenta, por ejemplo la administradora (`Autenticacion__UsuarioAdmin` del `.env`). Si el navegador ya tiene la sesión iniciada, este paso se omite.
+4. La ventana se cierra sola y Swagger queda autorizado (**Authorized**). Pulsar **Close**.
+
+**Probar un endpoint**
+
+Desplegarlo y pulsar **Try it out** y **Execute**. Para comprobar la sesión, `GET /api/mi-cuenta` devuelve los datos de la cuenta con la que se ha entrado:
+
+| Respuesta | Significado |
+|---|---|
+| 200 | Correcta |
+| 401 | No hay sesión: repetir **Authorize** |
+| 403 | La cuenta no tiene el perfil necesario (p. ej. `/api/usuarios` exige Administrador) |
+
+**A tener en cuenta**
+
+- Hay que entrar por la dirección HTTPS. Desde `http://localhost:5096/swagger`, **Authorize** falla porque esa dirección de retorno no está registrada.
+- Al recargar la página, Swagger olvida el token. Al pulsar **Authorize** de nuevo no se vuelve a pedir la contraseña si la sesión del navegador sigue abierta.
+- El **Logout** de Swagger solo descarta su token: la sesión de la plataforma sigue abierta en el navegador y la API la acepta también. Para probar sin sesión o con otra cuenta, cerrar antes la sesión en la plataforma.
+
+**Cómo funciona.** Swagger usa la aplicación cliente `irregularverbs`, que la plataforma registra al arrancar. Es un cliente público de OpenIddict con el flujo `authorization_code` y PKCE, por lo que no necesita secreto, y tiene registrada como retorno `/swagger/oauth2-redirect.html`. Con el token que recibe, Swagger añade la cabecera `Authorization: Bearer` a cada llamada.
+
+### **4.2. Endpoints principales**
 
 > Si tu backend se comunica a través de API, describe los endpoints principales (máximo 3) en formato OpenAPI. Opcionalmente puedes añadir un ejemplo de petición y de respuesta para mayor claridad
 

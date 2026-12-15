@@ -11,7 +11,7 @@ cada historia.
 
 | Épica | Objetivo | Historias | Estado |
 |---|---|---|---|
-| [E01 — Acceso y cuentas](E01-acceso-y-cuentas/epica.md) | Que solo entren las personas dadas de alta por un administrador o un profesor, con cuentas locales | 14 | Borrador |
+| [E01 — Acceso y cuentas](E01-acceso-y-cuentas/epica.md) | Que solo entren las personas dadas de alta por un administrador o un profesor, con cuentas locales | 14 | Completada |
 | [E02 — Catálogo de verbos](E02-catalogo-de-verbos/epica.md) | Un catálogo común con formas, traducciones e imágenes | 9 | Borrador |
 | [E03 — Cursos](E03-cursos/epica.md) | Que el profesor organice a sus alumnos en cursos | 13 | Borrador |
 | [E04 — Rondas](E04-rondas/epica.md) | Que el profesor planifique el estudio en rondas | 8 | Borrador |
