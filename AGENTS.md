@@ -60,7 +60,8 @@ dotnet build IrregularVerbs.slnx
 
 `appsettings.json` NO contiene ningún valor sensible: las claves sensibles están vacías (`""`), con un comentario que indica
 que se cargan de User Secrets o de variables de entorno. Estas claves se definen en **User Secrets** del proyecto
-`IrregularVerbsWeb` (`UserSecretsId` en el `.csproj`) o, en Docker, tests y despliegues, como variables de entorno (`:` → `__`):
+`IrregularVerbsWeb` (`UserSecretsId` en el `.csproj`) o, en Docker, tests y despliegues, como variables de entorno (`:` → `__`).
+En Docker (`docker compose`, perfil `Docker` de Visual Studio) salen del fichero `.env`, que se crea a partir de `.env.example`:
 
 | Clave | Contenido |
 |---|---|
@@ -72,6 +73,9 @@ que se cargan de User Secrets o de variables de entorno. Estas claves se definen
 | `Autenticacion:PasswordUsuarioAdmin` | Contraseña inicial de esa cuenta |
 | `Smtp:Usuario` | Usuario del servidor SMTP (solo con `EmailProvider:Provider = SMTP` y `Smtp:RequiereAutenticacion = true`) |
 | `Smtp:Password` | Contraseña de ese usuario (mismas condiciones) |
+| `Smtp:Host` | Servidor SMTP (solo con `EmailProvider:Provider = SMTP`). No es sensible, pero es configuración de secretos: en `.env` (`Smtp__Host`) o, para `dotnet run`, en User Secrets o variable de entorno |
+| `Smtp:EmailFrom` | Dirección remitente de los correos (mismas condiciones que `Smtp:Host`; en `.env` como `Smtp__EmailFrom`) |
+| `Smtp:NombreFrom` | Nombre visible del remitente (opcional). No es sensible y se queda en `appsettings.json` |
 | `Microsoft:Authentication:ClientSecret` | Secreto del login externo con Microsoft (solo si se activa: `Microsoft:Authentication:ClientId`) |
 | `Microsoft:MailSender:ClientSecret` | Secreto de la aplicación de Entra ID que envía el correo (solo con `EmailProvider:Provider = Microsoft`) |
 | `Google:Authentication:ClientId` | Identificador del login externo con Google (solo si se activa; no está en `appsettings.json`) |

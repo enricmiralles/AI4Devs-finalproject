@@ -206,26 +206,26 @@ toca nada. Vale también para la cuenta propia.
 
 **`appsettings.json`** (sin valores sensibles; esos, en "Configuración sensible" de `AGENTS.md`):
 
-| Sección | Para qué | Por defecto |
-|---|---|---|
-| `Server` | `BaseURL`, `Issuer`, `InternalURL`, `InternalAllowUntrustedCertificate`, `ForwardedHeaders` (ver "Direcciones del servidor" en `AGENTS.md`) y `ClientBaseURL` (ver [autenticacion.md](autenticacion.md)) | `https://localhost:7087`; `InternalAllowUntrustedCertificate` `false` (`true` en `appsettings.Development.json`) |
-| `EmailProvider:Provider` | `None`, `Microsoft` (Graph) o `SMTP` | `None` |
-| `Autenticacion` | Ver [autenticacion.md](autenticacion.md) | usuarios locales, sin registro (ADR-T-0004), sin confirmar email |
-| `Microsoft:Authentication` | Login externo con Microsoft (`TenantID`, `ClientId`, `ClientSecret`, `RedirectURL`). Sin `ClientId` no se registra; al activarlo, informar `RedirectURL` (`https://<host>/callback/login/microsoft`) | vacío |
-| `Google:Authentication` | Login externo con Google (`ClientId`, `ClientSecret`, `RedirectURL`); no está en `appsettings.json` | sin definir |
-| `Microsoft:MailSender` | Aplicación de Entra ID que envía el correo por Graph (`Instance`, `TenantID`, `ClientId`, `ClientSecret`, `EmailFrom`); al activarlo, informar `Instance` (`https://login.microsoftonline.com/{0}`) y `EmailFrom` | vacío |
-| `Smtp` | Servidor SMTP (ver abajo); `Usuario` y `Password` sensibles | puerto `587`, `StartTls`, con autenticación |
-| `LogPerformance` | `Success`/`Errors` → `Enabled` y `SaveContent` | correctas sin contenido; errores con contenido |
-| `SignalR:Enabled` | Registra SignalR y el hub `/IrregularVerbsHub` | `true` |
-| `LogsCliente:PeticionesPorMinuto` | Límite de `/api/logs-cliente` (ver [frontend.md](frontend.md)) | `60` |
-| `Version` | Versiones admitidas del cliente WebAssembly (ver [api-cliente.md](api-cliente.md)) | una lista `yyyyMMdd` |
+| Sección | Para qué |
+|---|---|
+| `Server` | `BaseURL`, `Issuer`, `InternalURL`, `InternalAllowUntrustedCertificate`, `ForwardedHeaders` (ver "Direcciones del servidor" en `AGENTS.md`) y `ClientBaseURL` (ver [autenticacion.md](autenticacion.md)) |
+| `EmailProvider:Provider` | `None`, `Microsoft` (Graph) o `SMTP` |
+| `Autenticacion` | Ver [autenticacion.md](autenticacion.md) |
+| `Microsoft:Authentication` | Login externo con Microsoft (`TenantID`, `ClientId`, `ClientSecret`, `RedirectURL`). Sin `ClientId` no se registra; al activarlo, informar `RedirectURL` (`https://<host>/callback/login/microsoft`) |
+| `Google:Authentication` | Login externo con Google (`ClientId`, `ClientSecret`, `RedirectURL`); no está en `appsettings.json` |
+| `Microsoft:MailSender` | Aplicación de Entra ID que envía el correo por Graph (`Instance`, `TenantID`, `ClientId`, `ClientSecret`, `EmailFrom`); al activarlo, informar `Instance` (`https://login.microsoftonline.com/{0}`) y `EmailFrom` |
+| `Smtp` | Servidor SMTP (ver abajo); `Usuario` y `Password` sensibles; `Host` y `EmailFrom` son configuración de secretos (ver [AGENTS.md](../../AGENTS.md)) |
+| `LogPerformance` | `Success`/`Errors` → `Enabled` y `SaveContent` |
+| `SignalR:Enabled` | Registra SignalR y el hub `/IrregularVerbsHub` |
+| `LogsCliente:PeticionesPorMinuto` | Límite de `/api/logs-cliente` (ver [frontend.md](frontend.md)) |
+| `Version` | Versiones admitidas del cliente WebAssembly (ver [api-cliente.md](api-cliente.md)) |
 
 **Correo.** `IEmailClient` (en `IrregularVerbs.Application/Interfaces`, implementado en `IrregularVerbs.Infrastructure/Mail`)
 depende de `EmailProvider:Provider`; con `None` no se envía nada:
 - `Microsoft`: Microsoft Graph (`MsGraphEmailSender`) con `client_credentials` de la aplicación de `Microsoft:MailSender`.
 - `SMTP`: `SmtpEmailSender` (MailKit), sección `Smtp` (`SmtpSettings`): `Host`, `Port`, `Seguridad` (`StartTls`,
   `SslOnConnect`, `StartTlsWhenAvailable`, `Auto` o `None`, este último solo para pruebas locales), `RequiereAutenticacion`,
-  `EmailFrom`, `NombreFrom` y `TimeoutSegundos`. `Usuario` y `Password` van en User Secrets o `.env` (`Smtp__Usuario`,
+  `EmailFrom`, `NombreFrom` y `TimeoutSegundos`. `Host` y `EmailFrom` van en `.env` (`Smtp__Host`, `Smtp__EmailFrom`) o en User Secrets, y `NombreFrom` es opcional. `Usuario` y `Password` van en User Secrets o `.env` (`Smtp__Usuario`,
   `Smtp__Password`) y no se piden con `RequiereAutenticacion = false`. `ComprobarConfiguracionObligatoria` impide arrancar si
   falta algo.
 

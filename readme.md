@@ -105,7 +105,110 @@ Inicialmente únicamente se plantea que cada verbo aparezca como una tarjeta, do
 
 ### **1.4. Instrucciones de instalación:**
 
-***TBD***
+Los comandos se lanzan desde la raíz del repositorio. En Windows, usar PowerShell 7.
+
+#### 1. Requisitos (Linux, Windows y macOS)
+
+- Git, **SDK de .NET 10** y **Docker** con Compose (Docker Desktop en Windows y macOS).
+- VS Code con la extensión C#, o Visual Studio 2026 (Windows) con la carga de trabajo de ASP.NET.
+
+#### 2. Certificado HTTPS (una vez)
+
+```bash
+dotnet dev-certs https --trust
+```
+
+Para ejecutar la web en Docker, además hay que exportarlo. Las configuraciones Docker de VS Code y Visual Studio ya lo hacen.
+
+```bash
+# Linux / macOS
+mkdir -p ~/.aspnet/https
+dotnet dev-certs https -ep ~/.aspnet/https/IrregularVerbsWeb.pfx -p IrregularVerbsDevCert
+chmod a+r ~/.aspnet/https/IrregularVerbsWeb.pfx
+```
+
+```powershell
+# Windows
+dotnet dev-certs https -ep "$env:USERPROFILE\.aspnet\https\IrregularVerbsWeb.pfx" -p IrregularVerbsDevCert
+```
+
+#### 3. Configuración
+
+| Origen | Contenido | Se usa en |
+|---|---|---|
+| `appsettings.json` y `appsettings.Development.json` | Valores no sensibles; normalmente no se tocan | Siempre |
+| `.env` (raíz, ignorado por git) | Valores sensibles; claves con `__` y **sin comillas** | Docker (web y BD) y hot reload local de VS Code |
+| User Secrets | Valores sensibles; claves con `:` | `dotnet run` y perfil `https` de Visual Studio |
+
+**`.env`** (necesario también si solo la BD está en Docker):
+
+```bash
+cp .env.example .env
+```
+
+Hay que rellenar:
+
+- `POSTGRES_PASSWORD`, con la misma contraseña en las dos cadenas de conexión.
+- `Autenticacion__UsuarioAdmin` (un email) y `Autenticacion__PasswordUsuarioAdmin`.
+- El correo (ver más abajo).
+
+**User Secrets** (solo para ejecutar con el SDK):
+
+```bash
+cd src/IrregularVerbsWeb
+dotnet user-secrets set 'ConnectionStrings:DefaultConnection' 'Host=localhost;Port=15432;Database=IrregularVerbsWeb;Username=postgres;Password=<password>'
+dotnet user-secrets set 'ConnectionStrings:LogConnection' 'Host=localhost;Port=15432;Database=IrregularVerbsWebLogs;Username=postgres;Password=<password>'
+dotnet user-secrets set 'Autenticacion:UsuarioAdmin' '<email>'
+dotnet user-secrets set 'Autenticacion:PasswordUsuarioAdmin' '<password>'
+```
+
+**Correo (obligatorio elegir una opción).** El proveedor por defecto es SMTP y la aplicación no arranca si le faltan datos:
+
+| Opción | Claves (formato `.env`; en User Secrets, `:` en lugar de `__`) |
+|---|---|
+| Con SMTP | `Smtp__Host`, `Smtp__EmailFrom`, `Smtp__Usuario`, `Smtp__Password` |
+| Sin correo | `EmailProvider__Provider=None` y `Autenticacion__ConfirmarEmail__RequiereConfirmarEmail=false` |
+
+El resto de claves (login externo, Microsoft Graph, certificados de `Production`) está en "Configuración sensible" de `AGENTS.md`.
+
+#### 4. Ejecución
+
+La aplicación queda en **https://localhost:7087**. Al arrancar crea las bases de datos, aplica las migraciones y da de alta la cuenta administradora. Solo puede estar en marcha un modo a la vez, porque comparten puertos.
+
+**Terminal**
+
+```bash
+# Todo en Docker
+docker compose up -d --build --wait
+```
+
+```bash
+# Web con el SDK y BD en Docker
+docker compose up -d --wait db
+cd src/IrregularVerbsWeb
+dotnet watch run --launch-profile https   # o `dotnet run`, sin hot reload
+```
+
+Para parar los contenedores: `docker compose down` (conserva la BD; con `--volumes` la borra).
+
+**VS Code** (*Run and Debug*, F5)
+
+| Configuración | Web | Hot reload |
+|---|---|---|
+| `Local: IrregularVerbs hot reload (dotnet watch) + BD Docker` | SDK local, lee `.env` | Sí |
+| `Docker: IrregularVerbs hot reload (dotnet watch)` | Contenedor | Sí |
+| `Docker: IrregularVerbs PostgreSQL (web + db)` | Contenedor | No |
+
+> La configuración `Local` usa un script `bash`. En Windows, lanzar `dotnet watch` desde la terminal (con User Secrets) o usar la de Docker.
+
+**Visual Studio (Windows).** Abrir `IrregularVerbs.slnx`, con `IrregularVerbsWeb` como proyecto de inicio. Al compilar en Debug se levanta la BD automáticamente.
+
+- Perfil **`https`**: web local, con User Secrets.
+- Perfil **`Docker`**: web en contenedor, con `.env`.
+
+#### 5. Comprobación
+
+Entrar con la cuenta administradora. Si la aplicación no arranca, el log indica qué clave de configuración falta.
 
 ## 2. Arquitectura del Sistema
 

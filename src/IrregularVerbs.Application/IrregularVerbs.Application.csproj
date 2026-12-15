@@ -19,7 +19,7 @@
     <!-- Los handlers de Identity usan SignInManager, IEmailSender<>, DataProtection y WebUtilities. -->
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <!-- TransactionResult e IGenericApplicationDbContext usan las transacciones de EF Core. -->
-    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.14" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
   </ItemGroup>
 
   <ItemGroup>

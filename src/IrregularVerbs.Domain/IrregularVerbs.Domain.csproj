@@ -17,7 +17,7 @@
 	<ItemGroup>
 		<!-- DomainEventNotification implementa INotification de MediatR. -->
 		<PackageReference Include="MediatR" Version="14.2.0" />
-		<PackageReference Include="Microsoft.Extensions.Identity.Stores" Version="10.0.14" />
+		<PackageReference Include="Microsoft.Extensions.Identity.Stores" Version="10.0.16" />
 	</ItemGroup>
 
   <ItemGroup>
