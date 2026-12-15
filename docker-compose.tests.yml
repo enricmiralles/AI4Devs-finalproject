@@ -65,6 +65,10 @@ services:
       # Igual que docker-compose.yml: el servidor se llama a sí mismo por 8081 y no confía en el certificado de desarrollo.
       Server__InternalURL: "https://localhost:8081"
       Server__InternalAllowUntrustedCertificate: "true"
+      # Sin proveedor de correo real: NoEmailSender (IEmailClient) e IdentityNoOpEmailSender, inyectados en Program.cs.
+      # No se envía ningún correo. Sin proveedor real la app no arranca si exige confirmar el correo, así que se desactiva.
+      EmailProvider__Provider: "None"
+      Autenticacion__ConfirmarEmail__RequiereConfirmarEmail: "false"
     ports:
       - "7187:8081" # https://localhost:7187 (coincide con Server__BaseURL y con E2E_BASE_URL por defecto)
       - "5196:8080"
