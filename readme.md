@@ -280,7 +280,7 @@ Frontend, identidad, API y hub de SignalR forman un único contenedor de desplie
 | Componente | Responsabilidad |
 |---|---|
 | Frontend Blazor (`IrregularVerbsWeb.Client`) | Páginas de la plataforma (práctica, pruebas, gestión de cursos y rondas). La aplicación web las prerenderiza y las ejecuta en modo Server en la primera visita; después se ejecutan en el navegador como WebAssembly. No accede nunca a la base de datos: usa un servicio por controller de la API. |
-| Identidad | Páginas de cuenta (login, 2FA, recuperación de contraseña) en HTML estático, cookie de sesión de ASP.NET Core Identity y servidor OAuth2/OpenID Connect de OpenIddict, que emite los tokens para sistemas externos y gestiona el login con Google. |
+| Identidad | Páginas de cuenta (login, recuperación y cambio de contraseña) en HTML estático, cookie de sesión de ASP.NET Core Identity y servidor OAuth2/OpenID Connect de OpenIddict, que emite los tokens para sistemas externos y gestiona el login con Google. |
 | API REST (`/api/*`) | Casos de uso de la plataforma como commands y queries de MediatR, con las reglas de negocio, la autorización y el acceso a datos con EF Core. Todas las respuestas usan el mismo envoltorio. |
 | Hub SignalR | Avisa a los clientes conectados de los cambios de los datos que guardan en caché, para que la invaliden. |
 | Base de datos principal (PostgreSQL) | Cuentas y roles (Identity), aplicaciones y tokens de OpenIddict y datos del dominio. |
@@ -392,7 +392,7 @@ flowchart LR
   options.TokenValidationParameters.ValidTypes = [OpenIddictConstants.JsonWebTokenTypes.AccessToken];
   ```
 - **Revocación de sesiones.** Bloquear una cuenta, cambiar o restablecer la contraseña, o cualquier otra acción que renueve el sello de seguridad, cierra las sesiones de esa cuenta. Los refresh tokens se rechazan al instante y la cookie, en la siguiente revalidación (como mucho, 1 minuto). Los access tokens ya emitidos son válidos hasta que caducan.
-- **Protección de las cuentas.** Hay bloqueo temporal tras 5 intentos fallidos (15 minutos, configurable), doble factor opcional con una app TOTP y códigos de recuperación, y cambio de contraseña obligatorio tras un alta con contraseña provisional o tras un restablecimiento. No hay autorregistro: las cuentas las crea quien tiene permiso, y la contraseña provisional la genera el sistema y se envía por correo.
+- **Protección de las cuentas.** Hay bloqueo temporal tras 5 intentos fallidos (15 minutos, configurable) y cambio de contraseña obligatorio tras un alta con contraseña provisional o tras un restablecimiento. No hay autorregistro: las cuentas las crea quien tiene permiso, y la contraseña provisional la genera el sistema y se envía por correo.
 - **Login externo seguro.** Una identidad de Google solo se vincula a una cuenta existente si Google indica que el correo está verificado (`email_verified`). Si no, quien registrara en Google el correo de otra persona podría entrar en su cuenta.
 - **Redirecciones solo locales.** Las direcciones de vuelta (`ReturnUrl`) de las páginas de cuenta se resuelven contra la dirección base y se descartan si no son del propio sitio. Esto evita el *open redirect*, también con trucos como `//otro.com` o `/\otro.com`:
 
