@@ -75,7 +75,7 @@ En Docker (`docker compose`, perfil `Docker` de Visual Studio) salen del fichero
 | `Smtp:Password` | Contraseña de ese usuario (mismas condiciones) |
 | `Smtp:Host` | Servidor SMTP (solo con `EmailProvider:Provider = SMTP`). No es sensible, pero es configuración de secretos: en `.env` (`Smtp__Host`) o, para `dotnet run`, en User Secrets o variable de entorno |
 | `Smtp:EmailFrom` | Dirección remitente de los correos (mismas condiciones que `Smtp:Host`; en `.env` como `Smtp__EmailFrom`) |
-| `Smtp:NombreFrom` | Nombre visible del remitente (opcional). No es sensible y se queda en User Secrets |
+| `Smtp:NombreFrom` | Nombre visible del remitente (opcional). No es sensible y se queda en `appsettings.json` |
 | `Microsoft:Authentication:ClientSecret` | Secreto del login externo con Microsoft (solo si se activa: `Microsoft:Authentication:ClientId`) |
 | `Microsoft:MailSender:ClientSecret` | Secreto de la aplicación de Entra ID que envía el correo (solo con `EmailProvider:Provider = Microsoft`) |
 | `Google:Authentication:ClientId` | Identificador del login externo con Google (solo si se activa; no está en `appsettings.json`) |
