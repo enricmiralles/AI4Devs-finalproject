@@ -504,11 +504,13 @@ Este entorno es independiente del de desarrollo (`docker-compose.yml`) y puede e
 Modelo completo de la herramienta, incluidas las épicas aplazadas (mantenimiento del catálogo, E12, y gestión de
 cursos, E13): en la primera fase las mismas tablas se llenan con la precarga (catálogo fijo y curso de pruebas). La
 base de datos es PostgreSQL con dos contextos de EF Core: `DbContext` (seguridad y dominio) y `LogDbContext` (logs).
-Las entidades de seguridad (Identity y OpenIddict) se muestran con el mínimo detalle.
+El diagrama solo muestra el dominio y, de la seguridad, la cuenta (`Usuario`) y su relación con los perfiles
+(`UsuarioRol`). El resto de tablas de Identity y OpenIddict (roles, claims, logins externos, tokens, clientes OAuth) y
+las de logs (`LogDbContext`) no se representan: se describen en la sección 3.2.
 
 ```mermaid
 erDiagram
-    %% ---------- Seguridad (Identity + OpenIddict), detalle mínimo ----------
+    %% ---------- Cuentas (Identity), detalle mínimo ----------
     Usuario {
         int Id PK
         string UserName UK "correo en minúsculas"
@@ -524,56 +526,9 @@ erDiagram
         int AccessFailedCount
         bool EmailConfirmed
     }
-    Rol {
-        int Id PK
-        string Name UK "Administrador, Profesor"
-    }
     UsuarioRol {
         int UserId PK, FK
-        int RoleId PK, FK
-    }
-    UsuarioLoginExterno {
-        string LoginProvider PK "Google (E10)"
-        string ProviderKey PK
-        int UserId FK
-    }
-    UsuarioToken {
-        int UserId PK, FK
-        string LoginProvider PK
-        string Name PK "enlaces vigentes"
-        string Value
-    }
-    UsuarioClaim {
-        int Id PK
-        int UserId FK
-        string ClaimType
-        string ClaimValue
-    }
-    RolClaim {
-        int Id PK
-        int RoleId FK
-        string ClaimType
-        string ClaimValue
-    }
-    OpenIddictApplication {
-        string Id PK
-        string ClientId UK
-    }
-    OpenIddictScope {
-        string Id PK
-        string Name UK "api"
-    }
-    OpenIddictAuthorization {
-        string Id PK
-        string ApplicationId FK
-        string Subject "id del usuario"
-    }
-    OpenIddictToken {
-        string Id PK
-        string ApplicationId FK
-        string AuthorizationId FK
-        string Subject "id del usuario"
-        string ReferenceId UK
+        int RoleId PK, FK "AspNetRoles: Administrador, Profesor"
     }
 
     %% ---------- Catálogo de verbos (E02, E12) ----------
@@ -677,14 +632,6 @@ erDiagram
 
     %% ---------- Relaciones ----------
     Usuario ||--o{ UsuarioRol : "tiene"
-    Rol ||--o{ UsuarioRol : "asignado en"
-    Rol ||--o{ RolClaim : "tiene"
-    Usuario ||--o{ UsuarioClaim : "tiene"
-    Usuario ||--o{ UsuarioLoginExterno : "vincula"
-    Usuario ||--o{ UsuarioToken : "guarda"
-    OpenIddictApplication ||--o{ OpenIddictAuthorization : "concede"
-    OpenIddictApplication ||--o{ OpenIddictToken : "emite"
-    OpenIddictAuthorization ||--o{ OpenIddictToken : "agrupa"
 
     Verbo ||--|{ FormaVerbo : "tiene 3"
     Verbo ||--|{ TraduccionVerbo : "tiene 1..n"
@@ -707,34 +654,6 @@ erDiagram
     Prueba ||--|{ PruebaVerbo : "contiene"
     Verbo ||--o{ PruebaVerbo : "preguntado en"
     PruebaVerbo ||--o{ RespuestaPrueba : "se responde con"
-```
-
-`LogDbContext` (sin relaciones con el resto; el usuario se guarda como texto, sin FK):
-
-```mermaid
-erDiagram
-    MensajeLog {
-        bigint Id PK
-        timestamp Fecha "hora local"
-        smallint Tipo "TipoAviso"
-        string Mensaje
-        string Usuario "nullable, UserName"
-    }
-    EstadisticaUso {
-        bigint Id PK
-        timestamp Fecha "hora local"
-        string Path "sin consulta ni fragmento"
-        string Usuario "nullable, UserName"
-    }
-    LogAccion {
-        bigint Id PK
-        string RequestID "requestId de la respuesta"
-        string Accion "command o query"
-        timestamp Date "hora local"
-        double Miliseconds "nullable"
-        string Error "nullable"
-        string User "nullable, UserName"
-    }
 ```
 
 ### **3.2. Descripción de entidades principales:**
