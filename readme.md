@@ -535,6 +535,7 @@ erDiagram
     Verbo {
         int Id PK
         bool Activo "default true"
+        string Imagen "nullable, fichero en el servidor web"
         timestamptz FechaModificacion
         string ModificadoPor "UserName, sin FK"
     }
@@ -550,13 +551,6 @@ erDiagram
         int VerboId FK
         smallint Orden "UK con VerboId; 1 = la que se muestra"
         string Texto "max 100; UK lower con VerboId"
-    }
-    ImagenVerbo {
-        int VerboId PK, FK
-        string ContentType "image/png, image/jpeg, image/webp"
-        bytea Contenido
-        string Hash "versión para la caché del navegador"
-        timestamptz FechaModificacion
     }
 
     %% ---------- Cursos (E03, E13) ----------
@@ -635,7 +629,6 @@ erDiagram
 
     Verbo ||--|{ FormaVerbo : "tiene 3"
     Verbo ||--|{ TraduccionVerbo : "tiene 1..n"
-    Verbo ||--o| ImagenVerbo : "tiene 0..1"
 
     Usuario ||--o{ Curso : "es profesor de"
     Curso ||--o{ CursoAlumno : "matricula"
@@ -705,11 +698,12 @@ E12 lo mantiene el administrador.
 |---|---|---|---|
 | `Id` | `int` | PK | |
 | `Activo` | `bool` | default `true` | Un verbo desactivado no se puede añadir a las rondas; las ya empezadas lo conservan (E12-HU06). |
+| `Imagen` | `varchar(200)` | *nullable* | Nombre del fichero de la imagen opcional (como máximo una por verbo); `null` si no tiene. Ver «Imágenes de los verbos». |
 | `FechaModificacion` | `timestamptz` | | Último cambio (precarga o E12). |
 | `ModificadoPor` | `varchar(256)` | *nullable* | `UserName` de quien lo cambió, sin FK (trazabilidad de usuario); `null` en la precarga. |
 
-- Relaciones: 1:3 con `FormaVerbo`, 1:N (al menos una) con `TraduccionVerbo`, 1:0..1 con `ImagenVerbo` (las tres en
-  cascada al borrar el verbo), y N:M con `Ronda` a través de `RondaVerbo`.
+- Relaciones: 1:3 con `FormaVerbo`, 1:N (al menos una) con `TraduccionVerbo` (las dos en cascada al
+  borrar el verbo), y N:M con `Ronda` a través de `RondaVerbo`.
 - El infinitivo es único: índice único de expresión sobre `FormasVerbo` (`lower("Palabra1")`, `lower(coalesce("Palabra2", ''))`)
   filtrado por `Forma = Infinitivo`.
 - Solo se borra un verbo que no está en ninguna ronda (FK `Restrict` desde `RondaVerbo`).
@@ -733,15 +727,13 @@ E12 lo mantiene el administrador.
 | `Orden` | `smallint` | único (`VerboId`, `Orden`) | La de `Orden = 1` es la que se muestra como respuesta correcta y como pista. |
 | `Texto` | `varchar(100)` | único (`VerboId`, `lower("Texto")`) | Sin traducciones repetidas en el mismo verbo. |
 
-**`ImagenVerbo` (`ImagenesVerbo`)** — imagen opcional del verbo (como máximo una).
-
-| Atributo | Tipo | Restricciones | Descripción |
-|---|---|---|---|
-| `VerboId` | `int` | PK, FK → `Verbos.Id` (cascada) | Relación 1:0..1. |
-| `ContentType` | `varchar(50)` | | Formato admitido (`image/png`, `image/jpeg`, `image/webp`...). |
-| `Contenido` | `bytea` | tamaño máximo validado al subirla | Fichero de la imagen. Se guarda en la BD para que la precarga y las subidas de E12 sigan el mismo camino. |
-| `Hash` | `varchar(64)` | | Huella del contenido, usada como versión en la URL de la imagen (caché del navegador). |
-| `FechaModificacion` | `timestamptz` | | |
+**Imágenes de los verbos** — no se guardan en la base de datos.
+- Son ficheros que se almacenan en el servidor web (el frontal) y que los clientes descargan con llamadas
+  independientes, fuera de las respuestas de la API. La base de datos solo guarda su nombre en `Verbos.Imagen`.
+- Las imágenes del catálogo precargado llegan con la propia versión de la plataforma; con E12, las que sube el
+  administrador se guardan en la misma ubicación (formatos habituales y tamaño máximo, validados al subirla).
+- Cada cambio de imagen usa un nombre de fichero nuevo, para que el navegador no muestre una copia antigua de su caché, y
+  al cambiarla o quitarla se borra el fichero anterior.
 
 #### Cursos (E03, E13)
 
