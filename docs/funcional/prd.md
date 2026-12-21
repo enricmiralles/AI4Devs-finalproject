@@ -4,7 +4,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.21 |
+| Versión | 0.22 |
 | Estado | Borrador |
 | Responsable de producto | Enric Miralles |
 | Última actualización | 2026-12-21 |
@@ -242,6 +242,8 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 - Hacer pruebas en las rondas que ya no están activas.
 - Consultar más tarde el detalle de las pruebas ya hechas (solo se ve al terminar la prueba) y gráficas de evolución. Es una mejora futura.
 - El tiempo dedicado y los verbos que más falla cada alumno o el curso. Son deseables para una versión posterior.
+- Practicar solo los verbos en los que el alumno se ha equivocado en una prueba («practicar errores»). Es una posible
+  mejora futura.
 - Avisar en tiempo real a los alumnos conectados de que una ronda deja de estar activa: queda para una épica posterior al MVP (E11).
 - Gamificación, rankings, notificaciones y recordatorios, exportación de notas, repetición espaciada, vocabulario que
   no sean verbos irregulares, otros idiomas y una aplicación nativa.
@@ -343,3 +345,4 @@ historia.
 | 0.19 | 2026-12-21 | El mantenimiento del catálogo se aplaza: en una primera fase el catálogo es fijo y precargado (E02), y su consulta y edición pasan a la nueva E12, después de E09 y antes de E10, junto con las rondas que se quedan sin verbos y el recálculo de las pruebas al modificar un verbo | [ADR-N-0025](adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado) |
 | 0.20 | 2026-12-21 | La gestión de cursos se aplaza: en una primera fase hay un curso de pruebas con alumnos de pruebas, cuyo profesor es la cuenta administradora inicial (E03), y la gestión de cursos pasa a la nueva E13, después de E12 y antes de E10, junto con los cursos pasados del alumno | [ADR-N-0026](adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas) |
 | 0.21 | 2026-12-21 | El catálogo precargado trae las imágenes de los verbos que la tienen, con la propia versión; la imagen sigue siendo opcional | [ADR-N-0025](adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado) |
+| 0.22 | 2026-12-21 | Practicar solo los verbos fallados en una prueba queda fuera de alcance, como posible mejora futura | — |
