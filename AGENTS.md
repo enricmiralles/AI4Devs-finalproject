@@ -39,7 +39,7 @@ fichero de instrucciones:
 |---|---|
 | [docs/dev-standards/backend.md](docs/dev-standards/backend.md) | Dominio, aplicación (CQRS, autorización, eventos de dominio), persistencia y EF Core, administración de usuarios y roles, configuración de `appsettings.json`, CORS, Swagger, rama de referencia con los agregados de demostración |
 | [docs/dev-standards/autenticacion.md](docs/dev-standards/autenticacion.md) | Autenticación y cuentas de usuario: cookie y JWT bearer, login externo, OpenIddict (clientes, scopes, PKCE, consentimiento), claims de la persona, revocación de sesiones, configuración de las cuentas (sección `Autenticacion`), 2FA, redirecciones de las páginas de cuenta y nombre de usuario |
-| [docs/dev-standards/frontend.md](docs/dev-standards/frontend.md) | Cliente Blazor: modos de render, errores y navegación del cliente, modales y pestañas, `PersistentState`/`StreamRendering` |
+| [docs/dev-standards/frontend.md](docs/dev-standards/frontend.md) | Cliente Blazor: modos de render, errores y navegación del cliente, estilos (Tailwind CSS en tres capas) y componentes de interfaz, modales y pestañas, `PersistentState`/`StreamRendering` |
 | [docs/dev-standards/api-cliente.md](docs/dev-standards/api-cliente.md) | Comunicación entre el cliente y la API: servicios del cliente (`ApiServiceBase`), DTO compartidos como modelo de los formularios, validación con DataAnnotations, envoltorio `RespuestaApi<T>`/`RespuestaApi`, tratamiento de errores (`ValidationException`, `FiltroErroresApi`, códigos HTTP) y versión del cliente |
 | [docs/dev-standards/localizacion.md](docs/dev-standards/localizacion.md) | Textos e idioma: recursos `.resx` (`Textos`, `Auth`, `Errores`) en español y catalán, claves con `nameof`, resolución de la cultura (servidor y WebAssembly), idioma de la API (`X-Idioma`) y errores de Identity traducidos |
 | [docs/dev-standards/tests.md](docs/dev-standards/tests.md) | Proyectos de test (unit, integración, E2E), categorías, factoría de integración, Playwright y comandos |
@@ -55,6 +55,10 @@ Build / restore (desde la raíz del repo o desde `src/`):
 dotnet restore IrregularVerbs.slnx
 dotnet build IrregularVerbs.slnx
 ```
+
+Compilar `IrregularVerbsWeb` requiere **Node.js** (npm): el build genera el CSS con Tailwind (`Estilos/app.css` →
+`wwwroot/app.css`, fichero generado e ignorado por git) y la primera vez instala sus dependencias (`npm ci`). Ver "Estilos y
+componentes de la interfaz" en `docs/dev-standards/frontend.md`.
 
 ### Configuración sensible (User Secrets)
 
@@ -138,7 +142,8 @@ docker compose down                    # conserva la BD; con --volumes la borra
 - **Hot reload en Docker (VS Code)**: configuración `Docker: IrregularVerbs hot reload (dotnet watch)` (o la tarea
   `docker: iniciar hot reload`, sin depurador). Combina `docker-compose.yml` con `docker-compose.watch.yml`, que ejecuta la
   app con `dotnet watch` sobre `src/` montado en solo lectura; la recarga del navegador se publica en `localhost:5098`.
-  Sustituye al modo normal (mismo contenedor y puertos).
+  Sustituye al modo normal (mismo contenedor y puertos). El contenedor no compila el CSS de Tailwind: usa el que se genera en
+  el equipo al compilar o con `npm run css:watch` desde `src/IrregularVerbsWeb`, que lo regenera al guardar.
 - **Visual Studio**: perfil `Docker` de `launchSettings.json`. Antes de compilar (solo en Visual Studio, en Debug), el target
   `IniciarEntornoDocker` de `IrregularVerbsWeb.csproj` exporta el certificado y levanta `db`.
 - Los entornos de VS Code y de Visual Studio no pueden estar activos a la vez (mismos puertos y mismo nombre de contenedor).
@@ -193,8 +198,10 @@ src/
   IrregularVerbs.Idioma/            Localización basada en .resx (Textos, Auth, Errores) — recursos ca + por defecto (es)
   IrregularVerbs.Shared/            Enums/excepciones transversales sin otras dependencias (`Rol`, `Politicas`, TipoAviso,
                                EntidadSincronizada, *Exception)
-  IrregularVerbsWeb/                 Host del servidor: Program.cs, componentes Razor de Identity, Controllers, wwwroot
-  IrregularVerbsWeb.Client/          Cliente Blazor WebAssembly: Pages, Layout, Services (ApiServiceBase + un servicio por controller)
+  IrregularVerbsWeb/                 Host del servidor: Program.cs, componentes Razor de Identity, Controllers, wwwroot,
+                               Estilos (CSS con Tailwind en tres capas)
+  IrregularVerbsWeb.Client/          Cliente Blazor WebAssembly: Pages, Layout, Componentes (interfaz reutilizable), Services
+                               (ApiServiceBase + un servicio por controller)
 tests/                        Ver `docs/dev-standards/tests.md`
   UnitTests/Domain/Tests.IrregularVerbs.UnitTests.Domain/
   UnitTests/Application/Tests.IrregularVerbs.UnitTests.Application/   (referencia también Domain, Idioma e Infrastructure)

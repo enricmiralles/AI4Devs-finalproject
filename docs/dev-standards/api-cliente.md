@@ -25,8 +25,8 @@ cambios (ver "Sincronización de la caché entre clientes" en [frontend.md](fron
 **Formularios, DTO y validación.** Los formularios del cliente NO definen sus propias clases de modelo: usan como modelo
 el DTO de `IrregularVerbs.DTO` que el controller recibe como entrada (`[FromBody]` o `[FromQuery]`), de modo que cliente y
 servidor comparten las mismas clases y reglas. En `main` los ejemplos son los formularios de cuentas (`CrearUsuarioRequest`,
-`RegisterInputModel`); el de un CRUD completo con DTO, DataAnnotations con recursos y formulario en `ModalBootstrap`
-(`GuardarClienteRequest`, `GuardarTareaRequest` y las páginas `Clientes` y `Tareas`) está en la rama
+`RegisterInputModel`); el de un CRUD completo con DTO, DataAnnotations con recursos y formulario en un modal (`ModalBootstrap` en esa rama, el
+equivalente de `Modal`) (`GuardarClienteRequest`, `GuardarTareaRequest` y las páginas `Clientes` y `Tareas`) está en la rama
 [`Estructura-código-inicial---Carga-brownfield`](https://github.com/enricmiralles/AI4Devs-finalproject/tree/Estructura-c%C3%B3digo-inicial---Carga-brownfield) (ver
 "Rama de referencia con los agregados de demostración" en [backend.md](backend.md#rama-de-referencia-con-los-agregados-de-demostración)).
 - Cada propiedad del DTO declara `[Display(Name = nameof(<Recurso>.<Clave>), ResourceType = typeof(<Recurso>))]` con el
@@ -34,7 +34,8 @@ servidor comparten las mismas clases y reglas. En `main` los ejemplos son los fo
   `ErrorMessageResourceName = nameof(Errores.<Clave>)` y `ErrorMessageResourceType = typeof(Errores)`, siempre con
   referencias fuertemente tipadas (`nameof`, `typeof`), nunca con cadenas (ver `CrearUsuarioRequest`, `RegisterInputModel`).
 - Los formularios usan `<EditForm Model=...>` con `<DataAnnotationsValidator />`, `OnValidSubmit` y un `<ValidationMessage>`
-  por campo (ver el alta de cuenta en `Usuarios.razor`). Si el botón de enviar queda fuera del `EditForm` (pie de un modal,
+  por campo, que pintan los componentes `CampoTexto` y `CampoCasilla` (ver "Estilos y componentes de la interfaz" en
+  [frontend.md](frontend.md) y el alta de cuenta en `Usuarios.razor`). Si el botón de enviar queda fuera del `EditForm` (pie de un modal,
   final de la página), se le da al `EditForm` un `id` y el botón lo envía con `form="<id>"`; si además hay que validar a
   mano, se usa `EditForm EditContext=...` y el botón llama a `contexto.Validate()` antes de enviar.
 - Los servicios del cliente que envían un DTO por `POST`/`PUT` (y los que lo pasan como consulta por `GET`) reciben el DTO

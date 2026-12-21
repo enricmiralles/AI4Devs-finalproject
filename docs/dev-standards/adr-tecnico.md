@@ -17,6 +17,7 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-T-0005](#adr-t-0005-estado-de-la-cuenta-activainactiva-separado-del-bloqueo-de-identity) | Estado de la cuenta (activa/inactiva) separado del bloqueo de Identity | 2026-12-13 | Aceptada |
 | [ADR-T-0006](#adr-t-0006-los-enlaces-de-los-correos-se-construyen-con-serverbaseurl-no-con-el-host-de-la-petición) | Los enlaces de los correos se construyen con `Server:BaseURL`, no con el host de la petición | 2026-12-13 | Aceptada |
 | [ADR-T-0007](#adr-t-0007-el-bloqueo-indefinido-del-administrador-se-sustituye-por-la-cuenta-inactiva) | El bloqueo indefinido del administrador se sustituye por la cuenta inactiva | 2026-12-13 | Aceptada |
+| [ADR-T-0008](#adr-t-0008-tailwind-css-compilado-con-npm-en-lugar-de-bootstrap-con-los-estilos-en-tres-capas) | Tailwind CSS compilado con npm en lugar de Bootstrap, con los estilos en tres capas | 2026-12-21 | Aceptada |
 
 ## Decisiones
 
@@ -498,6 +499,48 @@ cuenta inactiva sean situaciones distintas (RN2), y el listado de la historia no
   `UsuariosController`, migración `BloqueoIndefinidoAInactiva`.
 - Relacionadas: [ADR-T-0005](#adr-t-0005-estado-de-la-cuenta-activainactiva-separado-del-bloqueo-de-identity).
 - Documentado en: "Administración de usuarios y roles" de `docs/dev-standards/backend.md`.
+
+## ADR-T-0008: Tailwind CSS compilado con npm en lugar de Bootstrap, con los estilos en tres capas
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-21
+- **Decisores:** Responsable técnico del proyecto
+
+### Contexto y planteamiento del problema
+
+La interfaz usaba Bootstrap (CSS y JS). El prototipo de Stitch («Irregular Verbs - Propuesta UI (Tailwind)») está hecho con
+Tailwind CSS y se quiere adaptar a él el layout (menú lateral), las páginas de cuenta y «Mi cuenta», y quitar Bootstrap del
+proyecto web. Tailwind genera el CSS a partir de las clases que encuentra en el código, así que hay que decidir cómo se compila:
+el script del CDN que usa Stitch no sirve para producción.
+
+### Opciones consideradas
+
+1. npm y la CLI de Tailwind (v4), que generan el CSS al compilar el proyecto.
+2. El ejecutable standalone de Tailwind, sin Node, descargado con una versión fija al compilar.
+3. El CSS generado a mano con la CLI y subido al repositorio.
+
+### Resultado de la decisión
+
+Opción elegida: «npm y la CLI de Tailwind», porque la versión queda fijada en `package.json` y el CSS se genera en cada
+compilación; el ejecutable standalone obliga a gestionar la descarga para cada sistema operativo, y con el CSS subido al
+repositorio se puede olvidar regenerarlo.
+
+#### Consecuencias de la decisión
+
+- Bueno, porque los estilos se organizan en tres capas (primitivos, semánticos y componentes) y cada una solo lee la anterior.
+- Malo, porque Node.js pasa a ser necesario para compilar, también en la fase de compilación del Dockerfile.
+- Neutral, porque se usa una sola fuente, Inter.
+- Neutral, porque los modales son un componente propio (`Modal`, sustituye a `ModalBootstrap`) y no el diálogo de twblazor,
+  que exigía un `Theme.cs` generado con su herramienta y con sus propias clases para un solo componente.
+
+### Más información
+
+- Sustituye a: —
+- Componentes afectados: `IrregularVerbsWeb` (`Estilos/`, `package.json`, target `CompilarCssTailwind` del `.csproj`,
+  `Dockerfile`, `wwwroot/fuentes`, `wwwroot/menu-lateral.js`), componentes de `IrregularVerbsWeb.Client/Componentes`, layouts y
+  páginas de cuenta.
+- Relacionadas: [ADR-T-0000](#adr-t-0000-plataforma-net-10-con-blazor-web-app-en-servidor-y-cliente).
+- Documentado en: "Estilos y componentes de la interfaz" de `docs/dev-standards/frontend.md` y "Comandos" de `AGENTS.md`.
 
 ## Plantilla de una decisión
 

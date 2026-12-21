@@ -103,6 +103,8 @@ Los alumnos podrán:
 
 Inicialmente únicamente se plantea que cada verbo aparezca como una tarjeta, donde constarán las 3 formas verbales, la traducción y una imagen asociada a cada verbo para facilitar la memorización.
 
+El diseño de referencia es el prototipo de Stitch «Irregular Verbs - Propuesta UI (Tailwind)»: panel del alumno, práctica, prueba y resultados, páginas de cuenta (inicio de sesión, contraseña olvidada, cuenta pendiente de activación) y «Mi cuenta». La aplicación tiene un menú lateral, que en móvil se abre desde la barra superior, y las páginas de cuenta sin sesión son una tarjeta centrada. Los estilos se escriben con Tailwind CSS en tres capas (valores primitivos, uso semántico y componentes), con una sola fuente (Inter) y sin Bootstrap ([ADR-T-0008](docs/dev-standards/adr-tecnico.md#adr-t-0008-tailwind-css-compilado-con-npm-en-lugar-de-bootstrap-con-los-estilos-en-tres-capas)).
+
 ### **1.4. Instrucciones de instalación:**
 
 Los comandos se lanzan desde la raíz del repositorio. En Windows, usar PowerShell 7.
@@ -110,6 +112,7 @@ Los comandos se lanzan desde la raíz del repositorio. En Windows, usar PowerShe
 #### 1. Requisitos (Linux, Windows y macOS)
 
 - Git, **SDK de .NET 10** y **Docker** con Compose (Docker Desktop en Windows y macOS).
+- **Node.js** con npm, para compilar la web fuera de Docker: el build genera el CSS con Tailwind (la imagen de Docker usa Node 22).
 - VS Code con la extensión C#, o Visual Studio 2026 (Windows) con la carga de trabajo de ASP.NET.
 
 #### 2. Certificado HTTPS (una vez)
@@ -267,6 +270,7 @@ C4Component
 
 - .NET 10 y C# en servidor y cliente. Solución `IrregularVerbs.slnx`.
 - Blazor Web App con modo de render `InteractiveAuto`: prerender en el servidor, interactividad en el servidor (circuito SignalR) mientras se descarga WebAssembly y, después, en el navegador.
+- Tailwind CSS (v4, compilado con su CLI de npm) para los estilos, organizados en tres capas: primitivos, semánticos y componentes.
 - ASP.NET Core Identity (cookie de sesión) y OpenIddict (servidor OAuth2/OpenID Connect y cliente para el login externo).
 - MediatR (CQRS) y EF Core con PostgreSQL 19 y la extensión pgvector (Npgsql).
 - SignalR para los avisos en tiempo real del servidor a los clientes.
@@ -312,8 +316,9 @@ src/
   IrregularVerbs.DTO/             Contratos compartidos por servidor y cliente: DTO con sus validaciones y envoltorio de la API
   IrregularVerbs.Idioma/          Textos traducidos (.resx en español y catalán)
   IrregularVerbs.Shared/          Tipos comunes sin dependencias: roles, políticas, excepciones
-  IrregularVerbsWeb/              Host: Program.cs, controllers /api/*, páginas de cuenta (Identity), OpenIddict, Dockerfile
-  IrregularVerbsWeb.Client/       Frontend Blazor: páginas, layout y servicios que llaman a la API
+  IrregularVerbsWeb/              Host: Program.cs, controllers /api/*, páginas de cuenta (Identity), OpenIddict, Dockerfile,
+                                  Estilos (CSS con Tailwind) y package.json (compilación del CSS)
+  IrregularVerbsWeb.Client/       Frontend Blazor: páginas, layout, componentes de interfaz y servicios que llaman a la API
 tests/
   UnitTests/                      Unit tests del dominio y de la aplicación (xUnit, NSubstitute)
   IntegrationTests/               La app completa sobre un PostgreSQL real (Testcontainers)

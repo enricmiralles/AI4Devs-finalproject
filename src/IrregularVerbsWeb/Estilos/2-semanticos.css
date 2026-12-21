@@ -72,7 +72,7 @@
     --color-aviso-texto: var(--ambar-900);
 
     /* Tipografía */
-    --font-titulos: var(--fuente-plus-jakarta-sans);
+    --font-titulos: var(--fuente-inter);
     --font-texto: var(--fuente-inter);
     --font-codigo: var(--fuente-monoespaciada);
 
@@ -109,16 +109,4 @@
 
     /* Desenfoque */
     --blur-decorativo: var(--desenfoque-grande);
-}
-
-/* Espaciado entre palabras de la tipografía de títulos: Plus Jakarta Sans tiene un espacio muy estrecho (0,18 em) que, en tamaños
-   pequeños y con el interletrado negativo de los títulos, casi junta las palabras. Se compensa en la propia utilidad
-   font-titulos, así que también lo reciben las clases de componente que la aplican con @apply. */
-:root {
-    --espaciado-palabras-titulos: var(--espaciado-palabras-amplio);
-}
-
-@utility font-titulos {
-    font-family: var(--font-titulos);
-    word-spacing: var(--espaciado-palabras-titulos);
 }

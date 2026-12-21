@@ -162,7 +162,7 @@ fuera, `/swagger-info` solo muestra el documento `public` (controllers o accione
 contraseña inicial si hay usuarios locales), editar la cuenta (`EditarUsuarioCommand`: datos, correo y perfiles, ver "Roles"),
 desactivar, reactivar, desbloquear, exigir el cambio de contraseña (`Usuario.DebeCambiarPassword`) y restablecerla o fijarla.
 Las cuentas no se eliminan: se desactivan. Todo ello se hace desde la edición de la cuenta (`EdicionUsuarioModal`, un
-`ModalBootstrap` con pestañas: «Cuenta» guarda con el botón del pie y «Situación» y «Contraseña» actúan al pulsarlas).
+`Modal` con pestañas: «Cuenta» guarda con el botón del pie y «Situación» y «Contraseña» actúan al pulsarlas).
 - El Administrador no puede desactivarse a sí mismo; en su propia cuenta solo corrige el nombre y los apellidos y cambia sus
   perfiles (nunca se quita el de Administrador), y no cambia su correo.
 - El listado se filtra en la página por estado ("Activos" por defecto, "Bloqueados", "Todos"), rol y texto.
@@ -248,7 +248,7 @@ Qué contiene (rutas de esa rama):
 - **Sincronización de la caché** (ver [frontend.md](frontend.md) y ADR-T-0003): `ClienteCambiadoEvent` y su handler, que encola el
   aviso como acción post-commit; `IClientesService` vacía su caché al recibirlo.
 - **DTO y formularios** (ver [api-cliente.md](api-cliente.md)): `GuardarClienteRequest` y `GuardarTareaRequest` con DataAnnotations
-  y recursos, como entrada de `POST`/`PUT` y modelo de los formularios en `ModalBootstrap`.
+  y recursos, como entrada de `POST`/`PUT` y modelo de los formularios en `ModalBootstrap` (en esa rama; el equivalente de `Modal`).
 - **API y cliente:** `ClientesController` y `TareasController` (`GET`, `GET {id}`, `POST`, `PUT {id}`, `DELETE {id}`); páginas
   `/clientes` y `/tareas` (`[StreamRendering]`), servicios `IClientesService` (ejemplo de dato maestro con caché) e `ITareasService`.
 - **Tests:** unit de Domain y Application, de integración y el E2E `SincronizacionCacheTests`.
