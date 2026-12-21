@@ -913,7 +913,71 @@ Desplegarlo y pulsar **Try it out** y **Execute**. Para comprobar la sesión, `G
 
 ### **4.2. Endpoints principales**
 
-> Si tu backend se comunica a través de API, describe los endpoints principales (máximo 3) en formato OpenAPI. Opcionalmente puedes añadir un ejemplo de petición y de respuesta para mayor claridad
+Propuesta esquemática de la API que necesitan las épicas, agrupada por entidad: cada grupo corresponde a un controller
+`/api/*`. El contrato detallado (OpenAPI) se genera con Swagger durante la implementación. Convenciones comunes:
+
+- Todas las respuestas usan el envoltorio `RespuestaApi<T>` / `RespuestaApi` (`success`, `requestId`, `error`, `data`).
+  Una regla de negocio incumplida responde 400 con su clave de error; un recurso inexistente o ajeno, 400
+  `<Entidad>NoEncontrada` (nunca 404).
+- Cada endpoint exige sesión (cookie o token con el scope `api`) y el perfil que se indica: **Adm** (Administrador),
+  **Prof** (Profesor del curso o de la ronda) o **Alum** (alumno del curso). El profesor solo ve sus cursos y el alumno,
+  los suyos.
+- Las acciones sobre el estado de un recurso se modelan como subrecursos (`POST .../desactivacion` activa el estado,
+  `DELETE` lo quita), igual que en `UsuariosController`.
+- No tienen endpoint propio: el inicio y cierre de sesión, la recuperación y el cambio de contraseña (páginas de
+  Identity y OpenIddict), el acceso con Google (E10, `/callback/login/google`), la corrección (E05 y E09, que se aplica
+  dentro de la práctica y la prueba) y el aviso en tiempo real (E11, hub de SignalR). Las imágenes de los verbos son
+  ficheros estáticos que el cliente descarga por su URL, fuera de la API.
+
+| Entidad / controller | Endpoint | Método | Recibe | Devuelve |
+|---|---|---|---|---|
+| **Usuarios** (`UsuariosController`, ya existe; E01, E13-HU13) — Adm | `/api/usuarios` | GET | — (el filtro por estado, perfil y texto se aplica en la página) | Lista de cuentas: id, correo, nombre, apellidos, perfiles, estado (activa, bloqueada, pendiente de confirmar), marca de cambio obligatorio |
+| | `/api/usuarios` | POST | Correo, nombre, apellidos, forma de alta (invitación o contraseña permanente), contraseña (si es permanente), perfiles | Id de la cuenta creada (o perfil de profesor añadido a la que ya existía) |
+| | `/api/usuarios/{id}` | PUT | Nombre, apellidos, correo, conjunto final de perfiles | — |
+| | `/api/usuarios/{id}/confirmacion-correo` | POST | — | — (reenvía el correo de confirmación) |
+| | `/api/usuarios/{id}/desactivacion` | POST / DELETE | — | — (desactiva / reactiva la cuenta) |
+| | `/api/usuarios/{id}/bloqueo` | DELETE | — | — (desbloquea) |
+| | `/api/usuarios/{id}/restablecimiento-password` | POST | — | — (contraseña temporal por correo y cambio obligatorio) |
+| | `/api/usuarios/{id}/password` | POST | Contraseña nueva | — (fija la contraseña) |
+| | `/api/usuarios/{id}/cambio-password` | POST | — | — (exige el cambio en el siguiente acceso) |
+| **Mi cuenta** (`MiCuentaController`, ya existe; E01-HU05, E08-HU01) — sesión de persona | `/api/mi-cuenta` | GET | — | Datos de la cuenta: nombre, correo, perfiles y curso activo como alumno (id y nombre, o ninguno), para llevarlo directamente a su curso |
+| **Verbos** (`VerbosController`; E02, E12) | `/api/verbos` | GET | Texto de búsqueda (formas y traducciones, sin acentos), situación (activos, desactivados, todos), solo sin imagen. Prof: solo activos | Lista ordenada por infinitivo: id, tres formas, primera traducción, si tiene imagen, situación; y el total |
+| | `/api/verbos/{id}` | GET — Adm, Prof | — | Ficha del verbo: tres formas (palabras y combinación), traducciones en orden, URL de la imagen, situación |
+| | `/api/verbos` | POST — Adm | Tres formas (una o dos palabras y combinación), traducciones en orden | Id del verbo creado |
+| | `/api/verbos/{id}` | PUT — Adm | Mismos datos que el alta | — (si cambian formas o traducciones, recalcula las notas de las pruebas, E12-HU10) |
+| | `/api/verbos/{id}/imagen` | PUT / DELETE — Adm | Fichero de imagen (multipart) / — | URL de la imagen nueva / — |
+| | `/api/verbos/{id}/uso` | GET — Adm | — | Cursos y rondas que incluyen el verbo (aviso antes de desactivarlo) |
+| | `/api/verbos/{id}/desactivacion` | POST / DELETE — Adm | — | — (desactiva / reactiva; lo quita de las rondas no empezadas) |
+| | `/api/verbos/{id}` | DELETE — Adm | — | — (solo si no está en ninguna ronda) |
+| **Cursos** (`CursosController`; E03, E13) | `/api/cursos` | GET — Prof, Adm | Prof: sus cursos; Adm: todos, con filtro por profesor y situación | Lista de cursos: id, nombre, profesor, finalizado, número de alumnos y de rondas |
+| | `/api/cursos/{id}` | GET — Prof, Adm | — | Datos del curso |
+| | `/api/cursos` | POST — Prof | Nombre | Id del curso creado |
+| | `/api/cursos/{id}` | PUT — Prof | Nombre | — |
+| | `/api/cursos/{id}` | DELETE — Prof | — | — (solo si nunca ha tenido alumnos ni rondas) |
+| | `/api/cursos/{id}/finalizacion` | POST / DELETE — Prof | — | — (finaliza / reabre el curso) |
+| | `/api/cursos/{id}/profesor` | PUT — Adm | Id del nuevo profesor | — (pasa el curso a otro profesor) |
+| **Alumnos del curso** (`AlumnosCursoController`; E13-HU02 a HU07) — Prof | `/api/cursos/{id}/alumnos` | GET | Incluir los dados de baja | Lista de alumnos: id, nombre, apellidos, correo, situación de la cuenta, fecha de alta y baja |
+| | `/api/cursos/{id}/alumnos` | POST | Correo y, si no tiene cuenta, nombre y apellidos | Alumno añadido (cuenta creada por invitación o reutilizada) y avisos (p. ej. cuenta inactiva) |
+| | `/api/cursos/{id}/alumnos/{alumnoId}` | PUT | Nombre y apellidos | — |
+| | `/api/cursos/{id}/alumnos/{alumnoId}` | DELETE | — | — (da de baja al alumno, sin borrar nada) |
+| | `/api/cursos/{id}/alumnos/{alumnoId}/desactivacion` | POST / DELETE | — | — (desactiva / reactiva la cuenta del alumno) |
+| | `/api/cursos/{id}/alumnos/{alumnoId}/bloqueo` | DELETE | — | — (desbloquea la cuenta del alumno) |
+| **Rondas** (`RondasController`; E04, E12-HU09) | `/api/cursos/{id}/rondas` | GET — Prof, Alum | — | Rondas del curso: id, nombre, fechas, situación (activa, pasada, sin empezar, sin verbos), número de verbos y máximo de la prueba. Alum: solo las empezadas, con sus prácticas, pruebas y nota máxima (E08-HU02) |
+| | `/api/cursos/{id}/rondas` | POST — Prof | Nombre, fechas de inicio y fin, máximo de verbos de la prueba, ids de los verbos | Id de la ronda creada |
+| | `/api/rondas/{id}` | GET — Prof | — | Datos de la ronda, sus verbos (marcando los nuevos) y si tiene prácticas o pruebas (para el aviso al cambiar los verbos). Sirve también como punto de partida de una ronda nueva (E04-HU02), con los verbos desactivados ya descontados |
+| | `/api/rondas/{id}` | PUT — Prof | Nombre, fechas, máximo de verbos de la prueba | — |
+| | `/api/rondas/{id}/verbos` | PUT — Prof | Lista completa de ids de verbos y confirmación de borrar las pruebas | — (sube la versión de los verbos y borra las pruebas de la ronda) |
+| | `/api/rondas/{id}` | DELETE — Prof | — | — (solo sin prácticas ni pruebas) |
+| | `/api/rondas/{id}/tarjetas` | GET — Prof, Alum | — | Verbos de la ronda en orden alfabético, con las tres formas, la primera traducción y la URL de la imagen (E06-HU01) |
+| **Práctica** (`PracticasController`; E06, con la corrección de E05 y E09) — Alum | `/api/rondas/{id}/practica/siguiente` | GET | Pista elegida (forma, traducción o al azar) | Verbo siguiente al último practicado (vuelve al primero tras el último): id, campo de la pista y su texto, campos a completar, URL de la imagen |
+| | `/api/rondas/{id}/practica` | POST | Id del verbo, campo de la pista, respuestas por campo | Corrección por campo (resultado, tipo de error, respuesta correcta) y número de prácticas del alumno en la ronda. Cuenta como práctica si hay alguna forma respondida |
+| **Prueba** (`PruebasController`; E07, con la corrección de E05 y E09) — Alum | `/api/rondas/{id}/pruebas` | POST | — | Prueba nueva (descarta la que hubiera en curso): id y verbos en orden aleatorio, con la pista de cada uno y los campos a completar |
+| | `/api/pruebas/{id}` | DELETE | — | — (abandona la prueba: se descarta) |
+| | `/api/pruebas/{id}/envio` | POST | Respuestas de todos los verbos, por campo (en blanco si no se responden) | Nota (0-100), puntos obtenidos y posibles, y detalle de errores agrupado por verbo. Si la ronda ya no está activa o cambiaron sus verbos, error y la prueba se descarta |
+| **Seguimiento** (`SeguimientoController`; E08) — Prof | `/api/rondas/{id}/resultados` | GET | Incluir los alumnos dados de baja | Por alumno: prácticas, pruebas y nota máxima; totales y resumen «X de Y han practicado» |
+| | `/api/cursos/{id}/alumnos/{alumnoId}/resultados` | GET | — | Por ronda del curso: prácticas, pruebas y nota máxima del alumno, con totales |
+| **Mis cursos** (`MisCursosController`; E13-HU14 y HU15) — Alum | `/api/mis-cursos` | GET | — | Curso activo y cursos pasados (finalizados o de baja): id, nombre, profesor, situación |
+| | `/api/mis-cursos/{id}/rondas` | GET | — | Rondas empezadas del curso pasado, en solo lectura, con prácticas, pruebas y nota máxima |
 
 ---
 
