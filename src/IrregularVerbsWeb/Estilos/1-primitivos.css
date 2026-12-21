@@ -27,6 +27,7 @@
 
 :root {
     /* Neutros */
+    --transparente: transparent;
     --blanco: #ffffff;
     --lavanda-25: #faf8ff;
     --pizarra-100: #f1f5f9;

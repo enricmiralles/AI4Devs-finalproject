@@ -150,6 +150,7 @@
     --menu-velo: var(--color-velo);
     --menu-sombra: var(--shadow-elevada);
     --selector-idioma-borde: var(--color-borde-sutil);
+    --selector-idioma-icono: var(--color-texto-sutil);
     --selector-idioma-texto: var(--color-texto-secundario);
     --selector-idioma-fondo-activo: var(--color-accion-principal);
     --selector-idioma-texto-activo: var(--color-texto-sobre-accion);
@@ -158,6 +159,7 @@
     --aviso-flotante-fondo: var(--color-fondo-superficie);
     --aviso-flotante-borde: var(--color-info-borde);
     --aviso-flotante-sombra: var(--shadow-elevada);
+    --aviso-flotante-icono: var(--color-info);
 
     /* Indicador del modo de render (ayuda de desarrollo) */
     --indicador-render-estatico: var(--color-texto-sutil);
@@ -597,6 +599,15 @@
         @apply bg-(--menu-fondo-activo) font-semibold text-(color:--menu-texto-activo);
     }
 
+    /* Zona inferior del menú: Mi cuenta, idioma y cierre de sesión. */
+    .menu-pie {
+        @apply flex flex-col gap-2 border-t border-(color:--menu-borde) p-4;
+    }
+
+    .selector-idioma-icono {
+        @apply text-(color:--selector-idioma-icono);
+    }
+
     .selector-idioma {
         @apply flex overflow-hidden rounded-control border border-(color:--selector-idioma-borde);
     }
@@ -616,6 +627,10 @@
     /* Aviso flotante de versión nueva (AvisoNuevaVersion) */
     .aviso-flotante {
         @apply fixed right-4 bottom-4 z-50 flex max-w-sm items-center gap-3 rounded-(--alerta-radio) border border-(color:--aviso-flotante-borde) bg-(--aviso-flotante-fondo) px-4 py-3 text-etiqueta shadow-(--aviso-flotante-sombra);
+    }
+
+    .aviso-flotante-icono {
+        @apply text-(color:--aviso-flotante-icono);
     }
 
     /* HeaderRenderInfo: punto de color según el modo de render; el detalle va en el tooltip (title). */

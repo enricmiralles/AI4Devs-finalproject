@@ -11,7 +11,7 @@
 @if (hayVersionNueva)
 {
     <div id="aviso-nueva-version" data-aviso-nueva-version class="aviso-flotante" role="alert">
-        <Icono Nombre="NombreIcono.Info" Class="text-info" />
+        <Icono Nombre="NombreIcono.Info" Class="aviso-flotante-icono" />
         <span class="flex-1">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.NuevaVersionDisponible)]</span>
         <button type="button" id="aviso-nueva-version-actualizar" data-aviso-nueva-version-actualizar class="boton boton-principal boton-sm" @onclick="Actualizar">
             @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.Actualizar)]

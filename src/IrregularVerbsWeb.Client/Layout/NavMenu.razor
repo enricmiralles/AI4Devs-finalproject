@@ -42,7 +42,7 @@
         </nav>
     </div>
 
-    <div class="flex flex-col gap-2 border-t border-borde-sutil p-4">
+    <div class="menu-pie">
         <AuthorizeView>
             <Authorized>
                 @* Mi cuenta (cambio de contraseña). *@
@@ -59,7 +59,7 @@
         @* Selector de idioma, con y sin sesión. Los enlaces recargan la página completa (data-enhance-nav="false"): la cultura de
            WebAssembly se lee de <html lang> al cargar, así que no vale una navegación mejorada. *@
         <div class="flex items-center gap-2 px-1 py-1">
-            <Icono Nombre="NombreIcono.Idioma" Class="text-texto-sutil" />
+            <Icono Nombre="NombreIcono.Idioma" Class="selector-idioma-icono" />
             <div class="selector-idioma flex-1" role="group" aria-label="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.SelectorIdiomaEtiqueta)]">
                 @foreach (var cultura in CulturasPlataforma.Soportadas)
                 {

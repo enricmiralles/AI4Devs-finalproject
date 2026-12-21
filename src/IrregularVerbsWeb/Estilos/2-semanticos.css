@@ -27,7 +27,7 @@
     --color-fondo-seleccion: var(--indigo-200);
     --color-fondo-neutro: var(--pizarra-100);
     --color-velo: var(--pizarra-900-40);
-    --color-transparente: transparent;
+    --color-transparente: var(--transparente);
 
     /* Texto */
     --color-texto-principal: var(--pizarra-900);
