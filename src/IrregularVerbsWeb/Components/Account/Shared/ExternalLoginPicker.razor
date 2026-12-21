@@ -1,4 +1,4 @@
-﻿
+
 @using MediatR
 
 @using IrregularVerbs.Application.Usuario.Auth.Login
@@ -9,26 +9,20 @@
 
 @if (externalLogins.Length == 0)
 {
-    <div>
-        <p>
-            @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.LoginExternoSinProveedores)]
-            <a href="https://go.microsoft.com/fwlink/?LinkID=532715">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.LoginExternoSinProveedoresEnlace)]</a>.
-        </p>
-    </div>
+    <p class="texto-ayuda">
+        @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.LoginExternoSinProveedores)]
+        <a class="enlace" href="https://go.microsoft.com/fwlink/?LinkID=532715">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.LoginExternoSinProveedoresEnlace)]</a>.
+    </p>
 }
 else
 {
-    <form class="form-horizontal" action="Account/PerformExternalLogin" method="post">
-        <div>
-            <AntiforgeryToken />
-            <input type="hidden" name="ReturnUrl" value="@ReturnUrl" />
-            <p>
-                @foreach (var provider in externalLogins)
-                {
-                    <button type="submit" class="btn btn-primary" name="provider" value="@provider" title="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.LoginExternoTitulo), provider]">@provider</button>
-                }
-            </p>
-        </div>
+    <form class="flex flex-col gap-2" action="Account/PerformExternalLogin" method="post">
+        <AntiforgeryToken />
+        <input type="hidden" name="ReturnUrl" value="@ReturnUrl" />
+        @foreach (var provider in externalLogins)
+        {
+            <button type="submit" class="boton boton-secundario boton-bloque" name="provider" value="@provider" title="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.LoginExternoTitulo), provider]">@provider</button>
+        }
     </form>
 }
 

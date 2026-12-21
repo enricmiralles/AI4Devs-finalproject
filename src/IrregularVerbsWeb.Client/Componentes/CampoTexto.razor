@@ -1,0 +1,83 @@
+@using System.Linq.Expressions
+
+@*
+    Campo de texto de un formulario (EditForm): etiqueta, InputText, ayuda opcional y mensaje de validación del campo. Se usa
+    con @bind-Value como un InputText; vale en las páginas interactivas y en las estáticas (SSR) de Identity, donde el nombre del
+    campo enviado sale de la expresión enlazada (Input.Email...). Los atributos que no son parámetros (aria-required, readonly,
+    maxlength...) pasan al <input>.
+*@
+<div class="campo @Class">
+    <label class="campo-etiqueta" for="@Id">@Etiqueta</label>
+    <InputText id="@Id" type="@Tipo" class="campo-control" autocomplete="@Autocomplete" placeholder="@Placeholder"
+               disabled="@Deshabilitado" aria-describedby="@IdDescripcion"
+               Value="@Value" ValueChanged="ValueChanged" ValueExpression="ValueExpression" @attributes="AtributosAdicionales" />
+    @if (HayAyuda)
+    {
+        <div class="campo-ayuda" id="@IdAyuda">
+            @if (AyudaContenido is not null)
+            {
+                @AyudaContenido
+            }
+            else
+            {
+                @Ayuda
+            }
+        </div>
+    }
+    @if (ValueExpression is not null)
+    {
+        <ValidationMessage For="ValueExpression" />
+    }
+</div>
+
+@code {
+    /// <summary>Id del input (lo usa la etiqueta y, en las páginas de Identity, los tests: Input.Email...).</summary>
+    [Parameter, EditorRequired]
+    public string Id { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public string Etiqueta { get; set; } = string.Empty;
+
+    /// <summary>Tipo del input: text (por defecto), email, password, search...</summary>
+    [Parameter]
+    public string Tipo { get; set; } = "text";
+
+    [Parameter]
+    public string? Autocomplete { get; set; }
+
+    [Parameter]
+    public string? Placeholder { get; set; }
+
+    /// <summary>Texto de ayuda bajo el campo.</summary>
+    [Parameter]
+    public string? Ayuda { get; set; }
+
+    /// <summary>Ayuda con marcado; tiene prioridad sobre <see cref="Ayuda"/>.</summary>
+    [Parameter]
+    public RenderFragment? AyudaContenido { get; set; }
+
+    [Parameter]
+    public bool Deshabilitado { get; set; }
+
+    /// <summary>Clases adicionales del contenedor del campo.</summary>
+    [Parameter]
+    public string? Class { get; set; }
+
+    [Parameter]
+    public string? Value { get; set; }
+
+    [Parameter]
+    public EventCallback<string?> ValueChanged { get; set; }
+
+    [Parameter]
+    public Expression<Func<string?>>? ValueExpression { get; set; }
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object>? AtributosAdicionales { get; set; }
+
+    private bool HayAyuda => AyudaContenido is not null || !string.IsNullOrEmpty(Ayuda);
+
+    private string IdAyuda => $"{Id}-ayuda";
+
+    private string? IdDescripcion => HayAyuda ? IdAyuda : null;
+}

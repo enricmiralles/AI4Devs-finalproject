@@ -10,9 +10,10 @@
    prerender (empieza en OnAfterRenderAsync). Avisa, pero no recarga por su cuenta para no perder un formulario a medias. *@
 @if (hayVersionNueva)
 {
-    <div id="aviso-nueva-version" data-aviso-nueva-version class="alert alert-info shadow position-fixed bottom-0 end-0 m-3 d-flex align-items-center gap-3" style="z-index: 1080;" role="alert">
-        <span>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.NuevaVersionDisponible)]</span>
-        <button type="button" id="aviso-nueva-version-actualizar" data-aviso-nueva-version-actualizar class="btn btn-sm btn-primary" @onclick="Actualizar">
+    <div id="aviso-nueva-version" data-aviso-nueva-version class="aviso-flotante" role="alert">
+        <Icono Nombre="NombreIcono.Info" Class="text-info" />
+        <span class="flex-1">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.NuevaVersionDisponible)]</span>
+        <button type="button" id="aviso-nueva-version-actualizar" data-aviso-nueva-version-actualizar class="boton boton-principal boton-sm" @onclick="Actualizar">
             @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.Actualizar)]
         </button>
     </div>

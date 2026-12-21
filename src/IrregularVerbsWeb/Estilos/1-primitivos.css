@@ -1,0 +1,133 @@
+/*
+    Capa 1: PRIMITIVOS.
+    Inventario de valores crudos con nombres descriptivos (colores por tono y escala, espacio, tamaños de texto, radios,
+    sombras y fuentes). No dicen dónde se usa cada valor: eso lo decide la capa semántica (2-semanticos.css), que es la
+    única que los lee. Ni las páginas ni los componentes usan estas variables.
+    La paleta sale del prototipo de Stitch («Irregular Verbs - Propuesta UI (Tailwind)», sistema de diseño VerboClaro).
+*/
+
+/* Fuentes autoalojadas (wwwroot/fuentes, licencia SIL OFL): Plus Jakarta Sans para títulos y etiquetas, Inter para el texto. */
+@font-face {
+    font-family: "Plus Jakarta Sans Variable";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url("/fuentes/plus-jakarta-sans-latin-ext-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "Plus Jakarta Sans Variable";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url("/fuentes/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Inter Variable";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url("/fuentes/inter-latin-ext-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "Inter Variable";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url("/fuentes/inter-latin-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+    /* Neutros */
+    --blanco: #ffffff;
+    --lavanda-25: #faf8ff;
+    --pizarra-100: #f1f5f9;
+    --pizarra-200: #e2e8f0;
+    --pizarra-300: #c7c4d8;
+    --pizarra-500: #777587;
+    --pizarra-600: #464555;
+    --pizarra-900: #131b2e;
+    --pizarra-900-40: rgb(19 27 46 / 0.4);
+
+    /* Índigo */
+    --indigo-50: #f2f3ff;
+    --indigo-100: #eaedff;
+    --indigo-200: #e2dfff;
+    --indigo-300: #c3c0ff;
+    --indigo-600: #4f46e5;
+    --indigo-600-20: rgb(79 70 229 / 0.2);
+    --indigo-700: #3525cd;
+    --indigo-800: #3323cc;
+    --indigo-950: #0f0069;
+
+    /* Esmeralda */
+    --esmeralda-50: #ecfdf5;
+    --esmeralda-300: #6cf8bb;
+    --esmeralda-500: #10b981;
+    --esmeralda-700: #006c49;
+    --esmeralda-900: #002113;
+
+    /* Ámbar */
+    --ambar-100: #fef3c7;
+    --ambar-300: #ffb95f;
+    --ambar-500: #f59e0b;
+    --ambar-900: #684000;
+
+    /* Rojo */
+    --rojo-50: #fff4f2;
+    --rojo-100: #ffdad6;
+    --rojo-600: #ba1a1a;
+    --rojo-800: #93000a;
+
+    /* Espacio: unidad base de la escala numérica (p-1 = 1 unidad, p-4 = 4 unidades...). */
+    --espacio-1: 0.25rem;
+
+    /* Tamaños de texto, con su interlineado */
+    --texto-xs: 0.75rem;
+    --texto-xs-interlineado: 1rem;
+    --texto-sm: 0.875rem;
+    --texto-sm-interlineado: 1.25rem;
+    --texto-base: 1rem;
+    --texto-base-interlineado: 1.5rem;
+    --texto-lg: 1.125rem;
+    --texto-lg-interlineado: 1.625rem;
+    --texto-xl: 1.25rem;
+    --texto-xl-interlineado: 1.75rem;
+    --texto-2xl: 1.5rem;
+    --texto-2xl-interlineado: 2rem;
+    --texto-3xl: 1.875rem;
+    --texto-3xl-interlineado: 2.25rem;
+    --texto-4xl: 2.25rem;
+    --texto-4xl-interlineado: 2.75rem;
+
+    /* Familias tipográficas */
+    --fuente-plus-jakarta-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+    --fuente-inter: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+    --fuente-monoespaciada: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* Espaciado entre palabras */
+    --espaciado-palabras-amplio: 0.1em;
+
+    /* Radios */
+    --radio-1: 0.25rem;
+    --radio-2: 0.5rem;
+    --radio-3: 0.75rem;
+    --radio-4: 1rem;
+    --radio-6: 1.5rem;
+    --radio-completo: 9999px;
+
+    /* Sombras */
+    --sombra-1: 0 1px 2px rgb(15 23 42 / 0.05);
+    --sombra-2: 0 4px 12px rgb(15 23 42 / 0.04);
+    --sombra-3: 0 8px 20px rgb(15 23 42 / 0.06);
+    --sombra-4: 0 20px 60px rgb(15 23 42 / 0.15);
+
+    /* Desenfoque */
+    --desenfoque-grande: 70px;
+}

@@ -376,6 +376,9 @@
   <data name="Recargar" xml:space="preserve">
     <value>Recargar</value>
   </data>
+  <data name="NombreAplicacion" xml:space="preserve">
+    <value>Verbos Irregulares</value>
+  </data>
   <data name="MenuLogin" xml:space="preserve">
     <value>Iniciar sesión</value>
   </data>

@@ -42,11 +42,11 @@ namespace Tests.IrregularVerbs.E2E
         {
             await RellenarYEnviarAsync(CuentaAdministradora.Email, "contrasena-incorrecta");
             await Expect(Page).ToHaveURLAsync(new Regex("/Account/Login"));
-            string contrasenaIncorrecta = (await Page.Locator(".alert-danger").First.InnerTextAsync()).Trim();
+            string contrasenaIncorrecta = (await Page.Locator(".alerta-error").First.InnerTextAsync()).Trim();
 
             await RellenarYEnviarAsync($"nadie.{Guid.NewGuid():N}@ejemplo.es", "contrasena-incorrecta");
             await Expect(Page).ToHaveURLAsync(new Regex("/Account/Login"));
-            string sinCuenta = (await Page.Locator(".alert-danger").First.InnerTextAsync()).Trim();
+            string sinCuenta = (await Page.Locator(".alerta-error").First.InnerTextAsync()).Trim();
 
             Assert.False(string.IsNullOrWhiteSpace(contrasenaIncorrecta));
             Assert.Equal(contrasenaIncorrecta, sinCuenta);

@@ -6,6 +6,8 @@
 # (DOTNET_WATCH_RESTART_ON_RUDE_EDIT). La salida de compilación va al volumen 'artifacts' (src/Directory.Build.props), no a
 # las carpetas bin/obj del host. El mismo contenedor (irregularverbs-postgresql-web) y los mismos puertos que el modo normal:
 # no pueden estar los dos en marcha (al levantar uno se recrea el contenedor).
+# El CSS de Tailwind (wwwroot/app.css) no se compila en el contenedor (código en solo lectura y sin Node): se usa el que se
+# genera en el equipo al compilar o con `npm run css:watch` desde src/IrregularVerbsWeb, que lo regenera al guardar.
 
 services:
   web:

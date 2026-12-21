@@ -63,7 +63,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Cuentas
 
             Assert.Equal(HttpStatusCode.OK, login.StatusCode);
             // Se queda en la pantalla de inicio de sesión con el mensaje de error (el texto depende del idioma de la máquina).
-            Assert.Contains("alert alert-danger", await login.Content.ReadAsStringAsync());
+            Assert.Contains("alerta alerta-error", await login.Content.ReadAsStringAsync());
         }
 
         [Fact]

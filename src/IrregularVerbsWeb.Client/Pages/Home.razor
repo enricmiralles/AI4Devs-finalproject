@@ -4,53 +4,54 @@
 
 <PageTitle>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.InicioTitulo)]</PageTitle>
 
-<h1>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.InicioTitulo)]</h1>
-
-<p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.InicioBienvenida)]</p>
+<header class="flex flex-col gap-1">
+    <h1 class="titulo-pagina">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.InicioTitulo)]</h1>
+    <p class="subtitulo-pagina">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.InicioBienvenida)]</p>
+</header>
 
 <AuthorizeView>
     <Authorized>
-        <div class="container-fluid">
         @if (!string.IsNullOrEmpty(mensajeError))
         {
-            <div class="alert alert-danger" role="alert">@mensajeError</div>
+            <Alerta Tipo="TipoAlerta.Error">@mensajeError</Alerta>
         }
 
         @if (Cuenta is null)
         {
             @if (!cargaFallida)
             {
-                <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.Cargando)]</p>
+                <p class="texto-secundario">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.Cargando)]</p>
             }
         }
         else
         {
-            <h2 class="h4">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.InicioTuCuenta)]</h2>
-            <dl class="row">
-                <dt class="col-sm-3">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ColumnaNombre)]</dt>
-                <dd class="col-sm-9">@Cuenta.Nombre</dd>
-                <dt class="col-sm-3">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEmailEtiqueta)]</dt>
-                <dd class="col-sm-9">@Cuenta.Email</dd>
-                <dt class="col-sm-3">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosColumnaRoles)]</dt>
-                <dd class="col-sm-9">
-                    @if (Cuenta.Roles.Count == 0)
-                    {
-                        @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosSinRoles)]
-                    }
-                    else
-                    {
-                        @foreach (var rol in Cuenta.Roles)
+            <section class="tarjeta flex max-w-3xl flex-col gap-5">
+                <h2 class="titulo-seccion">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.InicioTuCuenta)]</h2>
+                <dl class="lista-datos">
+                    <dt>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ColumnaNombre)]</dt>
+                    <dd>@Cuenta.Nombre</dd>
+                    <dt>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEmailEtiqueta)]</dt>
+                    <dd>@Cuenta.Email</dd>
+                    <dt>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosColumnaRoles)]</dt>
+                    <dd class="flex flex-wrap gap-1">
+                        @if (Cuenta.Roles.Count == 0)
                         {
-                            <span class="badge text-bg-secondary me-1">@L.Texto(rol)</span>
+                            @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosSinRoles)]
                         }
-                    }
-                </dd>
-            </dl>
+                        else
+                        {
+                            @foreach (var rol in Cuenta.Roles)
+                            {
+                                <span class="insignia insignia-accion">@L.Texto(rol)</span>
+                            }
+                        }
+                    </dd>
+                </dl>
+            </section>
         }
-        </div>
     </Authorized>
     <NotAuthorized>
-        <p><a href="Account/Login">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.InicioIniciarSesion)]</a></p>
+        <p><a class="boton boton-principal" href="Account/Login">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.InicioIniciarSesion)]</a></p>
     </NotAuthorized>
 </AuthorizeView>
 

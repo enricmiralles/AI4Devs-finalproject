@@ -12,8 +12,10 @@
 <StatusMessage />
 @if (currentLogins?.Count > 0)
 {
-    <h5>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.RegisteredLogins)]</h5>
-    <table class="table">
+    <section class="tarjeta flex flex-col gap-4">
+    <h3 class="titulo-seccion">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.RegisteredLogins)]</h3>
+    <div class="tabla-contenedor">
+    <table class="tabla">
         <tbody>
             @foreach (var login in currentLogins)
             {
@@ -27,7 +29,7 @@
                                 <div>
                                     <input type="hidden" name="@nameof(LoginProvider)" value="@login.LoginProvider" />
                                     <input type="hidden" name="@nameof(ProviderKey)" value="@login.ProviderKey" />
-                                    <button type="submit" class="btn btn-primary" title="@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.RemoveLoginTitle), login.ProviderDisplayName]">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Remove)]</button>
+                                    <button type="submit" class="boton boton-contorno-peligro boton-sm" title="@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.RemoveLoginTitle), login.ProviderDisplayName]">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Remove)]</button>
                                 </div>
                             </form>
                         }
@@ -40,24 +42,27 @@
             }
         </tbody>
     </table>
+    </div>
+    </section>
 }
 @if (otherLogins?.Count > 0)
 {
-    <h4>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.AddAnotherService)]</h4>
-    <hr />
-    <form class="form-horizontal" action="Account/Manage/LinkExternalLogin" method="post">
+    <section class="tarjeta flex flex-col gap-4">
+    <h3 class="titulo-seccion">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.AddAnotherService)]</h3>
+    <form class="flex flex-wrap gap-2" action="Account/Manage/LinkExternalLogin" method="post">
         <AntiforgeryToken />
         <div>
             <p>
                 @foreach (var provider in otherLogins)
                 {
-                    <button type="submit" class="btn btn-primary" name="Provider" value="@provider" title="@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.LogInUsingYourAccount), provider]">
+                    <button type="submit" class="boton boton-secundario" name="Provider" value="@provider" title="@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.LogInUsingYourAccount), provider]">
                         @provider
                     </button>
                 }
             </p>
         </div>
     </form>
+    </section>
 }
 
 <HeaderRenderInfo Texto="Manage/ExternalLogins" />

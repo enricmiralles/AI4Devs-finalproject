@@ -1,4 +1,4 @@
-﻿@page "/Error"
+@page "/Error"
 @* Estática (fuera del router interactivo): la muestra UseExceptionHandler y lee el HttpContext de la petición. *@
 @attribute [ExcludeFromInteractiveRouting]
 @using System.Diagnostics
@@ -7,24 +7,26 @@
 
 <PageTitle>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ErrorTituloPagina)]</PageTitle>
 
-<h1 class="text-danger">@(L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ErrorTituloPagina)].Value + ".")</h1>
-<h2 class="text-danger">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ErrorProcesandoPeticion)]</h2>
+<header class="flex flex-col gap-1">
+    <h1 class="titulo-pagina">@(L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ErrorTituloPagina)].Value + ".")</h1>
+    <p class="subtitulo-pagina">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ErrorProcesandoPeticion)]</p>
+</header>
 
 @if (ShowRequestId)
 {
-    <p>
-        <strong>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ErrorIdSolicitud)]</strong> <code>@RequestId</code>
-    </p>
+    <Alerta Tipo="TipoAlerta.Error">
+        <p><strong>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ErrorIdSolicitud)]</strong> <code>@RequestId</code></p>
+    </Alerta>
 }
 
-<h3>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ErrorModoDesarrollo)]</h3>
-<p>
-    @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ErrorModoDesarrolloDetalle)]
-</p>
-<p>
-    <strong>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ErrorModoDesarrolloAviso)]</strong>
-    @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ErrorModoDesarrolloSensible)]
-</p>
+<section class="tarjeta flex flex-col gap-3">
+    <h2 class="titulo-seccion">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ErrorModoDesarrollo)]</h2>
+    <p class="text-etiqueta">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ErrorModoDesarrolloDetalle)]</p>
+    <p class="text-etiqueta">
+        <strong>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ErrorModoDesarrolloAviso)]</strong>
+        @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ErrorModoDesarrolloSensible)]
+    </p>
+</section>
 
 @code{
     [CascadingParameter]

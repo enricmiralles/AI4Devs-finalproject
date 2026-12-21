@@ -105,7 +105,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Cuentas
             var respuesta = await CambiarAsync(cliente, pagina, nueva, confirmacion);
 
             Assert.Equal(HttpStatusCode.OK, respuesta.StatusCode);
-            Assert.Contains("text-danger", await respuesta.Content.ReadAsStringAsync());
+            Assert.Contains("validation-message", await respuesta.Content.ReadAsStringAsync());
             Assert.True(await LeerCuentaAsync(email, (_, c) => Task.FromResult(c.DebeCambiarPassword)));
             Assert.Equal(HttpStatusCode.Unauthorized, (await cliente.GetAsync("/api/mi-cuenta")).StatusCode);
         }

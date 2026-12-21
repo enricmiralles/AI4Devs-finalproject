@@ -10,7 +10,7 @@ namespace Tests.IrregularVerbs.E2E
     /// </summary>
     public class MenuAdministracionTests : E2ETestBase
     {
-        private const string EnlaceUsuarios = "a.dropdown-item[href='usuarios']";
+        private const string EnlaceUsuarios = "nav a[href='usuarios']";
 
         [Fact]
         public async Task El_administrador_ve_la_opcion_de_usuarios_y_abre_la_pantalla_y_una_cuenta_sin_rol_no_ve_ninguna_de_las_dos()

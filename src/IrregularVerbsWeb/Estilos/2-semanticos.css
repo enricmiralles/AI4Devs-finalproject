@@ -1,0 +1,124 @@
+/*
+    Capa 2: SEMÁNTICOS.
+    Da un significado a los primitivos (1-primitivos.css): para qué se usa cada valor (fondo de la página, texto sutil,
+    acción principal, borde de error...). Solo lee primitivos. La leen los tokens de componente (3-componentes.css) y,
+    como utilidades de Tailwind, el marcado de las páginas (bg-fondo-superficie, text-texto-secundario, rounded-tarjeta...).
+
+    Va en @theme para que Tailwind genere las utilidades con estos nombres. Se anulan antes la paleta, las fuentes, los
+    tamaños de texto, los radios y las sombras por defecto de Tailwind: así no hay utilidades como bg-red-500 que se salten
+    las capas. La escala numérica de espacio (p-4, gap-2...) se mantiene y sale de --espacio-1.
+    `static`: emite siempre todas las variables, porque la capa de componente las lee con var() y no como utilidades.
+*/
+@theme static {
+    --color-*: initial;
+    --font-*: initial;
+    --text-*: initial;
+    --radius-*: initial;
+    --shadow-*: initial;
+    --blur-*: initial;
+
+    --spacing: var(--espacio-1);
+
+    /* Fondos */
+    --color-fondo-pagina: var(--lavanda-25);
+    --color-fondo-superficie: var(--blanco);
+    --color-fondo-superficie-sutil: var(--indigo-50);
+    --color-fondo-superficie-realce: var(--indigo-100);
+    --color-fondo-seleccion: var(--indigo-200);
+    --color-fondo-neutro: var(--pizarra-100);
+    --color-velo: var(--pizarra-900-40);
+    --color-transparente: transparent;
+
+    /* Texto */
+    --color-texto-principal: var(--pizarra-900);
+    --color-texto-secundario: var(--pizarra-600);
+    --color-texto-sutil: var(--pizarra-500);
+    --color-texto-inverso: var(--blanco);
+    --color-texto-seleccion: var(--indigo-700);
+    --color-texto-enlace: var(--indigo-600);
+    --color-texto-enlace-hover: var(--indigo-700);
+
+    /* Bordes */
+    --color-borde-sutil: var(--pizarra-200);
+    --color-borde-medio: var(--pizarra-300);
+    --color-borde-foco: var(--indigo-600);
+    --color-borde-error: var(--rojo-600);
+    --color-anillo-foco: var(--indigo-600-20);
+
+    /* Acciones */
+    --color-accion-principal: var(--indigo-600);
+    --color-accion-principal-hover: var(--indigo-700);
+    --color-accion-principal-activa: var(--indigo-800);
+    --color-texto-sobre-accion: var(--blanco);
+    --color-accion-peligro: var(--rojo-600);
+    --color-accion-peligro-hover: var(--rojo-800);
+
+    /* Estados: éxito, error, información y aviso */
+    --color-exito: var(--esmeralda-500);
+    --color-exito-fondo: var(--esmeralda-50);
+    --color-exito-borde: var(--esmeralda-300);
+    --color-exito-texto: var(--esmeralda-700);
+    --color-error: var(--rojo-600);
+    --color-error-fondo: var(--rojo-50);
+    --color-error-borde: var(--rojo-100);
+    --color-error-texto: var(--rojo-800);
+    --color-info: var(--indigo-600);
+    --color-info-fondo: var(--indigo-50);
+    --color-info-borde: var(--indigo-200);
+    --color-info-texto: var(--indigo-800);
+    --color-aviso: var(--ambar-500);
+    --color-aviso-fondo: var(--ambar-100);
+    --color-aviso-borde: var(--ambar-300);
+    --color-aviso-texto: var(--ambar-900);
+
+    /* Tipografía */
+    --font-titulos: var(--fuente-plus-jakarta-sans);
+    --font-texto: var(--fuente-inter);
+    --font-codigo: var(--fuente-monoespaciada);
+
+    --text-ayuda: var(--texto-xs);
+    --text-ayuda--line-height: var(--texto-xs-interlineado);
+    --text-etiqueta: var(--texto-sm);
+    --text-etiqueta--line-height: var(--texto-sm-interlineado);
+    --text-cuerpo: var(--texto-base);
+    --text-cuerpo--line-height: var(--texto-base-interlineado);
+    --text-destacado: var(--texto-lg);
+    --text-destacado--line-height: var(--texto-lg-interlineado);
+    --text-titulo-seccion: var(--texto-xl);
+    --text-titulo-seccion--line-height: var(--texto-xl-interlineado);
+    --text-titulo-pagina: var(--texto-2xl);
+    --text-titulo-pagina--line-height: var(--texto-2xl-interlineado);
+    --text-titulo-pagina-grande: var(--texto-3xl);
+    --text-titulo-pagina-grande--line-height: var(--texto-3xl-interlineado);
+    --text-cifra: var(--texto-4xl);
+    --text-cifra--line-height: var(--texto-4xl-interlineado);
+
+    /* Radios */
+    --radius-sutil: var(--radio-1);
+    --radius-control: var(--radio-2);
+    --radius-bloque: var(--radio-3);
+    --radius-tarjeta: var(--radio-4);
+    --radius-dialogo: var(--radio-6);
+    --radius-pastilla: var(--radio-completo);
+
+    /* Sombras */
+    --shadow-sutil: var(--sombra-1);
+    --shadow-tarjeta: var(--sombra-2);
+    --shadow-tarjeta-hover: var(--sombra-3);
+    --shadow-elevada: var(--sombra-4);
+
+    /* Desenfoque */
+    --blur-decorativo: var(--desenfoque-grande);
+}
+
+/* Espaciado entre palabras de la tipografía de títulos: Plus Jakarta Sans tiene un espacio muy estrecho (0,18 em) que, en tamaños
+   pequeños y con el interletrado negativo de los títulos, casi junta las palabras. Se compensa en la propia utilidad
+   font-titulos, así que también lo reciben las clases de componente que la aplican con @apply. */
+:root {
+    --espaciado-palabras-titulos: var(--espaciado-palabras-amplio);
+}
+
+@utility font-titulos {
+    font-family: var(--font-titulos);
+    word-spacing: var(--espaciado-palabras-titulos);
+}

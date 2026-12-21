@@ -10,26 +10,19 @@
 
 <PageTitle>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.RecoveryCodeVerification)]</PageTitle>
 
-<h1>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.RecoveryCodeVerification)]</h1>
-<hr />
-<StatusMessage Message="@message" />
-<p>
-    @LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.RecoveryCodeLoginIntro)]
-</p>
-<div class="d-flex flex-wrap gap-4">
-    <div class="flex-fill">
-        <EditForm Model="Input" FormName="login-with-recovery-code" OnValidSubmit="OnValidSubmitAsync" method="post">
-            <DataAnnotationsValidator />
-            <ValidationSummary class="text-danger" role="alert" />
-            <div class="form-floating mb-3">
-                <InputText @bind-Value="Input.RecoveryCode" id="Input.RecoveryCode" class="form-control" autocomplete="off" placeholder="@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.RecoveryCode)]" />
-                <label for="Input.RecoveryCode" class="form-label">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.RecoveryCode)]</label>
-                <ValidationMessage For="() => Input.RecoveryCode" class="text-danger" />
-            </div>
-            <button type="submit" class="w-100 btn btn-lg btn-primary">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.LogIn)]</button>
-        </EditForm>
-    </div>
+<div class="flex flex-col gap-1">
+    <h1 class="auth-titulo">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.RecoveryCodeVerification)]</h1>
+    <p class="auth-subtitulo">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.RecoveryCodeLoginIntro)]</p>
 </div>
+
+<StatusMessage Message="@message" />
+
+<EditForm Model="Input" FormName="login-with-recovery-code" OnValidSubmit="OnValidSubmitAsync" method="post" class="formulario">
+    <DataAnnotationsValidator />
+    <ValidationSummary role="alert" />
+    <CampoTexto Id="Input.RecoveryCode" @bind-Value="Input.RecoveryCode" autocomplete="off" Etiqueta="@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.RecoveryCode)]" />
+    <button type="submit" class="boton boton-principal boton-bloque boton-lg">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.LogIn)]</button>
+</EditForm>
 
 <HeaderRenderInfo Texto="LoginWithRecoveryCode" />
 

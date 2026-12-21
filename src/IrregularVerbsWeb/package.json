@@ -1,0 +1,13 @@
+{
+  "name": "irregularverbsweb-estilos",
+  "private": true,
+  "description": "Compilación del CSS de la aplicación con Tailwind CSS (Estilos/app.css -> wwwroot/app.css). La lanza el build de IrregularVerbsWeb.csproj.",
+  "scripts": {
+    "css": "tailwindcss -i ./Estilos/app.css -o ./wwwroot/app.css --minify",
+    "css:watch": "tailwindcss -i ./Estilos/app.css -o ./wwwroot/app.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}

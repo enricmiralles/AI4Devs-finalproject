@@ -1,0 +1,18 @@
+/*
+    Hoja de estilos de la aplicación, compilada con Tailwind CSS (v4) a wwwroot/app.css (fichero generado, no se edita ni
+    se sube a git). La compila el build de IrregularVerbsWeb.csproj (target CompilarCssTailwind); a mano: `npm run css` o
+    `npm run css:watch` desde src/IrregularVerbsWeb.
+
+    El CSS se organiza en tres capas, cada una solo lee la anterior:
+      1. 1-primitivos.css   valores crudos con nombre descriptivo (indigo-600, espacio-1, texto-lg...).
+      2. 2-semanticos.css   para qué se usa cada valor (color-accion-principal, color-texto-sutil, color-borde-error...).
+      3. 3-componentes.css  tokens y clases de cada componente (boton-fondo-principal, campo-borde-foco...).
+*/
+@import "tailwindcss";
+
+@import "./1-primitivos.css";
+@import "./2-semanticos.css";
+@import "./3-componentes.css";
+
+/* Tailwind busca las clases en el propio proyecto (Components, Account...) y en el cliente Blazor, que está fuera de él. */
+@source "../../IrregularVerbsWeb.Client";

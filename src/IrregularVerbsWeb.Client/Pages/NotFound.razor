@@ -1,7 +1,11 @@
-﻿@page "/not-found"
+@page "/not-found"
 @layout MainLayout
 
 @inject IStringLocalizer<RecursosApp> L
 
-<h3>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.NoEncontradaTitulo)]</h3>
-<p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.NoEncontradaMensaje)]</p>
+<header class="flex flex-col gap-1">
+    <h1 class="titulo-pagina">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.NoEncontradaTitulo)]</h1>
+    <p class="subtitulo-pagina">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.NoEncontradaMensaje)]</p>
+</header>
+
+<p><a class="enlace" href="">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.InicioTitulo)]</a></p>

@@ -452,3 +452,6 @@ FodyWeavers.xsd
 
 # Registro de prompts de Claude Code (repositorio público: puede contener información sensible)
 docs/registro-prompts/*.md
+
+# CSS generado por Tailwind (src/IrregularVerbsWeb/Estilos/app.css -> wwwroot/app.css, ver IrregularVerbsWeb.csproj)
+src/IrregularVerbsWeb/wwwroot/app.css

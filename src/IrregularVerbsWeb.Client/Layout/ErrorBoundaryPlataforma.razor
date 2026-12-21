@@ -17,16 +17,18 @@ else if (ErrorContent is not null)
 }
 else
 {
-    <div class="alert alert-danger" role="alert" data-error-cliente>
-        <p class="mb-2">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ErrorNoControlado)]</p>
+    <Alerta Tipo="TipoAlerta.Error" data-error-cliente>
+        <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ErrorNoControlado)]</p>
         @if (identificador is not null)
         {
-            <p class="small mb-2">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ErrorIdSolicitud)] <code>@identificador</code></p>
+            <p class="text-ayuda">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ErrorIdSolicitud)] <code>@identificador</code></p>
         }
-        <button type="button" class="btn btn-sm btn-outline-danger" @onclick="Reintentar">
-            @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.Reintentar)]
-        </button>
-    </div>
+        <div>
+            <button type="button" class="boton boton-contorno-peligro boton-sm" @onclick="Reintentar">
+                @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.Reintentar)]
+            </button>
+        </div>
+    </Alerta>
 }
 
 @code {

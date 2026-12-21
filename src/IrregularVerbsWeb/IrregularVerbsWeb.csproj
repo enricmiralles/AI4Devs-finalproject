@@ -32,6 +32,36 @@
     <Exec Command="docker compose -f &quot;$(ComposeFile)&quot; up -d --wait db" IgnoreExitCode="true" StandardOutputImportance="low" />
   </Target>
 
+  <!--
+    CSS de la aplicación con Tailwind CSS (v4, CLI de npm): compila Estilos/app.css en wwwroot/app.css (fichero generado,
+    ignorado por git) antes de compilar, si ha cambiado algún CSS de Estilos o algún .razor/.cs (de este proyecto o del
+    cliente) en el que Tailwind busca las clases. Requiere Node.js; la primera vez instala las dependencias (npm ci).
+    Se desactiva con CompilarCssTailwind=false: el Dockerfile genera el CSS en su propia fase (con Node) y el contenedor de
+    hot reload (IRREGULARVERBS_WATCH, código en solo lectura y sin Node) usa el que se genera en el equipo
+    (`npm run css:watch` desde src/IrregularVerbsWeb para regenerarlo al guardar).
+  -->
+  <PropertyGroup>
+    <CompilarCssTailwind Condition="'$(CompilarCssTailwind)' == '' And '$(IRREGULARVERBS_WATCH)' == 'true'">false</CompilarCssTailwind>
+    <CompilarCssTailwind Condition="'$(CompilarCssTailwind)' == ''">true</CompilarCssTailwind>
+    <CssTailwindSalida>wwwroot/app.css</CssTailwindSalida>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EntradaCssTailwind Include="Estilos/**/*.css;package.json;package-lock.json" />
+    <EntradaCssTailwind Include="Components/**/*.razor" />
+    <EntradaCssTailwind Include="../IrregularVerbsWeb.Client/**/*.razor;../IrregularVerbsWeb.Client/**/*.cs" Exclude="../IrregularVerbsWeb.Client/bin/**;../IrregularVerbsWeb.Client/obj/**" />
+    <!-- Ficheros de npm: no se publican con la aplicación. -->
+    <Content Update="package.json;package-lock.json" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+
+  <Target Name="RestaurarNpmTailwind" Condition="'$(CompilarCssTailwind)' == 'true' And !Exists('node_modules/.bin/tailwindcss')" BeforeTargets="CompilarCssTailwind">
+    <Exec Command="npm ci --no-fund --no-audit" WorkingDirectory="$(MSBuildProjectDirectory)" />
+  </Target>
+
+  <Target Name="CompilarCssTailwind" Condition="'$(CompilarCssTailwind)' == 'true'" BeforeTargets="BeforeBuild" Inputs="@(EntradaCssTailwind)" Outputs="$(CssTailwindSalida)">
+    <Exec Command="npm run css --silent" WorkingDirectory="$(MSBuildProjectDirectory)" />
+  </Target>
+
   <ItemGroup>
     <PackageReference Include="MediatR" Version="14.2.0" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.16" />

@@ -16,18 +16,17 @@ namespace Tests.IrregularVerbs.E2E
         [Fact]
         public async Task Elegir_catalan_en_el_menu_recarga_la_misma_ruta_en_catalan_y_el_login_lo_conserva()
         {
-            // /not-found es una página anónima con el menú superior.
+            // /not-found es una página anónima con el menú lateral.
             await Page.GotoAsync("/not-found");
             await Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
             await Expect(Page.Locator("html")).ToHaveAttributeAsync("lang", "es");
 
             // El navegador de Playwright envía Accept-Language en inglés: sin elección guardada la plataforma sale en español.
-            await Page.Locator("nav a.dropdown-toggle[aria-label]").ClickAsync();
-            await Page.Locator("a.dropdown-item[href*='culture=ca']").ClickAsync();
+            await Page.Locator(".selector-idioma a[href*='culture=ca']").ClickAsync();
 
             await Expect(Page).ToHaveURLAsync(new Regex("/not-found$"));
             await Expect(Page.Locator("html")).ToHaveAttributeAsync("lang", "ca");
-            await Expect(Page.Locator("a.dropdown-item.active[aria-current=true][href*='culture=ca']")).ToHaveCountAsync(1);
+            await Expect(Page.Locator(".selector-idioma a[aria-current=true][href*='culture=ca']")).ToHaveCountAsync(1);
 
             // La página de inicio de sesión aplica la cookie y no muestra el selector.
             await Page.GotoAsync("/Account/Login");

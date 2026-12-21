@@ -1,11 +1,10 @@
-﻿
 
+
+@* Mensaje de estado de las páginas de Identity: el que recibe la página (Message) o el que deja la redirección anterior en la
+   cookie de estado. Los mensajes de error empiezan por «Error». *@
 @if (!string.IsNullOrEmpty(DisplayMessage))
 {
-    var statusMessageClass = DisplayMessage.StartsWith("Error") ? "danger" : "success";
-    <div class="alert alert-@statusMessageClass" role="alert">
-        @DisplayMessage
-    </div>
+    <Alerta Tipo="@(DisplayMessage.StartsWith("Error") ? TipoAlerta.Error : TipoAlerta.Exito)" Rol="alert">@DisplayMessage</Alerta>
 }
 
 @code {
