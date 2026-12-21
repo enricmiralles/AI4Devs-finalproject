@@ -1,9 +1,9 @@
-# E03-HU01 — Crear y consultar mis cursos
+# E13-HU01 — Crear y consultar mis cursos
 
 | Campo | Valor |
 |---|---|
-| Épica | [E03 — Cursos](epica.md) |
-| Estado | Pendiente de validar |
+| Épica | [E13 — Gestión de cursos](epica.md) |
+| Estado | Pendiente de revisar |
 | Prioridad | Alta |
 | Perfil | Profesor |
 | Validada por | — |
@@ -15,9 +15,9 @@ mis alumnos por grupos.
 
 ## Descripción
 
-El curso es el punto de partida del trabajo del profesor: en él están sus alumnos (E03-HU02 a E03-HU07) y sus rondas
+El curso es el punto de partida del trabajo del profesor: en él están sus alumnos (E13-HU02 a E13-HU07) y sus rondas
 (E04). Un profesor puede llevar varios cursos a la vez (por ejemplo, dos grupos del mismo nivel) y conserva los de los
-años anteriores, ya finalizados (E03-HU08). De un curso solo se guarda su nombre, que el profesor elige libremente
+años anteriores, ya finalizados (E13-HU08). De un curso solo se guarda su nombre, que el profesor elige libremente
 (por ejemplo, «3.º ESO B 2026-27»).
 
 ## Requerimientos
@@ -28,14 +28,14 @@ años anteriores, ya finalizados (E03-HU08). De un curso solo se guarda su nombr
 | R2 | Un curso nuevo está activo y no tiene alumnos ni rondas. |
 | R3 | El profesor ve la lista de sus cursos, con el nombre, su situación (activo o finalizado) y el número de alumnos que tiene. Primero aparecen los activos y después los finalizados. |
 | R4 | El profesor puede cambiar el nombre de un curso suyo, activo o finalizado, con las mismas reglas que al crearlo. |
-| R5 | Desde la lista, el profesor entra en un curso para ver sus alumnos (E03-HU04) y sus rondas (E04). |
+| R5 | Desde la lista, el profesor entra en un curso para ver sus alumnos (E13-HU04) y sus rondas (E04). |
 
 ## Reglas de negocio
 
 | ID | Regla |
 |---|---|
 | RN1 | Solo las cuentas con el perfil de profesor crean cursos. |
-| RN2 | Cada profesor solo ve y gestiona sus propios cursos. El administrador los consulta todos (E03-HU11). |
+| RN2 | Cada profesor solo ve y gestiona sus propios cursos. El administrador los consulta todos (E13-HU11). |
 | RN3 | Un profesor no puede tener dos cursos con el mismo nombre, estén activos o finalizados. El nombre se compara sin espacios al principio ni al final y sin distinguir mayúsculas de minúsculas. Dos profesores distintos sí pueden usar el mismo nombre. |
 | RN4 | No hay un número máximo de cursos por profesor, ni de cursos activos a la vez. |
 
@@ -91,7 +91,7 @@ años anteriores, ya finalizados (E03-HU08). De un curso solo se guarda su nombr
 
 ## Fuera de alcance
 
-- Finalizar, reabrir y borrar un curso (E03-HU08 a E03-HU10).
+- Finalizar, reabrir y borrar un curso (E13-HU08 a E13-HU10).
 - Otros datos del curso, como el año escolar o el nivel: el profesor los incluye en el nombre si quiere.
 - Cursos compartidos por varios profesores.
 - Crear rondas en el curso (E04).
@@ -112,3 +112,4 @@ años anteriores, ya finalizados (E03-HU08). De un curso solo se guarda su nombr
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Movida de E03-HU01 a E13-HU01: la gestión de cursos se aplaza a después de E12 ([ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas)). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |

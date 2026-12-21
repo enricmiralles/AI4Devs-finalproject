@@ -41,12 +41,12 @@ académico. Solo se puede enviar una prueba si su ronda sigue activa y no han ca
 | ID | Regla |
 |---|---|
 | RN1 | Cuenta como prueba hecha la que se envía con la ronda activa, tenga las respuestas que tenga, incluso todas en blanco (nota 0). |
-| RN2 | Se corrige con el catálogo tal como está en el momento de enviar la prueba, no como estaba al empezarla: si el administrador modifica un verbo mientras el alumno responde (E02-HU05), vale lo vigente al enviar. |
+| RN2 | Se corrige con el catálogo tal como está en el momento de enviar la prueba, no como estaba al empezarla: si el administrador modifica un verbo mientras el alumno responde (E12-HU05), vale lo vigente al enviar. |
 | RN3 | Una ronda está activa al enviar si lo está en ese momento, aunque lo estuviera al empezar la prueba. El alumno no recibe ningún aviso previo: lo sabe al intentar enviarla (el aviso en tiempo real queda para E11). |
-| RN4 | Se guardan las respuestas de la prueba para poder volver a corregirlas si el administrador modifica un verbo (E07-HU06). A diferencia de la práctica (E06-HU03), aquí sí se guardan, porque la prueba tiene nota. |
+| RN4 | Se guardan las respuestas de la prueba para poder volver a corregirlas si el administrador modifica un verbo (E12-HU10). A diferencia de la práctica (E06-HU03), aquí sí se guardan, porque la prueba tiene nota. |
 | RN5 | La nota es orientativa y no tiene valor académico. |
 | RN6 | La nota máxima de la ronda y el número de pruebas se consultan en el seguimiento y el historial (E08). |
-| RN7 | Si el alumno ha sido dado de baja del curso o este se ha finalizado, la prueba no se puede enviar (E03-HU05 y E03-HU08). |
+| RN7 | Si el alumno ha sido dado de baja del curso o este se ha finalizado, la prueba no se puede enviar (E13-HU05 y E13-HU08). |
 
 ## Criterios de aceptación
 
@@ -119,7 +119,7 @@ académico. Solo se puede enviar una prueba si su ronda sigue activa y no han ca
 ## Fuera de alcance
 
 - El detalle de los errores (E07-HU04).
-- Volver a corregir al modificar el catálogo (E07-HU06).
+- Volver a corregir al modificar el catálogo (E12-HU10).
 - Avisar en tiempo real de que la ronda ha dejado de estar activa (E11).
 - La nota máxima, el número de pruebas y el historial (E08).
 - Los criterios de corrección (E05) y la corrección con IA (E09).
@@ -144,3 +144,5 @@ académico. Solo se puede enviar una prueba si su ronda sigue activa y no han ca
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU05, E12-HU10) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU05, E13-HU08) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |

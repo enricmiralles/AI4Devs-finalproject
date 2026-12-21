@@ -33,8 +33,8 @@ para no perder el trabajo de los alumnos: si el profesor no la quiere, la deja c
 |---|---|
 | RN1 | Una ronda borrada no se puede recuperar. |
 | RN2 | Borrar una ronda cambia qué verbos son nuevos en las demás (E04-HU03, RN5). No se borra nada más. |
-| RN3 | Un curso que ha tenido alguna ronda, aunque se haya borrado, no se puede borrar (E03-HU10). |
-| RN4 | En un curso finalizado no se pueden borrar sus rondas (E03-HU08), ni en los cursos de otros profesores. |
+| RN3 | Un curso que ha tenido alguna ronda, aunque se haya borrado, no se puede borrar (E13-HU10). |
+| RN4 | En un curso finalizado no se pueden borrar sus rondas (E13-HU08), ni en los cursos de otros profesores. |
 | RN5 | Si se han borrado las pruebas de una ronda al cambiar sus verbos (E04-HU05), la ronda sigue teniendo las prácticas que hubiera y, por tanto, se puede borrar solo si no hay ninguna. |
 
 ## Criterios de aceptación
@@ -101,3 +101,4 @@ para no perder el trabajo de los alumnos: si el profesor no la quiere, la deja c
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU08, E13-HU10) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |

@@ -173,9 +173,23 @@ en el documento readme.md, sección 2.6. Tests, añade una cabecera indicando co
 
 **Prompt 1:**
 
+```
+Quiero definir el modelo de datos completo que va a tener la herramienta. Primero (y sin tocar nada de código) define el modelo de datos necesario completo. Documenta el diagrama en la sección 3.1 del readme, en formato mermais. Y documenta las entidades en la sección 3.2 (incluyentod claves primarias, foráneas y propiedades relevantes). En las entidades de seguridad (usuarios, roles, tokens, openiddct...) incluye detalle mínimo.
+```
+
 **Prompt 2:**
 
+```
+En los diagramas no incluyas el segundo diagrama para LogDBContext. Son entidades de observabilidad que no deben quedar representadas en el mermaid. Mantenlas en la sección 3.2 como tablas de logs.
+En el diagrama mermaid principal de la sección 3.1, no quiero de detalle de autenticación y tablas de usuarios irrelevantes (como tablas de claims, Login Externo, Tokens). Manten en el diagrama únicamente la tabla de usuario y UsuarioRol.
+Manten el detalle de estas tablas o entidades en la sección 3.2, con detalle mínimo
+```
+
 **Prompt 3:**
+
+```
+Las imagenes de los verbos se gesationarán mediante ficheros que se alamcertan en el frontal y se descargaran los clientes mediante llamadas independientes. No se guardarán en la base de datos.
+```
 
 ---
 
@@ -192,6 +206,12 @@ Documenta el funcionamiento de uso en la sección 4 del readme.
 ```
 
 **Prompt 2:**
+
+```
+Partiendo de la definición de épicas e historias de usuario, haz una propuesta de endpoints necesarios para su funcionamiento. Solo esquemática. Agrupalos por entidades, que cuando se implemente se corresponderá a los disntos controladores API que se definirán.
+Documentalos de forma esquemática en la sección 4.2 del readme (sin llegar al formato  OpenAPI, que se generará durante la implementación.
+Usa una tabla con la entidad / controlador, enpoints necesarios, método, y una breve descripción de datos que recibe y los datos que devuelve)
+```
 
 **Prompt 3:**
 

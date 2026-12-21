@@ -5,7 +5,7 @@
 | Estado | Borrador |
 | Prioridad | Alta |
 | Responsable de negocio | Enric Miralles |
-| Última actualización | 2026-12-10 |
+| Última actualización | 2026-12-21 |
 
 ## Objetivo de negocio
 
@@ -33,12 +33,12 @@ nota orientativa sin valor académico.
   porcentaje (de 0 a 100) y el detalle de sus errores agrupados por verbo. Una prueba que se envía cuando su ronda ya
   no está activa se descarta.
 - Se guarda el resultado de cada prueba, con las respuestas del alumno.
-- Si el administrador modifica las formas o las traducciones de un verbo (E02-HU05), se vuelven a corregir las pruebas
-  ya hechas con él, en cualquier ronda, y su nota se recalcula: puede subir o bajar.
 
 ### Fuera de alcance
 
 - Pruebas en rondas que ya no están activas.
+- Volver a corregir las pruebas ya hechas cuando el administrador modifica un verbo: queda para la épica
+  [E12](../E12-mantenimiento-del-catalogo/epica.md) (E12-HU10).
 - Avisar en tiempo real a los alumnos conectados de que una ronda deja de estar activa: queda para la épica
   [E11](../E11-avisos-en-tiempo-real/epica.md), fuera del MVP.
 - Consultar más tarde el detalle de las pruebas ya hechas (solo se ve al terminar la prueba).
@@ -52,14 +52,15 @@ nota orientativa sin valor académico.
 | [E07-HU02](E07-HU02-responder-la-prueba-verbo-a-verbo.md) | Responder la prueba verbo a verbo | Alta | Pendiente de validar |
 | [E07-HU03](E07-HU03-enviar-la-prueba-y-ver-mi-nota.md) | Enviar la prueba y ver mi nota | Alta | Pendiente de validar |
 | [E07-HU04](E07-HU04-detalle-de-errores-de-la-prueba.md) | Detalle de los errores de la prueba | Alta | Pendiente de validar |
-| [E07-HU06](E07-HU06-volver-a-corregir-las-pruebas-al-modificar-un-verbo.md) | Volver a corregir las pruebas al modificar un verbo | Media | Pendiente de validar |
 
 Orden de implementación propuesto: E07-HU01, E07-HU02 y E07-HU03 (empezar, responder y enviar la prueba con su nota, lo
-mínimo para el piloto), después E07-HU04 (el detalle de errores) y, por último, E07-HU06. La nota máxima y el
-número de pruebas de cada ronda se ven con E08.
+mínimo para el piloto) y, después, E07-HU04 (el detalle de errores). La nota máxima y el número de pruebas de cada
+ronda se ven con E08.
 
 E07-HU05 (aviso de ronda que deja de estar activa) se ha movido a [E11-HU01](../E11-avisos-en-tiempo-real/E11-HU01-aviso-de-ronda-que-deja-de-estar-activa.md),
-fuera del MVP; su identificador no se reutiliza.
+fuera del MVP; su identificador no se reutiliza. E07-HU06 (volver a corregir las pruebas al modificar un verbo) se ha
+movido a [E12-HU10](../E12-mantenimiento-del-catalogo/E12-HU10-volver-a-corregir-las-pruebas-al-modificar-un-verbo.md),
+porque solo ocurre al modificar verbos del catálogo ([ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)); su identificador no se reutiliza.
 
 ## Decisiones relacionadas
 

@@ -4,10 +4,10 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.17 |
+| Versión | 0.22 |
 | Estado | Borrador |
 | Responsable de producto | Enric Miralles |
-| Última actualización | 2026-12-10 |
+| Última actualización | 2026-12-21 |
 
 ## 1. Encuadre del problema
 
@@ -121,8 +121,11 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
   a qué idioma pertenece cada una.
 - Una forma puede tener dos palabras que hay que dar las dos (p. ej. *was / were*), o dos alternativas de las que vale
   cualquiera (p. ej. *learnt / learned*), marcadas como opcionales. Esto ya viene indicado en el catálogo.
-- Una instalación nueva trae el catálogo precargado, con las formas y las traducciones en castellano y catalán y sin
-  imágenes, que añade el administrador.
+- Una instalación nueva trae el catálogo precargado, con las formas y las traducciones en castellano y catalán y las
+  imágenes de los verbos que la tienen.
+- En una primera fase el catálogo es fijo: no se puede consultar ni modificar desde la plataforma, y para corregir un
+  verbo el cambio llega con una nueva versión de la plataforma. El mantenimiento del catálogo por el administrador y la
+  consulta de los profesores, que se describen a continuación, llegan con E12, después de E09 ([ADR-N-0025](adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)).
 - El administrador da de alta, modifica, desactiva y borra verbos:
   - una modificación se aplica en todas las rondas y, si cambia las formas o las traducciones, se recalculan las notas
     de las pruebas ya hechas con ese verbo;
@@ -132,6 +135,9 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 - Los profesores consultan el catálogo (solo los verbos activos), pero no lo modifican.
 
 **Cursos**
+- En una primera fase hay un único curso de pruebas, con un conjunto de alumnos de pruebas, que trae la propia versión
+  de la plataforma, sin gestión de cursos. Su profesor es la cuenta administradora inicial, que recibe también el perfil
+  de profesor. La gestión de cursos que se describe a continuación llega con E13, después de E12 ([ADR-N-0026](adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas)).
 - El profesor crea sus cursos, con un nombre que no repite entre los suyos, y decide qué alumnos tiene cada uno. Solo
   puede borrar un curso que nunca ha tenido alumnos ni rondas.
 - Un alumno solo está en un curso activo a la vez, pero conserva los cursos de años anteriores. Si ya está en otro
@@ -236,6 +242,8 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 - Hacer pruebas en las rondas que ya no están activas.
 - Consultar más tarde el detalle de las pruebas ya hechas (solo se ve al terminar la prueba) y gráficas de evolución. Es una mejora futura.
 - El tiempo dedicado y los verbos que más falla cada alumno o el curso. Son deseables para una versión posterior.
+- Practicar solo los verbos en los que el alumno se ha equivocado en una prueba («practicar errores»). Es una posible
+  mejora futura.
 - Avisar en tiempo real a los alumnos conectados de que una ronda deja de estar activa: queda para una épica posterior al MVP (E11).
 - Gamificación, rankings, notificaciones y recordatorios, exportación de notas, repetición espaciada, vocabulario que
   no sean verbos irregulares, otros idiomas y una aplicación nativa.
@@ -258,8 +266,9 @@ informes.
 
 **Supuestos**
 - Los alumnos tienen la cuenta de correo del centro y la usan para acceder.
-- El catálogo llega precargado y el administrador lo revisa antes de la primera ronda; las imágenes las añade cuando
-  puede. Las imágenes son de uso libre.
+- El catálogo llega precargado y el responsable de producto revisa su listado antes de la puesta en producción; también
+  aporta las imágenes precargadas; a partir de E12, el administrador añade las que faltan cuando puede. Las imágenes son
+  de uso libre.
 - Un verbo es nuevo en una ronda si no aparecía en ninguna ronda anterior del mismo curso.
 - Si los verbos nuevos de una ronda superan el máximo de la prueba, se elige al azar entre ellos.
 - Cuenta como una práctica cada verbo que se le corrige al alumno en la práctica con al menos una forma respondida;
@@ -269,8 +278,8 @@ informes.
 
 **Restricciones**
 - Plazo máximo de 6 semanas hasta la puesta en producción. Orden de prioridad: (1) cuentas locales, cursos, rondas,
-  práctica, prueba y seguimiento; (2) tolerancia a los errores de escritura; (3) corrección con IA; (4) acceso con
-  la cuenta de Google del centro.
+  práctica, prueba y seguimiento; (2) tolerancia a los errores de escritura; (3) corrección con IA; (4) mantenimiento del
+  catálogo de verbos (consulta y edición); (5) gestión de cursos; (6) acceso con la cuenta de Google del centro.
 - Los alumnos son menores de edad. Solo se guarda lo necesario y el profesor solo ve los datos de uso y las notas.
   Para ampliar más allá del piloto hace falta la autorización del centro para tratar los datos de sus alumnos.
 
@@ -278,7 +287,7 @@ informes.
 
 | Riesgo | Impacto | Cómo se mitiga |
 |---|---|---|
-| El alcance no cabe en las 6 semanas | No se llega a producción a tiempo | Prioridad fijada; el acceso con Google y, después, la corrección con IA son lo primero que sale del alcance |
+| El alcance no cabe en las 6 semanas | No se llega a producción a tiempo | Prioridad fijada; el acceso con Google y, después, la gestión de cursos, el mantenimiento del catálogo y la corrección con IA son lo primero que sale del alcance |
 | **Riesgo asumido:** la tolerancia a errores da por buena en parte una confusión real | El alumno puede creer que domina el verbo cuando no es así | Se asume a propósito: la herramienta tiene su propio criterio de puntuación, que no depende del que se use en el aula (donde un profesor también puede dar por medio bien un error ortográfico o tipográfico). Siempre se muestra el error y se descuenta una parte de la nota |
 | La corrección con IA tiene coste, depende de un servicio externo y no siempre responde igual | Notas que no se pueden reproducir, o un coste inesperado | Solo como último paso y solo para la traducción |
 | **Riesgo asumido en las cuentas:** la contraseña temporal de una invitación no caduca; quien conozca el correo de otra persona puede mantener bloqueado su acceso con contraseña; algunos mensajes (bloqueo temporal, cuenta inactiva, enlace ya enviado) revelan que un correo tiene cuenta | Acceso a una cuenta nueva por error en el correo, molestias a una persona, saber quién tiene cuenta | Una cuenta nueva no contiene datos sensibles; el administrador puede restablecer la contraseña y desbloquear la cuenta |
@@ -295,15 +304,17 @@ Las épicas se agrupan por capacidades del producto. El detalle y sus historias 
 | Épica | Capacidad | Prioridad del plazo |
 |---|---|---|
 | [E01 — Acceso y cuentas](epicas/E01-acceso-y-cuentas/epica.md) | Quién entra y cómo, con cuentas locales | 1 |
-| [E02 — Catálogo de verbos](epicas/E02-catalogo-de-verbos/epica.md) | El contenido común | 1 |
-| [E03 — Cursos](epicas/E03-cursos/epica.md) | Organizar a los alumnos | 1 |
+| [E02 — Catálogo de verbos](epicas/E02-catalogo-de-verbos/epica.md) | El contenido común, fijo y precargado | 1 |
+| [E03 — Cursos](epicas/E03-cursos/epica.md) | Un curso de pruebas con sus alumnos | 1 |
 | [E04 — Rondas](epicas/E04-rondas/epica.md) | Planificar el estudio | 1 |
 | [E05 — Corrección y puntuación](epicas/E05-correccion-y-puntuacion/epica.md) | Decidir si una respuesta es correcta y cuánto vale | 1; errores de escritura, 2 |
 | [E06 — Práctica](epicas/E06-practica/epica.md) | Estudiar sin nota | 1 |
 | [E07 — Prueba](epicas/E07-prueba/epica.md) | Autoevaluarse | 1 |
 | [E08 — Seguimiento e historial](epicas/E08-seguimiento-e-historial/epica.md) | Ver el progreso | 1 |
 | [E09 — Corrección con IA](epicas/E09-correccion-con-ia/epica.md) | Aceptar traducciones válidas que el catálogo no recoge, solo cuando la corrección ha dado incorrecto | 3 |
-| [E10 — Acceso con Google](epicas/E10-acceso-con-google/epica.md) | Entrar con la cuenta de Google del centro | 4 (la última del plazo) |
+| [E12 — Mantenimiento del catálogo](epicas/E12-mantenimiento-del-catalogo/epica.md) | Mantener el catálogo (consulta, edición e imágenes) y que los profesores lo consulten | 4 |
+| [E13 — Gestión de cursos](epicas/E13-gestion-de-cursos/epica.md) | Organizar a los alumnos en cursos desde la plataforma y conservar los cursos pasados | 5 |
+| [E10 — Acceso con Google](epicas/E10-acceso-con-google/epica.md) | Entrar con la cuenta de Google del centro | 6 (la última del plazo) |
 | [E11 — Avisos en tiempo real](epicas/E11-avisos-en-tiempo-real/epica.md) | Avisar a los alumnos conectados de que una ronda deja de estar activa | Fuera del MVP |
 
 El idioma (castellano y catalán) y el uso en el móvil, la tableta y el ordenador no son una épica: los cumple cada
@@ -331,3 +342,7 @@ historia.
 | 0.16 | 2026-12-10 | Prueba detallada al redactar las historias de E07: verbo a verbo y en orden aleatorio, sin corrección intermedia, nota y detalle de errores por verbo al terminar, descarte de la prueba no enviada o enviada con la ronda caducada, corrección con el catálogo vigente al enviar; el aviso en tiempo real pasa a la nueva E11, fuera del MVP | [ADR-N-0022](adr-negocio.md#adr-n-0022-la-prueba-se-responde-verbo-a-verbo-con-detalle-de-errores-al-terminar-y-se-descarta-si-no-se-envía-a-tiempo) |
 | 0.17 | 2026-12-10 | Seguimiento e historial detallados al redactar las historias de E08: el alumno sin curso activo ve sus cursos pasados, resultados por ronda y por alumno para el profesor, alumnos de baja ocultos por defecto y nota máxima entera o «sin pruebas» | [ADR-N-0023](adr-negocio.md#adr-n-0023-seguimiento-e-historial-vistas-del-alumno-y-del-profesor) |
 | 0.18 | 2026-12-14 | Edición unificada de la cuenta: datos y perfiles se editan y guardan juntos, y el administrador corrige también su propio nombre y apellidos (E01-HU09, E01-HU14, E01-HU18) | — |
+| 0.19 | 2026-12-21 | El mantenimiento del catálogo se aplaza: en una primera fase el catálogo es fijo y precargado (E02), y su consulta y edición pasan a la nueva E12, después de E09 y antes de E10, junto con las rondas que se quedan sin verbos y el recálculo de las pruebas al modificar un verbo | [ADR-N-0025](adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado) |
+| 0.20 | 2026-12-21 | La gestión de cursos se aplaza: en una primera fase hay un curso de pruebas con alumnos de pruebas, cuyo profesor es la cuenta administradora inicial (E03), y la gestión de cursos pasa a la nueva E13, después de E12 y antes de E10, junto con los cursos pasados del alumno | [ADR-N-0026](adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas) |
+| 0.21 | 2026-12-21 | El catálogo precargado trae las imágenes de los verbos que la tienen, con la propia versión; la imagen sigue siendo opcional | [ADR-N-0025](adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado) |
+| 0.22 | 2026-12-21 | Practicar solo los verbos fallados en una prueba queda fuera de alcance, como posible mejora futura | — |

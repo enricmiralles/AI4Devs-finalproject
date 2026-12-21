@@ -1,9 +1,9 @@
-# E03-HU04 — Consultar los alumnos de mi curso
+# E13-HU04 — Consultar los alumnos de mi curso
 
 | Campo | Valor |
 |---|---|
-| Épica | [E03 — Cursos](epica.md) |
-| Estado | Pendiente de validar |
+| Épica | [E13 — Gestión de cursos](epica.md) |
+| Estado | Pendiente de revisar |
 | Prioridad | Alta |
 | Perfil | Profesor |
 | Validada por | — |
@@ -25,9 +25,9 @@ notas se consultan en el seguimiento (E08).
 |---|---|
 | R1 | Al abrir un curso suyo, el profesor ve la lista de sus alumnos con el nombre, los apellidos, el correo y la situación de la cuenta: activa, inactiva, bloqueada temporalmente o pendiente de confirmar el correo (con la misma prioridad que en E01-HU13 R7). |
 | R2 | La lista está ordenada por apellidos y nombre. |
-| R3 | Los alumnos dados de baja del curso (E03-HU05) aparecen aparte, marcados como baja. |
+| R3 | Los alumnos dados de baja del curso (E13-HU05) aparecen aparte, marcados como baja. |
 | R4 | La lista se puede consultar también en los cursos finalizados, en solo lectura. |
-| R5 | Desde la lista, el profesor tiene las acciones que le permiten E03-HU05 a E03-HU07 sobre cada alumno. |
+| R5 | Desde la lista, el profesor tiene las acciones que le permiten E13-HU05 a E13-HU07 sobre cada alumno. |
 
 ## Reglas de negocio
 
@@ -94,3 +94,4 @@ notas se consultan en el seguimiento (E08).
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Movida de E03-HU04 a E13-HU04: la gestión de cursos se aplaza a después de E12 ([ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas)). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |

@@ -15,7 +15,7 @@
 
 ## Descripción
 
-Complementa la vista por ronda (E08-HU05): el profesor elige a un alumno de la lista de su curso (E03-HU04) y ve una
+Complementa la vista por ronda (E08-HU05): el profesor elige a un alumno de la lista de su curso (E13-HU04) y ve una
 fila por ronda con el número de prácticas, de pruebas y la nota máxima de ese alumno. Sirve para hablar con un alumno
 concreto o ver su evolución de una ronda a otra. Como en E08-HU05, el profesor solo ve datos de uso, no las respuestas.
 
@@ -28,7 +28,7 @@ concreto o ver su evolución de una ronda a otra. Como en E08-HU05, el profesor 
 | R3 | De cada ronda se muestra el número de prácticas, el número de pruebas enviadas y la nota máxima del alumno, con las reglas de E08-HU02 (nota entera, «sin pruebas»). |
 | R4 | Las rondas que todavía no han empezado se muestran sin actividad, con 0 prácticas, 0 pruebas y «sin pruebas». |
 | R5 | Se muestra también el total de prácticas y de pruebas del alumno en el curso. |
-| R6 | Un alumno dado de baja se puede abrir desde la lista del curso, donde aparece marcado como baja (E03-HU04): sus resultados se conservan. |
+| R6 | Un alumno dado de baja se puede abrir desde la lista del curso, donde aparece marcado como baja (E13-HU04): sus resultados se conservan. |
 | R7 | Si el curso no tiene rondas, se le indica. |
 | R8 | En un curso finalizado, los resultados se ven en solo lectura. |
 | R9 | Se ve bien en el móvil, la tableta y el ordenador, y en castellano y en catalán. |
@@ -37,7 +37,7 @@ concreto o ver su evolución de una ronda a otra. Como en E08-HU05, el profesor 
 
 | ID | Regla |
 |---|---|
-| RN1 | El profesor solo ve los resultados de los alumnos de sus propios cursos, y solo los de las rondas de ese curso: no ve lo que el alumno hizo en otras cursos (E03-HU04 RN2). |
+| RN1 | El profesor solo ve los resultados de los alumnos de sus propios cursos, y solo los de las rondas de ese curso: no ve lo que el alumno hizo en otras cursos (E13-HU04 RN2). |
 | RN2 | El profesor no ve las respuestas ni el detalle de las pruebas (E06-HU03 RN2). |
 | RN3 | Las prácticas, pruebas y nota máxima de cada fila son los de E08-HU05 para ese alumno: ambas vistas muestran siempre lo mismo. |
 | RN4 | El total de pruebas suma solo las pruebas que cuentan (no las descartadas ni las borradas por un cambio de verbos, E04-HU05). |
@@ -122,3 +122,4 @@ concreto o ver su evolución de una ronda a otra. Como en E08-HU05, el profesor 
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU04) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |

@@ -42,8 +42,8 @@ una lista ya hecha, ver E04-HU02). Puede haber varias rondas activas a la vez.
 | RN4 | Las rondas de un curso pueden solaparse en el tiempo. No hay duración mínima ni máxima. |
 | RN5 | Se puede crear una ronda con fechas ya pasadas: se muestra como activa o como pasada según el día de hoy. |
 | RN6 | El máximo de verbos de la prueba, si se indica, es un número entero de 1 o más. Puede ser mayor que el número de verbos de la ronda: entonces entran todos. |
-| RN7 | No se pueden crear rondas en un curso finalizado (E03-HU08), ni en un curso de otro profesor. |
-| RN8 | Solo se pueden añadir verbos activos del catálogo (E02-HU06). |
+| RN7 | No se pueden crear rondas en un curso finalizado (E13-HU08), ni en un curso de otro profesor. |
+| RN8 | Solo se pueden añadir verbos activos del catálogo (E12-HU06). |
 
 ## Criterios de aceptación
 
@@ -132,3 +132,5 @@ una lista ya hecha, ver E04-HU02). Puede haber varias rondas activas a la vez.
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU06) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU08) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |

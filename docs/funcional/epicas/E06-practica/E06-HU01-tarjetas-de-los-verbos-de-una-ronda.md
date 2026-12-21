@@ -32,7 +32,7 @@ o de los que se le ha dado de baja) se abren desde el historial (E08), y sus tar
 | R2 | Cada tarjeta muestra, a la vista, la imagen del verbo, su infinitivo, su pasado simple, su participio y su traducción. |
 | R3 | Las tarjetas se muestran en orden alfabético del infinitivo. |
 | R4 | Si el verbo no tiene imagen, la tarjeta se muestra sin ella y con el resto de los datos, sin ningún hueco vacío ni aviso. |
-| R5 | Una forma con dos palabras obligatorias se muestra con las dos (p. ej. *was / were*) y una forma con dos alternativas indica que vale cualquiera de las dos (p. ej. *learnt / learned*), tal como está en el catálogo (E02-HU03). |
+| R5 | Una forma con dos palabras obligatorias se muestra con las dos (p. ej. *was / were*) y una forma con dos alternativas indica que vale cualquiera de las dos (p. ej. *learnt / learned*), tal como está en el catálogo (E12-HU03). |
 | R6 | Como traducción se muestra la primera traducción del catálogo. |
 | R7 | Las tarjetas se leen bien en el móvil, la tableta y el ordenador. |
 | R8 | Desde la ronda, el alumno puede empezar a practicar (E06-HU02). |
@@ -41,9 +41,9 @@ o de los que se le ha dado de baja) se abren desde el historial (E08), y sus tar
 
 | ID | Regla |
 |---|---|
-| RN1 | Las tarjetas muestran los verbos que tiene la ronda en ese momento, con las formas, las traducciones y la imagen actuales del catálogo (E02-HU04 y E02-HU05). |
-| RN2 | Los verbos desactivados que conserva una ronda ya empezada se siguen viendo como tarjetas (E02-HU06). |
-| RN3 | El alumno solo ve las tarjetas de las rondas que puede abrir: las ya empezadas de su curso activo (E04-HU08) y, con el historial (E08), las de sus cursos anteriores. Las rondas sin verbos no se abren (E04-HU07). |
+| RN1 | Las tarjetas muestran los verbos que tiene la ronda en ese momento, con las formas, las traducciones y la imagen actuales del catálogo (E12-HU04 y E12-HU05). |
+| RN2 | Los verbos desactivados que conserva una ronda ya empezada se siguen viendo como tarjetas (E12-HU06). |
+| RN3 | El alumno solo ve las tarjetas de las rondas que puede abrir: las ya empezadas de su curso activo (E04-HU08) y, con el historial (E08), las de sus cursos anteriores. Las rondas sin verbos no se abren (E12-HU09). |
 | RN4 | El alumno ve las tarjetas de todos los verbos de la ronda, aunque la prueba use solo una parte por el máximo fijado por el profesor. |
 | RN5 | Ver las tarjetas no cuenta como práctica (E06-HU03). |
 
@@ -108,7 +108,7 @@ o de los que se le ha dado de baja) se abren desde el historial (E08), y sus tar
 - Tarjetas que ocultan las formas y se giran para descubrirlas.
 - Ver todas las traducciones del verbo en la tarjeta.
 - Abrir las rondas de los cursos anteriores (E08).
-- Gestionar las imágenes (E02-HU04).
+- Gestionar las imágenes (E12-HU04).
 
 ## Decisiones relacionadas
 
@@ -129,3 +129,4 @@ o de los que se le ha dado de baja) se abren desde el historial (E08), y sus tar
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Confirmado que la tarjeta muestra solo la primera traducción | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU03, E12-HU04, E12-HU05, E12-HU06, E12-HU09) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |

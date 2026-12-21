@@ -35,8 +35,8 @@ cuenta se conserva y la persona puede seguir siendo alumno.
 
 | ID | Regla |
 |---|---|
-| RN1 | En esta épica el perfil se puede quitar siempre. E03 añadirá la comprobación de que el profesor no tenga cursos activos. *Resuelto en [E03-HU13](../E03-cursos/E03-HU13-perfil-de-profesor-con-cursos-activos.md) (R1): no se puede quitar a quien tiene cursos activos.* |
-| RN2 | Qué pasa con los cursos de los que era profesor lo decide E03. *Resuelto en [E03-HU13](../E03-cursos/E03-HU13-perfil-de-profesor-con-cursos-activos.md) (R2 a R4): sus cursos finalizados se conservan y el administrador puede pasarlos a otro profesor ([E03-HU12](../E03-cursos/E03-HU12-pasar-un-curso-a-otro-profesor.md)).* |
+| RN1 | En esta épica el perfil se puede quitar siempre. E03 añadirá la comprobación de que el profesor no tenga cursos activos. *Resuelto en [E13-HU13](../E13-gestion-de-cursos/E13-HU13-perfil-de-profesor-con-cursos-activos.md) (R1): no se puede quitar a quien tiene cursos activos.* |
+| RN2 | Qué pasa con los cursos de los que era profesor lo decide E03. *Resuelto en [E13-HU13](../E13-gestion-de-cursos/E13-HU13-perfil-de-profesor-con-cursos-activos.md) (R2 a R4): sus cursos finalizados se conservan y el administrador puede pasarlos a otro profesor ([E13-HU12](../E13-gestion-de-cursos/E13-HU12-pasar-un-curso-a-otro-profesor.md)).* |
 | RN3 | Dar o quitar el perfil de profesor no afecta al perfil de administrador. |
 | RN4 | El administrador puede darse y quitarse a sí mismo el perfil de profesor desde la edición de su propia cuenta, donde también corrige su nombre y sus apellidos (E01-HU14 RN6), porque en el piloto es la misma persona: es la excepción a que no pueda gestionar su propia cuenta. Como cualquier cambio de perfiles, cierra su propia sesión (R3). *Dárselo procede de E01-HU08 (RN5).* |
 | RN5 | Se pueden cambiar los perfiles de una cuenta inactiva o pendiente de confirmar el correo, como los de cualquier otra: no podrá entrar hasta que se reactive (E01-HU13) o confirme el correo (E01-HU17). |
@@ -97,7 +97,7 @@ cuenta se conserva y la persona puede seguir siendo alumno.
 ## Fuera de alcance
 
 - Dar el perfil de profesor al crear la cuenta (E01-HU08).
-- Impedir que se quite el perfil a un profesor con cursos activos (E03-HU13).
+- Impedir que se quite el perfil a un profesor con cursos activos (E13-HU13).
 
 ## Decisiones relacionadas
 
@@ -108,7 +108,7 @@ cuenta se conserva y la persona puede seguir siendo alumno.
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| Ninguna en esta épica; la de los cursos activos queda en E03. | Responsable de producto | Resuelta en E03-HU13 (ADR-N-0017). |
+| Ninguna en esta épica; la de los cursos activos queda en E03. | Responsable de producto | Resuelta en E13-HU13 (ADR-N-0017). |
 
 ## Historial
 
@@ -126,3 +126,4 @@ cuenta se conserva y la persona puede seguir siendo alumno.
 | 2026-12-14 | Ajuste: la edición de la cuenta incluye los perfiles y se guardan juntos (R1); RN4 se reformula: el administrador se da o se quita el perfil de profesor desde la edición de su propia cuenta, donde también corrige su nombre y apellidos | Enric Miralles (redacción asistida por IA) |
 | 2026-12-14 | Vuelve a Validada tras la nueva validación de la edición unificada de la cuenta (datos y perfiles en una sola acción, edición de la cuenta propia) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-14 | Pasa a Implementada | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU12, E13-HU13) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |

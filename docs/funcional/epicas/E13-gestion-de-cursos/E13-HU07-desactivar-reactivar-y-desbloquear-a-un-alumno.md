@@ -1,9 +1,9 @@
-# E03-HU07 — Desactivar, reactivar y desbloquear a un alumno
+# E13-HU07 — Desactivar, reactivar y desbloquear a un alumno
 
 | Campo | Valor |
 |---|---|
-| Épica | [E03 — Cursos](epica.md) |
-| Estado | Pendiente de validar |
+| Épica | [E13 — Gestión de cursos](epica.md) |
+| Estado | Pendiente de revisar |
 | Prioridad | Media |
 | Perfil | Profesor |
 | Validada por | — |
@@ -17,8 +17,8 @@ falta, **para** decidir si puede entrar en la plataforma sin perder lo que ya ha
 
 Desactivar una cuenta impide entrar con ella hasta que se reactiva (E01-HU13). El profesor puede hacerlo con sus
 alumnos, por ejemplo si sospecha que otra persona usa la cuenta. También puede reactivar a un alumno de su curso cuya
-cuenta desactivó el administrador o que añadió ya inactiva (E03-HU03 R6).
-Desactivar no es dar de baja del curso (E03-HU05): el alumno sigue en él. Además, si un alumno se queda bloqueado
+cuenta desactivó el administrador o que añadió ya inactiva (E13-HU03 R6).
+Desactivar no es dar de baja del curso (E13-HU05): el alumno sigue en él. Además, si un alumno se queda bloqueado
 temporalmente por intentos fallidos (E01-HU02), el profesor lo puede desbloquear sin esperar a que pase el tiempo.
 
 ## Requerimientos
@@ -26,7 +26,7 @@ temporalmente por intentos fallidos (E01-HU02), el profesor lo puede desbloquear
 | ID | Requerimiento |
 |---|---|
 | R1 | Desde un curso activo suyo, el profesor desactiva la cuenta de un alumno, tras confirmarlo. Tiene el mismo efecto que cuando lo hace el administrador (E01-HU13): no se puede entrar con ella, se ve el mensaje de cuenta inactiva y sus sesiones abiertas se cierran al momento. |
-| R2 | El alumno sigue en el curso, con la situación «inactiva» (E03-HU04), y conserva sus datos y sus resultados. |
+| R2 | El alumno sigue en el curso, con la situación «inactiva» (E13-HU04), y conserva sus datos y sus resultados. |
 | R3 | El profesor reactiva la cuenta inactiva de un alumno de su curso activo, aunque la desactivara el administrador. Reactivar levanta también el bloqueo temporal que hubiera (E01-HU13 R3). |
 | R4 | No se avisa al alumno. |
 | R5 | El profesor desbloquea la cuenta de un alumno de su curso activo que está bloqueada temporalmente por intentos fallidos, sin esperar a que pase el tiempo, igual que el administrador (E01-HU13 R4). |
@@ -105,3 +105,4 @@ temporalmente por intentos fallidos (E01-HU02), el profesor lo puede desbloquear
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Duda resuelta: el profesor desbloquea a los alumnos de sus cursos activos (R5, RN3, CA7; ADR-N-0017). Cambia el título y el nombre del fichero | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Movida de E03-HU07 a E13-HU07: la gestión de cursos se aplaza a después de E12 ([ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas)). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |

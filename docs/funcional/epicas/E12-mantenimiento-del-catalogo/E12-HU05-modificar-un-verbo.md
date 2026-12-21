@@ -1,9 +1,9 @@
-# E02-HU05 — Modificar un verbo
+# E12-HU05 — Modificar un verbo
 
 | Campo | Valor |
 |---|---|
-| Épica | [E02 — Catálogo de verbos](epica.md) |
-| Estado | Pendiente de validar |
+| Épica | [E12 — Mantenimiento del catálogo](epica.md) |
+| Estado | Pendiente de revisar |
 | Prioridad | Alta |
 | Perfil | Administrador |
 | Validada por | — |
@@ -22,15 +22,15 @@ escrito deja de tenerla mal, y si corrige una forma mal escrita, deja de dar por
 ([ADR-N-0014](../../adr-negocio.md#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos)).
 
 El recálculo de las notas se resuelve en E07, que guarda las respuestas de cada prueba. La imagen se gestiona en
-E02-HU04.
+E12-HU04.
 
 ## Requerimientos
 
 | ID | Requerimiento |
 |---|---|
-| R1 | El administrador puede modificar el infinitivo, el pasado simple y el participio de un verbo, también si tienen dos palabras o dos alternativas (E02-HU03). |
+| R1 | El administrador puede modificar el infinitivo, el pasado simple y el participio de un verbo, también si tienen dos palabras o dos alternativas (E12-HU03). |
 | R2 | El administrador puede añadir, corregir y quitar traducciones y cambiar su orden. |
-| R3 | Se aplican las mismas reglas que en el alta (E02-HU02 y E02-HU03): datos obligatorios, al menos una traducción, infinitivo único y sin traducciones repetidas. |
+| R3 | Se aplican las mismas reglas que en el alta (E12-HU02 y E12-HU03): datos obligatorios, al menos una traducción, infinitivo único y sin traducciones repetidas. |
 | R4 | Se puede modificar un verbo activo o desactivado. |
 | R5 | El cambio se aplica desde ese momento en todas las rondas que incluyen el verbo (activas, pasadas o todavía no empezadas): en la práctica, en la prueba y en el historial. |
 | R6 | Si cambian las formas o las traducciones, se recalculan las notas de las pruebas ya hechas que incluían el verbo, en cualquier ronda. La nota puede subir o bajar (E07). |
@@ -93,7 +93,7 @@ E02-HU04.
 ## Fuera de alcance
 
 - Cómo se recalculan las notas de las pruebas ya hechas (E07).
-- Cambiar la imagen (E02-HU04).
+- Cambiar la imagen (E12-HU04).
 - Guardar el historial de los cambios del catálogo o deshacer un cambio.
 - Avisar a los profesores o a los alumnos de que se ha modificado un verbo.
 
@@ -113,3 +113,4 @@ E02-HU04.
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Movida de E02-HU05 a E12-HU05: la consulta y la edición del catálogo se aplazan a después de E09 ([ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |

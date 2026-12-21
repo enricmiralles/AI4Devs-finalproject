@@ -30,14 +30,14 @@ de prácticas, de pruebas y las notas de cada alumno se consultan en el seguimie
 | R3 | Al abrir una ronda, el profesor ve todos sus verbos, con su infinitivo, su pasado simple, su participio y su traducción. |
 | R4 | En la lista de verbos, los nuevos de esa ronda aparecen señalados. |
 | R5 | Si el curso todavía no tiene rondas, se le indica y se le ofrece crear la primera (E04-HU01). |
-| R6 | En un curso finalizado, las rondas se ven en solo lectura (E03-HU08). |
+| R6 | En un curso finalizado, las rondas se ven en solo lectura (E13-HU08). |
 
 ## Reglas de negocio
 
 | ID | Regla |
 |---|---|
 | RN1 | Situación de una ronda: **no empezada** si hoy es anterior a su fecha de inicio, **activa** si está entre sus fechas (ambas incluidas) y **pasada** si hoy es posterior a su fecha de fin. |
-| RN2 | Una ronda de un curso finalizado se muestra siempre como pasada, o como no abierta si no había empezado (E03-HU08). Si no tiene verbos, se muestra como sin verbos (E04-HU07). |
+| RN2 | Una ronda de un curso finalizado se muestra siempre como pasada, o como no abierta si no había empezado (E13-HU08). Si no tiene verbos, se muestra como sin verbos (E12-HU09). |
 | RN3 | Una ronda es «anterior» a otra del mismo curso si su fecha de inicio es anterior. Un verbo es nuevo en una ronda si no está en ninguna ronda anterior del curso. |
 | RN4 | Si hay varias rondas con la misma fecha de inicio, ninguna es anterior a las otras. |
 | RN5 | Los verbos nuevos se calculan en el momento de consultar: si el profesor cambia los verbos o las fechas de una ronda, cambia lo que es nuevo en las demás. |
@@ -119,3 +119,5 @@ de prácticas, de pruebas y las notas de cada alumno se consultan en el seguimie
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU09) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU08) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |

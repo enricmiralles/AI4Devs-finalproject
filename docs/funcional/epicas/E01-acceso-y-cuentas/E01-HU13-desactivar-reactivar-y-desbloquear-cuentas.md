@@ -28,7 +28,7 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 | R1 | El administrador puede desactivar una cuenta. Desde ese momento no se puede entrar con ella. Con la contraseña correcta se ve el mensaje de cuenta inactiva; con una incorrecta, el de acceso no válido, sin referencia al estado de la cuenta (E01-HU01 RN6). |
 | R2 | Si la persona tenía la sesión abierta, se cierra como mucho en el minuto siguiente. |
 | R3 | El administrador puede reactivar una cuenta inactiva. La persona vuelve a entrar con su contraseña y conserva sus datos, sus cursos y sus resultados. Reactivar levanta también el bloqueo temporal que hubiera. |
-| R4 | El administrador puede desbloquear una cuenta bloqueada temporalmente, sin esperar a que pase el tiempo. *El profesor también puede, para los alumnos de sus cursos activos ([E03-HU07](../E03-cursos/E03-HU07-desactivar-reactivar-y-desbloquear-a-un-alumno.md)).* |
+| R4 | El administrador puede desbloquear una cuenta bloqueada temporalmente, sin esperar a que pase el tiempo. *El profesor también puede, para los alumnos de sus cursos activos ([E13-HU07](../E13-gestion-de-cursos/E13-HU07-desactivar-reactivar-y-desbloquear-a-un-alumno.md)).* |
 | R5 | El listado de usuarios indica si cada cuenta está activa, inactiva, bloqueada temporalmente o pendiente de confirmar el correo, y se puede filtrar por esa situación. Por defecto muestra todas las cuentas. |
 | R6 | Desactivar una cuenta no borra ningún dato. |
 | R7 | Si una cuenta inactiva está además bloqueada temporalmente o pendiente de confirmar el correo, el listado la muestra como inactiva. |
@@ -119,7 +119,7 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 
 ## Fuera de alcance
 
-- Que el profesor desactive, reactive y desbloquee a sus alumnos (E03-HU07).
+- Que el profesor desactive, reactive y desbloquee a sus alumnos (E13-HU07).
 - Eliminar cuentas: no se permite (R9).
 
 ## Decisiones relacionadas
@@ -154,3 +154,4 @@ desactivar es la forma de dar de baja a alguien, y conserva sus datos.
 | 2026-12-13 | Validada | Enric Miralles |
 | 2026-12-14 | Pasa a Implementada | Enric Miralles (redacción asistida por IA) |
 | 2026-12-14 | Nueva validación, tras la revisión del PR: al desactivar una cuenta administradora tiene que quedar otra administradora activa, comprobado con los datos del momento (RN5, CA12) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU07) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |

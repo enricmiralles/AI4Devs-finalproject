@@ -1,9 +1,9 @@
-# E02-HU01 — Consultar el catálogo
+# E12-HU01 — Consultar el catálogo
 
 | Campo | Valor |
 |---|---|
-| Épica | [E02 — Catálogo de verbos](epica.md) |
-| Estado | Pendiente de validar |
+| Épica | [E12 — Mantenimiento del catálogo](epica.md) |
+| Estado | Pendiente de revisar |
 | Prioridad | Alta |
 | Perfil | Administrador |
 | Validada por | — |
@@ -16,10 +16,10 @@ completar antes de que los profesores preparen sus rondas.
 ## Descripción
 
 El catálogo es único para toda la plataforma y lo mantiene el administrador. Esta historia le da la vista de conjunto
-desde la que trabaja el resto de historias de la épica: dar de alta (E02-HU02), modificar (E02-HU05), desactivar
-(E02-HU06) y borrar (E02-HU07) verbos. Como el catálogo llega precargado sin imágenes (E02-HU09), el administrador
+desde la que trabaja el resto de historias de la épica: dar de alta (E12-HU02), modificar (E12-HU05), desactivar
+(E12-HU06) y borrar (E12-HU07) verbos. Como el catálogo precargado no trae imagen de todos los verbos (E02-HU09), el administrador
 necesita localizar con facilidad los verbos que todavía no tienen imagen. El profesor consulta el catálogo con su
-propia vista, de solo lectura (E02-HU08).
+propia vista, de solo lectura (E12-HU08).
 
 ## Requerimientos
 
@@ -34,12 +34,14 @@ propia vista, de solo lectura (E02-HU08).
 | R7 | Al abrir un verbo se ve su ficha: las tres formas, todas sus traducciones en su orden (la primera, señalada como la que se muestra como respuesta correcta) y su imagen, si la tiene. |
 | R8 | Si ningún verbo cumple los filtros, o el catálogo está vacío, se muestra un mensaje que lo indica en lugar de un listado vacío. |
 | R9 | El listado y la ficha se pueden usar en el móvil, la tableta y el ordenador, en castellano y en catalán. |
+| R10 | La precarga del catálogo (E02-HU09) solo se hace al poner en marcha una instalación nueva. Después no añade, cambia ni recupera ningún verbo: los cambios del administrador se conservan y los verbos que haya borrado no vuelven. *Procede de E02-HU09 (R5).* |
+| R11 | Los verbos precargados se consultan, modifican, desactivan y borran como cualquier otro (E12-HU01, E12-HU05 a E12-HU07). *Procede de E02-HU09 (R6).* |
 
 ## Reglas de negocio
 
 | ID | Regla |
 |---|---|
-| RN1 | Solo el administrador ve el catálogo completo, con los verbos desactivados. El profesor tiene su propia consulta, que solo muestra los activos (E02-HU08). Quien no es administrador ni profesor no accede al catálogo. |
+| RN1 | Solo el administrador ve el catálogo completo, con los verbos desactivados. El profesor tiene su propia consulta, que solo muestra los activos (E12-HU08). Quien no es administrador ni profesor no accede al catálogo. |
 | RN2 | La búsqueda por texto no distingue mayúsculas de minúsculas ni palabras con o sin acento (buscar «reir» encuentra «reír», y al revés), y encuentra el verbo aunque el texto sea solo una parte de una forma o de una traducción. |
 | RN3 | Los textos del catálogo (formas y traducciones) son los mismos sea cual sea el idioma en que se usa la plataforma: solo cambian los textos de la propia plataforma. |
 
@@ -99,10 +101,34 @@ propia vista, de solo lectura (E02-HU08).
 - **Cuando** busco «reir»
 - **Entonces** el verbo aparece en el listado
 
+### CA10: Los cambios se conservan
+
+*Procede de E02-HU09 (CA4).*
+
+- **Dado** que el administrador ha modificado un verbo precargado y ha desactivado otro
+- **Cuando** la plataforma se vuelve a poner en marcha (p. ej. tras una actualización)
+- **Entonces** los dos verbos siguen como los dejó el administrador
+
+### CA11: Un verbo borrado no vuelve
+
+*Procede de E02-HU09 (CA5).*
+
+- **Dado** que el administrador ha borrado un verbo precargado
+- **Cuando** la plataforma se vuelve a poner en marcha
+- **Entonces** el verbo borrado no vuelve al catálogo
+
+### CA12: Verbos precargados sin imagen
+
+*Procede de E02-HU09 (CA3).*
+
+- **Dado** que el administrador todavía no ha añadido ni quitado ninguna imagen
+- **Cuando** filtra los verbos sin imagen
+- **Entonces** aparecen los verbos precargados que no traían imagen
+
 ## Fuera de alcance
 
-- La consulta del profesor, de solo lectura (E02-HU08).
-- Dar de alta, modificar, desactivar o borrar verbos (E02-HU02 a E02-HU07).
+- La consulta del profesor, de solo lectura (E12-HU08).
+- Dar de alta, modificar, desactivar o borrar verbos (E12-HU02 a E12-HU07).
 - Exportar o imprimir el catálogo.
 
 ## Decisiones relacionadas
@@ -123,3 +149,5 @@ propia vista, de solo lectura (E02-HU08).
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Duda resuelta: la búsqueda no distingue las palabras con o sin acento (RN2, CA9) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Movida de E02-HU01 a E12-HU01: la consulta y la edición del catálogo se aplazan a después de E09 ([ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)). Recibe de E02-HU09 R5, R6, CA3, CA4 y CA5 (R10, R11, CA10 a CA12). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | El catálogo precargado trae las imágenes de algunos verbos (E02-HU09, [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)): Descripción y CA12 | Enric Miralles (redacción asistida por IA) |

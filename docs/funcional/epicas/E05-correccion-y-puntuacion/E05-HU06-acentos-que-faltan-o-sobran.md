@@ -20,7 +20,7 @@ La corrección distingue las palabras con acento de las que no lo llevan: «reir
 es una falta de ortografía, no un desconocimiento del verbo, así que se trata como un error leve de escritura: la
 respuesta es parcialmente correcta, con un aviso y el mismo descuento que E05-HU05.
 
-Los acentos aparecen sobre todo en las traducciones, porque las formas en inglés no llevan (E02-HU02). Es de prioridad 2
+Los acentos aparecen sobre todo en las traducciones, porque las formas en inglés no llevan (E12-HU02). Es de prioridad 2
 del plazo: si no cabe, una respuesta con un acento mal puesto vale 0.
 
 ## Requerimientos
@@ -110,3 +110,4 @@ del plazo: si no cabe, una respuesta con un acento mal puesto vale 0.
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU02) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |

@@ -28,6 +28,8 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-N-0021](#adr-n-0021-la-corrección-con-ia-pasa-a-una-épica-propia-e09-y-solo-actúa-sobre-lo-incorrecto) | La corrección con IA pasa a una épica propia (E09) y solo actúa sobre lo incorrecto | 2026-12-10 | Aceptada |
 | [ADR-N-0022](#adr-n-0022-la-prueba-se-responde-verbo-a-verbo-con-detalle-de-errores-al-terminar-y-se-descarta-si-no-se-envía-a-tiempo) | La prueba se responde verbo a verbo, con detalle de errores al terminar, y se descarta si no se envía a tiempo | 2026-12-10 | Aceptada |
 | [ADR-N-0023](#adr-n-0023-seguimiento-e-historial-vistas-del-alumno-y-del-profesor) | Seguimiento e historial: vistas del alumno y del profesor | 2026-12-10 | Aceptada |
+| [ADR-N-0025](#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado) | El mantenimiento del catálogo se aplaza: primera fase con un catálogo fijo precargado | 2026-12-21 | Aceptada |
+| [ADR-N-0026](#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas) | La gestión de cursos se aplaza: primera fase con un curso de pruebas | 2026-12-21 | Aceptada |
 
 ## Decisiones
 
@@ -1030,6 +1032,90 @@ ronda?» y a «¿cuánto estudia este alumno?» con el mismo dato.
 - Sustituye a: —
 - Ámbito: PRD, 4.1 (seguimiento e historial), 7 y 8; E08
 - Relacionadas: ADR-N-0007, ADR-N-0017, ADR-N-0020, ADR-N-0022
+
+## ADR-N-0025: El mantenimiento del catálogo se aplaza: primera fase con un catálogo fijo precargado
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-21
+- **Decisores:** Responsable de producto (Enric Miralles)
+
+### Contexto y planteamiento del problema
+
+E02 incluía consultar, dar de alta, modificar, desactivar y borrar verbos, y sus imágenes, antes de las rondas. Para
+practicar y hacer pruebas basta con tener los verbos, no con mantenerlos, y el plazo hasta la puesta en producción es de
+6 semanas.
+
+### Opciones consideradas
+
+1. Implementar E02 completa antes de las demás épicas.
+2. Una primera fase con el catálogo fijo y precargado, y la consulta y la edición del catálogo en una épica propia (E12),
+   después de E09 y antes de E10.
+3. Las dos fases dentro de E02.
+
+### Resultado de la decisión
+
+Opción elegida: «primera fase con el catálogo fijo y el mantenimiento en E12», porque libera tiempo del plazo de 6
+semanas para las épicas de prioridad 1.
+
+- E02 se queda con el catálogo precargado (E02-HU09) y lo que las demás épicas necesitan para usarlo.
+- E02-HU01 a E02-HU08 pasan a E12. También pasan a E12 E04-HU07 (ronda que se queda sin verbos) y E07-HU06 (volver a
+  corregir las pruebas al modificar un verbo), que solo ocurren al desactivar o modificar verbos.
+- Hasta E12, para corregir un verbo precargado el cambio lo hace el equipo de desarrollo y llega con una nueva versión
+  de la plataforma.
+- El catálogo precargado trae, con la propia versión, las imágenes de los verbos que la tienen. La imagen sigue siendo
+  opcional: un verbo puede llevarla o no. Esto cambia lo que decía ADR-N-0014 (catálogo precargado sin imágenes). Se
+  añadió a este ADR el mismo día de su aceptación, antes de incorporarlo a la rama principal, por decisión del
+  responsable de producto.
+
+#### Consecuencias de la decisión
+
+- Bueno, porque las rondas, la práctica y la prueba no esperan al mantenimiento del catálogo.
+- Malo, porque hasta E12 el administrador no puede consultar ni corregir el catálogo, ni gestionar sus imágenes.
+
+### Más información
+
+- Sustituye a: —
+- Ámbito: PRD, 4.1 (catálogo de verbos), 6 y 7; E02 (E02-HU09); E04; E07; E12
+- Relacionadas: ADR-N-0013, ADR-N-0014, ADR-N-0021
+
+## ADR-N-0026: La gestión de cursos se aplaza: primera fase con un curso de pruebas
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-21
+- **Decisores:** Responsable de producto (Enric Miralles)
+
+### Contexto y planteamiento del problema
+
+E03 incluía que el profesor creara y gestionara sus cursos y alumnos desde la plataforma, antes de las rondas. Para que
+los alumnos practiquen y hagan pruebas basta con tener un curso con alumnos, y el plazo hasta la puesta en producción es
+de 6 semanas.
+
+### Opciones consideradas
+
+1. Implementar E03 completa antes de las demás épicas.
+2. Una primera fase con un curso de pruebas y alumnos de pruebas que trae la propia versión de la plataforma, y la
+   gestión de cursos en una épica propia (E13), después de E12 y antes de E10.
+
+### Resultado de la decisión
+
+Opción elegida: «primera fase con un curso de pruebas y la gestión de cursos en E13», porque libera tiempo del plazo de 6
+semanas para las épicas de prioridad 1.
+
+- E03 se queda con el curso de pruebas (E03-HU14). Su profesor es la cuenta administradora inicial, que recibe también
+  el perfil de profesor; los alumnos de pruebas los trae la propia versión.
+- E03-HU01 a E03-HU13 pasan a E13. También pasan a E13 E08-HU03 y E08-HU04 (cursos pasados del alumno), que solo
+  existen al finalizar un curso o dar de baja a un alumno.
+
+#### Consecuencias de la decisión
+
+- Bueno, porque las rondas, la práctica, la prueba y el seguimiento no esperan a la gestión de cursos.
+- Malo, porque hasta E13 solo se trabaja con el curso de pruebas y sus alumnos.
+
+### Más información
+
+- Sustituye a: —
+- Ámbito: PRD, 4.1 (cursos), 6 y 7; E03 (E03-HU14); E08; E13
+- Relacionadas: ADR-N-0007, ADR-N-0017, ADR-N-0025
 
 ## ADR-N-nnnn: <Título breve de la decisión>
 

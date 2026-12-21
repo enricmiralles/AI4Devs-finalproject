@@ -43,7 +43,7 @@ Esta historia es la base de la corrección. Las demás la amplían: las formas c
 | RN2 | Una forma vale como máximo 1 punto. |
 | RN3 | Fuera de las mayúsculas y los espacios de sobra, cualquier diferencia con el catálogo hace que la respuesta no sea correcta, también un acento ([ADR-N-0016](../../adr-negocio.md#adr-n-0016-los-acentos-en-las-búsquedas-y-en-la-corrección)). Los errores leves de escritura y los acentos pueden puntuar en parte (E05-HU05 y E05-HU06). |
 | RN4 | Si la respuesta coincide con la forma que se pide, es correcta aunque también coincida con otra forma del verbo (p. ej. *cut*, *cut*, *cut*). |
-| RN5 | Se corrige con el catálogo tal como está en ese momento. Si el administrador modifica después el verbo, las pruebas ya hechas se vuelven a corregir (E02-HU05 y E07). |
+| RN5 | Se corrige con el catálogo tal como está en ese momento. Si el administrador modifica después el verbo, las pruebas ya hechas se vuelven a corregir (E12-HU05 y E07). |
 
 ## Criterios de aceptación
 
@@ -122,3 +122,4 @@ Esta historia es la base de la corrección. Las demás la amplían: las formas c
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU05) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |

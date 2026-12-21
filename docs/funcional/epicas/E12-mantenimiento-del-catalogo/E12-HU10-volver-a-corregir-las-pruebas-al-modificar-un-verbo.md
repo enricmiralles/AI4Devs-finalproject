@@ -1,9 +1,9 @@
-# E07-HU06 — Volver a corregir las pruebas al modificar un verbo
+# E12-HU10 — Volver a corregir las pruebas al modificar un verbo
 
 | Campo | Valor |
 |---|---|
-| Épica | [E07 — Prueba](epica.md) |
-| Estado | Pendiente de validar |
+| Épica | [E12 — Mantenimiento del catálogo](epica.md) |
+| Estado | Pendiente de revisar |
 | Prioridad | Media |
 | Perfil | Alumno |
 | Validada por | — |
@@ -15,7 +15,7 @@ que mi nota no dependa de un error o de una traducción que le faltaba al catál
 
 ## Descripción
 
-Cuando el administrador modifica las formas o las traducciones de un verbo (E02-HU05), las pruebas ya hechas que
+Cuando el administrador modifica las formas o las traducciones de un verbo (E12-HU05), las pruebas ya hechas que
 incluían ese verbo, en cualquier ronda, se vuelven a corregir con las respuestas que el alumno dio y los datos nuevos
 del verbo. La nota de cada prueba se recalcula y puede subir (el alumno había puesto una traducción válida que faltaba)
 o bajar (se había dado por buena una forma que era errónea).
@@ -45,7 +45,7 @@ recalculadas se consultan en el seguimiento y el historial (E08).
 | RN3 | La corrección con IA, cuando esté disponible, también se consulta al volver a corregir (E09-HU01, R7). |
 | RN4 | Si un recálculo cambia la nota exacta, la nota que se muestra se redondea con la misma regla de E05-HU04. |
 | RN5 | Las pruebas de rondas de cursos finalizados también se recalculan. |
-| RN6 | El administrador ya recibe un aviso con confirmación antes de guardar un cambio que va a recalcular notas (E02-HU05, R8). |
+| RN6 | El administrador ya recibe un aviso con confirmación antes de guardar un cambio que va a recalcular notas (E12-HU05, R8). |
 | RN7 | Si el verbo se desactiva, no cambia ninguna nota. Solo cambian las formas o las traducciones. |
 
 ## Criterios de aceptación
@@ -110,7 +110,7 @@ recalculadas se consultan en el seguimiento y el historial (E08).
 - Conservar el historial de las notas anteriores a un recálculo.
 - Mostrar de nuevo el detalle de la prueba recalculada.
 - Recalcular las prácticas (no tienen nota ni se guardan sus respuestas, E06-HU03).
-- Modificar el verbo (E02-HU05) y los criterios de corrección (E05).
+- Modificar el verbo (E12-HU05) y los criterios de corrección (E05).
 
 ## Decisiones relacionadas
 
@@ -130,3 +130,4 @@ recalculadas se consultan en el seguimiento y el historial (E08).
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Movida de E07-HU06 a E12-HU10: la consulta y la edición del catálogo se aplazan a después de E09 ([ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |

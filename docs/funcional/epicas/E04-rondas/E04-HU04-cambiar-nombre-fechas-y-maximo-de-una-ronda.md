@@ -37,7 +37,7 @@ nada ni se avisa de pérdidas: los resultados ya guardados se conservan. Cambiar
 | RN1 | Las prácticas y pruebas ya hechas se conservan siempre al cambiar el nombre, las fechas o el máximo. |
 | RN2 | El nuevo máximo solo afecta a las pruebas que se hagan a partir del cambio: la nota de las pruebas ya hechas no cambia. |
 | RN3 | Si se alargan las fechas de una ronda pasada y vuelve a estar activa, admite pruebas de nuevo, salvo que su curso esté finalizado. |
-| RN4 | En un curso finalizado no se puede cambiar ninguna ronda (E03-HU08), ni en los cursos de otros profesores. |
+| RN4 | En un curso finalizado no se puede cambiar ninguna ronda (E13-HU08), ni en los cursos de otros profesores. |
 | RN5 | Cambiar las fechas de una ronda puede cambiar qué verbos son nuevos en las demás (E04-HU03, RN5). No se borra nada por ello. |
 | RN6 | No se avisa a los alumnos de los cambios. |
 
@@ -117,3 +117,4 @@ nada ni se avisa de pérdidas: los resultados ya guardados se conservan. Cambiar
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU08) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |

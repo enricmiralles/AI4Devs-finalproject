@@ -1,9 +1,9 @@
-# E03-HU02 — Invitar a un alumno nuevo a mi curso
+# E13-HU02 — Invitar a un alumno nuevo a mi curso
 
 | Campo | Valor |
 |---|---|
-| Épica | [E03 — Cursos](epica.md) |
-| Estado | Pendiente de validar |
+| Épica | [E13 — Gestión de cursos](epica.md) |
+| Estado | Pendiente de revisar |
 | Prioridad | Alta |
 | Perfil | Profesor |
 | Validada por | — |
@@ -19,7 +19,7 @@ Es la forma habitual de incorporar alumnos. El profesor escribe el correo del al
 tiene cuenta, la plataforma la crea por invitación, igual que cuando la crea el administrador (E01-HU06): una
 contraseña temporal enviada por correo que hay que cambiar en el primer acceso. La cuenta no tiene ningún perfil: es
 alumno porque está en el curso ([ADR-N-0007](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)). Si el correo
-ya tiene cuenta, se sigue E03-HU03.
+ya tiene cuenta, se sigue E13-HU03.
 
 ## Requerimientos
 
@@ -27,10 +27,10 @@ ya tiene cuenta, se sigue E03-HU03.
 |---|---|
 | R1 | Desde un curso activo suyo, el profesor indica el correo, el nombre y los apellidos del alumno. |
 | R2 | Si el correo no tiene cuenta, se crea por invitación con las mismas reglas que E01-HU06: contraseña temporal al azar que nadie ve, enviada por correo en el idioma de la instalación, con la marca de cambio obligatorio y, si la instalación lo exige, con el correo de confirmación. |
-| R3 | La cuenta nueva queda como alumno del curso y aparece en su lista de alumnos (E03-HU04). |
+| R3 | La cuenta nueva queda como alumno del curso y aparece en su lista de alumnos (E13-HU04). |
 | R4 | La cuenta nueva no tiene ningún perfil. |
 | R5 | Si el correo de invitación no se puede enviar, no se crea la cuenta ni se añade al curso, y el profesor ve un mensaje de error. |
-| R6 | Si la plataforma no tiene el envío de correo activado, no se ofrece invitar a alumnos nuevos: el profesor solo puede añadir a quien ya tiene cuenta (E03-HU03). |
+| R6 | Si la plataforma no tiene el envío de correo activado, no se ofrece invitar a alumnos nuevos: el profesor solo puede añadir a quien ya tiene cuenta (E13-HU03). |
 
 ## Reglas de negocio
 
@@ -87,7 +87,7 @@ ya tiene cuenta, se sigue E03-HU03.
 
 ## Fuera de alcance
 
-- Añadir al curso a alguien que ya tiene cuenta (E03-HU03).
+- Añadir al curso a alguien que ya tiene cuenta (E13-HU03).
 - Dar de alta a varios alumnos a la vez o importarlos desde un fichero o desde el centro.
 - Que el alumno se una a un curso por su cuenta (con un código o un enlace).
 - Reenviar la invitación: si no llega, el administrador restablece la contraseña (E01-HU15).
@@ -109,3 +109,4 @@ ya tiene cuenta, se sigue E03-HU03.
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Movida de E03-HU02 a E13-HU02: la gestión de cursos se aplaza a después de E12 ([ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas)). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |

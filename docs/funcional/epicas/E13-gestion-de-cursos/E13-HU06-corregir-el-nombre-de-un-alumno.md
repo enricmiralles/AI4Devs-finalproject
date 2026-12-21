@@ -1,9 +1,9 @@
-# E03-HU06 — Corregir el nombre y los apellidos de un alumno
+# E13-HU06 — Corregir el nombre y los apellidos de un alumno
 
 | Campo | Valor |
 |---|---|
-| Épica | [E03 — Cursos](epica.md) |
-| Estado | Pendiente de validar |
+| Épica | [E13 — Gestión de cursos](epica.md) |
+| Estado | Pendiente de revisar |
 | Prioridad | Baja |
 | Perfil | Profesor |
 | Validada por | — |
@@ -87,3 +87,4 @@ tiene en sus cursos activos. El correo solo lo cambia el administrador.
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Movida de E03-HU06 a E13-HU06: la gestión de cursos se aplaza a después de E12 ([ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas)). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |

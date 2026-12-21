@@ -41,9 +41,9 @@ alumno en todas las rondas están en E08-HU06.
 |---|---|
 | RN1 | El profesor solo ve los resultados de los alumnos de sus propios cursos. El administrador no tiene esta consulta (ver «Fuera de alcance»). |
 | RN2 | El profesor solo ve el número de prácticas, el de pruebas y la nota máxima: no ve las respuestas de las prácticas (que no se guardan, E06-HU03 RN2) ni las de las pruebas ni su detalle. |
-| RN3 | Los resultados de un alumno dado de baja son los que consiguió mientras estuvo en el curso: se conservan (E03-HU05). Si lo vuelven a añadir, reaparece con ellos. |
+| RN3 | Los resultados de un alumno dado de baja son los que consiguió mientras estuvo en el curso: se conservan (E13-HU05). Si lo vuelven a añadir, reaparece con ellos. |
 | RN4 | Los resultados de cada alumno son los de esta ronda: practicar o hacer pruebas en otra no los modifica. |
-| RN5 | Los resultados se muestran como están en el momento de consultar. Una prueba borrada por un cambio de verbos (E04-HU05) deja de contar y una nota recalculada (E07-HU06) se muestra ya recalculada. |
+| RN5 | Los resultados se muestran como están en el momento de consultar. Una prueba borrada por un cambio de verbos (E04-HU05) deja de contar y una nota recalculada (E12-HU10) se muestra ya recalculada. |
 | RN6 | Todas las notas son orientativas y no tienen valor académico. |
 
 ## Criterios de aceptación
@@ -112,7 +112,7 @@ alumno en todas las rondas están en E08-HU06.
 
 - Los resultados de un alumno en todas las rondas (E08-HU06).
 - El detalle de las pruebas, las respuestas, las gráficas de evolución, el tiempo dedicado y los verbos más fallados.
-- La consulta del administrador de los resultados de todos los cursos (E03-HU11 solo le da la lista de cursos).
+- La consulta del administrador de los resultados de todos los cursos (E13-HU11 solo le da la lista de cursos).
 - Exportar las notas.
 - Pantallas de métricas del piloto: el porcentaje de alumnos que practican se mira directamente en los resultados guardados.
 
@@ -134,3 +134,5 @@ alumno en todas las rondas están en E08-HU06.
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU10) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU05, E13-HU11) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
