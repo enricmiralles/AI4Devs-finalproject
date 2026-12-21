@@ -4,7 +4,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.20 |
+| Versión | 0.21 |
 | Estado | Borrador |
 | Responsable de producto | Enric Miralles |
 | Última actualización | 2026-12-21 |
@@ -121,8 +121,8 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
   a qué idioma pertenece cada una.
 - Una forma puede tener dos palabras que hay que dar las dos (p. ej. *was / were*), o dos alternativas de las que vale
   cualquiera (p. ej. *learnt / learned*), marcadas como opcionales. Esto ya viene indicado en el catálogo.
-- Una instalación nueva trae el catálogo precargado, con las formas y las traducciones en castellano y catalán y sin
-  imágenes, que añade el administrador.
+- Una instalación nueva trae el catálogo precargado, con las formas y las traducciones en castellano y catalán y las
+  imágenes de los verbos que la tienen.
 - En una primera fase el catálogo es fijo: no se puede consultar ni modificar desde la plataforma, y para corregir un
   verbo el cambio llega con una nueva versión de la plataforma. El mantenimiento del catálogo por el administrador y la
   consulta de los profesores, que se describen a continuación, llegan con E12, después de E09 ([ADR-N-0025](adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)).
@@ -264,8 +264,9 @@ informes.
 
 **Supuestos**
 - Los alumnos tienen la cuenta de correo del centro y la usan para acceder.
-- El catálogo llega precargado y el responsable de producto revisa su listado antes de la puesta en producción; las
-  imágenes las añade el administrador cuando puede, a partir de E12. Las imágenes son de uso libre.
+- El catálogo llega precargado y el responsable de producto revisa su listado antes de la puesta en producción; también
+  aporta las imágenes precargadas; a partir de E12, el administrador añade las que faltan cuando puede. Las imágenes son
+  de uso libre.
 - Un verbo es nuevo en una ronda si no aparecía en ninguna ronda anterior del mismo curso.
 - Si los verbos nuevos de una ronda superan el máximo de la prueba, se elige al azar entre ellos.
 - Cuenta como una práctica cada verbo que se le corrige al alumno en la práctica con al menos una forma respondida;
@@ -341,3 +342,4 @@ historia.
 | 0.18 | 2026-12-14 | Edición unificada de la cuenta: datos y perfiles se editan y guardan juntos, y el administrador corrige también su propio nombre y apellidos (E01-HU09, E01-HU14, E01-HU18) | — |
 | 0.19 | 2026-12-21 | El mantenimiento del catálogo se aplaza: en una primera fase el catálogo es fijo y precargado (E02), y su consulta y edición pasan a la nueva E12, después de E09 y antes de E10, junto con las rondas que se quedan sin verbos y el recálculo de las pruebas al modificar un verbo | [ADR-N-0025](adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado) |
 | 0.20 | 2026-12-21 | La gestión de cursos se aplaza: en una primera fase hay un curso de pruebas con alumnos de pruebas, cuyo profesor es la cuenta administradora inicial (E03), y la gestión de cursos pasa a la nueva E13, después de E12 y antes de E10, junto con los cursos pasados del alumno | [ADR-N-0026](adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas) |
+| 0.21 | 2026-12-21 | El catálogo precargado trae las imágenes de los verbos que la tienen, con la propia versión; la imagen sigue siendo opcional | [ADR-N-0025](adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado) |

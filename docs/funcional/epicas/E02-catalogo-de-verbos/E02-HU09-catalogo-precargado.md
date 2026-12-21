@@ -10,14 +10,15 @@
 
 ## Historia
 
-**Como** profesor, **quiero** que la plataforma traiga ya el listado de verbos irregulares con sus formas y sus
-traducciones **para** preparar las rondas de mis cursos desde el primer día.
+**Como** profesor, **quiero** que la plataforma traiga ya el listado de verbos irregulares con sus formas, sus
+traducciones y sus imágenes **para** preparar las rondas de mis cursos desde el primer día.
 
 ## Descripción
 
 El listado de verbos irregulares que se estudia en ESO tiene más de un centenar de verbos. Darlos de alta a mano antes
 de la primera ronda sería lento y fácil de equivocar, así que la plataforma los trae ya cargados
-([ADR-N-0014](../../adr-negocio.md#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos)).
+([ADR-N-0014](../../adr-negocio.md#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos)), con las imágenes de
+los verbos que la tienen, que trae la propia versión de la plataforma.
 
 En una primera fase el catálogo es fijo: no se puede consultar ni modificar desde la plataforma, y lo usan las rondas
 (E04), la corrección (E05), la práctica (E06), la prueba (E07) y el seguimiento (E08). La consulta y la edición del
@@ -32,19 +33,19 @@ práctica.
 |---|---|
 | R1 | Una instalación nueva tiene el catálogo cargado con el listado de verbos irregulares, sin que nadie haga nada. |
 | R2 | Cada verbo precargado tiene sus tres formas, con las dos palabras obligatorias y las dos alternativas ya indicadas, y sus traducciones en castellano y en catalán. |
-| R3 | Los verbos precargados no tienen imagen. |
+| R3 | La propia versión de la plataforma trae las imágenes del catálogo, cada una asociada a su verbo. La imagen es opcional: algunos verbos pueden venir sin imagen y se usan igualmente en las rondas, la práctica y la prueba. |
 | R4 | Todos los verbos precargados están activos. |
 | R5 | *Movido a [E12-HU01](../E12-mantenimiento-del-catalogo/E12-HU01-consultar-el-catalogo.md) (R10): que la precarga no sobrescriba los cambios del administrador solo tiene sentido cuando el administrador puede cambiar el catálogo.* |
 | R6 | *Movido a [E12-HU01](../E12-mantenimiento-del-catalogo/E12-HU01-consultar-el-catalogo.md) (R11): los verbos precargados se gestionan como cualquier otro.* |
 | R7 | En cada verbo precargado, la primera traducción es la castellana, que es la que se muestra como respuesta correcta. Cambiar el orden lo podrá hacer el administrador con E12 (E12-HU05, R2). |
-| R8 | Hasta E12, el catálogo no se puede cambiar desde la plataforma. Para corregir un verbo precargado (una errata o una traducción que falta), el cambio lo hace el equipo de desarrollo y llega con una nueva versión de la plataforma; a partir de entonces, el verbo se ve corregido en todas las rondas que lo incluyen. Solo se prevén cambios menores. |
+| R8 | Hasta E12, el catálogo no se puede cambiar desde la plataforma. Para corregir un verbo precargado (una errata, una traducción que falta o su imagen), el cambio lo hace el equipo de desarrollo y llega con una nueva versión de la plataforma; a partir de entonces, el verbo se ve corregido en todas las rondas que lo incluyen. Solo se prevén cambios menores. |
 
 ## Reglas de negocio
 
 | ID | Regla |
 |---|---|
 | RN1 | Los verbos precargados cumplen las mismas reglas que un verbo dado de alta por el administrador con E12 (E12-HU02 y E12-HU03): infinitivo único, al menos una traducción, sin traducciones repetidas y como máximo dos palabras por forma (dos obligatorias o dos alternativas). |
-| RN2 | El listado que se precarga lo aporta y lo revisa el responsable de producto antes de implementar esta historia. |
+| RN2 | El listado que se precarga y sus imágenes los aporta y los revisa el responsable de producto antes de implementar esta historia. Las imágenes son de uso libre. |
 | RN3 | No se indica el idioma de las traducciones ([ADR-N-0001](../../adr-negocio.md#adr-n-0001-traducción-válida-en-cualquier-idioma-de-la-plataforma)): la primera de cada verbo (la castellana, en la precarga; R7) es la que se muestra como respuesta correcta en los dos idiomas de la plataforma. |
 | RN4 | Una corrección de un verbo con una nueva versión (R8) no vuelve a corregir las pruebas ya hechas: su nota no cambia. Si hiciera falta un cambio más importante, el equipo de desarrollo decide qué hacer con las pruebas ya registradas (borrarlas o volver a corregirlas). Volver a corregir las pruebas al modificar un verbo llega con E12 (E12-HU10). |
 
@@ -65,7 +66,7 @@ práctica.
 ### CA3: Sin imágenes
 
 *Movido a [E12-HU01](../E12-mantenimiento-del-catalogo/E12-HU01-consultar-el-catalogo.md) (CA12): se comprueba con el
-filtro de verbos sin imagen del catálogo.* En la primera fase, ningún verbo precargado muestra imagen (R3).
+filtro de verbos sin imagen del catálogo.* En la primera fase, las imágenes precargadas se comprueban con CA9.
 
 ### CA4: Los cambios se conservan
 
@@ -93,10 +94,16 @@ filtro de verbos sin imagen del catálogo.* En la primera fase, ningún verbo pr
 - **Cuando** se pone en marcha una nueva versión de la plataforma que la corrige
 - **Entonces** la nota de esa prueba no cambia
 
+### CA9: Imágenes precargadas
+
+- **Dado** una instalación nueva y una ronda con un verbo que trae imagen y otro que no
+- **Cuando** un alumno ve sus tarjetas en la práctica (E06-HU01)
+- **Entonces** el primero muestra su imagen y el segundo se muestra sin imagen
+
 ## Fuera de alcance
 
 - Consultar el catálogo, dar de alta, modificar, desactivar o borrar verbos y gestionar sus imágenes (E12).
-- Imágenes en el catálogo precargado (las añade el administrador con E12, E12-HU04).
+- Añadir, cambiar o quitar imágenes desde la plataforma (E12-HU04).
 - Importar verbos desde un fichero o volver a cargar el listado en una instalación que ya está en uso.
 
 ## Decisiones relacionadas
@@ -109,7 +116,7 @@ filtro de verbos sin imagen del catálogo.* En la primera fase, ningún verbo pr
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| ¿Cómo se carga el catálogo inicial? | Responsable de producto | Viene precargado en la plataforma, con formas y traducciones en castellano y catalán, sin imágenes (R1 a R3). |
+| ¿Cómo se carga el catálogo inicial? | Responsable de producto | Viene precargado en la plataforma, con formas y traducciones en castellano y catalán (R1, R2). Las imágenes de los verbos que la tienen también vienen precargadas (R3; antes se había decidido sin imágenes). |
 | ¿Qué listado de verbos se precarga (el listado en papel que usa el centro u otro)? | Responsable de producto | |
 | ¿Qué traducción va primera en cada verbo, que es la que se muestra como respuesta correcta en los dos idiomas? Propuesta: la castellana. | Responsable de producto | La castellana va primera en la precarga; el administrador puede cambiar el orden con E12 (R7). |
 | Cuando una nueva versión corrige un verbo antes de E12 (R8), ¿se vuelven a corregir las pruebas ya hechas con él, como hará E12-HU10? | Responsable de producto | No: solo se prevén cambios menores y las pruebas ya hechas no se vuelven a corregir; un cambio más importante lo gestiona el equipo de desarrollo, que decide si borra o vuelve a corregir las pruebas afectadas (R8, RN4, CA8). |
@@ -122,3 +129,4 @@ filtro de verbos sin imagen del catálogo.* En la primera fase, ningún verbo pr
 | 2026-12-10 | Duda resuelta: en la precarga la traducción castellana va primera y el administrador puede cambiar el orden (R7, RN3, CA6) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Primera fase con un catálogo fijo ([ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)): la historia pasa a ser del profesor, se comprueba con las rondas y la práctica (CA1, CA2, CA6), el catálogo solo cambia con una nueva versión (R8, CA7) y R5, R6, CA3, CA4 y CA5 se mueven a E12-HU01 | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Duda resuelta: una corrección con una nueva versión antes de E12 no vuelve a corregir las pruebas ya hechas; solo se prevén cambios menores y uno más importante lo gestiona el equipo de desarrollo (R8, RN4, CA8) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Las imágenes se precargan con la propia versión, asociadas a sus verbos, y siguen siendo opcionales ([ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)): Historia, Descripción, R3, R8, RN2, CA3, CA9 y Fuera de alcance | Enric Miralles (redacción asistida por IA) |

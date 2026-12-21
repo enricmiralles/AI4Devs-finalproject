@@ -17,7 +17,7 @@ completar antes de que los profesores preparen sus rondas.
 
 El catálogo es único para toda la plataforma y lo mantiene el administrador. Esta historia le da la vista de conjunto
 desde la que trabaja el resto de historias de la épica: dar de alta (E12-HU02), modificar (E12-HU05), desactivar
-(E12-HU06) y borrar (E12-HU07) verbos. Como el catálogo llega precargado sin imágenes (E02-HU09), el administrador
+(E12-HU06) y borrar (E12-HU07) verbos. Como el catálogo precargado no trae imagen de todos los verbos (E02-HU09), el administrador
 necesita localizar con facilidad los verbos que todavía no tienen imagen. El profesor consulta el catálogo con su
 propia vista, de solo lectura (E12-HU08).
 
@@ -121,9 +121,9 @@ propia vista, de solo lectura (E12-HU08).
 
 *Procede de E02-HU09 (CA3).*
 
-- **Dado** que el administrador todavía no ha añadido ninguna imagen
+- **Dado** que el administrador todavía no ha añadido ni quitado ninguna imagen
 - **Cuando** filtra los verbos sin imagen
-- **Entonces** aparecen todos los verbos precargados
+- **Entonces** aparecen los verbos precargados que no traían imagen
 
 ## Fuera de alcance
 
@@ -150,3 +150,4 @@ propia vista, de solo lectura (E12-HU08).
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Duda resuelta: la búsqueda no distingue las palabras con o sin acento (RN2, CA9) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Movida de E02-HU01 a E12-HU01: la consulta y la edición del catálogo se aplazan a después de E09 ([ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)). Recibe de E02-HU09 R5, R6, CA3, CA4 y CA5 (R10, R11, CA10 a CA12). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | El catálogo precargado trae las imágenes de algunos verbos (E02-HU09, [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)): Descripción y CA12 | Enric Miralles (redacción asistida por IA) |

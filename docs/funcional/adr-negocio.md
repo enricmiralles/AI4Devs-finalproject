@@ -1062,11 +1062,15 @@ semanas para las épicas de prioridad 1.
   corregir las pruebas al modificar un verbo), que solo ocurren al desactivar o modificar verbos.
 - Hasta E12, para corregir un verbo precargado el cambio lo hace el equipo de desarrollo y llega con una nueva versión
   de la plataforma.
+- El catálogo precargado trae, con la propia versión, las imágenes de los verbos que la tienen. La imagen sigue siendo
+  opcional: un verbo puede llevarla o no. Esto cambia lo que decía ADR-N-0014 (catálogo precargado sin imágenes). Se
+  añadió a este ADR el mismo día de su aceptación, antes de incorporarlo a la rama principal, por decisión del
+  responsable de producto.
 
 #### Consecuencias de la decisión
 
 - Bueno, porque las rondas, la práctica y la prueba no esperan al mantenimiento del catálogo.
-- Malo, porque hasta E12 el administrador no puede consultar ni corregir el catálogo, ni añadir imágenes.
+- Malo, porque hasta E12 el administrador no puede consultar ni corregir el catálogo, ni gestionar sus imágenes.
 
 ### Más información
 

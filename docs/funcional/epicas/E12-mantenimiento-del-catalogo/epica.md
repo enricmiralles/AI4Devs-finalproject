@@ -11,7 +11,7 @@
 
 Que el administrador mantenga el catálogo de verbos desde la plataforma (lo consulte, lo complete, lo corrija y añada
 imágenes que ayuden a recordar cada verbo) y que los profesores puedan consultarlo. Hasta esta épica el catálogo es fijo
-y llega precargado (E02). Se implementa después de E09 y antes de E10
+y llega precargado, con las imágenes de algunos verbos (E02). Se implementa después de E09 y antes de E10
 ([ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)).
 
 ## Perfiles implicados
