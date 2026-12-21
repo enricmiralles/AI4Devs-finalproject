@@ -1,9 +1,9 @@
-# E03-HU09 — Reabrir un curso finalizado
+# E13-HU09 — Reabrir un curso finalizado
 
 | Campo | Valor |
 |---|---|
-| Épica | [E03 — Cursos](epica.md) |
-| Estado | Pendiente de validar |
+| Épica | [E13 — Gestión de cursos](epica.md) |
+| Estado | Pendiente de revisar |
 | Prioridad | Baja |
 | Perfil | Profesor |
 | Validada por | — |
@@ -25,7 +25,7 @@ activo a la vez, esos alumnos no vuelven a él.
 |---|---|
 | R1 | El profesor reabre un curso finalizado suyo, tras confirmarlo. El curso vuelve a estar activo. |
 | R2 | Los alumnos que no están en ningún otro curso activo vuelven a ser alumnos del curso. |
-| R3 | Los alumnos que, mientras tanto, han entrado en otro curso activo quedan como baja en el curso reabierto y conservan lo que hicieron en él (E03-HU05). Antes de confirmar, el profesor ve cuáles son. |
+| R3 | Los alumnos que, mientras tanto, han entrado en otro curso activo quedan como baja en el curso reabierto y conservan lo que hicieron en él (E13-HU05). Antes de confirmar, el profesor ve cuáles son. |
 | R4 | Las rondas del curso vuelven a comportarse según sus fechas: la que esté dentro de sus fechas vuelve a admitir pruebas, y la que todavía no haya empezado se abrirá en su fecha. |
 | R5 | No se avisa a los alumnos. |
 
@@ -64,7 +64,7 @@ activo a la vez, esos alumnos no vuelven a él.
 
 ## Fuera de alcance
 
-- Volver a añadir al curso reabierto a los alumnos que están en otro curso activo: hay que darlos de baja antes de ese curso (E03-HU03, E03-HU05).
+- Volver a añadir al curso reabierto a los alumnos que están en otro curso activo: hay que darlos de baja antes de ese curso (E13-HU03, E13-HU05).
 
 ## Decisiones relacionadas
 
@@ -82,3 +82,4 @@ activo a la vez, esos alumnos no vuelven a él.
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Movida de E03-HU09 a E13-HU09: la gestión de cursos se aplaza a después de E12 ([ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas)). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |

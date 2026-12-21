@@ -1,9 +1,9 @@
-# E02-HU07 — Borrar un verbo que no se ha usado
+# E12-HU07 — Borrar un verbo que no se ha usado
 
 | Campo | Valor |
 |---|---|
-| Épica | [E02 — Catálogo de verbos](epica.md) |
-| Estado | Pendiente de validar |
+| Épica | [E12 — Mantenimiento del catálogo](epica.md) |
+| Estado | Pendiente de revisar |
 | Prioridad | Media |
 | Perfil | Administrador |
 | Validada por | — |
@@ -17,7 +17,7 @@ que sobran o que se dieron de alta por error.
 
 Borrar un verbo lo elimina del catálogo para siempre. Para no alterar nunca una ronda, solo se puede borrar un verbo
 que no está en ninguna; si lo está, aunque sea en una ronda pasada de un curso finalizado, solo se puede desactivar
-(E02-HU06) ([ADR-N-0014](../../adr-negocio.md#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos)).
+(E12-HU06) ([ADR-N-0014](../../adr-negocio.md#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos)).
 Esto vale también para los verbos del catálogo precargado (E02-HU09).
 
 ## Requerimientos
@@ -71,7 +71,7 @@ Esto vale también para los verbos del catálogo precargado (E02-HU09).
 
 ## Fuera de alcance
 
-- Borrar un verbo que está en alguna ronda (se desactiva, E02-HU06).
+- Borrar un verbo que está en alguna ronda (se desactiva, E12-HU06).
 - Recuperar un verbo borrado: hay que darlo de alta de nuevo.
 - Borrar varios verbos a la vez.
 
@@ -90,3 +90,4 @@ Esto vale también para los verbos del catálogo precargado (E02-HU09).
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Movida de E02-HU07 a E12-HU07: la consulta y la edición del catálogo se aplazan a después de E09 ([ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |

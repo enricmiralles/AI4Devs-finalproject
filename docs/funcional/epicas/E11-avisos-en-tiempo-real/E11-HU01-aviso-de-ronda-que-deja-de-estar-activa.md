@@ -19,7 +19,7 @@ Esta historia viene de E07-HU05 y queda fuera del MVP: hasta que se implemente, 
 deja de estar activa se descarta al intentar enviarla, con un mensaje (E07-HU03), sin aviso previo.
 
 Una ronda puede dejar de estar activa mientras el alumno hace la prueba: porque llega su fecha de fin, porque el
-profesor le cambia las fechas (E04-HU04) o porque finaliza el curso (E03-HU08). En ese caso, la prueba en curso ya no
+profesor le cambia las fechas (E04-HU04) o porque finaliza el curso (E13-HU08). En ese caso, la prueba en curso ya no
 se puede enviar (E07-HU03). Para que el alumno no pierda el tiempo, la plataforma avisa en tiempo real a los alumnos de
 ese curso que estén conectados, sin que tengan que recargar la página ni intentar enviar la prueba.
 
@@ -125,3 +125,4 @@ entrar.
 |---|---|---|
 | 2026-12-10 | Creación, como E07-HU05 | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Movida a la nueva épica E11, fuera del MVP; pasa a E11-HU01 y a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU08) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |

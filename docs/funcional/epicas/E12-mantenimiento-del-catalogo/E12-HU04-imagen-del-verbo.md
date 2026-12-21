@@ -1,9 +1,9 @@
-# E02-HU04 — Imagen del verbo
+# E12-HU04 — Imagen del verbo
 
 | Campo | Valor |
 |---|---|
-| Épica | [E02 — Catálogo de verbos](epica.md) |
-| Estado | Pendiente de validar |
+| Épica | [E12 — Mantenimiento del catálogo](epica.md) |
+| Estado | Pendiente de revisar |
 | Prioridad | Media |
 | Perfil | Administrador |
 | Validada por | — |
@@ -17,7 +17,7 @@ ayude a los alumnos a recordarlo.
 
 Cada verbo puede tener una imagen de uso libre que se muestra en su tarjeta (E06). La imagen es opcional: el catálogo
 llega precargado sin imágenes (E02-HU09) y el administrador las va añadiendo; un verbo sin imagen se puede usar en las
-rondas igualmente. Para localizar los verbos que todavía no tienen imagen, el catálogo tiene un filtro (E02-HU01).
+rondas igualmente. Para localizar los verbos que todavía no tienen imagen, el catálogo tiene un filtro (E12-HU01).
 
 ## Requerimientos
 
@@ -107,3 +107,4 @@ rondas igualmente. Para localizar los verbos que todavía no tienen imagen, el c
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Movida de E02-HU04 a E12-HU04: la consulta y la edición del catálogo se aplazan a después de E09 ([ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |

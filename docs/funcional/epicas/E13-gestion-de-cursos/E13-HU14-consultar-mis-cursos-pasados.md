@@ -1,9 +1,9 @@
-# E08-HU03 — Consultar mis cursos pasados
+# E13-HU14 — Consultar mis cursos pasados
 
 | Campo | Valor |
 |---|---|
-| Épica | [E08 — Seguimiento e historial](epica.md) |
-| Estado | Pendiente de validar |
+| Épica | [E13 — Gestión de cursos](epica.md) |
+| Estado | Pendiente de revisar |
 | Prioridad | Media |
 | Perfil | Alumno |
 | Validada por | — |
@@ -15,9 +15,9 @@ anteriores.
 
 ## Descripción
 
-El alumno conserva sus cursos pasados: los que el profesor ha finalizado (E03-HU08) y aquellos de los que le han dado de
-baja (E03-HU05). Esta historia es la lista de esos cursos, el historial del alumno. Desde cada uno se abren sus rondas
-(E08-HU04). Es también lo que ve quien no tiene curso activo (E08-HU01).
+El alumno conserva sus cursos pasados: los que el profesor ha finalizado (E13-HU08) y aquellos de los que le han dado de
+baja (E13-HU05). Esta historia es la lista de esos cursos, el historial del alumno. Desde cada uno se abren sus rondas
+(E13-HU15). Es también lo que ve quien no tiene curso activo (E08-HU01).
 
 ## Requerimientos
 
@@ -27,7 +27,7 @@ baja (E03-HU05). Esta historia es la lista de esos cursos, el historial del alum
 | R2 | Entran en la lista los cursos finalizados en los que está o estuvo, y aquellos de los que lo dieron de baja aunque sigan activos para los demás. |
 | R3 | La lista está ordenada del curso más reciente al más antiguo, según la fecha de inicio de su ronda más reciente; los cursos sin rondas empezadas van al final, ordenados por nombre. |
 | R4 | De cada curso se indica por qué es pasado: «finalizado» o «baja». |
-| R5 | Desde cada curso, el alumno abre sus rondas (E08-HU04). |
+| R5 | Desde cada curso, el alumno abre sus rondas (E13-HU15). |
 | R6 | Si el alumno no tiene ningún curso pasado, se le indica que todavía no tiene historial. |
 | R7 | El curso activo del alumno no aparece en esta lista: está en su pantalla de inicio (E08-HU01). |
 | R8 | La lista se puede consultar desde el menú en cualquier momento, tenga o no curso activo. |
@@ -37,8 +37,8 @@ baja (E03-HU05). Esta historia es la lista de esos cursos, el historial del alum
 | ID | Regla |
 |---|---|
 | RN1 | El alumno solo ve sus propios cursos. No ve a los demás alumnos ni al profesor de un curso pasado. |
-| RN2 | Un curso finalizado que el profesor reabre (E03-HU09) deja de ser pasado para sus alumnos: vuelve a ser su curso activo si no tienen otro. |
-| RN3 | Si a un alumno dado de baja lo vuelven a añadir al curso (E03-HU03), el curso deja de ser pasado para él. |
+| RN2 | Un curso finalizado que el profesor reabre (E13-HU09) deja de ser pasado para sus alumnos: vuelve a ser su curso activo si no tienen otro. |
+| RN3 | Si a un alumno dado de baja lo vuelven a añadir al curso (E13-HU03), el curso deja de ser pasado para él. |
 | RN4 | Un curso en el que el alumno ha estado dado de baja y luego de alta aparece una sola vez. |
 
 ## Criterios de aceptación
@@ -87,7 +87,7 @@ baja (E03-HU05). Esta historia es la lista de esos cursos, el historial del alum
 
 ## Fuera de alcance
 
-- Las rondas de cada curso pasado y los resultados en ellas (E08-HU04).
+- Las rondas de cada curso pasado y los resultados en ellas (E13-HU15).
 - Finalizar, reabrir y dar de baja (E03).
 - Ver quién es el profesor o los compañeros de un curso pasado.
 
@@ -101,10 +101,11 @@ baja (E03-HU05). Esta historia es la lista de esos cursos, el historial del alum
 | Duda | Responde | Respuesta |
 |---|---|---|
 | ¿Qué ve el alumno sin curso activo? | Responsable de producto | Sus cursos pasados, con un mensaje (E08-HU01). |
-| ¿Se muestra el profesor o el año escolar de cada curso? | Responsable de producto | Pendiente: de un curso solo se guarda su nombre (E03-HU01), así que solo se muestra el nombre. |
+| ¿Se muestra el profesor o el año escolar de cada curso? | Responsable de producto | Pendiente: de un curso solo se guarda su nombre (E13-HU01), así que solo se muestra el nombre. |
 
 ## Historial
 
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Movida de E08-HU03 a E13-HU14: la gestión de cursos se aplaza a después de E12 ([ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas)). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |

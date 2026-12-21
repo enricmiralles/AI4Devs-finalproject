@@ -1,9 +1,9 @@
-# E03-HU10 — Borrar un curso sin uso
+# E13-HU10 — Borrar un curso sin uso
 
 | Campo | Valor |
 |---|---|
-| Épica | [E03 — Cursos](epica.md) |
-| Estado | Pendiente de validar |
+| Épica | [E13 — Gestión de cursos](epica.md) |
+| Estado | Pendiente de revisar |
 | Prioridad | Baja |
 | Perfil | Profesor |
 | Validada por | — |
@@ -16,7 +16,7 @@ en mi lista.
 ## Descripción
 
 Un curso que nunca ha tenido alumnos ni rondas no contiene nada que conservar, así que se puede borrar. Un curso que
-ya se ha usado no se borra: se finaliza (E03-HU08), para no perder lo que hicieron sus alumnos.
+ya se ha usado no se borra: se finaliza (E13-HU08), para no perder lo que hicieron sus alumnos.
 
 ## Requerimientos
 
@@ -78,3 +78,4 @@ ya se ha usado no se borra: se finaliza (E03-HU08), para no perder lo que hicier
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Movida de E03-HU10 a E13-HU10: la gestión de cursos se aplaza a después de E12 ([ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas)). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |

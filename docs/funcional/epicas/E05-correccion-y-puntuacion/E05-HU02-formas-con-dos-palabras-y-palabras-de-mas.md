@@ -15,7 +15,7 @@ escribo palabras de más, **para** que la nota refleje lo que sé sin premiar qu
 
 ## Descripción
 
-El catálogo indica qué formas tienen dos palabras (E02-HU03):
+El catálogo indica qué formas tienen dos palabras (E12-HU03):
 
 - **Dos palabras obligatorias:** hay que dar las dos, como el pasado de *be*, *was / were*.
 - **Dos alternativas:** vale cualquiera de las dos, como el pasado de *learn*, *learnt / learned*.
@@ -33,7 +33,7 @@ las palabras que el alumno ha acertado, y las palabras de más reducen esa parte
 | R4 | Si el alumno escribe más palabras de las que pide la forma, se descuenta en la misma proporción. |
 | R5 | La puntuación de la forma es: palabras acertadas (como máximo, las que pide la forma) ÷ el mayor de estos dos números: las palabras que pide la forma o las que ha escrito el alumno. |
 | R6 | Si falta una palabra, se indica «Falta una palabra»; si sobran, «Sobran palabras». |
-| R7 | Como respuesta correcta se muestran las dos palabras de la forma, indicando si hay que dar las dos o si vale cualquiera (como en el catálogo, E02-HU03). |
+| R7 | Como respuesta correcta se muestran las dos palabras de la forma, indicando si hay que dar las dos o si vale cualquiera (como en el catálogo, E12-HU03). |
 
 ## Reglas de negocio
 
@@ -102,7 +102,7 @@ las palabras que el alumno ha acertado, y las palabras de más reducen esa parte
 
 ## Fuera de alcance
 
-- Cómo indica el administrador las formas con dos palabras (E02-HU03).
+- Cómo indica el administrador las formas con dos palabras (E12-HU03).
 - Formas con más de dos palabras o con más de dos alternativas.
 - Los errores leves de escritura en una de las palabras (E05-HU05).
 
@@ -123,3 +123,4 @@ las palabras que el alumno ha acertado, y las palabras de más reducen esa parte
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU03) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |

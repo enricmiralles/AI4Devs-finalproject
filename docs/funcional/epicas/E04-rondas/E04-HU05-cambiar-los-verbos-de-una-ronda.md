@@ -31,7 +31,7 @@ ronda todavía no tiene pruebas (porque no ha empezado, o porque nadie ha hecho 
 | R5 | Al confirmar, se guardan los verbos nuevos y se borran todas las pruebas de la ronda, de todos los alumnos. |
 | R6 | Las prácticas hechas se conservan y siguen contando en el recuento de la ronda. |
 | R7 | Si el profesor deja la lista como estaba, no se considera un cambio: no hay aviso ni se borra nada. |
-| R8 | En la lista de verbos de la ronda, los verbos desactivados en el catálogo que la ronda ya conservaba (E02-HU06) se indican como tales. El profesor puede quitarlos, pero no volver a añadirlos si los quita. |
+| R8 | En la lista de verbos de la ronda, los verbos desactivados en el catálogo que la ronda ya conservaba (E12-HU06) se indican como tales. El profesor puede quitarlos, pero no volver a añadirlos si los quita. |
 
 ## Reglas de negocio
 
@@ -40,9 +40,9 @@ ronda todavía no tiene pruebas (porque no ha empezado, o porque nadie ha hecho 
 | RN1 | Cualquier cambio en la lista de verbos (añadir o quitar) de una ronda con pruebas borra todas sus pruebas, no solo las de los verbos afectados. |
 | RN2 | El borrado de pruebas no se puede deshacer. |
 | RN3 | Las pruebas se borran también en las rondas pasadas: el aviso y la confirmación son los mismos. |
-| RN4 | Solo se pueden añadir verbos activos del catálogo (E02-HU06). |
+| RN4 | Solo se pueden añadir verbos activos del catálogo (E12-HU06). |
 | RN5 | Cambiar los verbos de una ronda puede cambiar qué verbos son nuevos en las demás (E04-HU03, RN5), pero no borra nada en ellas. |
-| RN6 | En un curso finalizado no se pueden cambiar los verbos de sus rondas (E03-HU08), ni en los cursos de otros profesores. |
+| RN6 | En un curso finalizado no se pueden cambiar los verbos de sus rondas (E13-HU08), ni en los cursos de otros profesores. |
 | RN7 | No se avisa a los alumnos. Dejan de ver las pruebas borradas en su historial y, si era su mejor nota, ya no cuenta. |
 
 ## Criterios de aceptación
@@ -135,3 +135,5 @@ ronda todavía no tiene pruebas (porque no ha empezado, o porque nadie ha hecho 
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU06) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU08) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |

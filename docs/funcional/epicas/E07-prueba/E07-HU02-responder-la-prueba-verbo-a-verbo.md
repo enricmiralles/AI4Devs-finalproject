@@ -45,7 +45,7 @@ Mientras no la envíe, la prueba no existe como resultado: si la abandona, se de
 | RN2 | Las respuestas escritas en una prueba sin enviar no se guardan en ningún sitio más allá de la propia prueba en curso. |
 | RN3 | No hay límite de tiempo para responder. |
 | RN4 | Si el profesor cambia los verbos de la ronda mientras el alumno responde, o la ronda deja de estar activa, la prueba en curso no se puede enviar (E07-HU03). |
-| RN5 | Una prueba en curso se descarta también si el alumno es dado de baja del curso o el curso se finaliza (E03-HU05 y E03-HU08). |
+| RN5 | Una prueba en curso se descarta también si el alumno es dado de baja del curso o el curso se finaliza (E13-HU05 y E13-HU08). |
 
 ## Criterios de aceptación
 
@@ -127,3 +127,4 @@ Mientras no la envíe, la prueba no existe como resultado: si la abandona, se de
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU05, E13-HU08) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |

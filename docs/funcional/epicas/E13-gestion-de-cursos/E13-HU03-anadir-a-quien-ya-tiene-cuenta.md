@@ -1,9 +1,9 @@
-# E03-HU03 — Añadir a mi curso a alguien que ya tiene cuenta
+# E13-HU03 — Añadir a mi curso a alguien que ya tiene cuenta
 
 | Campo | Valor |
 |---|---|
-| Épica | [E03 — Cursos](epica.md) |
-| Estado | Pendiente de validar |
+| Épica | [E13 — Gestión de cursos](epica.md) |
+| Estado | Pendiente de revisar |
 | Prioridad | Alta |
 | Perfil | Profesor |
 | Validada por | — |
@@ -25,11 +25,11 @@ vez, pero conserva los cursos que ya ha tenido.
 | ID | Requerimiento |
 |---|---|
 | R1 | Desde un curso activo suyo, el profesor indica el correo. Si ese correo ya tiene cuenta, basta con el correo: no se crea otra cuenta ni cambian sus datos. |
-| R2 | La cuenta queda como alumno del curso y aparece en su lista de alumnos (E03-HU04). |
+| R2 | La cuenta queda como alumno del curso y aparece en su lista de alumnos (E13-HU04). |
 | R3 | No se avisa a la persona ni se le envía ningún correo. |
-| R4 | Si la persona ya es alumno de otro curso activo, no se añade: el profesor ve un mensaje que indica el curso y el profesor que lo lleva. Quien lleva ese curso tiene que darla de baja antes (E03-HU05). |
+| R4 | Si la persona ya es alumno de otro curso activo, no se añade: el profesor ve un mensaje que indica el curso y el profesor que lo lleva. Quien lleva ese curso tiene que darla de baja antes (E13-HU05). |
 | R5 | Si la persona ya es alumno de este mismo curso, el profesor ve un mensaje que lo indica y no cambia nada. |
-| R6 | Si la cuenta está inactiva, se añade al curso y el profesor ve un aviso de que la cuenta está inactiva y no puede entrar hasta que se reactive. Como ya es su alumno, el profesor puede reactivarla (E03-HU07). |
+| R6 | Si la cuenta está inactiva, se añade al curso y el profesor ve un aviso de que la cuenta está inactiva y no puede entrar hasta que se reactive. Como ya es su alumno, el profesor puede reactivarla (E13-HU07). |
 | R7 | Si la cuenta está pendiente de confirmar el correo o bloqueada temporalmente, se añade al curso sin más: esas situaciones no cambian. |
 | R8 | Si la persona estuvo en este curso y la dieron de baja, vuelve a ser alumno de él y recupera el curso como activo, con todo lo que ya había hecho en él. |
 
@@ -101,7 +101,7 @@ vez, pero conserva los cursos que ya ha tenido.
 
 ## Fuera de alcance
 
-- Mover a un alumno de un curso activo a otro en un solo paso: primero se le da de baja (E03-HU05).
+- Mover a un alumno de un curso activo a otro en un solo paso: primero se le da de baja (E13-HU05).
 - Avisar a la persona de que se le ha añadido a un curso.
 
 ## Decisiones relacionadas
@@ -121,3 +121,4 @@ vez, pero conserva los cursos que ya ha tenido.
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Movida de E03-HU03 a E13-HU03: la gestión de cursos se aplaza a después de E12 ([ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas)). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |

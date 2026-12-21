@@ -1,9 +1,9 @@
-# E03-HU08 — Finalizar un curso
+# E13-HU08 — Finalizar un curso
 
 | Campo | Valor |
 |---|---|
-| Épica | [E03 — Cursos](epica.md) |
-| Estado | Pendiente de validar |
+| Épica | [E13 — Gestión de cursos](epica.md) |
+| Estado | Pendiente de revisar |
 | Prioridad | Alta |
 | Perfil | Profesor |
 | Validada por | — |
@@ -26,9 +26,9 @@ avisa al profesor antes de finalizarla, porque dejan de admitir pruebas.
 |---|---|
 | R1 | El profesor da por finalizado un curso activo suyo, tras confirmarlo. |
 | R2 | Si el curso tiene rondas activas o que todavía no han empezado, antes de confirmar se le muestran al profesor, con el aviso de que dejarán de admitir pruebas. |
-| R3 | Desde que se finaliza el curso, ninguna de sus rondas admite pruebas. Las rondas activas pasan a ser pasadas y los alumnos las consultan desde su historial, sin practicar (E08-HU04); las que todavía no habían empezado no llegan a abrirse. |
-| R4 | Los alumnos siguen en el curso finalizado, que ven en su historial como un curso pasado, y quedan libres para estar en otro curso activo (E03-HU03). |
-| R5 | El profesor sigue viendo el curso en su lista, como finalizado (E03-HU01), con sus alumnos (E03-HU04) y sus resultados (E08), en solo lectura. Solo puede cambiarle el nombre o reabrirlo (E03-HU09). |
+| R3 | Desde que se finaliza el curso, ninguna de sus rondas admite pruebas. Las rondas activas pasan a ser pasadas y los alumnos las consultan desde su historial, sin practicar (E13-HU15); las que todavía no habían empezado no llegan a abrirse. |
+| R4 | Los alumnos siguen en el curso finalizado, que ven en su historial como un curso pasado, y quedan libres para estar en otro curso activo (E13-HU03). |
+| R5 | El profesor sigue viendo el curso en su lista, como finalizado (E13-HU01), con sus alumnos (E13-HU04) y sus resultados (E08), en solo lectura. Solo puede cambiarle el nombre o reabrirlo (E13-HU09). |
 | R6 | No se avisa a los alumnos. |
 
 ## Reglas de negocio
@@ -85,7 +85,7 @@ avisa al profesor antes de finalizarla, porque dejan de admitir pruebas.
 
 ## Fuera de alcance
 
-- Reabrir un curso finalizado (E03-HU09).
+- Reabrir un curso finalizado (E13-HU09).
 - Finalizar varios cursos a la vez o de forma automática en una fecha.
 - Cómo ve el alumno sus cursos pasados (E08).
 
@@ -105,3 +105,4 @@ avisa al profesor antes de finalizarla, porque dejan de admitir pruebas.
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Movida de E03-HU08 a E13-HU08: la gestión de cursos se aplaza a después de E12 ([ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas)). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |

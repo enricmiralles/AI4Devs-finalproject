@@ -16,7 +16,7 @@ castellano o en catalán, **para** demostrar que conozco el significado del verb
 ## Descripción
 
 Cada verbo del catálogo tiene una o varias traducciones, en castellano o en catalán, sin indicar a qué idioma pertenece
-cada una (E02-HU02). Lo que se quiere comprobar es que el alumno conoce el significado, así que vale cualquiera de ellas,
+cada una (E12-HU02). Lo que se quiere comprobar es que el alumno conoce el significado, así que vale cualquiera de ellas,
 sea cual sea el idioma en que usa la plataforma
 ([ADR-N-0001](../../adr-negocio.md#adr-n-0001-traducción-válida-en-cualquier-idioma-de-la-plataforma)).
 
@@ -110,3 +110,4 @@ la respuesta entera y no se aplica la proporción de las palabras de E05-HU02.
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU02) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |

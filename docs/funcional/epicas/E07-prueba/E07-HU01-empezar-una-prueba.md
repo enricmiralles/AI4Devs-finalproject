@@ -43,11 +43,11 @@ se corrige en E07-HU03.
 | ID | Regla |
 |---|---|
 | RN1 | Solo se puede empezar una prueba en una ronda activa (entre su fecha de inicio y la de fin, ambas incluidas) del curso activo del alumno. |
-| RN2 | No se puede hacer una prueba en las rondas pasadas, en las que no han empezado, en las que no tienen verbos (E04-HU07) ni en las de un curso finalizado (E03-HU08). En las pasadas se sigue pudiendo practicar (E06). |
+| RN2 | No se puede hacer una prueba en las rondas pasadas, en las que no han empezado, en las que no tienen verbos (E12-HU09) ni en las de un curso finalizado (E13-HU08). En las pasadas se sigue pudiendo practicar (E06). |
 | RN3 | Un verbo es nuevo en una ronda si no aparecía en ninguna ronda anterior del mismo curso (E04-HU03). |
 | RN4 | La selección de los verbos es distinta en cada prueba cuando hay parte aleatoria: no se fija por ronda ni por alumno. |
 | RN5 | El alumno no elige los verbos ni la pista. |
-| RN6 | Los verbos desactivados que conserva una ronda ya empezada también pueden entrar en la prueba (E02-HU06). |
+| RN6 | Los verbos desactivados que conserva una ronda ya empezada también pueden entrar en la prueba (E12-HU06). |
 | RN7 | Se puede hacer tantas pruebas como se quiera y sin límite de tiempo. |
 | RN8 | Empezar una prueba no cuenta como práctica (E06-HU03) y no genera ninguna nota hasta que se envía (E07-HU03). |
 
@@ -145,3 +145,5 @@ se corrige en E07-HU03.
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU06, E12-HU09) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU08) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |

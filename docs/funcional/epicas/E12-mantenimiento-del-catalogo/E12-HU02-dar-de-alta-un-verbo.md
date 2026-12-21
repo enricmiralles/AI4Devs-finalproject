@@ -1,9 +1,9 @@
-# E02-HU02 — Dar de alta un verbo
+# E12-HU02 — Dar de alta un verbo
 
 | Campo | Valor |
 |---|---|
-| Épica | [E02 — Catálogo de verbos](epica.md) |
-| Estado | Pendiente de validar |
+| Épica | [E12 — Mantenimiento del catálogo](epica.md) |
+| Estado | Pendiente de revisar |
 | Prioridad | Alta |
 | Perfil | Administrador |
 | Validada por | — |
@@ -17,8 +17,8 @@ profesores puedan incluirlo en sus rondas y los alumnos practicarlo.
 
 El catálogo llega precargado (E02-HU09), pero el administrador puede añadir los verbos que falten. Un verbo tiene su
 infinitivo, su pasado simple, su participio, una o varias traducciones válidas y, opcionalmente, una imagen
-(E02-HU04). Esta historia cubre las formas de una sola palabra; las formas con dos palabras obligatorias o con dos
-alternativas se añaden en E02-HU03.
+(E12-HU04). Esta historia cubre las formas de una sola palabra; las formas con dos palabras obligatorias o con dos
+alternativas se añaden en E12-HU03.
 
 Las traducciones se aceptan en castellano o en catalán, indistintamente, sin indicar a qué idioma pertenece cada una
 ([ADR-N-0001](../../adr-negocio.md#adr-n-0001-traducción-válida-en-cualquier-idioma-de-la-plataforma)). La primera es la
@@ -33,7 +33,7 @@ que se muestra como respuesta correcta y como pista cuando la pista es la traduc
 | R2 | Hay que indicar al menos una traducción. Se pueden añadir tantas como se quiera, y cada una puede tener varias palabras (p. ej. «darse cuenta», «adonar-se»). |
 | R3 | El administrador decide el orden de las traducciones y puede cambiarlo antes de guardar. La primera queda señalada como la que se muestra como respuesta correcta. |
 | R4 | No se indica a qué idioma pertenece cada traducción. |
-| R5 | El verbo se puede guardar sin imagen; la imagen se añade en el alta o después (E02-HU04). |
+| R5 | El verbo se puede guardar sin imagen; la imagen se añade en el alta o después (E12-HU04). |
 | R6 | El verbo nuevo queda activo: aparece en el catálogo y se puede incluir en las rondas. |
 | R7 | Si algún dato no es válido, se muestra un mensaje junto al dato que falla y no se guarda nada. |
 
@@ -43,7 +43,7 @@ que se muestra como respuesta correcta y como pista cuando la pista es la traduc
 |---|---|
 | RN1 | No puede haber dos verbos con el mismo infinitivo, aunque se escriban con otras mayúsculas o con espacios al principio o al final ([ADR-N-0014](../../adr-negocio.md#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos)). Se tienen en cuenta también los verbos desactivados. |
 | RN2 | Un verbo no puede tener dos traducciones iguales, aunque difieran en mayúsculas o en espacios al principio o al final. |
-| RN3 | Cada forma es una sola palabra, solo con letras (sin acentos, números ni signos). Las formas con dos palabras se indican como se describe en E02-HU03. |
+| RN3 | Cada forma es una sola palabra, solo con letras (sin acentos, números ni signos). Las formas con dos palabras se indican como se describe en E12-HU03. |
 | RN4 | Las traducciones admiten letras, también con acentos, espacios, guiones y apóstrofos (p. ej. «adonar-se», «posar-se d'acord»). |
 | RN5 | Cada forma admite hasta 50 caracteres y cada traducción, hasta 100. |
 | RN6 | Se quitan los espacios del principio y del final de las formas y las traducciones antes de guardarlas. |
@@ -101,8 +101,8 @@ que se muestra como respuesta correcta y como pista cuando la pista es la traduc
 
 ## Fuera de alcance
 
-- Formas con dos palabras obligatorias o con dos alternativas (E02-HU03).
-- Añadir, cambiar o quitar la imagen (E02-HU04).
+- Formas con dos palabras obligatorias o con dos alternativas (E12-HU03).
+- Añadir, cambiar o quitar la imagen (E12-HU04).
 - Indicar a qué idioma pertenece cada traducción.
 - Dar de alta varios verbos a la vez o importarlos desde un fichero: el catálogo inicial llega precargado (E02-HU09).
 
@@ -115,7 +115,7 @@ que se muestra como respuesta correcta y como pista cuando la pista es la traduc
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| ¿Puede haber dos verbos con el mismo infinitivo (p. ej. *hang – hung – hung* y *hang – hanged – hanged*)? | Responsable de producto | No: el infinitivo es único; los casos especiales se resuelven con alternativas (E02-HU03) (RN1). |
+| ¿Puede haber dos verbos con el mismo infinitivo (p. ej. *hang – hung – hung* y *hang – hanged – hanged*)? | Responsable de producto | No: el infinitivo es único; los casos especiales se resuelven con alternativas (E12-HU03) (RN1). |
 | ¿Son adecuadas las longitudes máximas propuestas (50 caracteres por forma y 100 por traducción)? | Responsable de producto | |
 
 ## Historial
@@ -123,3 +123,4 @@ que se muestra como respuesta correcta y como pista cuando la pista es la traduc
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Movida de E02-HU02 a E12-HU02: la consulta y la edición del catálogo se aplazan a después de E09 ([ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |

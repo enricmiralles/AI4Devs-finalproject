@@ -28,7 +28,7 @@ qué ronda practicar (E06) o hacer la prueba (E07).
 | R1 | El alumno ve la lista de las rondas ya empezadas de su curso activo, de la más reciente a la más antigua, separando las activas de las pasadas. |
 | R2 | De cada ronda ve el nombre, la fecha de inicio y la de fin, y si está activa o pasada. |
 | R3 | Al abrir una ronda ve sus verbos, en orden alfabético del infinitivo, con su infinitivo, su pasado simple, su participio y su traducción. |
-| R4 | No ve las rondas que todavía no han empezado ni las que están sin verbos (E04-HU07). |
+| R4 | No ve las rondas que todavía no han empezado ni las que están sin verbos (E12-HU09). |
 | R5 | No ve los verbos que el profesor quita de una ronda ni las pruebas borradas por un cambio de verbos (E04-HU05). |
 | R6 | Si no hay ninguna ronda empezada, se le indica que todavía no tiene rondas. |
 | R7 | Si el alumno no tiene ningún curso activo, no ve rondas; sigue viendo sus cursos pasados en el historial (E08). |
@@ -39,8 +39,8 @@ qué ronda practicar (E06) o hacer la prueba (E07).
 | ID | Regla |
 |---|---|
 | RN1 | Situación de una ronda: igual que en E04-HU03, RN1. |
-| RN2 | Los verbos de una ronda son los que tiene en este momento, con las formas y traducciones actuales del catálogo (E02-HU05). Los verbos desactivados que una ronda ya empezada conserva se siguen viendo (E02-HU06). |
-| RN3 | Las rondas de un curso finalizado se ven como pasadas y no admiten pruebas (E03-HU08). Si no habían empezado, no se ven. |
+| RN2 | Los verbos de una ronda son los que tiene en este momento, con las formas y traducciones actuales del catálogo (E12-HU05). Los verbos desactivados que una ronda ya empezada conserva se siguen viendo (E12-HU06). |
+| RN3 | Las rondas de un curso finalizado se ven como pasadas y no admiten pruebas (E13-HU08). Si no habían empezado, no se ven. |
 | RN4 | El alumno solo ve las rondas de su propio curso, nunca las de otros cursos. |
 | RN5 | El alumno ve la lista de verbos de la ronda completa, aunque la prueba use solo una parte por el máximo fijado por el profesor. |
 
@@ -130,3 +130,5 @@ qué ronda practicar (E06) o hacer la prueba (E07).
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Los verbos de la ronda se muestran en orden alfabético del infinitivo (R3, CA2), según ADR-N-0020 | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU05, E12-HU06, E12-HU09) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU08) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |

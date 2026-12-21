@@ -1,9 +1,9 @@
-# E02-HU03 — Formas con dos palabras o dos alternativas
+# E12-HU03 — Formas con dos palabras o dos alternativas
 
 | Campo | Valor |
 |---|---|
-| Épica | [E02 — Catálogo de verbos](epica.md) |
-| Estado | Pendiente de validar |
+| Épica | [E12 — Mantenimiento del catálogo](epica.md) |
+| Estado | Pendiente de revisar |
 | Prioridad | Alta |
 | Perfil | Administrador |
 | Validada por | — |
@@ -20,7 +20,7 @@ Algunas formas no son una sola palabra. Hay dos casos, que el catálogo tiene qu
 - **Dos palabras obligatorias:** hay que dar las dos, como el pasado de *be*, *was / were*.
 - **Dos alternativas opcionales:** vale cualquiera de las dos, como el pasado de *learn*, *learnt / learned*.
 
-Esta historia amplía el alta (E02-HU02) y la modificación (E02-HU05) de un verbo. Cómo se puntúa cada caso lo decide
+Esta historia amplía el alta (E12-HU02) y la modificación (E12-HU05) de un verbo. Cómo se puntúa cada caso lo decide
 la corrección (E05): si en una forma de dos palabras obligatorias el alumno solo da una, puntúa en proporción; en una
 forma con dos alternativas, vale cualquiera y dar las dos no resta.
 
@@ -40,9 +40,9 @@ forma con dos alternativas, vale cualquiera y dar las dos no resta.
 |---|---|
 | RN1 | Una forma tiene como máximo dos palabras: una sola, dos obligatorias o dos alternativas ([ADR-N-0014](../../adr-negocio.md#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos)). |
 | RN2 | Las dos palabras de una forma tienen que ser distintas entre sí, sin distinguir mayúsculas. |
-| RN3 | Cada palabra cumple las mismas reglas que una forma de una sola palabra (E02-HU02, RN3, RN5 y RN6). |
+| RN3 | Cada palabra cumple las mismas reglas que una forma de una sola palabra (E12-HU02, RN3, RN5 y RN6). |
 | RN4 | Cada forma de un mismo verbo puede ser de un tipo distinto (p. ej. un pasado con dos alternativas y un participio con una sola palabra). |
-| RN5 | En el infinitivo, la segunda palabra no cuenta para la regla del infinitivo único (E02-HU02, RN1): solo se compara la primera. |
+| RN5 | En el infinitivo, la segunda palabra no cuenta para la regla del infinitivo único (E12-HU02, RN1): solo se compara la primera. |
 
 ## Criterios de aceptación
 
@@ -114,3 +114,4 @@ forma con dos alternativas, vale cualquiera y dar las dos no resta.
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Movida de E02-HU03 a E12-HU03: la consulta y la edición del catálogo se aplazan a después de E09 ([ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |

@@ -47,14 +47,14 @@ Cuántas prácticas se cuentan lo recoge E06-HU03, y continuar donde se dejó la
 
 | ID | Regla |
 |---|---|
-| RN1 | Se puede practicar en las rondas ya empezadas, activas o pasadas, del curso activo (E04-HU08). No se puede practicar en las rondas de los cursos pasados del alumno, finalizadas o de baja: son de solo consulta (E08-HU04). No se puede practicar en una ronda sin verbos (E04-HU07). |
+| RN1 | Se puede practicar en las rondas ya empezadas, activas o pasadas, del curso activo (E04-HU08). No se puede practicar en las rondas de los cursos pasados del alumno, finalizadas o de baja: son de solo consulta (E13-HU15). No se puede practicar en una ronda sin verbos (E12-HU09). |
 | RN2 | El alumno no elige los verbos: los propone la plataforma ([ADR-N-0020](../../adr-negocio.md#adr-n-0020-práctica-seguida-la-plataforma-propone-los-verbos-y-el-alumno-elige-la-pista)). |
 | RN3 | Se practica con todos los verbos de la ronda, aunque la prueba use solo una parte por el máximo fijado por el profesor. |
 | RN4 | Los criterios de corrección son los mismos que en la prueba (E05). Se corrige con el catálogo tal como está en ese momento. |
 | RN5 | La práctica no tiene nota y no cuenta como prueba: no cambia la nota máxima de la ronda. |
 | RN6 | Se puede practicar tantas veces como se quiera y sin límite de tiempo. |
 | RN7 | Los verbos se toman de la lista de la ronda en el momento de proponerlos: si el profesor cambia los verbos de la ronda mientras el alumno practica (E04-HU05), los siguientes verbos ya son los de la lista nueva. |
-| RN8 | Los verbos desactivados que conserva una ronda ya empezada también se practican (E02-HU06). |
+| RN8 | Los verbos desactivados que conserva una ronda ya empezada también se practican (E12-HU06). |
 
 ## Criterios de aceptación
 
@@ -159,10 +159,12 @@ Cuántas prácticas se cuentan lo recoge E06-HU03, y continuar donde se dejó la
 | ¿El alumno elige el verbo que practica? | Responsable de producto | No: la plataforma le propone los verbos de la ronda en orden alfabético hasta que decide parar (R5, RN2). El alumno solo elige la pista. |
 | ¿Cuándo se elige la pista? | Responsable de producto | Solo al empezar; con «al azar», cada verbo tiene una pista distinta (R2 a R4). |
 | ¿Qué ve el alumno al parar? | Responsable de producto | Nada: vuelve a la ronda (R11). |
-| ¿Se puede practicar en las rondas de los cursos anteriores? | Responsable de producto | No: los cursos pasados son de solo consulta (RN1, E08-HU04). |
+| ¿Se puede practicar en las rondas de los cursos anteriores? | Responsable de producto | No: los cursos pasados son de solo consulta (RN1, E13-HU15). |
 
 ## Historial
 
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU06, E12-HU09) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU15) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |

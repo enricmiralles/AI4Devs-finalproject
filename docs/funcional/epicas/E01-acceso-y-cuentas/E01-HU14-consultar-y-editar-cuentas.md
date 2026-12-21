@@ -41,7 +41,7 @@ apellidos. El administrador no puede editar su propia cuenta (RN6).
 
 | ID | Regla |
 |---|---|
-| RN1 | Solo los administradores ven el listado de todas las cuentas, también las de los demás administradores. El profesor solo verá a los alumnos de sus cursos (E03). *Resuelto en [E03-HU04](../E03-cursos/E03-HU04-consultar-los-alumnos-de-mi-curso.md): ve el nombre, los apellidos, el correo y la situación de la cuenta de los alumnos de sus cursos, y corrige el nombre y los apellidos de los de sus cursos activos ([E03-HU06](../E03-cursos/E03-HU06-corregir-el-nombre-de-un-alumno.md)).* |
+| RN1 | Solo los administradores ven el listado de todas las cuentas, también las de los demás administradores. El profesor solo verá a los alumnos de sus cursos (E03). *Resuelto en [E13-HU04](../E13-gestion-de-cursos/E13-HU04-consultar-los-alumnos-de-mi-curso.md): ve el nombre, los apellidos, el correo y la situación de la cuenta de los alumnos de sus cursos, y corrige el nombre y los apellidos de los de sus cursos activos ([E13-HU06](../E13-gestion-de-cursos/E13-HU06-corregir-el-nombre-de-un-alumno.md)).* |
 | RN2 | De cada cuenta solo se guardan el correo, el nombre y los apellidos. |
 | RN3 | La búsqueda por texto no distingue mayúsculas de minúsculas ni palabras con o sin acento (buscar «nuria» encuentra «Núria», y al revés). |
 | RN4 | *Movido a [E10-HU04](../E10-acceso-con-google/E10-HU04-cuentas-de-google-en-la-gestion-de-cuentas.md) (R4): el correo de una cuenta con Google vinculado no se puede cambiar.* |
@@ -159,7 +159,7 @@ apellidos. El administrador no puede editar su propia cuenta (RN6).
 ## Fuera de alcance
 
 - Que cada persona cambie su propio correo (E01-HU05).
-- Qué puede consultar o editar el profesor de las cuentas de sus alumnos: se decide en E03 (E03-HU04 y E03-HU06).
+- Qué puede consultar o editar el profesor de las cuentas de sus alumnos: se decide en E03 (E13-HU04 y E13-HU06).
 - Avisar a la persona, o a su correo anterior, de que se le ha cambiado el correo.
 
 ## Decisiones relacionadas
@@ -205,3 +205,4 @@ apellidos. El administrador no puede editar su propia cuenta (RN6).
 | 2026-12-14 | La edición de la cuenta reúne datos y perfiles y se guarda en una sola acción (R13, CA18); el administrador puede corregir su propio nombre y apellidos desde la edición de su cuenta (RN6, CA11) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-14 | Vuelve a Validada tras la nueva validación de la edición unificada de la cuenta (datos y perfiles en una sola acción, edición de la cuenta propia) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-14 | Pasa a Implementada | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU04, E13-HU06) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |

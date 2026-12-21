@@ -1,9 +1,9 @@
-# E03-HU12 — Pasar un curso a otro profesor
+# E13-HU12 — Pasar un curso a otro profesor
 
 | Campo | Valor |
 |---|---|
-| Épica | [E03 — Cursos](epica.md) |
-| Estado | Pendiente de validar |
+| Épica | [E13 — Gestión de cursos](epica.md) |
+| Estado | Pendiente de revisar |
 | Prioridad | Media |
 | Perfil | Administrador |
 | Validada por | — |
@@ -16,14 +16,14 @@ cuando su profesor deja de llevarla, por ejemplo si cambia de centro a mitad del
 ## Descripción
 
 Un curso pertenece al profesor que lo creó. Si ese profesor se va, sus alumnos se quedarían sin nadie que prepare sus
-rondas y no se le podría quitar el perfil de profesor mientras tenga cursos activos (E03-HU13). El administrador pasa
+rondas y no se le podría quitar el perfil de profesor mientras tenga cursos activos (E13-HU13). El administrador pasa
 el curso entera, con sus alumnos, sus rondas y sus resultados, a otro profesor.
 
 ## Requerimientos
 
 | ID | Requerimiento |
 |---|---|
-| R1 | Desde la consulta de cursos (E03-HU11), el administrador pasa un curso, activo o finalizado, a otra cuenta con el perfil de profesor, tras confirmarlo. |
+| R1 | Desde la consulta de cursos (E13-HU11), el administrador pasa un curso, activo o finalizado, a otra cuenta con el perfil de profesor, tras confirmarlo. |
 | R2 | El curso pasa entera: sus alumnos (también los dados de baja), sus rondas y los resultados de sus alumnos. Para los alumnos no cambia nada. |
 | R3 | Desde ese momento, el curso aparece en la lista del nuevo profesor, que lo gestiona como cualquier curso suyo, y desaparece de la del anterior, que ya no puede verlo. |
 | R4 | Si el nuevo profesor ya tiene un curso con el mismo nombre, no se pasa: el administrador ve un mensaje que lo indica. |
@@ -90,3 +90,4 @@ el curso entera, con sus alumnos, sus rondas y sus resultados, a otro profesor.
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Movida de E03-HU12 a E13-HU12: la gestión de cursos se aplaza a después de E12 ([ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas)). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |

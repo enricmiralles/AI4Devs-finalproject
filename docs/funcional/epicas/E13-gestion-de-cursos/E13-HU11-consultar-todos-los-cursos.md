@@ -1,9 +1,9 @@
-# E03-HU11 — Consultar todos los cursos
+# E13-HU11 — Consultar todos los cursos
 
 | Campo | Valor |
 |---|---|
-| Épica | [E03 — Cursos](epica.md) |
-| Estado | Pendiente de validar |
+| Épica | [E13 — Gestión de cursos](epica.md) |
+| Estado | Pendiente de revisar |
 | Prioridad | Media |
 | Perfil | Administrador |
 | Validada por | — |
@@ -15,9 +15,9 @@
 
 ## Descripción
 
-Cada profesor solo ve sus cursos (E03-HU01). El administrador necesita una vista de conjunto, por ejemplo para saber en
-qué curso está un alumno, para pasar los cursos de un profesor que se va a otro (E03-HU12) o antes de quitarle el
-perfil de profesor (E03-HU13). Es una consulta: el administrador no gestiona los alumnos ni las rondas de los cursos de
+Cada profesor solo ve sus cursos (E13-HU01). El administrador necesita una vista de conjunto, por ejemplo para saber en
+qué curso está un alumno, para pasar los cursos de un profesor que se va a otro (E13-HU12) o antes de quitarle el
+perfil de profesor (E13-HU13). Es una consulta: el administrador no gestiona los alumnos ni las rondas de los cursos de
 los demás.
 
 ## Requerimientos
@@ -26,15 +26,15 @@ los demás.
 |---|---|
 | R1 | El administrador ve la lista de todos los cursos, con el nombre, el profesor que lo lleva, su situación (activo o finalizado) y el número de alumnos. |
 | R2 | La lista se puede filtrar por situación y por profesor, y buscar por el nombre del curso. La búsqueda no distingue mayúsculas de minúsculas ni palabras con o sin acento. |
-| R3 | El administrador puede abrir cualquier curso y ver sus alumnos, con los mismos datos que ve el profesor (E03-HU04), en solo lectura. |
+| R3 | El administrador puede abrir cualquier curso y ver sus alumnos, con los mismos datos que ve el profesor (E13-HU04), en solo lectura. |
 | R4 | Por defecto, la lista muestra los cursos activos. |
 
 ## Reglas de negocio
 
 | ID | Regla |
 |---|---|
-| RN1 | Desde esta consulta, el administrador no añade ni da de baja alumnos, ni finaliza, reabre o borra cursos. Solo puede pasar un curso a otro profesor (E03-HU12). |
-| RN2 | Si el administrador también es profesor, gestiona sus propios cursos como cualquier profesor (E03-HU01). |
+| RN1 | Desde esta consulta, el administrador no añade ni da de baja alumnos, ni finaliza, reabre o borra cursos. Solo puede pasar un curso a otro profesor (E13-HU12). |
+| RN2 | Si el administrador también es profesor, gestiona sus propios cursos como cualquier profesor (E13-HU01). |
 
 ## Criterios de aceptación
 
@@ -89,10 +89,11 @@ los demás.
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| ¿Qué papel tiene el administrador en los cursos de los profesores? | Responsable de producto | Las consulta todas y puede pasar un curso a otro profesor (R1, RN1, E03-HU12). |
+| ¿Qué papel tiene el administrador en los cursos de los profesores? | Responsable de producto | Las consulta todas y puede pasar un curso a otro profesor (R1, RN1, E13-HU12). |
 
 ## Historial
 
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Movida de E03-HU11 a E13-HU11: la gestión de cursos se aplaza a después de E12 ([ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas)). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |

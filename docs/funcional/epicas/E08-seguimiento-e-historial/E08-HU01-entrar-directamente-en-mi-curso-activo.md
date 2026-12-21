@@ -18,7 +18,7 @@ practicar sin buscar nada.
 El alumno es, sobre todo, un adolescente con el móvil que quiere practicar un rato. Por eso, nada más entrar, ve las
 rondas de su curso activo (E04-HU08), sin pasos intermedios. Si no tiene ningún curso activo (porque nunca lo ha tenido,
 su curso se ha finalizado o le han dado de baja), ve un mensaje que se lo explica y, debajo, sus cursos pasados
-(E08-HU03), para que pueda seguir repasando.
+(E13-HU14), para que pueda seguir repasando.
 
 Ser alumno no es un perfil, sino tener un curso (ADR-N-0007): una misma persona puede ser profesor y alumno. Esa persona
 también entra directamente en su curso activo como alumno, y accede a sus cursos de profesor desde el menú.
@@ -28,7 +28,7 @@ también entra directamente en su curso activo como alumno, y accede a sus curso
 | ID | Requerimiento |
 |---|---|
 | R1 | Al entrar, una persona que tiene un curso activo como alumno ve directamente las rondas de ese curso (E04-HU08). |
-| R2 | Si no tiene ningún curso activo, ve un mensaje que se lo indica, con la indicación de que hable con su profesor si cree que debería tenerlo, y debajo la lista de sus cursos pasados (E08-HU03). |
+| R2 | Si no tiene ningún curso activo, ve un mensaje que se lo indica, con la indicación de que hable con su profesor si cree que debería tenerlo, y debajo la lista de sus cursos pasados (E13-HU14). |
 | R3 | Si no ha tenido nunca ningún curso, ve solo el mensaje. |
 | R4 | Una persona con el perfil de profesor que además es alumno de un curso activo entra directamente en ese curso, y accede a sus cursos de profesor desde el menú. |
 | R5 | Un profesor que no es alumno de ningún curso no ve esta pantalla: entra en sus cursos. |
@@ -38,7 +38,7 @@ también entra directamente en su curso activo como alumno, y accede a sus curso
 
 | ID | Regla |
 |---|---|
-| RN1 | El curso activo del alumno es el único curso activo en el que está (E03-HU03): nunca hay dos. |
+| RN1 | El curso activo del alumno es el único curso activo en el que está (E13-HU03): nunca hay dos. |
 | RN2 | Esta pantalla solo cambia dónde se llega al entrar; se puede volver a ella en cualquier momento desde el menú. |
 | RN3 | No se avisa a nadie de que un alumno no tiene curso activo. |
 
@@ -89,7 +89,7 @@ también entra directamente en su curso activo como alumno, y accede a sus curso
 ## Fuera de alcance
 
 - Las rondas del curso y su contenido (E04-HU08).
-- La lista de los cursos pasados y sus rondas (E08-HU03 y E08-HU04).
+- La lista de los cursos pasados y sus rondas (E13-HU14 y E13-HU15).
 - Qué ve un profesor o un administrador que no es alumno al entrar (E03).
 - Iniciar sesión (E01-HU01).
 
@@ -109,3 +109,4 @@ también entra directamente en su curso activo como alumno, y accede a sus curso
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU03, E13-HU14, E13-HU15) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |

@@ -1,9 +1,9 @@
-# E04-HU07 — Ronda que se queda sin verbos
+# E12-HU09 — Ronda que se queda sin verbos
 
 | Campo | Valor |
 |---|---|
-| Épica | [E04 — Rondas](epica.md) |
-| Estado | Pendiente de validar |
+| Épica | [E12 — Mantenimiento del catálogo](epica.md) |
+| Estado | Pendiente de revisar |
 | Prioridad | Media |
 | Perfil | Profesor |
 | Validada por | — |
@@ -15,7 +15,7 @@ desactivado **para** añadirle otros antes de que mis alumnos la necesiten.
 
 ## Descripción
 
-Cuando el administrador desactiva un verbo, este se quita de las rondas que todavía no han empezado (E02-HU06). Si una
+Cuando el administrador desactiva un verbo, este se quita de las rondas que todavía no han empezado (E12-HU06). Si una
 de esas rondas tenía solo verbos desactivados, se queda sin ninguno. La ronda no se borra ni se avisa al profesor: se
 marca como «sin verbos», y mientras siga así los alumnos no pueden practicar ni hacer pruebas en ella. Cuando el
 profesor le añade al menos un verbo, la ronda funciona con normalidad.
@@ -37,8 +37,8 @@ profesor le añade al menos un verbo, la ronda funciona con normalidad.
 |---|---|
 | RN1 | Una ronda solo se queda sin verbos por la desactivación de verbos del catálogo en una ronda que no había empezado. El profesor no puede dejar una ronda sin verbos (E04-HU01, E04-HU05). |
 | RN2 | No se avisa al profesor ni a los alumnos de que la ronda se ha quedado sin verbos. El profesor lo ve en la lista de su curso. |
-| RN3 | Si el administrador reactiva los verbos, no vuelven a la ronda (E02-HU06). |
-| RN4 | Una ronda que ya había empezado no se queda sin verbos: conserva los desactivados (E02-HU06). |
+| RN3 | Si el administrador reactiva los verbos, no vuelven a la ronda (E12-HU06). |
+| RN4 | Una ronda que ya había empezado no se queda sin verbos: conserva los desactivados (E12-HU06). |
 
 ## Criterios de aceptación
 
@@ -104,3 +104,4 @@ profesor le añade al menos un verbo, la ronda funciona con normalidad.
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Movida de E04-HU07 a E12-HU09: la consulta y la edición del catálogo se aplazan a después de E09 ([ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |

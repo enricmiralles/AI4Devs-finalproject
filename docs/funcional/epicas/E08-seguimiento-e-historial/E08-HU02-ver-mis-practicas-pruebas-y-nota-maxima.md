@@ -37,7 +37,7 @@ alumno: no ve los de sus compañeros. La nota es orientativa y no tiene valor ac
 |---|---|
 | RN1 | Se cuenta como práctica y como prueba lo que define E06-HU03 y E07-HU03: no cuenta una prueba descartada ni una abandonada. |
 | RN2 | La nota máxima se calcula con las notas exactas de las pruebas y se redondea al mostrarla: la mayor nota exacta, redondeada (E05-HU04). |
-| RN3 | Si el administrador modifica un verbo y se vuelven a corregir las pruebas (E07-HU06), la nota máxima refleja las notas recalculadas. |
+| RN3 | Si el administrador modifica un verbo y se vuelven a corregir las pruebas (E12-HU10), la nota máxima refleja las notas recalculadas. |
 | RN4 | Si el profesor cambia los verbos de una ronda, las pruebas se borran (E04-HU05): la ronda muestra 0 pruebas y «sin pruebas». Las prácticas se conservan. |
 | RN5 | El alumno solo ve sus propios datos. |
 | RN6 | La nota es orientativa y no tiene valor académico. |
@@ -109,7 +109,7 @@ alumno: no ve los de sus compañeros. La nota es orientativa y no tiene valor ac
 - El detalle de cada prueba y las gráficas de evolución (fuera del MVP).
 - Los verbos que más falla el alumno y el tiempo dedicado.
 - Comparar al alumno con sus compañeros o con el curso.
-- Las rondas de los cursos pasados (E08-HU04).
+- Las rondas de los cursos pasados (E13-HU15).
 
 ## Decisiones relacionadas
 
@@ -128,3 +128,5 @@ alumno: no ve los de sus compañeros. La nota es orientativa y no tiene valor ac
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU10) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU15) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |

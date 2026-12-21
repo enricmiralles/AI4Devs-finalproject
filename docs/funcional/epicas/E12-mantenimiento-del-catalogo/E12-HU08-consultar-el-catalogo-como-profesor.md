@@ -1,9 +1,9 @@
-# E02-HU08 — Consultar el catálogo como profesor
+# E12-HU08 — Consultar el catálogo como profesor
 
 | Campo | Valor |
 |---|---|
-| Épica | [E02 — Catálogo de verbos](epica.md) |
-| Estado | Pendiente de validar |
+| Épica | [E12 — Mantenimiento del catálogo](epica.md) |
+| Estado | Pendiente de revisar |
 | Prioridad | Media |
 | Perfil | Profesor |
 | Validada por | — |
@@ -23,7 +23,7 @@ preparación de la ronda (E04).
 
 | ID | Requerimiento |
 |---|---|
-| R1 | El profesor ve el listado de los verbos activos del catálogo con la misma información, el mismo orden y la misma búsqueda que el administrador (E02-HU01, R1 a R3 y RN2: sin distinguir mayúsculas ni acentos), sin la situación. |
+| R1 | El profesor ve el listado de los verbos activos del catálogo con la misma información, el mismo orden y la misma búsqueda que el administrador (E12-HU01, R1 a R3 y RN2: sin distinguir mayúsculas ni acentos), sin la situación. |
 | R2 | El profesor puede abrir la ficha de un verbo: sus tres formas, sus traducciones en su orden (la primera, señalada) y su imagen, si la tiene. |
 | R3 | El profesor no ve los verbos desactivados ni el filtro por situación. |
 | R4 | El profesor no puede dar de alta, modificar, desactivar ni borrar verbos, ni cambiar su imagen: no se le ofrece ninguna de esas acciones. |
@@ -33,7 +33,7 @@ preparación de la ronda (E04).
 
 | ID | Regla |
 |---|---|
-| RN1 | Pueden hacer esta consulta las cuentas con el perfil de profesor. El administrador consulta el catálogo completo (E02-HU01). |
+| RN1 | Pueden hacer esta consulta las cuentas con el perfil de profesor. El administrador consulta el catálogo completo (E12-HU01). |
 | RN2 | Un alumno (una cuenta sin el perfil de profesor) no puede consultar el catálogo: ve los verbos de sus rondas (E06, E08). |
 
 ## Criterios de aceptación
@@ -92,3 +92,4 @@ preparación de la ronda (E04).
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | La búsqueda no distingue las palabras con o sin acento, como en E02-HU01 (R1) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-21 | Movida de E02-HU08 a E12-HU08: la consulta y la edición del catálogo se aplazan a después de E09 ([ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |
