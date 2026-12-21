@@ -207,6 +207,12 @@ Documenta el funcionamiento de uso en la sección 4 del readme.
 
 **Prompt 2:**
 
+```
+Partiendo de la definición de épicas e historias de usuario, haz una propuesta de endpoints necesarios para su funcionamiento. Solo esquemática. Agrupalos por entidades, que cuando se implemente se corresponderá a los disntos controladores API que se definirán.
+Documentalos de forma esquemática en la sección 4.2 del readme (sin llegar al formato  OpenAPI, que se generará durante la implementación.
+Usa una tabla con la entidad / controlador, enpoints necesarios, método, y una breve descripción de datos que recibe y los datos que devuelve)
+```
+
 **Prompt 3:**
 
 ---
