@@ -501,12 +501,471 @@ Este entorno es independiente del de desarrollo (`docker-compose.yml`) y puede e
 
 ### **3.1. Diagrama del modelo de datos:**
 
-> Recomendamos usar mermaid para el modelo de datos, y utilizar todos los parámetros que permite la sintaxis para dar el máximo detalle, por ejemplo las claves primarias y foráneas.
+Modelo completo de la herramienta, incluidas las épicas aplazadas (mantenimiento del catálogo, E12, y gestión de
+cursos, E13): en la primera fase las mismas tablas se llenan con la precarga (catálogo fijo y curso de pruebas). La
+base de datos es PostgreSQL con dos contextos de EF Core: `DbContext` (seguridad y dominio) y `LogDbContext` (logs).
+Las entidades de seguridad (Identity y OpenIddict) se muestran con el mínimo detalle.
 
+```mermaid
+erDiagram
+    %% ---------- Seguridad (Identity + OpenIddict), detalle mínimo ----------
+    Usuario {
+        int Id PK
+        string UserName UK "correo en minúsculas"
+        string Email
+        string Nombre "max 200"
+        string Apellidos "max 200, nullable"
+        timestamp CreationDate "hora local"
+        bool Activa "false = cuenta inactiva"
+        bool DebeCambiarPassword
+        string PasswordHash
+        string SecurityStamp
+        timestamptz LockoutEnd "bloqueo temporal"
+        int AccessFailedCount
+        bool EmailConfirmed
+    }
+    Rol {
+        int Id PK
+        string Name UK "Administrador, Profesor"
+    }
+    UsuarioRol {
+        int UserId PK, FK
+        int RoleId PK, FK
+    }
+    UsuarioLoginExterno {
+        string LoginProvider PK "Google (E10)"
+        string ProviderKey PK
+        int UserId FK
+    }
+    UsuarioToken {
+        int UserId PK, FK
+        string LoginProvider PK
+        string Name PK "enlaces vigentes"
+        string Value
+    }
+    UsuarioClaim {
+        int Id PK
+        int UserId FK
+        string ClaimType
+        string ClaimValue
+    }
+    RolClaim {
+        int Id PK
+        int RoleId FK
+        string ClaimType
+        string ClaimValue
+    }
+    OpenIddictApplication {
+        string Id PK
+        string ClientId UK
+    }
+    OpenIddictScope {
+        string Id PK
+        string Name UK "api"
+    }
+    OpenIddictAuthorization {
+        string Id PK
+        string ApplicationId FK
+        string Subject "id del usuario"
+    }
+    OpenIddictToken {
+        string Id PK
+        string ApplicationId FK
+        string AuthorizationId FK
+        string Subject "id del usuario"
+        string ReferenceId UK
+    }
+
+    %% ---------- Catálogo de verbos (E02, E12) ----------
+    Verbo {
+        int Id PK
+        bool Activo "default true"
+        timestamptz FechaModificacion
+        string ModificadoPor "UserName, sin FK"
+    }
+    FormaVerbo {
+        int VerboId PK, FK
+        smallint Forma PK "Infinitivo, PasadoSimple, Participio"
+        string Palabra1 "max 50"
+        string Palabra2 "max 50, nullable"
+        smallint Combinacion "Una, Ambas, Alternativas"
+    }
+    TraduccionVerbo {
+        int Id PK
+        int VerboId FK
+        smallint Orden "UK con VerboId; 1 = la que se muestra"
+        string Texto "max 100; UK lower con VerboId"
+    }
+    ImagenVerbo {
+        int VerboId PK, FK
+        string ContentType "image/png, image/jpeg, image/webp"
+        bytea Contenido
+        string Hash "versión para la caché del navegador"
+        timestamptz FechaModificacion
+    }
+
+    %% ---------- Cursos (E03, E13) ----------
+    Curso {
+        int Id PK
+        int ProfesorId FK
+        string Nombre "max 100"
+        string NombreNormalizado "UK con ProfesorId"
+        bool Finalizado
+        timestamptz FechaCreacion
+    }
+    CursoAlumno {
+        int Id PK
+        int CursoId FK "UK con AlumnoId"
+        int AlumnoId FK
+        timestamptz FechaAlta
+        timestamptz FechaBaja "nullable; null = en el curso"
+    }
+
+    %% ---------- Rondas (E04) ----------
+    Ronda {
+        int Id PK
+        int CursoId FK
+        string Nombre "max 100"
+        string NombreNormalizado "UK con CursoId"
+        date FechaInicio
+        date FechaFin "CHECK >= FechaInicio"
+        int MaximoVerbosPrueba "nullable, CHECK >= 1"
+        int VersionVerbos "sube al cambiar la lista"
+    }
+    RondaVerbo {
+        int RondaId PK, FK
+        int VerboId PK, FK
+    }
+
+    %% ---------- Práctica (E06) ----------
+    Practica {
+        bigint Id PK
+        int AlumnoId FK
+        int RondaId FK
+        int VerboId FK "nullable"
+        timestamptz Fecha
+    }
+
+    %% ---------- Prueba y corrección (E05, E07, E09) ----------
+    Prueba {
+        bigint Id PK
+        int AlumnoId FK
+        int RondaId FK
+        int VersionVerbosRonda
+        timestamptz FechaInicio
+        timestamptz FechaEnvio "nullable; null = en curso"
+        decimal PuntosObtenidos "nullable"
+        int PuntosPosibles "nullable"
+        decimal Nota "nullable, 0-100 sin redondear"
+    }
+    PruebaVerbo {
+        bigint Id PK
+        bigint PruebaId FK
+        int VerboId FK "UK con PruebaId"
+        smallint Orden "UK con PruebaId"
+        smallint Pista "Infinitivo, PasadoSimple, Participio, Traduccion"
+    }
+    RespuestaPrueba {
+        bigint Id PK
+        bigint PruebaVerboId FK
+        smallint Campo "UK con PruebaVerboId; distinto de la pista"
+        string Texto "max 200, nullable = en blanco"
+        decimal Puntos "0 a 1"
+        smallint Resultado "Correcta, ErrorLeve, Parcial, OtraForma..."
+        smallint FormaEscrita "nullable; si Resultado = OtraForma"
+    }
+
+    %% ---------- Relaciones ----------
+    Usuario ||--o{ UsuarioRol : "tiene"
+    Rol ||--o{ UsuarioRol : "asignado en"
+    Rol ||--o{ RolClaim : "tiene"
+    Usuario ||--o{ UsuarioClaim : "tiene"
+    Usuario ||--o{ UsuarioLoginExterno : "vincula"
+    Usuario ||--o{ UsuarioToken : "guarda"
+    OpenIddictApplication ||--o{ OpenIddictAuthorization : "concede"
+    OpenIddictApplication ||--o{ OpenIddictToken : "emite"
+    OpenIddictAuthorization ||--o{ OpenIddictToken : "agrupa"
+
+    Verbo ||--|{ FormaVerbo : "tiene 3"
+    Verbo ||--|{ TraduccionVerbo : "tiene 1..n"
+    Verbo ||--o| ImagenVerbo : "tiene 0..1"
+
+    Usuario ||--o{ Curso : "es profesor de"
+    Curso ||--o{ CursoAlumno : "matricula"
+    Usuario ||--o{ CursoAlumno : "es alumno en"
+
+    Curso ||--o{ Ronda : "organiza"
+    Ronda ||--o{ RondaVerbo : "incluye"
+    Verbo ||--o{ RondaVerbo : "está en"
+
+    Usuario ||--o{ Practica : "practica"
+    Ronda ||--o{ Practica : "cuenta"
+    Verbo |o--o{ Practica : "practicado"
+
+    Usuario ||--o{ Prueba : "hace"
+    Ronda ||--o{ Prueba : "tiene"
+    Prueba ||--|{ PruebaVerbo : "contiene"
+    Verbo ||--o{ PruebaVerbo : "preguntado en"
+    PruebaVerbo ||--o{ RespuestaPrueba : "se responde con"
+```
+
+`LogDbContext` (sin relaciones con el resto; el usuario se guarda como texto, sin FK):
+
+```mermaid
+erDiagram
+    MensajeLog {
+        bigint Id PK
+        timestamp Fecha "hora local"
+        smallint Tipo "TipoAviso"
+        string Mensaje
+        string Usuario "nullable, UserName"
+    }
+    EstadisticaUso {
+        bigint Id PK
+        timestamp Fecha "hora local"
+        string Path "sin consulta ni fragmento"
+        string Usuario "nullable, UserName"
+    }
+    LogAccion {
+        bigint Id PK
+        string RequestID "requestId de la respuesta"
+        string Accion "command o query"
+        timestamp Date "hora local"
+        double Miliseconds "nullable"
+        string Error "nullable"
+        string User "nullable, UserName"
+    }
+```
 
 ### **3.2. Descripción de entidades principales:**
 
-> Recuerda incluir el máximo detalle de cada entidad, como el nombre y tipo de cada atributo, descripción breve si procede, claves primarias y foráneas, relaciones y tipo de relación, restricciones (unique, not null…), etc.
+**Convenciones comunes**
+- Nombres de tablas y columnas tal cual, en el esquema `public`. Las claves `int` y `bigint` son identidades generadas
+  por la BD.
+- Todas las columnas son `NOT NULL` salvo las marcadas como *nullable*.
+- Fechas con hora: `timestamptz` en UTC, salvo las heredadas de la base de código (alta de cuentas y logs), que guardan
+  la hora local (`timestamp without time zone`). Las fechas de las rondas son días completos (`date`), interpretados en
+  la zona horaria de la plataforma.
+- `*Normalizado`: el texto recortado, en minúsculas y sin acentos, para las reglas de unicidad que no distinguen
+  mayúsculas ni acentos (la collation de la BD sí los distingue).
+- Las cuentas no se borran (se desactivan): todas las FK hacia `Usuarios` son `Restrict`.
+- Enumeraciones guardadas como `smallint`:
+  - `CampoVerbo`: `Infinitivo = 1`, `PasadoSimple = 2`, `Participio = 3`, `Traduccion = 4` (las formas son los tres
+    primeros; la pista y la respuesta pueden ser cualquiera de los cuatro).
+  - `CombinacionPalabras`: `Una = 1` (una palabra), `Ambas = 2` (dos palabras obligatorias, *was / were*),
+    `Alternativas = 3` (vale cualquiera, *learnt / learned*).
+  - `ResultadoRespuesta`: `Correcta = 1`, `ErrorLeve = 2` (error leve de escritura), `Parcial = 3` (faltan o sobran
+    palabras), `OtraForma = 4`, `Incorrecta = 5`, `SinResponder = 6`, `AceptadaPorIA = 7` (E09).
+
+#### Seguridad (Identity y OpenIddict)
+
+Tablas de ASP.NET Core Identity y OpenIddict que ya trae la base de código. Solo se resumen; el detalle es el de cada
+librería.
+
+| Entidad (tabla) | Clave primaria | Claves foráneas | Contenido relevante |
+|---|---|---|---|
+| `Usuario` (`Usuarios`) | `Id` (`int`) | — | Hereda de `IdentityUser<int>`. `UserName` (= correo, en minúsculas, único), `Email`, `Nombre`, `Apellidos` (*nullable*), `CreationDate`, `Activa` (cuenta inactiva, distinto del bloqueo), `DebeCambiarPassword`, y las columnas de Identity: `PasswordHash`, `SecurityStamp`, `LockoutEnd`/`AccessFailedCount` (bloqueo temporal), `EmailConfirmed`. Es a la vez administrador, profesor y alumno: el alumno no es un rol, sino una cuenta con un curso (`CursoAlumno`). |
+| `Rol` (`AspNetRoles`) | `Id` (`int`) | — | `Name` único: `Administrador` y `Profesor` (enum `Rol`). |
+| `UsuarioRol` (`AspNetUserRoles`) | (`UserId`, `RoleId`) | `UserId` → `Usuarios.Id`, `RoleId` → `AspNetRoles.Id` | Relación N:M entre cuentas y perfiles. |
+| `UsuarioClaim` / `RolClaim` (`AspNetUserClaims` / `AspNetRoleClaims`) | `Id` | `UserId` / `RoleId` | Claims guardados de la cuenta o del rol. |
+| `UsuarioLoginExterno` (`AspNetUserLogins`) | (`LoginProvider`, `ProviderKey`) | `UserId` → `Usuarios.Id` | Vinculación con la cuenta de Google (E10). |
+| `UsuarioToken` (`AspNetUserTokens`) | (`UserId`, `LoginProvider`, `Name`) | `UserId` → `Usuarios.Id` | Datos auxiliares de la cuenta, p. ej. `EnlaceRecuperacionVigente` y `EnlaceConfirmacionVigente` (fecha del envío y sello). |
+| `OpenIddictApplications` | `Id` | — | Clientes OAuth2 (`ClientId` único): `irregularverbs-wasm` e `irregularverbs`. |
+| `OpenIddictScopes` | `Id` | — | Scopes (`Name` único): `api`. |
+| `OpenIddictAuthorizations` | `Id` | `ApplicationId` → `OpenIddictApplications` | Autorizaciones permanentes (persona + cliente + scopes). `Subject` = id de la cuenta, sin FK. |
+| `OpenIddictTokens` | `Id` | `ApplicationId`, `AuthorizationId` | Códigos de autorización y refresh tokens (`ReferenceId` único). `Subject` = id de la cuenta, sin FK. |
+
+#### Catálogo de verbos (E02, E12)
+
+Un único catálogo para toda la plataforma. En la primera fase lo llena la precarga y no cambia desde la plataforma; con
+E12 lo mantiene el administrador.
+
+**`Verbo` (`Verbos`)** — un verbo irregular del catálogo (agregado raíz).
+
+| Atributo | Tipo | Restricciones | Descripción |
+|---|---|---|---|
+| `Id` | `int` | PK | |
+| `Activo` | `bool` | default `true` | Un verbo desactivado no se puede añadir a las rondas; las ya empezadas lo conservan (E12-HU06). |
+| `FechaModificacion` | `timestamptz` | | Último cambio (precarga o E12). |
+| `ModificadoPor` | `varchar(256)` | *nullable* | `UserName` de quien lo cambió, sin FK (trazabilidad de usuario); `null` en la precarga. |
+
+- Relaciones: 1:3 con `FormaVerbo`, 1:N (al menos una) con `TraduccionVerbo`, 1:0..1 con `ImagenVerbo` (las tres en
+  cascada al borrar el verbo), y N:M con `Ronda` a través de `RondaVerbo`.
+- El infinitivo es único: índice único de expresión sobre `FormasVerbo` (`lower("Palabra1")`, `lower(coalesce("Palabra2", ''))`)
+  filtrado por `Forma = Infinitivo`.
+- Solo se borra un verbo que no está en ninguna ronda (FK `Restrict` desde `RondaVerbo`).
+
+**`FormaVerbo` (`FormasVerbo`)** — cada una de las tres formas (entidad dependiente de `Verbo`).
+
+| Atributo | Tipo | Restricciones | Descripción |
+|---|---|---|---|
+| `VerboId` | `int` | PK, FK → `Verbos.Id` (cascada) | |
+| `Forma` | `smallint` | PK, `CampoVerbo` 1-3 | Infinitivo, pasado simple o participio. |
+| `Palabra1` | `varchar(50)` | | Primera (o única) palabra, recortada. |
+| `Palabra2` | `varchar(50)` | *nullable* | Segunda palabra, si la forma tiene dos. |
+| `Combinacion` | `smallint` | `CombinacionPalabras`; `CHECK`: `Una` ⇔ `Palabra2` es `null` | Cómo se combinan las dos palabras: ambas obligatorias o alternativas. |
+
+**`TraduccionVerbo` (`TraduccionesVerbo`)** — traducciones válidas, en castellano o catalán, sin indicar el idioma.
+
+| Atributo | Tipo | Restricciones | Descripción |
+|---|---|---|---|
+| `Id` | `int` | PK | |
+| `VerboId` | `int` | FK → `Verbos.Id` (cascada) | |
+| `Orden` | `smallint` | único (`VerboId`, `Orden`) | La de `Orden = 1` es la que se muestra como respuesta correcta y como pista. |
+| `Texto` | `varchar(100)` | único (`VerboId`, `lower("Texto")`) | Sin traducciones repetidas en el mismo verbo. |
+
+**`ImagenVerbo` (`ImagenesVerbo`)** — imagen opcional del verbo (como máximo una).
+
+| Atributo | Tipo | Restricciones | Descripción |
+|---|---|---|---|
+| `VerboId` | `int` | PK, FK → `Verbos.Id` (cascada) | Relación 1:0..1. |
+| `ContentType` | `varchar(50)` | | Formato admitido (`image/png`, `image/jpeg`, `image/webp`...). |
+| `Contenido` | `bytea` | tamaño máximo validado al subirla | Fichero de la imagen. Se guarda en la BD para que la precarga y las subidas de E12 sigan el mismo camino. |
+| `Hash` | `varchar(64)` | | Huella del contenido, usada como versión en la URL de la imagen (caché del navegador). |
+| `FechaModificacion` | `timestamptz` | | |
+
+#### Cursos (E03, E13)
+
+En la primera fase solo existe el curso de pruebas de la precarga, con la cuenta administradora inicial como profesor.
+
+**`Curso` (`Cursos`)**
+
+| Atributo | Tipo | Restricciones | Descripción |
+|---|---|---|---|
+| `Id` | `int` | PK | |
+| `ProfesorId` | `int` | FK → `Usuarios.Id` (`Restrict`) | Profesor del curso; el administrador puede pasarlo a otro (E13-HU12). |
+| `Nombre` | `varchar(100)` | | |
+| `NombreNormalizado` | `varchar(100)` | único (`ProfesorId`, `NombreNormalizado`) | Un profesor no repite el nombre entre sus cursos. |
+| `Finalizado` | `bool` | default `false` | Un curso finalizado no admite pruebas ni cambios en sus rondas y deja libres a sus alumnos; se puede reabrir. |
+| `FechaCreacion` | `timestamptz` | | |
+
+- Relaciones: N:1 con `Usuario` (profesor), 1:N con `CursoAlumno` y con `Ronda` (ambas `Restrict`: solo se borra un curso
+  que nunca ha tenido alumnos ni rondas).
+
+**`CursoAlumno` (`CursoAlumnos`)** — pertenencia de un alumno a un curso (N:M entre `Curso` y `Usuario`).
+
+| Atributo | Tipo | Restricciones | Descripción |
+|---|---|---|---|
+| `Id` | `int` | PK | |
+| `CursoId` | `int` | FK → `Cursos.Id` (`Restrict`); único (`CursoId`, `AlumnoId`) | Si se vuelve a añadir a un alumno dado de baja, se reactiva la misma fila y recupera lo que tenía. |
+| `AlumnoId` | `int` | FK → `Usuarios.Id` (`Restrict`) | |
+| `FechaAlta` | `timestamptz` | | |
+| `FechaBaja` | `timestamptz` | *nullable* | `null`: el alumno está en el curso. La baja no borra nada. |
+
+- Regla «un solo curso activo por alumno» (`FechaBaja` nula y curso no finalizado): la comprueba el dominio, porque
+  depende de `Cursos.Finalizado`; índice sobre `AlumnoId` filtrado por `FechaBaja IS NULL` para consultarla.
+
+#### Rondas (E04)
+
+**`Ronda` (`Rondas`)** — unidad de estudio de un curso.
+
+| Atributo | Tipo | Restricciones | Descripción |
+|---|---|---|---|
+| `Id` | `int` | PK | |
+| `CursoId` | `int` | FK → `Cursos.Id` (`Restrict`) | |
+| `Nombre` | `varchar(100)` | | |
+| `NombreNormalizado` | `varchar(100)` | único (`CursoId`, `NombreNormalizado`) | No se repite en el curso, sin distinguir mayúsculas ni acentos. |
+| `FechaInicio` | `date` | | Activa desde el primer instante de este día... |
+| `FechaFin` | `date` | `CHECK (FechaFin >= FechaInicio)` | ...hasta el último de este, ambos incluidos. |
+| `MaximoVerbosPrueba` | `int` | *nullable*, `CHECK (> 0)` | Sin valor, entran todos los verbos en la prueba. |
+| `VersionVerbos` | `int` | default `1` | Sube cada vez que cambia la lista de verbos; una prueba en curso con otra versión no se puede enviar. |
+
+- Relaciones: N:1 con `Curso`; N:M con `Verbo` (`RondaVerbo`); 1:N con `Practica` y `Prueba` (`Restrict`: solo se borra
+  una ronda sin prácticas ni pruebas).
+- Datos calculados, no guardados: si está activa, pasada o sin empezar (fechas frente a hoy), si está sin verbos (ninguna
+  fila en `RondaVerbo`) y qué verbos son nuevos (los que no estaban en ninguna ronda anterior del curso, por
+  `FechaInicio`).
+
+**`RondaVerbo` (`RondaVerbos`)** — verbos de una ronda (lista completa, no acumulativa).
+
+| Atributo | Tipo | Restricciones | Descripción |
+|---|---|---|---|
+| `RondaId` | `int` | PK, FK → `Rondas.Id` (cascada) | |
+| `VerboId` | `int` | PK, FK → `Verbos.Id` (`Restrict`) | Impide borrar un verbo que está en alguna ronda. |
+
+#### Práctica (E06)
+
+**`Practica` (`Practicas`)** — cada verbo corregido en la práctica con al menos una forma respondida. No se guardan las
+respuestas ni el resultado (los alumnos son menores).
+
+| Atributo | Tipo | Restricciones | Descripción |
+|---|---|---|---|
+| `Id` | `bigint` | PK | |
+| `AlumnoId` | `int` | FK → `Usuarios.Id` (`Restrict`) | |
+| `RondaId` | `int` | FK → `Rondas.Id` (`Restrict`) | La práctica solo cuenta en su ronda. |
+| `VerboId` | `int` | FK → `Verbos.Id` (`SetNull`), *nullable* | Verbo practicado. Se conserva aunque el verbo salga de la ronda; si el verbo se borra del catálogo, la práctica sigue contando sin él. |
+| `Fecha` | `timestamptz` | | |
+
+- Índice (`RondaId`, `AlumnoId`, `Fecha DESC`): recuento de prácticas y punto de continuación (el verbo de la última
+  práctica del alumno en la ronda; E06-HU04). No hace falta otra tabla para recordarlo.
+
+#### Prueba y corrección (E05, E07, E09)
+
+**`Prueba` (`Pruebas`)** — una prueba de un alumno en una ronda.
+
+| Atributo | Tipo | Restricciones | Descripción |
+|---|---|---|---|
+| `Id` | `bigint` | PK | |
+| `AlumnoId` | `int` | FK → `Usuarios.Id` (`Restrict`) | |
+| `RondaId` | `int` | FK → `Rondas.Id` (`Restrict`) | |
+| `VersionVerbosRonda` | `int` | | `Rondas.VersionVerbos` al empezarla. |
+| `FechaInicio` | `timestamptz` | | |
+| `FechaEnvio` | `timestamptz` | *nullable* | `null`: en curso. Índice único sobre `AlumnoId` filtrado por `FechaEnvio IS NULL`: empezar otra descarta (borra) la anterior. |
+| `PuntosObtenidos` | `numeric(8,4)` | *nullable* (solo enviada) | Suma de `RespuestasPrueba.Puntos`. |
+| `PuntosPosibles` | `int` | *nullable* (solo enviada) | Formas que había que completar (un punto cada una). |
+| `Nota` | `numeric(9,6)` | *nullable*, 0-100 | Nota exacta sin redondear; se redondea solo al mostrarla. Base de la nota máxima (E08). |
+
+- Una prueba en curso guarda solo los verbos y las pistas (`PruebaVerbo`), no las respuestas: estas se envían todas al
+  enviar la prueba. Una prueba descartada (abandonada, o enviada con la ronda inactiva o con otra `VersionVerbos`) se
+  borra y no deja rastro.
+- Cambiar los verbos de una ronda borra explícitamente todas sus pruebas (y, en cascada, sus `PruebaVerbo` y
+  `RespuestaPrueba`) y sube `Rondas.VersionVerbos`.
+- Índice (`RondaId`, `AlumnoId`) para el seguimiento: número de pruebas enviadas y nota máxima.
+
+**`PruebaVerbo` (`PruebaVerbos`)** — verbos que entran en la prueba, con su pista y su orden aleatorio.
+
+| Atributo | Tipo | Restricciones | Descripción |
+|---|---|---|---|
+| `Id` | `bigint` | PK | |
+| `PruebaId` | `bigint` | FK → `Pruebas.Id` (cascada) | |
+| `VerboId` | `int` | FK → `Verbos.Id` (`Restrict`); único (`PruebaId`, `VerboId`) | |
+| `Orden` | `smallint` | único (`PruebaId`, `Orden`) | Orden aleatorio de presentación. |
+| `Pista` | `smallint` | `CampoVerbo` 1-4 | Forma que se da, elegida al azar. |
+
+**`RespuestaPrueba` (`RespuestasPrueba`)** — respuesta del alumno a cada campo que había que completar y su corrección.
+
+| Atributo | Tipo | Restricciones | Descripción |
+|---|---|---|---|
+| `Id` | `bigint` | PK | |
+| `PruebaVerboId` | `bigint` | FK → `PruebaVerbos.Id` (cascada) | |
+| `Campo` | `smallint` | `CampoVerbo` 1-4, distinto de la pista; único (`PruebaVerboId`, `Campo`) | Forma o traducción respondida. |
+| `Texto` | `varchar(200)` | *nullable* | Lo que escribió el alumno; `null` si lo dejó en blanco. |
+| `Puntos` | `numeric(5,4)` | `CHECK (0 <= Puntos <= 1)` | Puntuación del campo (mitad por error leve, proporción por palabras que faltan o sobran). |
+| `Resultado` | `smallint` | `ResultadoRespuesta` | Tipo de resultado que se muestra al alumno. |
+| `FormaEscrita` | `smallint` | *nullable*, `CampoVerbo` | Qué otra forma del verbo escribió, si `Resultado = OtraForma`. |
+
+- Se guardan las respuestas para volver a corregir las pruebas cuando el administrador modifica las formas o las
+  traducciones de un verbo (E12-HU10): se recalculan `Puntos`, `Resultado`, `FormaEscrita` y los totales de `Prueba`.
+- No se guarda ninguna decisión de la IA aparte de `Resultado = AceptadaPorIA` (la corrección con IA no recuerda sus
+  decisiones).
+
+#### Logs (`LogDbContext`)
+
+Tablas de la base de código, en un contexto aparte que no participa en las transacciones del dominio. Guardan el
+usuario como `UserName` (texto, sin FK).
+
+| Entidad (tabla) | Clave primaria | Contenido relevante |
+|---|---|---|
+| `MensajeLog` (`LogMensajes`) | `Id` (`bigint`) | Errores y avisos del servidor y del cliente (`Fecha`, `Tipo`, `Mensaje`, `Usuario`). |
+| `EstadisticaUso` (`EstadisticaUso`) | `Id` (`bigint`) | Navegación del cliente (`Fecha`, `Path`, `Usuario`). |
+| `LogPerformanceEntity` (`LogAcciones`) | `Id` (`bigint`) | Tiempo de cada command o query (`RequestID`, `Accion`, `Date`, `Miliseconds`, `User`) y, si falla, `Error` y el contenido de la petición. |
+
+#### Lo que no se guarda
+
+- Configuración de cada instalación (dominios de Google habilitados, confirmación del correo, idioma de los correos):
+  en `appsettings.json` / variables de entorno, no en la BD.
+- Solicitudes de acceso de quien entra con Google sin cuenta, respuestas de la práctica y detalle de errores para
+  consultarlo más tarde: fuera de alcance o excluidos por ser menores los alumnos.
 
 ---
 
