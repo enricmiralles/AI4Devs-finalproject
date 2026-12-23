@@ -1,16 +1,24 @@
-
 @inherits LayoutComponentBase
 
-<div class="auth-page d-flex flex-column align-items-center justify-content-center gap-2">
-    <div class="auth-background" aria-hidden="true">
-        <div class="auth-blob auth-blob-1"></div>
-        <div class="auth-blob auth-blob-2"></div>
-        <div class="auth-blob auth-blob-3"></div>
-    </div>
-    <main class="auth-content">
-        <div class="auth-card">
-            @Body
-        </div>
+@inject IStringLocalizer<RecursosApp> L
+
+@* Layout de las páginas de cuenta sin sesión (Identity): tarjeta centrada sobre un fondo con destellos suaves, con la marca
+   encima y sin menú lateral ni selector de idioma (diseño del prototipo de Stitch). *@
+<div class="auth-pagina">
+    <div class="auth-destello auth-destello-1" aria-hidden="true"></div>
+    <div class="auth-destello auth-destello-2" aria-hidden="true"></div>
+    <div class="auth-destello auth-destello-3" aria-hidden="true"></div>
+
+    <a class="marca relative z-10" href="">
+        <span class="marca-icono"><Icono Nombre="NombreIcono.Libro" /></span>
+        <span>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.NombreAplicacion)]</span>
+    </a>
+
+    <main class="auth-tarjeta">
+        @Body
     </main>
-    <HeaderRenderInfo Texto="Auth Layout" />
+
+    <div class="relative z-10">
+        <HeaderRenderInfo Texto="Auth Layout" />
+    </div>
 </div>

@@ -10,42 +10,26 @@
 
 <PageTitle>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Register)]</PageTitle>
 
-<h1>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Register)]</h1>
-
-<div class="d-flex flex-wrap gap-4">
-    <div class="flex-fill">
-        <StatusMessage Message="@Message" />
-        <EditForm Model="Input" method="post" OnValidSubmit="RegisterUser" FormName="register">
-            <DataAnnotationsValidator />
-            <h5>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.CreateNewAccount)]</h5>
-            <hr />
-            <ValidationSummary class="text-danger" role="alert" />
-            <div class="form-floating mb-3">
-                <InputText @bind-Value="Input.Email" id="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
-                <label for="Input.Email">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Email)]</label>
-                <ValidationMessage For="() => Input.Email" class="text-danger" />
-            </div>
-            <div class="form-floating mb-3">
-                <InputText type="password" @bind-Value="Input.Password" id="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Password)]" />
-                <label for="Input.Password">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Password)]</label>
-                <ValidationMessage For="() => Input.Password" class="text-danger" />
-            </div>
-            <div class="form-floating mb-3">
-                <InputText type="password" @bind-Value="Input.ConfirmPassword" id="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" placeholder="@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Password)]" />
-                <label for="Input.ConfirmPassword">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ConfirmPassword)]</label>
-                <ValidationMessage For="() => Input.ConfirmPassword" class="text-danger" />
-            </div>
-            <button type="submit" class="w-100 btn btn-lg btn-primary">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Register)]</button>
-        </EditForm>
-    </div>
-    <div class="flex-fill">
-        <section>
-            <h5>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.UseAnotherServiceToRegister)]</h5>
-            <hr />
-            <ExternalLoginPicker />
-        </section>
-    </div>
+<div class="flex flex-col gap-1">
+    <h1 class="auth-titulo">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Register)]</h1>
+    <p class="auth-subtitulo">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.CreateNewAccount)]</p>
 </div>
+
+<StatusMessage Message="@Message" />
+
+<EditForm Model="Input" method="post" OnValidSubmit="RegisterUser" FormName="register" class="formulario">
+    <DataAnnotationsValidator />
+    <ValidationSummary role="alert" />
+    <CampoTexto Id="Input.Email" @bind-Value="Input.Email" autocomplete="username" aria-required="true" Placeholder="name@example.com" Etiqueta="@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Email)]" />
+    <CampoTexto Id="Input.Password" Tipo="password" @bind-Value="Input.Password" autocomplete="new-password" aria-required="true" Etiqueta="@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Password)]" />
+    <CampoTexto Id="Input.ConfirmPassword" Tipo="password" @bind-Value="Input.ConfirmPassword" autocomplete="new-password" aria-required="true" Etiqueta="@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ConfirmPassword)]" />
+    <button type="submit" class="boton boton-principal boton-bloque boton-lg">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Register)]</button>
+</EditForm>
+
+<section class="flex flex-col gap-4">
+    <p class="separador-texto">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.UseAnotherServiceToRegister)]</p>
+    <ExternalLoginPicker />
+</section>
 
 <HeaderRenderInfo Texto="Register" />
 

@@ -10,81 +10,49 @@
     En la cuenta propia solo hay pestaña «Cuenta»: corrige su nombre y apellidos y se da o se quita el perfil de profesor, pero no
     cambia su correo ni se quita el de administrador (E01-HU14 RN6, E01-HU09 RN4, E01-HU18 RN1).
 *@
-<ModalBootstrap Visible="Usuario is not null" Grande="true" Titulo="@(L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEditarTitulo)])" OnCerrar="CerrarAsync">
+<Modal Visible="Usuario is not null" Grande="true" Titulo="@(L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEditarTitulo)])" OnCerrar="CerrarAsync">
     <ChildContent>
         @if (Usuario is not null)
         {
-            <p class="text-muted">@Usuario.NombreCompleto</p>
+            <p class="texto-secundario">@Usuario.NombreCompleto</p>
 
             @if (!string.IsNullOrEmpty(mensajeError))
             {
-                <div class="alert alert-danger" role="alert">@mensajeError</div>
+                <Alerta Tipo="TipoAlerta.Error">@mensajeError</Alerta>
             }
 
             @if (!string.IsNullOrEmpty(mensajeExito))
             {
-                <div class="alert alert-success" role="status">@mensajeExito</div>
+                <Alerta Tipo="TipoAlerta.Exito">@mensajeExito</Alerta>
             }
 
             @if (HayPestanasDeAcciones)
             {
-                <ul class="nav nav-tabs mb-3" role="tablist">
-                    <li class="nav-item" role="presentation">
-                        <button type="button" role="tab" class="nav-link @(pestana == Pestana.Cuenta ? "active" : string.Empty)" aria-selected="@(pestana == Pestana.Cuenta)" @onclick="() => CambiarPestana(Pestana.Cuenta)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosPestanaCuenta)]</button>
-                    </li>
+                <div class="pestanas" role="tablist">
+                    <button type="button" role="tab" class="pestana" aria-selected="@(pestana == Pestana.Cuenta)" @onclick="() => CambiarPestana(Pestana.Cuenta)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosPestanaCuenta)]</button>
                     @if (HayAccionesSituacion)
                     {
-                        <li class="nav-item" role="presentation">
-                            <button type="button" role="tab" class="nav-link @(pestana == Pestana.Situacion ? "active" : string.Empty)" aria-selected="@(pestana == Pestana.Situacion)" @onclick="() => CambiarPestana(Pestana.Situacion)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosPestanaSituacion)]</button>
-                        </li>
+                        <button type="button" role="tab" class="pestana" aria-selected="@(pestana == Pestana.Situacion)" @onclick="() => CambiarPestana(Pestana.Situacion)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosPestanaSituacion)]</button>
                     }
                     @if (HayAccionesPassword)
                     {
-                        <li class="nav-item" role="presentation">
-                            <button type="button" role="tab" class="nav-link @(pestana == Pestana.Password ? "active" : string.Empty)" aria-selected="@(pestana == Pestana.Password)" @onclick="() => CambiarPestana(Pestana.Password)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosPestanaPassword)]</button>
-                        </li>
+                        <button type="button" role="tab" class="pestana" aria-selected="@(pestana == Pestana.Password)" @onclick="() => CambiarPestana(Pestana.Password)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosPestanaPassword)]</button>
                     }
-                </ul>
+                </div>
 
-                <p class="text-body-secondary small">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEditarAccionesAviso)]</p>
+                <p class="texto-ayuda">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEditarAccionesAviso)]</p>
             }
 
             @if (pestana == Pestana.Cuenta)
             {
                 <div role="tabpanel">
-                    <EditForm Model="formulario" OnValidSubmit="GuardarAsync" id="formularioEditarUsuario">
+                    <EditForm Model="formulario" OnValidSubmit="GuardarAsync" id="formularioEditarUsuario" class="formulario">
                         <DataAnnotationsValidator />
-                        <div class="row g-3">
-                            <div class="col-12">
-                                <div class="form-floating">
-                                    <InputText @bind-Value="formulario.Email" id="editarEmail" type="email" class="form-control" autocomplete="off" disabled="@Usuario.EsCuentaPropia" placeholder="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEmailEtiqueta)]" />
-                                    <label for="editarEmail">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEmailEtiqueta)]</label>
-                                    <ValidationMessage For="() => formulario.Email" class="text-danger" />
-                                </div>
-                                @if (Usuario.EsCuentaPropia)
-                                {
-                                    <div class="form-text">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEmailPropioAyuda)]</div>
-                                }
-                                else if (Datos.ExigeConfirmarEmail)
-                                {
-                                    <div class="form-text">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosCorreoCambioAviso)]</div>
-                                }
-                            </div>
-                            <div class="col-12">
-                                <div class="form-floating">
-                                    <InputText @bind-Value="formulario.Nombre" id="editarNombre" class="form-control" autocomplete="off" placeholder="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosNombreEtiqueta)]" />
-                                    <label for="editarNombre">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosNombreEtiqueta)]</label>
-                                    <ValidationMessage For="() => formulario.Nombre" class="text-danger" />
-                                </div>
-                            </div>
-                            <div class="col-12">
-                                <div class="form-floating">
-                                    <InputText @bind-Value="formulario.Apellidos" id="editarApellidos" class="form-control" autocomplete="off" placeholder="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosApellidosEtiqueta)]" />
-                                    <label for="editarApellidos">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosApellidosEtiqueta)]</label>
-                                    <ValidationMessage For="() => formulario.Apellidos" class="text-danger" />
-                                </div>
-                            </div>
-                        </div>
+                        <CampoTexto Id="editarEmail" Tipo="email" @bind-Value="formulario.Email" autocomplete="off" Deshabilitado="@Usuario.EsCuentaPropia"
+                                    Etiqueta="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEmailEtiqueta)]"
+                                    Ayuda="@(Usuario.EsCuentaPropia ? L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosEmailPropioAyuda)].Value : Datos.ExigeConfirmarEmail ? L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosCorreoCambioAviso)].Value : null)" />
+                        <CampoTexto Id="editarNombre" @bind-Value="formulario.Nombre" autocomplete="off" Etiqueta="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosNombreEtiqueta)]" />
+                        <CampoTexto Id="editarApellidos" @bind-Value="formulario.Apellidos" autocomplete="off" Etiqueta="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosApellidosEtiqueta)]" />
 
                         <PerfilesUsuarioSeccion RolesDisponibles="Datos.RolesDisponibles" Seleccionados="seleccionados" EsCuentaPropia="Usuario.EsCuentaPropia" Deshabilitado="ocupado" />
                     </EditForm>
@@ -92,81 +60,63 @@
             }
             else if (pestana == Pestana.Situacion)
             {
-                <div role="tabpanel" class="d-flex flex-wrap gap-2">
+                <div role="tabpanel" class="flex flex-wrap gap-2">
                     @if (Usuario.Situacion == SituacionCuenta.BloqueadaTemporalmente)
                     {
-                        <button type="button" class="btn btn-outline-success" disabled="@ocupado" @onclick="() => EjecutarAsync(() => UsuariosService.DesbloquearAsync(Usuario.IdUsuario), nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosDesbloqueado))">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosDesbloquear)]</button>
+                        <button type="button" class="boton boton-contorno-exito" disabled="@ocupado" @onclick="() => EjecutarAsync(() => UsuariosService.DesbloquearAsync(Usuario.IdUsuario), nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosDesbloqueado))">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosDesbloquear)]</button>
                     }
                     @if (Usuario.Situacion == SituacionCuenta.Inactiva)
                     {
-                        <button type="button" class="btn btn-outline-success" disabled="@ocupado" @onclick="() => EjecutarAsync(() => UsuariosService.ReactivarAsync(Usuario.IdUsuario), nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosReactivada))">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosReactivar)]</button>
+                        <button type="button" class="boton boton-contorno-exito" disabled="@ocupado" @onclick="() => EjecutarAsync(() => UsuariosService.ReactivarAsync(Usuario.IdUsuario), nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosReactivada))">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosReactivar)]</button>
                     }
                     else
                     {
                         @* Desactivar es reversible (Reactivar), así que no pide confirmación. *@
-                        <button type="button" class="btn btn-outline-danger" disabled="@ocupado" @onclick="() => EjecutarAsync(() => UsuariosService.DesactivarAsync(Usuario.IdUsuario), nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosDesactivada))">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosDesactivar)]</button>
+                        <button type="button" class="boton boton-contorno-peligro" disabled="@ocupado" @onclick="() => EjecutarAsync(() => UsuariosService.DesactivarAsync(Usuario.IdUsuario), nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosDesactivada))">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosDesactivar)]</button>
                     }
                     @if (Datos.ExigeConfirmarEmail && !Usuario.EmailConfirmado)
                     {
-                        <button type="button" class="btn btn-outline-secondary" disabled="@ocupado" @onclick="() => EjecutarAsync(() => UsuariosService.ReenviarConfirmacionCorreoAsync(Usuario.IdUsuario), nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosConfirmacionReenviada))">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosReenviarConfirmacion)]</button>
+                        <button type="button" class="boton boton-secundario" disabled="@ocupado" @onclick="() => EjecutarAsync(() => UsuariosService.ReenviarConfirmacionCorreoAsync(Usuario.IdUsuario), nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosConfirmacionReenviada))">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosReenviarConfirmacion)]</button>
                     }
                 </div>
             }
             else
             {
-                <div role="tabpanel">
+                <div role="tabpanel" class="flex flex-col gap-5">
                     @if (Datos.UsuariosLocales)
                     {
-                        <EditForm Model="formularioPassword" OnValidSubmit="FijarPasswordAsync" id="formularioFijarPassword">
+                        <EditForm Model="formularioPassword" OnValidSubmit="FijarPasswordAsync" id="formularioFijarPassword" class="formulario">
                             <DataAnnotationsValidator />
-                            <div class="row g-3">
-                                <div class="col-12">
-                                    <div class="form-floating">
-                                        <InputText @bind-Value="formularioPassword.Password" id="fijarPassword" type="password" class="form-control" autocomplete="new-password" placeholder="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosPasswordEtiqueta)]" />
-                                        <label for="fijarPassword">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosPasswordEtiqueta)]</label>
-                                        <ValidationMessage For="() => formularioPassword.Password" class="text-danger" />
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <div class="form-floating">
-                                        <InputText @bind-Value="formularioPassword.ConfirmarPassword" id="fijarConfirmarPassword" type="password" class="form-control" autocomplete="new-password" placeholder="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosConfirmarPasswordEtiqueta)]" />
-                                        <label for="fijarConfirmarPassword">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosConfirmarPasswordEtiqueta)]</label>
-                                        <ValidationMessage For="() => formularioPassword.ConfirmarPassword" class="text-danger" />
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    @* Activado por defecto: la contraseña la conoce el Administrador (E01-HU15 R7). *@
-                                    <div class="form-check form-switch">
-                                        <InputCheckbox @bind-Value="formularioPassword.ExigirCambio" id="fijarExigirCambio" class="form-check-input" />
-                                        <label class="form-check-label" for="fijarExigirCambio">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosFijarPasswordExigirCambio)]</label>
-                                    </div>
-                                    <div class="form-text">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosFijarPasswordAyuda)]</div>
-                                </div>
-                                <div class="col-12">
-                                    <button type="submit" class="btn btn-outline-primary" disabled="@ocupado">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosFijarPassword)]</button>
-                                </div>
+                            <CampoTexto Id="fijarPassword" Tipo="password" @bind-Value="formularioPassword.Password" autocomplete="new-password" Etiqueta="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosPasswordEtiqueta)]" />
+                            <CampoTexto Id="fijarConfirmarPassword" Tipo="password" @bind-Value="formularioPassword.ConfirmarPassword" autocomplete="new-password" Etiqueta="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosConfirmarPasswordEtiqueta)]" />
+                            @* Activado por defecto: la contraseña la conoce el Administrador (E01-HU15 R7). *@
+                            <CampoCasilla Id="fijarExigirCambio" Interruptor="true" @bind-Value="formularioPassword.ExigirCambio"
+                                          Etiqueta="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosFijarPasswordExigirCambio)]"
+                                          Ayuda="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosFijarPasswordAyuda)]" />
+                            <div>
+                                <button type="submit" class="boton boton-secundario" disabled="@ocupado">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosFijarPassword)]</button>
                             </div>
                         </EditForm>
-                        <hr />
+                        <hr class="separador" />
                     }
 
-                    <div class="d-flex flex-wrap align-items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
                         @if (Datos.UsuariosLocales && Usuario.TienePassword && !Usuario.DebeCambiarPassword)
                         {
-                            <button type="button" class="btn btn-outline-secondary" disabled="@ocupado" @onclick="() => EjecutarAsync(() => UsuariosService.ExigirCambioPasswordAsync(Usuario.IdUsuario), nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosCambioPasswordExigido))">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosExigirCambioPassword)]</button>
+                            <button type="button" class="boton boton-secundario" disabled="@ocupado" @onclick="() => EjecutarAsync(() => UsuariosService.ExigirCambioPasswordAsync(Usuario.IdUsuario), nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosCambioPasswordExigido))">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosExigirCambioPassword)]</button>
                         }
                         @if (Datos.EnvioCorreoDisponible)
                         {
                             @* Restablecer invalida la contraseña actual: se pide confirmación antes de hacerlo. *@
                             @if (confirmandoRestablecimiento)
                             {
-                                <span>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosConfirmarRestablecimiento)]</span>
-                                <button type="button" class="btn btn-danger" disabled="@ocupado" @onclick="() => EjecutarAsync(() => UsuariosService.RestablecerPasswordAsync(Usuario.IdUsuario), nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosPasswordRestablecida))">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosConfirmar)]</button>
-                                <button type="button" class="btn btn-outline-secondary" disabled="@ocupado" @onclick="() => confirmandoRestablecimiento = false">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonCancelar)]</button>
+                                <span class="text-etiqueta">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosConfirmarRestablecimiento)]</span>
+                                <button type="button" class="boton boton-peligro" disabled="@ocupado" @onclick="() => EjecutarAsync(() => UsuariosService.RestablecerPasswordAsync(Usuario.IdUsuario), nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosPasswordRestablecida))">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosConfirmar)]</button>
+                                <button type="button" class="boton boton-secundario" disabled="@ocupado" @onclick="() => confirmandoRestablecimiento = false">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonCancelar)]</button>
                             }
                             else
                             {
-                                <button type="button" class="btn btn-outline-secondary" disabled="@ocupado" @onclick="() => confirmandoRestablecimiento = true">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosRestablecerPassword)]</button>
+                                <button type="button" class="boton boton-secundario" disabled="@ocupado" @onclick="() => confirmandoRestablecimiento = true">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.UsuariosRestablecerPassword)]</button>
                             }
                         }
                     </div>
@@ -175,13 +125,13 @@
         }
     </ChildContent>
     <Pie>
-        <button type="button" class="btn btn-secondary" disabled="@ocupado" @onclick="CerrarAsync">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonCancelar)]</button>
+        <button type="button" class="boton boton-secundario" disabled="@ocupado" @onclick="CerrarAsync">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonCancelar)]</button>
         @if (pestana == Pestana.Cuenta)
         {
-            <button type="submit" form="formularioEditarUsuario" class="btn btn-primary" disabled="@ocupado">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonGuardar)]</button>
+            <button type="submit" form="formularioEditarUsuario" class="boton boton-principal" disabled="@ocupado">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonGuardar)]</button>
         }
     </Pie>
-</ModalBootstrap>
+</Modal>
 
 @code {
     private enum Pestana { Cuenta, Situacion, Password }

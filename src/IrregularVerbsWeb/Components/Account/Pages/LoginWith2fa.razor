@@ -10,37 +10,26 @@
 
 <PageTitle>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.TwoFactorAuthentication)]</PageTitle>
 
-<h1>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.TwoFactorAuthentication)]</h1>
-<hr />
-<StatusMessage Message="@message" />
-<p>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.LoginProtectedByAuthenticator)]</p>
-<div class="d-flex flex-wrap gap-4">
-    <div class="flex-fill">
-        <EditForm Model="Input" FormName="login-with-2fa" OnValidSubmit="OnValidSubmitAsync" method="post">
-            <input type="hidden" name="ReturnUrl" value="@ReturnUrl" />
-            <input type="hidden" name="RememberMe" value="@RememberMe" />
-            <DataAnnotationsValidator />
-            <ValidationSummary class="text-danger" role="alert" />
-            <div class="form-floating mb-3">
-                <InputText @bind-Value="Input.TwoFactorCode" id="Input.TwoFactorCode" class="form-control" autocomplete="off" />
-                <label for="Input.TwoFactorCode" class="form-label">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.AuthenticatorCode)]</label>
-                <ValidationMessage For="() => Input.TwoFactorCode" class="text-danger" />
-            </div>
-            <div class="checkbox mb-3">
-                <label for="remember-machine" class="form-label">
-                    <InputCheckbox @bind-Value="Input.RememberMachine" />
-                    @LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.RememberMachine)]
-                </label>
-            </div>
-            <div>
-                <button type="submit" class="w-100 btn btn-lg btn-primary">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.LogIn)]</button>
-            </div>
-        </EditForm>
-    </div>
+<div class="flex flex-col gap-1">
+    <h1 class="auth-titulo">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.TwoFactorAuthentication)]</h1>
+    <p class="auth-subtitulo">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.LoginProtectedByAuthenticator)]</p>
 </div>
-<p>
+
+<StatusMessage Message="@message" />
+
+<EditForm Model="Input" FormName="login-with-2fa" OnValidSubmit="OnValidSubmitAsync" method="post" class="formulario">
+    <input type="hidden" name="ReturnUrl" value="@ReturnUrl" />
+    <input type="hidden" name="RememberMe" value="@RememberMe" />
+    <DataAnnotationsValidator />
+    <ValidationSummary role="alert" />
+    <CampoTexto Id="Input.TwoFactorCode" @bind-Value="Input.TwoFactorCode" autocomplete="off" Etiqueta="@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.AuthenticatorCode)]" />
+    <CampoCasilla Id="Input.RememberMachine" @bind-Value="Input.RememberMachine" Etiqueta="@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.RememberMachine)]" />
+    <button type="submit" class="boton boton-principal boton-bloque boton-lg">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.LogIn)]</button>
+</EditForm>
+
+<p class="texto-ayuda text-center">
     @LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.NoAccessToAuthenticator)]
-    <a href="Account/LoginWithRecoveryCode?ReturnUrl=@ReturnUrl">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.LogInWithRecoveryCodeLink)]</a>.
+    <a class="enlace" href="Account/LoginWithRecoveryCode?ReturnUrl=@ReturnUrl">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.LogInWithRecoveryCodeLink)]</a>.
 </p>
 
 <HeaderRenderInfo Texto="LoginWith2fa" />

@@ -16,7 +16,7 @@ docs/
     autenticacion.md          Autenticación y cuentas de usuario
     api-cliente.md            Comunicación entre el cliente y la API
     localizacion.md           Textos e idioma
-    frontend.md               Cliente Blazor
+    frontend.md               Cliente Blazor y estilos
     tests.md                  Proyectos de test y su ejecución
     adr-tecnico.md            Registro de decisiones técnicas y de arquitectura (MADR): índice, una sección por
                               decisión y plantilla
@@ -50,7 +50,7 @@ docs/
 | `dev-standards/autenticacion.md` | Autenticación y cuentas de usuario: cookie y JWT bearer, OpenIddict, sesiones, claims, configuración de las cuentas | Equipo técnico, agentes IA | Técnico | Sí; se actualiza con cada cambio de su ámbito |
 | `dev-standards/api-cliente.md` | Comunicación entre el cliente y la API: servicios del cliente, DTO y validación, `RespuestaApi`, errores, versión del cliente | Equipo técnico, agentes IA | Técnico | Sí; se actualiza con cada cambio de su ámbito |
 | `dev-standards/localizacion.md` | Textos e idioma: recursos `.resx`, claves con `nameof`, cultura del servidor y de WebAssembly, idioma de la API | Equipo técnico, agentes IA | Técnico | Sí; se actualiza con cada cambio de su ámbito |
-| `dev-standards/frontend.md` | Cliente Blazor: modos de render, errores y navegación, formularios, carga de datos y caché | Equipo técnico, agentes IA | Técnico | Sí; se actualiza con cada cambio de su ámbito |
+| `dev-standards/frontend.md` | Cliente Blazor: modos de render, errores y navegación, estilos y componentes de interfaz, formularios, carga de datos y caché | Equipo técnico, agentes IA | Técnico | Sí; se actualiza con cada cambio de su ámbito |
 | `dev-standards/tests.md` | Proyectos de test (unit, integración, E2E), entorno `Test` y comandos | Equipo técnico, agentes IA | Técnico | Sí; se actualiza con cada cambio de su ámbito |
 | `funcional/epicas/README.md` | Índice de las épicas: objetivo, número de historias, estado y orden de dependencia | Negocio, producto, equipo | No técnico | Sí; se actualiza al añadir una épica o cambiar su estado |
 | `funcional/epicas/<épica>/epica.md` | Objetivo y alcance de una épica e índice de sus historias | Negocio, producto, equipo | No técnico | Sí |

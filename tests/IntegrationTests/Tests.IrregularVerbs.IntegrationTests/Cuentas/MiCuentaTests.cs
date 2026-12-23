@@ -129,7 +129,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Cuentas
             var respuesta = await CambiarAsync(cliente, "Equivocada1", Nueva);
 
             Assert.Equal(HttpStatusCode.OK, respuesta.StatusCode);
-            Assert.Contains("alert", await respuesta.Content.ReadAsStringAsync());
+            Assert.Contains("alerta-error", await respuesta.Content.ReadAsStringAsync());
             using var otro = factory.CrearCliente();
             Assert.True(await otro.IntentarIniciarSesionAsync(email, TestApp.PasswordPorDefecto));
         }
@@ -147,7 +147,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Cuentas
             var respuesta = await CambiarAsync(cliente, TestApp.PasswordPorDefecto, nueva, confirmacion);
 
             Assert.Equal(HttpStatusCode.OK, respuesta.StatusCode);
-            Assert.Contains("text-danger", await respuesta.Content.ReadAsStringAsync());
+            Assert.Contains("validation-message", await respuesta.Content.ReadAsStringAsync());
             using var otro = factory.CrearCliente();
             Assert.True(await otro.IntentarIniciarSesionAsync(email, TestApp.PasswordPorDefecto));
         }

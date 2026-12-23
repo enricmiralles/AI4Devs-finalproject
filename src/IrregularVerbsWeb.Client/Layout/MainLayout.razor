@@ -2,23 +2,35 @@
 
 @inject IStringLocalizer<RecursosApp> L
 
-<div class="page d-flex flex-column justify-content-start align-items-stretch  overflow-auto">
+<div class="flex min-h-screen">
     @* Heredan el modo del router (InteractiveAuto): no pintan nada en el prerender y empiezan a trabajar en OnAfterRenderAsync. *@
     <AvisoNuevaVersion />
     <RegistroNavegacion />
     <SincronizacionCache />
 
-    <header>
-        <NavMenu />
-    </header>
-    
-    <main class="d-flex flex-column justify-content-start align-items-stretch overflow-auto px-2 pt-2 flex-fill">
-        @* El layout es interactivo (router global), así que un único ErrorBoundaryPlataforma captura los errores de todas las
-           páginas. Se recupera al navegar (OnParametersSet) para que un error no se quede en la página siguiente. *@
-        <ErrorBoundaryPlataforma @ref="errorBoundary">
-            @Body
-        </ErrorBoundaryPlataforma>
-    </main>
+    @* Menú lateral: fijo desde lg; en pantallas pequeñas se abre con el botón de la barra superior (wwwroot/menu-lateral.js). *@
+    <NavMenu />
+
+    <div class="flex min-w-0 flex-1 flex-col">
+        <header class="barra-superior">
+            <a class="marca" href="">
+                <span class="marca-icono"><Icono Nombre="NombreIcono.Libro" /></span>
+                <span>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.NombreAplicacion)]</span>
+            </a>
+            <button type="button" class="boton boton-secundario boton-sm" data-menu-abrir aria-controls="menu-lateral" aria-expanded="false"
+                    aria-label="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MenuAlternarNavegacion)]">
+                <Icono Nombre="NombreIcono.Menu" />
+            </button>
+        </header>
+
+        <main class="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
+            @* El layout es interactivo (router global), así que un único ErrorBoundaryPlataforma captura los errores de todas las
+               páginas. Se recupera al navegar (OnParametersSet) para que un error no se quede en la página siguiente. *@
+            <ErrorBoundaryPlataforma @ref="errorBoundary">
+                @Body
+            </ErrorBoundaryPlataforma>
+        </main>
+    </div>
 </div>
 
 <div id="blazor-error-ui" data-nosnippet>

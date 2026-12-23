@@ -1,4 +1,4 @@
-﻿@implements IDisposable
+@implements IDisposable
 
 @using System.Globalization
 @using CulturasPlataforma = IrregularVerbs.Idioma.CulturasPlataforma
@@ -8,81 +8,95 @@
 @inject IEnumerable<IServicioConCache> ServiciosConCache
 
 
-<nav class="navbar navbar-expand-lg  sticky-top bg-body-tertiary">
-    <div class="container-fluid px-2">
-        <a class="navbar-brand" href="">IrregularVerbsWeb</a>
+@* Menú lateral de la aplicación (diseño del prototipo de Stitch). Desde lg está siempre visible; en pantallas pequeñas es un panel
+   que se abre con el botón de la barra superior (MainLayout) y se cierra con su botón, el velo, Escape o al pulsar un enlace
+   (wwwroot/menu-lateral.js). *@
+<div class="menu-velo" data-menu-cerrar aria-hidden="true"></div>
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
-                aria-controls="menuPrincipal" aria-expanded="false" aria-label="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MenuAlternarNavegacion)]">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+<aside id="menu-lateral" class="menu-lateral">
+    <div class="flex flex-col gap-2 p-4">
+        <div class="flex items-center justify-between gap-2 px-1 py-2">
+            <a class="marca" href="">
+                <span class="marca-icono"><Icono Nombre="NombreIcono.Libro" /></span>
+                <span>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.NombreAplicacion)]</span>
+            </a>
+            <button type="button" class="modal-cerrar lg:hidden" data-menu-cerrar
+                    aria-label="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MenuAlternarNavegacion)]">
+                <Icono Nombre="NombreIcono.Cerrar" />
+            </button>
+        </div>
 
-        <div class="collapse navbar-collapse" id="menuPrincipal">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                <AuthorizeView Policy="@nameof(Rol.Administrador)">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MenuAdministracion)]
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><NavLink class="dropdown-item" href="usuarios">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MenuUsuarios)]</NavLink></li>
-                        </ul>
-                    </li>
-                </AuthorizeView>
-            </ul>
+        <nav class="menu-seccion" aria-label="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.NombreAplicacion)]">
+            <NavLink class="menu-enlace" href="" Match="NavLinkMatch.All">
+                <Icono Nombre="NombreIcono.Inicio" />
+                <span>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.InicioTitulo)]</span>
+            </NavLink>
 
-            <ul class="navbar-nav align-items-lg-center">
-                <li class="nav-item">
-                    <HeaderRenderInfo Texto="Main Layout" />
-                </li>
+            <AuthorizeView Policy="@nameof(Rol.Administrador)">
+                <p class="menu-seccion-titulo">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MenuAdministracion)]</p>
+                <NavLink class="menu-enlace" href="usuarios">
+                    <Icono Nombre="NombreIcono.Usuarios" />
+                    <span>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MenuUsuarios)]</span>
+                </NavLink>
+            </AuthorizeView>
+        </nav>
+    </div>
 
-                @* Selector de idioma, con y sin sesión. Los enlaces recargan la página completa (data-enhance-nav="false"):
-                   la cultura de WebAssembly se lee de <html lang> al cargar, así que no vale una navegación mejorada. *@
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"
-                       aria-label="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.SelectorIdiomaEtiqueta)]">
-                        @NombreIdioma(culturaActiva)
-                    </a>
-                    <ul class="dropdown-menu dropdown-menu-end">
-                        @foreach (var cultura in CulturasPlataforma.Soportadas)
-                        {
-                            var activa = cultura == culturaActiva;
-                            <li>
-                                <a class="dropdown-item @(activa ? "active" : null)" data-enhance-nav="false"
-                                   aria-current="@(activa ? "true" : null)" lang="@cultura"
-                                   href="@UrlCambioIdioma(cultura)">@NombreIdioma(cultura)</a>
-                            </li>
-                        }
-                    </ul>
-                </li>
+    <div class="menu-pie">
+        <AuthorizeView>
+            <Authorized>
+                @* Mi cuenta (cambio de contraseña). *@
+                <NavLink class="menu-enlace" href="Account/Manage">
+                    <Icono Nombre="NombreIcono.Cuenta" Class="size-6" />
+                    <span class="flex min-w-0 flex-col">
+                        <span class="truncate">@context.User.Identity?.Name</span>
+                        <span class="text-ayuda font-normal">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.GestionCuentaTitulo)]</span>
+                    </span>
+                </NavLink>
+            </Authorized>
+        </AuthorizeView>
 
-                <AuthorizeView>
-                    <Authorized>
-                        <li class="nav-item">
-                            <NavLink class="nav-link" href="Account/Manage">@context.User.Identity?.Name</NavLink>
-                        </li>
-                        <li class="nav-item">
-                            @* Envío nativo del formulario (sin @onsubmit): el cierre de sesión necesita una petición HTTP real. El
-                               @onclick del botón vacía antes las cachés de los servicios: en WebAssembly son singleton y sobrevivirían
-                               a la navegación, con los datos de la persona que sale. *@
-                            <form action="Account/Logout" method="post">
-                                <AntiforgeryToken />
-                                <input type="hidden" name="ReturnUrl" value="@currentUrl" />
-                                <button type="submit" class="nav-link" @onclick="LimpiarCaches">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MenuLogout)]</button>
-                            </form>
-                        </li>
-                    </Authorized>
-                    <NotAuthorized>
-                        @* Solo "Login": el registro se ofrece desde la pantalla de inicio de sesión. *@
-                        <li class="nav-item">
-                            <NavLink class="nav-link" href="Account/Login">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MenuLogin)]</NavLink>
-                        </li>
-                    </NotAuthorized>
-                </AuthorizeView>
-            </ul>
+        @* Selector de idioma, con y sin sesión. Los enlaces recargan la página completa (data-enhance-nav="false"): la cultura de
+           WebAssembly se lee de <html lang> al cargar, así que no vale una navegación mejorada. *@
+        <div class="flex items-center gap-2 px-1 py-1">
+            <Icono Nombre="NombreIcono.Idioma" Class="selector-idioma-icono" />
+            <div class="selector-idioma flex-1" role="group" aria-label="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.SelectorIdiomaEtiqueta)]">
+                @foreach (var cultura in CulturasPlataforma.Soportadas)
+                {
+                    var activa = cultura == culturaActiva;
+                    <a class="selector-idioma-opcion" data-enhance-nav="false" aria-current="@(activa ? "true" : null)" lang="@cultura"
+                       title="@NombreIdioma(cultura)" aria-label="@NombreIdioma(cultura)" href="@UrlCambioIdioma(cultura)">@cultura.ToUpperInvariant()</a>
+                }
+            </div>
+        </div>
+
+        <AuthorizeView>
+            <Authorized>
+                @* Envío nativo del formulario (sin @onsubmit): el cierre de sesión necesita una petición HTTP real. El @onclick del
+                   botón vacía antes las cachés de los servicios: en WebAssembly son singleton y sobrevivirían a la navegación, con
+                   los datos de la persona que sale. *@
+                <form action="Account/Logout" method="post">
+                    <AntiforgeryToken />
+                    <input type="hidden" name="ReturnUrl" value="@currentUrl" />
+                    <button type="submit" class="menu-enlace" @onclick="LimpiarCaches">
+                        <Icono Nombre="NombreIcono.CerrarSesion" />
+                        <span>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MenuLogout)]</span>
+                    </button>
+                </form>
+            </Authorized>
+            <NotAuthorized>
+                <NavLink class="menu-enlace" href="Account/Login">
+                    <Icono Nombre="NombreIcono.IniciarSesion" />
+                    <span>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MenuLogin)]</span>
+                </NavLink>
+            </NotAuthorized>
+        </AuthorizeView>
+
+        <div class="px-1 pt-1">
+            <HeaderRenderInfo Texto="Main Layout" />
         </div>
     </div>
-</nav>
+</aside>
 
 @code {
     private string? currentUrl;

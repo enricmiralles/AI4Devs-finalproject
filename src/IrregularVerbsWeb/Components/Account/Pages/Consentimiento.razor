@@ -17,36 +17,34 @@
 
 <PageTitle>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ConsentimientoTitulo)]</PageTitle>
 
-<h1>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ConsentimientoTitulo)]</h1>
-<hr />
+<h1 class="auth-titulo">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ConsentimientoTitulo)]</h1>
 
 @if (datos is null)
 {
-    <p role="alert">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ConsentimientoNoValido)]</p>
+    <Alerta Tipo="TipoAlerta.Aviso" Rol="alert">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ConsentimientoNoValido)]</Alerta>
 }
 else
 {
-    <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ConsentimientoPregunta), datos.NombreCliente, datos.Cuenta]</p>
-    <ul>
+    <p class="text-etiqueta">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ConsentimientoPregunta), datos.NombreCliente, datos.Cuenta]</p>
+    <ul class="flex list-disc flex-col gap-1 pl-5 text-etiqueta">
         @foreach (string scope in datos.Scopes)
         {
             <li>@DescripcionScope(scope)</li>
         }
     </ul>
-    <p class="small text-body-secondary">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ConsentimientoAviso)]</p>
-    <p class="small text-body-secondary">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ConsentimientoRecordar)]</p>
-
+    <p class="texto-ayuda">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ConsentimientoAviso)]</p>
+    <p class="texto-ayuda">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ConsentimientoRecordar)]</p>
     <form method="post" action="connect/authorize">
         @foreach (var (nombre, valor) in datos.Campos)
         {
             <input type="hidden" name="@nombre" value="@valor" />
         }
         <AntiforgeryToken />
-        <div class="d-flex gap-2">
-            <button type="submit" name="@TokenConsentimientoOAuth.CampoDecision" value="@TokenConsentimientoOAuth.ValorDenegar" class="w-50 btn btn-lg btn-outline-secondary">
+        <div class="flex gap-2">
+            <button type="submit" name="@TokenConsentimientoOAuth.CampoDecision" value="@TokenConsentimientoOAuth.ValorDenegar" class="boton boton-secundario boton-lg flex-1">
                 @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ConsentimientoDenegar)]
             </button>
-            <button type="submit" name="@TokenConsentimientoOAuth.CampoDecision" value="@TokenConsentimientoOAuth.ValorPermitir" class="w-50 btn btn-lg btn-primary">
+            <button type="submit" name="@TokenConsentimientoOAuth.CampoDecision" value="@TokenConsentimientoOAuth.ValorPermitir" class="boton boton-principal boton-lg flex-1">
                 @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.ConsentimientoPermitir)]
             </button>
         </div>

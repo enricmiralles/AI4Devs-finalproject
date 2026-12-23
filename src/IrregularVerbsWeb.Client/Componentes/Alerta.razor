@@ -1,0 +1,50 @@
+@*
+    Mensaje destacado de la página o de un modal: error, éxito, información o aviso, con su icono. Por defecto, los de error se
+    anuncian enseguida a los lectores de pantalla (role="alert") y los de éxito como estado (role="status"); Rol lo cambia.
+    Los atributos que no son parámetros (p. ej. data-error-cliente) pasan al contenedor.
+*@
+<div class="alerta @ClaseTipo @Class" role="@RolEfectivo" @attributes="AtributosAdicionales">
+    <Icono Nombre="IconoTipo" />
+    <div class="alerta-contenido">@ChildContent</div>
+</div>
+
+@code {
+    [Parameter]
+    public TipoAlerta Tipo { get; set; } = TipoAlerta.Info;
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Rol ARIA; si no se indica, "alert" para los errores, "status" para los éxitos y ninguno para el resto.</summary>
+    [Parameter]
+    public string? Rol { get; set; }
+
+    [Parameter]
+    public string? Class { get; set; }
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object>? AtributosAdicionales { get; set; }
+
+    private string? RolEfectivo => Rol ?? Tipo switch
+    {
+        TipoAlerta.Error => "alert",
+        TipoAlerta.Exito => "status",
+        _ => null,
+    };
+
+    private string ClaseTipo => Tipo switch
+    {
+        TipoAlerta.Error => "alerta-error",
+        TipoAlerta.Exito => "alerta-exito",
+        TipoAlerta.Aviso => "alerta-aviso",
+        _ => "alerta-info",
+    };
+
+    private NombreIcono IconoTipo => Tipo switch
+    {
+        TipoAlerta.Error => NombreIcono.Error,
+        TipoAlerta.Exito => NombreIcono.Exito,
+        TipoAlerta.Aviso => NombreIcono.Aviso,
+        _ => NombreIcono.Info,
+    };
+}

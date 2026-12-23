@@ -1,0 +1,64 @@
+@inject IStringLocalizer<RecursosApp> L
+
+@*
+    Modal controlado solo por el estado de Blazor (sin JS interop): se pinta según Visible, de modo que el contenido se recalcula
+    cada vez que se abre. Lo cierra quien lo usa mediante OnCerrar: botón de cierre de la cabecera, botón del pie o tecla Escape
+    con el foco dentro del modal. El fondo no lo cierra, para no perder un formulario a medias por un clic fuera.
+*@
+@if (Visible)
+{
+    <div class="modal-velo" @onkeydown="AlPulsarTecla">
+        <div class="modal @(Grande ? "modal-grande" : null)" role="dialog" aria-modal="true" aria-labelledby="@idTitulo">
+            <div class="modal-cabecera">
+                <h2 class="modal-titulo" id="@idTitulo">@Titulo</h2>
+                <button type="button" class="modal-cerrar" aria-label="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonCancelar)]" @onclick="OnCerrar">
+                    <Icono Nombre="NombreIcono.Cerrar" />
+                </button>
+            </div>
+            <div class="modal-cuerpo">
+                @ChildContent
+            </div>
+            @if (Pie is not null)
+            {
+                <div class="modal-pie">
+                    @Pie
+                </div>
+            }
+        </div>
+    </div>
+}
+
+@code {
+    private readonly string idTitulo = $"modal-titulo-{Guid.NewGuid():N}";
+
+    /// <summary>Si el modal está abierto.</summary>
+    [Parameter]
+    public bool Visible { get; set; }
+
+    /// <summary>Modal ancho, para formularios largos (el cuerpo se desplaza si no cabe).</summary>
+    [Parameter]
+    public bool Grande { get; set; }
+
+    [Parameter]
+    public string Titulo { get; set; } = string.Empty;
+
+    /// <summary>Cuerpo del modal.</summary>
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Botones del pie; si no se indica, no se pinta el pie.</summary>
+    [Parameter]
+    public RenderFragment? Pie { get; set; }
+
+    /// <summary>Se invoca al pulsar el botón de cierre de la cabecera o la tecla Escape.</summary>
+    [Parameter]
+    public EventCallback OnCerrar { get; set; }
+
+    private async Task AlPulsarTecla(KeyboardEventArgs e)
+    {
+        if (e.Key == "Escape")
+        {
+            await OnCerrar.InvokeAsync();
+        }
+    }
+}

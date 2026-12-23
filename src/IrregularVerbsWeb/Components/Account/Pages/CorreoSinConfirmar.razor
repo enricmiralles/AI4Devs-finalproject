@@ -14,41 +14,48 @@
 
 <PageTitle>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CorreoSinConfirmarTitulo)]</PageTitle>
 
-<h1>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CorreoSinConfirmarTitulo)]</h1>
-<hr />
+@* Los distintos estados de la página (enlace vigente, sin enlace, error de envío, página caducada, correo ya confirmado) son
+   estados de esta misma página: dependen del token y de la cuenta. *@
+<MensajeCuenta Titulo="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CorreoSinConfirmarTitulo)]" Icono="NombreIcono.CorreoPendiente">
+    @if (datos is not null && datos.TokenValido && !datos.YaConfirmado)
+    {
+        <p class="font-medium">@datos.Email</p>
+    }
+</MensajeCuenta>
+
 <StatusMessage Message="@message" />
 @if (!string.IsNullOrEmpty(mensajeError))
 {
-    <div class="alert alert-danger" role="alert">@mensajeError</div>
+    <Alerta Tipo="TipoAlerta.Error">@mensajeError</Alerta>
 }
 
 @if (datos is null || !datos.TokenValido)
 {
-    <p role="alert">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CorreoSinConfirmarEnlaceNoValido)]</p>
-    <p><a href="Account/Login">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.VolverAIniciarSesion)]</a></p>
+    <Alerta Tipo="TipoAlerta.Aviso" Rol="alert">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CorreoSinConfirmarEnlaceNoValido)]</Alerta>
+    <p class="text-center text-etiqueta"><a class="enlace" href="Account/Login">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.VolverAIniciarSesion)]</a></p>
 }
 else if (datos.YaConfirmado)
 {
-    <p role="alert">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CorreoSinConfirmarYaConfirmado)]</p>
-    <p><a href="Account/Login">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.VolverAIniciarSesion)]</a></p>
+    <Alerta Tipo="TipoAlerta.Exito" Rol="alert">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CorreoSinConfirmarYaConfirmado)]</Alerta>
+    <p class="text-center text-etiqueta"><a class="enlace" href="Account/Login">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.VolverAIniciarSesion)]</a></p>
 }
 else
 {
-    <p class="text-muted">@datos.Email</p>
     @if (datos.EnlaceVigente)
     {
         @* R3: el enlace del último correo todavía no ha caducado: no se ofrece reenviarlo. *@
-        <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CorreoSinConfirmarEnlaceVigente)]</p>
+        <p class="text-etiqueta texto-secundario">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CorreoSinConfirmarEnlaceVigente)]</p>
     }
     else
     {
         @* R2: no hay ningún enlace vigente (caducó o nunca se envió): se ofrece enviarlo. *@
-        <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CorreoSinConfirmarSinEnlace)]</p>
+        <p class="text-etiqueta texto-secundario">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CorreoSinConfirmarSinEnlace)]</p>
         <form method="post" @formname="reenviar-confirmacion" @onsubmit="ReenviarAsync">
             <AntiforgeryToken />
-            <button type="submit" class="btn btn-primary">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CorreoSinConfirmarEnviar)]</button>
+            <button type="submit" class="boton boton-principal boton-bloque boton-lg">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CorreoSinConfirmarEnviar)]</button>
         </form>
     }
+    <p class="text-center text-etiqueta"><a class="enlace" href="Account/Login">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.VolverAIniciarSesion)]</a></p>
 }
 
 <HeaderRenderInfo Texto="CorreoSinConfirmar" />

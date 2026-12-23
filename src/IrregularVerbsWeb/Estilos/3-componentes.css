@@ -1,0 +1,675 @@
+/*
+    Capa 3: COMPONENTES.
+    Tokens que lee cada componente (boton-fondo-principal, campo-borde-foco...). Cada uno apunta a un semántico
+    (2-semanticos.css), nunca a un primitivo. Debajo, las clases de los componentes, que solo leen sus tokens; se construyen
+    con @apply y la sintaxis de Tailwind para variables: bg-(--boton-fondo-principal), text-(color:--campo-texto)...
+    Las páginas usan estas clases (boton boton-principal, campo-control, tarjeta...) y, para la maquetación, las utilidades de
+    Tailwind de la escala de espacio, flex y grid, y las utilidades semánticas.
+*/
+:root {
+    /* Botón */
+    --boton-radio: var(--radius-control);
+    --boton-anillo-foco: var(--color-anillo-foco);
+    --boton-fondo-principal: var(--color-accion-principal);
+    --boton-fondo-principal-hover: var(--color-accion-principal-hover);
+    --boton-fondo-principal-activo: var(--color-accion-principal-activa);
+    --boton-texto-principal: var(--color-texto-sobre-accion);
+    --boton-fondo-secundario: var(--color-fondo-superficie);
+    --boton-fondo-secundario-hover: var(--color-fondo-superficie-sutil);
+    --boton-borde-secundario: var(--color-borde-sutil);
+    --boton-borde-secundario-hover: var(--color-borde-medio);
+    --boton-texto-secundario: var(--color-texto-principal);
+    --boton-fondo-peligro: var(--color-accion-peligro);
+    --boton-fondo-peligro-hover: var(--color-accion-peligro-hover);
+    --boton-texto-peligro: var(--color-texto-sobre-accion);
+    --boton-texto-contorno-peligro: var(--color-error);
+    --boton-borde-contorno-peligro: var(--color-error-borde);
+    --boton-fondo-contorno-peligro-hover: var(--color-error-fondo);
+    --boton-texto-contorno-exito: var(--color-exito-texto);
+    --boton-borde-contorno-exito: var(--color-exito-borde);
+    --boton-fondo-contorno-exito-hover: var(--color-exito-fondo);
+    --boton-texto-enlace: var(--color-texto-enlace);
+    --boton-texto-enlace-hover: var(--color-texto-enlace-hover);
+
+    /* Enlace */
+    --enlace-texto: var(--color-texto-enlace);
+    --enlace-texto-hover: var(--color-texto-enlace-hover);
+
+    /* Campo de formulario */
+    --campo-radio: var(--radius-control);
+    --campo-fondo: var(--color-fondo-superficie);
+    --campo-fondo-deshabilitado: var(--color-fondo-neutro);
+    --campo-borde: var(--color-borde-medio);
+    --campo-borde-foco: var(--color-borde-foco);
+    --campo-anillo-foco: var(--color-anillo-foco);
+    --campo-borde-error: var(--color-borde-error);
+    --campo-texto: var(--color-texto-principal);
+    --campo-texto-marcador: var(--color-texto-sutil);
+    --campo-texto-etiqueta: var(--color-texto-principal);
+    --campo-texto-ayuda: var(--color-texto-secundario);
+    --campo-texto-error: var(--color-error);
+    --casilla-color-marcada: var(--color-accion-principal);
+    --interruptor-fondo: var(--color-borde-medio);
+    --interruptor-fondo-marcado: var(--color-accion-principal);
+    --interruptor-mando: var(--color-fondo-superficie);
+
+    /* Alerta */
+    --alerta-radio: var(--radius-bloque);
+    --alerta-error-fondo: var(--color-error-fondo);
+    --alerta-error-borde: var(--color-error-borde);
+    --alerta-error-texto: var(--color-error-texto);
+    --alerta-error-icono: var(--color-error);
+    --alerta-exito-fondo: var(--color-exito-fondo);
+    --alerta-exito-borde: var(--color-exito-borde);
+    --alerta-exito-texto: var(--color-exito-texto);
+    --alerta-exito-icono: var(--color-exito-texto);
+    --alerta-info-fondo: var(--color-info-fondo);
+    --alerta-info-borde: var(--color-info-borde);
+    --alerta-info-texto: var(--color-info-texto);
+    --alerta-info-icono: var(--color-info);
+    --alerta-aviso-fondo: var(--color-aviso-fondo);
+    --alerta-aviso-borde: var(--color-aviso-borde);
+    --alerta-aviso-texto: var(--color-aviso-texto);
+    --alerta-aviso-icono: var(--color-aviso-texto);
+
+    /* Tarjeta */
+    --tarjeta-fondo: var(--color-fondo-superficie);
+    --tarjeta-borde: var(--color-borde-sutil);
+    --tarjeta-radio: var(--radius-tarjeta);
+    --tarjeta-sombra: var(--shadow-tarjeta);
+
+    /* Insignia */
+    --insignia-radio: var(--radius-pastilla);
+    --insignia-neutra-fondo: var(--color-fondo-neutro);
+    --insignia-neutra-texto: var(--color-texto-secundario);
+    --insignia-accion-fondo: var(--color-fondo-superficie-realce);
+    --insignia-accion-texto: var(--color-texto-seleccion);
+    --insignia-exito-fondo: var(--color-exito-fondo);
+    --insignia-exito-texto: var(--color-exito-texto);
+    --insignia-error-fondo: var(--color-error-borde);
+    --insignia-error-texto: var(--color-error-texto);
+    --insignia-aviso-fondo: var(--color-aviso-fondo);
+    --insignia-aviso-texto: var(--color-aviso-texto);
+    --insignia-info-fondo: var(--color-info-fondo);
+    --insignia-info-texto: var(--color-info-texto);
+
+    /* Tabla */
+    --tabla-borde: var(--color-borde-sutil);
+    --tabla-fondo: var(--color-fondo-superficie);
+    --tabla-fondo-cabecera: var(--color-fondo-superficie-sutil);
+    --tabla-texto-cabecera: var(--color-texto-secundario);
+    --tabla-fondo-fila-hover: var(--color-fondo-pagina);
+    --tabla-radio: var(--radius-bloque);
+
+    /* Pestañas */
+    --pestana-borde: var(--color-borde-sutil);
+    --pestana-texto: var(--color-texto-secundario);
+    --pestana-texto-hover: var(--color-texto-principal);
+    --pestana-texto-activa: var(--color-texto-seleccion);
+    --pestana-borde-activa: var(--color-accion-principal);
+
+    /* Modal */
+    --modal-velo: var(--color-velo);
+    --modal-fondo: var(--color-fondo-superficie);
+    --modal-borde: var(--color-borde-sutil);
+    --modal-radio: var(--radius-tarjeta);
+    --modal-sombra: var(--shadow-elevada);
+    --modal-texto-cerrar: var(--color-texto-secundario);
+    --modal-fondo-cerrar-hover: var(--color-fondo-superficie-sutil);
+
+    /* Página: fondo, títulos y textos */
+    --pagina-fondo: var(--color-fondo-pagina);
+    --pagina-texto: var(--color-texto-principal);
+    --pagina-texto-secundario: var(--color-texto-secundario);
+    --pagina-separador: var(--color-borde-sutil);
+
+    /* Páginas de cuenta (sin sesión) */
+    --auth-fondo: var(--color-fondo-pagina);
+    --auth-destello-1: var(--color-fondo-seleccion);
+    --auth-destello-2: var(--color-fondo-superficie-realce);
+    --auth-destello-3: var(--color-exito-fondo);
+    --auth-tarjeta-fondo: var(--color-fondo-superficie);
+    --auth-tarjeta-borde: var(--color-borde-sutil);
+    --auth-tarjeta-radio: var(--radius-tarjeta);
+    --auth-tarjeta-sombra: var(--shadow-tarjeta-hover);
+
+    /* Marca */
+    --marca-fondo-icono: var(--color-accion-principal);
+    --marca-texto-icono: var(--color-texto-sobre-accion);
+    --marca-texto: var(--color-texto-principal);
+
+    /* Menú lateral */
+    --menu-fondo: var(--color-fondo-superficie);
+    --menu-borde: var(--color-borde-sutil);
+    --menu-texto: var(--color-texto-secundario);
+    --menu-texto-hover: var(--color-texto-principal);
+    --menu-fondo-hover: var(--color-fondo-superficie-sutil);
+    --menu-fondo-activo: var(--color-fondo-seleccion);
+    --menu-texto-activo: var(--color-texto-seleccion);
+    --menu-texto-seccion: var(--color-texto-sutil);
+    --menu-velo: var(--color-velo);
+    --menu-sombra: var(--shadow-elevada);
+    --selector-idioma-borde: var(--color-borde-sutil);
+    --selector-idioma-icono: var(--color-texto-sutil);
+    --selector-idioma-texto: var(--color-texto-secundario);
+    --selector-idioma-fondo-activo: var(--color-accion-principal);
+    --selector-idioma-texto-activo: var(--color-texto-sobre-accion);
+
+    /* Aviso flotante (versión nueva) */
+    --aviso-flotante-fondo: var(--color-fondo-superficie);
+    --aviso-flotante-borde: var(--color-info-borde);
+    --aviso-flotante-sombra: var(--shadow-elevada);
+    --aviso-flotante-icono: var(--color-info);
+
+    /* Indicador del modo de render (ayuda de desarrollo) */
+    --indicador-render-estatico: var(--color-texto-sutil);
+    --indicador-render-servidor: var(--color-accion-principal);
+    --indicador-render-webassembly: var(--color-exito);
+    --indicador-render-otro: var(--color-aviso);
+    --indicador-render-contorno: var(--color-fondo-superficie);
+
+    /* Modal de reconexión de Blazor Server (ReconnectModal.razor.css) */
+    --reconexion-fondo: var(--color-fondo-superficie);
+    --reconexion-texto: var(--color-texto-principal);
+    --reconexion-radio: var(--radius-tarjeta);
+    --reconexion-sombra: var(--shadow-elevada);
+    --reconexion-velo: var(--color-velo);
+    --reconexion-boton-fondo: var(--color-accion-principal);
+    --reconexion-boton-fondo-hover: var(--color-accion-principal-hover);
+    --reconexion-boton-texto: var(--color-texto-sobre-accion);
+    --reconexion-boton-radio: var(--radius-control);
+    --reconexion-animacion: var(--color-accion-principal);
+
+    /* Barra de error no controlado de Blazor */
+    --error-blazor-fondo: var(--color-aviso-fondo);
+    --error-blazor-texto: var(--color-aviso-texto);
+    --error-blazor-sombra: var(--shadow-elevada);
+}
+
+@layer base {
+    html {
+        @apply bg-(--pagina-fondo) font-texto text-cuerpo text-(color:--pagina-texto) antialiased;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        @apply font-titulos;
+    }
+
+    /* Blazor enfoca el h1 al navegar: sin contorno de foco visible. */
+    h1:focus {
+        @apply outline-none;
+    }
+
+    code {
+        @apply font-codigo;
+    }
+}
+
+@layer components {
+    /* Textos de página */
+    .titulo-pagina {
+        @apply font-titulos text-titulo-pagina font-bold tracking-tight text-(color:--pagina-texto) sm:text-titulo-pagina-grande;
+    }
+
+    .subtitulo-pagina {
+        @apply text-cuerpo text-(color:--pagina-texto-secundario);
+    }
+
+    .titulo-seccion {
+        @apply font-titulos text-titulo-seccion font-semibold text-(color:--pagina-texto);
+    }
+
+    .texto-secundario {
+        @apply text-(color:--pagina-texto-secundario);
+    }
+
+    .texto-ayuda {
+        @apply text-ayuda text-(color:--pagina-texto-secundario);
+    }
+
+    .separador {
+        @apply border-0 border-t border-(color:--pagina-separador);
+    }
+
+    .enlace {
+        @apply font-medium text-(color:--enlace-texto) underline-offset-2 hover:text-(color:--enlace-texto-hover) hover:underline;
+    }
+
+    /* Icono (SVG en línea, componente Icono) */
+    .icono {
+        @apply inline-block size-5 shrink-0 fill-current align-middle;
+    }
+
+    /* Marca: icono y nombre de la aplicación */
+    .marca {
+        @apply flex items-center gap-2.5 font-titulos text-destacado font-bold tracking-tight text-(color:--marca-texto);
+    }
+
+    .marca-icono {
+        @apply flex size-9 shrink-0 items-center justify-center rounded-bloque bg-(--marca-fondo-icono) text-(color:--marca-texto-icono);
+    }
+
+    /* Botones */
+    .boton {
+        @apply inline-flex items-center justify-center gap-2 rounded-(--boton-radio) border border-transparent px-4 py-2.5 font-titulos text-etiqueta font-semibold whitespace-nowrap transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-(color:--boton-anillo-foco) disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .boton-sm {
+        @apply px-3 py-1.5 text-ayuda;
+    }
+
+    .boton-lg {
+        @apply px-5 py-3 text-cuerpo;
+    }
+
+    .boton-bloque {
+        @apply w-full;
+    }
+
+    .boton-principal {
+        @apply bg-(--boton-fondo-principal) text-(color:--boton-texto-principal) shadow-sutil enabled:hover:bg-(--boton-fondo-principal-hover) enabled:active:bg-(--boton-fondo-principal-activo);
+    }
+
+    .boton-secundario {
+        @apply border-(color:--boton-borde-secundario) bg-(--boton-fondo-secundario) text-(color:--boton-texto-secundario) enabled:hover:border-(color:--boton-borde-secundario-hover) enabled:hover:bg-(--boton-fondo-secundario-hover);
+    }
+
+    .boton-peligro {
+        @apply bg-(--boton-fondo-peligro) text-(color:--boton-texto-peligro) enabled:hover:bg-(--boton-fondo-peligro-hover);
+    }
+
+    .boton-contorno-peligro {
+        @apply border-(color:--boton-borde-contorno-peligro) bg-transparente text-(color:--boton-texto-contorno-peligro) enabled:hover:bg-(--boton-fondo-contorno-peligro-hover);
+    }
+
+    .boton-contorno-exito {
+        @apply border-(color:--boton-borde-contorno-exito) bg-transparente text-(color:--boton-texto-contorno-exito) enabled:hover:bg-(--boton-fondo-contorno-exito-hover);
+    }
+
+    .boton-enlace {
+        @apply border-0 bg-transparente px-0 text-(color:--boton-texto-enlace) enabled:hover:text-(color:--boton-texto-enlace-hover) enabled:hover:underline;
+    }
+
+    /* Formularios */
+    .formulario {
+        @apply flex flex-col gap-5;
+    }
+
+    .campo {
+        @apply flex flex-col gap-1.5;
+    }
+
+    .campo-etiqueta {
+        @apply font-titulos text-etiqueta font-medium text-(color:--campo-texto-etiqueta);
+    }
+
+    .campo-control {
+        @apply w-full rounded-(--campo-radio) border border-(color:--campo-borde) bg-(--campo-fondo) px-3.5 py-2.5 text-etiqueta text-(color:--campo-texto) transition-colors placeholder:text-(color:--campo-texto-marcador) focus:border-(color:--campo-borde-foco) focus:outline-none focus:ring-4 focus:ring-(color:--campo-anillo-foco) disabled:cursor-not-allowed disabled:bg-(--campo-fondo-deshabilitado) read-only:bg-(--campo-fondo-deshabilitado) aria-invalid:border-(color:--campo-borde-error);
+    }
+
+    .campo-ayuda {
+        @apply text-ayuda text-(color:--campo-texto-ayuda);
+    }
+
+    /* Mensajes de validación de Blazor: ValidationMessage (.validation-message) y ValidationSummary (.validation-errors). */
+    .campo-error,
+    .validation-message {
+        @apply text-ayuda font-medium text-(color:--campo-texto-error);
+    }
+
+    .validation-errors {
+        @apply m-0 flex list-none flex-col gap-1 p-0 text-etiqueta font-medium text-(color:--campo-texto-error);
+    }
+
+    .validation-errors:empty {
+        @apply hidden;
+    }
+
+    .casilla-grupo {
+        @apply flex items-start gap-2.5;
+    }
+
+    .casilla {
+        @apply mt-0.5 size-4.5 shrink-0 cursor-pointer accent-(--casilla-color-marcada) disabled:cursor-not-allowed;
+    }
+
+    .casilla-etiqueta {
+        @apply text-etiqueta text-(color:--campo-texto-etiqueta);
+    }
+
+    /* Interruptor: casilla con aspecto de switch (role="switch"). */
+    .interruptor {
+        @apply relative mt-0.5 h-5 w-9 shrink-0 cursor-pointer appearance-none rounded-pastilla bg-(--interruptor-fondo) transition-colors checked:bg-(--interruptor-fondo-marcado) focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-(color:--campo-anillo-foco) disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .interruptor::after {
+        @apply absolute top-0.5 left-0.5 size-4 rounded-pastilla bg-(--interruptor-mando) shadow-sutil transition-transform content-[''];
+    }
+
+    .interruptor:checked::after {
+        @apply translate-x-4;
+    }
+
+    /* Alertas */
+    .alerta {
+        @apply flex items-start gap-2.5 rounded-(--alerta-radio) border px-4 py-3 text-etiqueta;
+    }
+
+    .alerta-contenido {
+        @apply flex min-w-0 flex-1 flex-col gap-2;
+    }
+
+    .alerta-error {
+        @apply border-(color:--alerta-error-borde) bg-(--alerta-error-fondo) text-(color:--alerta-error-texto);
+    }
+
+    .alerta-error > .icono {
+        @apply text-(color:--alerta-error-icono);
+    }
+
+    .alerta-exito {
+        @apply border-(color:--alerta-exito-borde) bg-(--alerta-exito-fondo) text-(color:--alerta-exito-texto);
+    }
+
+    .alerta-exito > .icono {
+        @apply text-(color:--alerta-exito-icono);
+    }
+
+    .alerta-info {
+        @apply border-(color:--alerta-info-borde) bg-(--alerta-info-fondo) text-(color:--alerta-info-texto);
+    }
+
+    .alerta-info > .icono {
+        @apply text-(color:--alerta-info-icono);
+    }
+
+    .alerta-aviso {
+        @apply border-(color:--alerta-aviso-borde) bg-(--alerta-aviso-fondo) text-(color:--alerta-aviso-texto);
+    }
+
+    .alerta-aviso > .icono {
+        @apply text-(color:--alerta-aviso-icono);
+    }
+
+    /* Tarjeta */
+    .tarjeta {
+        @apply rounded-(--tarjeta-radio) border border-(color:--tarjeta-borde) bg-(--tarjeta-fondo) p-6 shadow-(--tarjeta-sombra) sm:p-8;
+    }
+
+    /* Insignias */
+    .insignia {
+        @apply inline-flex items-center rounded-(--insignia-radio) px-2.5 py-0.5 font-titulos text-ayuda font-semibold whitespace-nowrap;
+    }
+
+    .insignia-neutra {
+        @apply bg-(--insignia-neutra-fondo) text-(color:--insignia-neutra-texto);
+    }
+
+    .insignia-accion {
+        @apply bg-(--insignia-accion-fondo) text-(color:--insignia-accion-texto);
+    }
+
+    .insignia-exito {
+        @apply bg-(--insignia-exito-fondo) text-(color:--insignia-exito-texto);
+    }
+
+    .insignia-error {
+        @apply bg-(--insignia-error-fondo) text-(color:--insignia-error-texto);
+    }
+
+    .insignia-aviso {
+        @apply bg-(--insignia-aviso-fondo) text-(color:--insignia-aviso-texto);
+    }
+
+    .insignia-info {
+        @apply bg-(--insignia-info-fondo) text-(color:--insignia-info-texto);
+    }
+
+    /* Tabla */
+    .tabla-contenedor {
+        @apply overflow-x-auto rounded-(--tabla-radio) border border-(color:--tabla-borde) bg-(--tabla-fondo);
+    }
+
+    .tabla {
+        @apply w-full border-collapse text-left text-etiqueta;
+    }
+
+    .tabla thead th {
+        @apply border-b border-(color:--tabla-borde) bg-(--tabla-fondo-cabecera) px-4 py-3 font-titulos text-ayuda font-semibold tracking-wide text-(color:--tabla-texto-cabecera);
+    }
+
+    .tabla tbody td {
+        @apply border-b border-(color:--tabla-borde) px-4 py-3 align-middle;
+    }
+
+    .tabla tbody tr:last-child td {
+        @apply border-b-0;
+    }
+
+    .tabla tbody tr:hover {
+        @apply bg-(--tabla-fondo-fila-hover);
+    }
+
+    /* Pestañas (role="tablist" / "tab"; la activa lleva aria-selected="true") */
+    .pestanas {
+        @apply flex gap-1 border-b border-(color:--pestana-borde);
+    }
+
+    .pestana {
+        @apply -mb-px cursor-pointer border-b-2 border-transparent bg-transparente px-4 py-2.5 font-titulos text-etiqueta font-semibold text-(color:--pestana-texto) hover:text-(color:--pestana-texto-hover) aria-selected:border-(color:--pestana-borde-activa) aria-selected:text-(color:--pestana-texto-activa);
+    }
+
+    /* Lista de datos (dl): etiqueta y valor en dos columnas desde sm */
+    .lista-datos {
+        @apply grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-[12rem_1fr];
+    }
+
+    .lista-datos dt {
+        @apply font-titulos text-etiqueta font-semibold text-(color:--pagina-texto-secundario);
+    }
+
+    .lista-datos dd {
+        @apply m-0 mb-2 sm:mb-0;
+    }
+
+    /* Modal (componente Modal) */
+    .modal-velo {
+        @apply fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-(--modal-velo) p-4 sm:items-center;
+    }
+
+    .modal {
+        @apply relative my-8 flex max-h-[calc(100vh-4rem)] w-full max-w-lg flex-col rounded-(--modal-radio) border border-(color:--modal-borde) bg-(--modal-fondo) shadow-(--modal-sombra);
+    }
+
+    .modal-grande {
+        @apply max-w-3xl;
+    }
+
+    .modal-cabecera {
+        @apply flex items-center justify-between gap-4 border-b border-(color:--modal-borde) px-6 py-4;
+    }
+
+    .modal-titulo {
+        @apply font-titulos text-destacado font-semibold;
+    }
+
+    .modal-cerrar {
+        @apply inline-flex size-9 cursor-pointer items-center justify-center rounded-(--boton-radio) border-0 bg-transparente text-(color:--modal-texto-cerrar) hover:bg-(--modal-fondo-cerrar-hover) focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-(color:--boton-anillo-foco);
+    }
+
+    .modal-cuerpo {
+        @apply flex flex-col gap-4 overflow-y-auto px-6 py-5;
+    }
+
+    .modal-pie {
+        @apply flex flex-wrap justify-end gap-2 border-t border-(color:--modal-borde) px-6 py-4;
+    }
+
+    /* Páginas de cuenta (AuthLayout): fondo con destellos y tarjeta centrada */
+    .auth-pagina {
+        @apply relative flex min-h-screen flex-col items-center justify-center gap-6 overflow-hidden bg-(--auth-fondo) px-4 py-10;
+    }
+
+    .auth-destello {
+        @apply pointer-events-none absolute rounded-pastilla opacity-70 blur-decorativo;
+    }
+
+    .auth-destello-1 {
+        @apply -top-32 -left-24 size-96 bg-(--auth-destello-1);
+    }
+
+    .auth-destello-2 {
+        @apply -right-24 -bottom-40 size-96 bg-(--auth-destello-2);
+    }
+
+    .auth-destello-3 {
+        @apply top-1/2 left-2/3 size-72 bg-(--auth-destello-3);
+    }
+
+    .auth-tarjeta {
+        @apply relative z-10 flex w-full max-w-md flex-col gap-5 rounded-(--auth-tarjeta-radio) border border-(color:--auth-tarjeta-borde) bg-(--auth-tarjeta-fondo) p-6 shadow-(--auth-tarjeta-sombra) sm:p-8;
+    }
+
+    .auth-titulo {
+        @apply font-titulos text-titulo-pagina font-bold tracking-tight text-(color:--pagina-texto);
+    }
+
+    .auth-subtitulo {
+        @apply text-etiqueta text-(color:--pagina-texto-secundario);
+    }
+
+    /* Icono destacado de MensajeCuenta, con los colores del tipo de mensaje de las alertas. */
+    .auth-icono {
+        @apply flex size-14 items-center justify-center rounded-pastilla;
+    }
+
+    .auth-icono-info {
+        @apply bg-(--alerta-info-fondo) text-(color:--alerta-info-icono);
+    }
+
+    .auth-icono-exito {
+        @apply bg-(--alerta-exito-fondo) text-(color:--alerta-exito-icono);
+    }
+
+    .auth-icono-aviso {
+        @apply bg-(--alerta-aviso-fondo) text-(color:--alerta-aviso-icono);
+    }
+
+    .auth-icono-error {
+        @apply bg-(--alerta-error-fondo) text-(color:--alerta-error-icono);
+    }
+
+    /* Separador con texto en el centro (p. ej. «Utiliza otro servicio...»). */
+    .separador-texto {
+        @apply flex items-center gap-3 text-ayuda text-(color:--pagina-texto-secundario) before:h-px before:flex-1 before:bg-(--pagina-separador) after:h-px after:flex-1 after:bg-(--pagina-separador);
+    }
+
+    /* Menú lateral (NavMenu). Abierto en móvil con el atributo data-menu-abierto de <html> (wwwroot/menu-lateral.js). */
+    .menu-lateral {
+        @apply fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 -translate-x-full flex-col justify-between overflow-y-auto border-r border-(color:--menu-borde) bg-(--menu-fondo) shadow-(--menu-sombra) transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 lg:shadow-none;
+    }
+
+    :root[data-menu-abierto] .menu-lateral {
+        @apply translate-x-0;
+    }
+
+    .menu-velo {
+        @apply fixed inset-0 z-30 hidden bg-(--menu-velo) lg:hidden;
+    }
+
+    :root[data-menu-abierto] .menu-velo {
+        @apply block;
+    }
+
+    .menu-seccion {
+        @apply flex flex-col gap-1;
+    }
+
+    .menu-seccion-titulo {
+        @apply px-3 pt-4 pb-1 font-titulos text-ayuda font-semibold tracking-wide text-(color:--menu-texto-seccion) uppercase;
+    }
+
+    .menu-enlace {
+        @apply flex w-full cursor-pointer items-center gap-3 rounded-control border-0 bg-transparente px-3 py-2.5 text-left font-titulos text-etiqueta font-medium text-(color:--menu-texto) transition-colors duration-150 hover:bg-(--menu-fondo-hover) hover:text-(color:--menu-texto-hover);
+    }
+
+    /* NavLink marca el enlace de la página actual con la clase "active". */
+    .menu-enlace.active,
+    .menu-enlace[aria-current="page"] {
+        @apply bg-(--menu-fondo-activo) font-semibold text-(color:--menu-texto-activo);
+    }
+
+    /* Zona inferior del menú: Mi cuenta, idioma y cierre de sesión. */
+    .menu-pie {
+        @apply flex flex-col gap-2 border-t border-(color:--menu-borde) p-4;
+    }
+
+    .selector-idioma-icono {
+        @apply text-(color:--selector-idioma-icono);
+    }
+
+    .selector-idioma {
+        @apply flex overflow-hidden rounded-control border border-(color:--selector-idioma-borde);
+    }
+
+    .selector-idioma-opcion {
+        @apply flex-1 px-3 py-1.5 text-center font-titulos text-ayuda font-semibold text-(color:--selector-idioma-texto) hover:bg-(--menu-fondo-hover);
+    }
+
+    .selector-idioma-opcion[aria-current="true"] {
+        @apply bg-(--selector-idioma-fondo-activo) text-(color:--selector-idioma-texto-activo) hover:bg-(--selector-idioma-fondo-activo);
+    }
+
+    .barra-superior {
+        @apply sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-(color:--menu-borde) bg-(--menu-fondo) px-4 py-3 lg:hidden;
+    }
+
+    /* Aviso flotante de versión nueva (AvisoNuevaVersion) */
+    .aviso-flotante {
+        @apply fixed right-4 bottom-4 z-50 flex max-w-sm items-center gap-3 rounded-(--alerta-radio) border border-(color:--aviso-flotante-borde) bg-(--aviso-flotante-fondo) px-4 py-3 text-etiqueta shadow-(--aviso-flotante-sombra);
+    }
+
+    .aviso-flotante-icono {
+        @apply text-(color:--aviso-flotante-icono);
+    }
+
+    /* HeaderRenderInfo: punto de color según el modo de render; el detalle va en el tooltip (title). */
+    .render-mode-dot {
+        @apply inline-block size-3.5 shrink-0 cursor-help rounded-pastilla bg-(--indicador-render-estatico) align-middle ring-2 ring-(color:--indicador-render-contorno);
+    }
+
+    .render-mode-dot.render-server {
+        @apply bg-(--indicador-render-servidor);
+    }
+
+    .render-mode-dot.render-webassembly {
+        @apply bg-(--indicador-render-webassembly);
+    }
+
+    .render-mode-dot.render-otro {
+        @apply bg-(--indicador-render-otro);
+    }
+
+    /* Barra de error no controlado de Blazor (MainLayout): oculta hasta que Blazor la muestra. */
+    #blazor-error-ui {
+        @apply fixed bottom-0 left-0 z-[60] hidden w-full bg-(--error-blazor-fondo) px-5 py-2.5 text-etiqueta text-(color:--error-blazor-texto) shadow-(--error-blazor-sombra);
+        color-scheme: light only;
+    }
+
+    #blazor-error-ui .dismiss {
+        @apply absolute top-2 right-3 cursor-pointer;
+    }
+
+    #blazor-error-ui .reload {
+        @apply ml-2 font-medium text-(color:--enlace-texto) underline;
+    }
+
+    /* Aviso por defecto de ErrorBoundary (solo si un componente lo usa sin contenido de error propio). */
+    .blazor-error-boundary {
+        @apply rounded-(--alerta-radio) border border-(color:--alerta-error-borde) bg-(--alerta-error-fondo) px-4 py-3 text-etiqueta text-(color:--alerta-error-texto);
+    }
+
+    .blazor-error-boundary::after {
+        content: "An error has occurred.";
+    }
+}

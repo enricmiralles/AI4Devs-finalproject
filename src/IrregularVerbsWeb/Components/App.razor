@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <base href="/" />
     <ResourcePreloader />
-    <link rel="stylesheet" href="@Assets["lib/bootstrap/dist/css/bootstrap.min.css"]" />
+    @* Hoja de estilos compilada con Tailwind CSS desde Estilos/app.css (target CompilarCssTailwind del .csproj). *@
     <link rel="stylesheet" href="@Assets["app.css"]" />
     <link rel="stylesheet" href="@Assets["IrregularVerbsWeb.styles.css"]" />
     <ImportMap />
@@ -18,8 +18,7 @@
 <body>
     <Routes @rendermode="PageRenderMode" />
     <ReconnectModal />
-    <script src="@Assets["lib/bootstrap/dist/js/bootstrap.bundle.min.js"]"></script>
-    <script src="@Assets["navbar.js"]"></script>
+    <script src="@Assets["menu-lateral.js"]"></script>
     <script src="@Assets["cultura.js"]"></script>
     <script src="@Assets["_framework/blazor.web.js"]"></script>
     @* <script src="@Assets["Components/Account/Shared/PasskeySubmit.razor.js"]" type="module"></script> *@

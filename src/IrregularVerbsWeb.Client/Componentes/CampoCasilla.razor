@@ -1,0 +1,55 @@
+@using System.Linq.Expressions
+
+@*
+    Casilla de un formulario (EditForm) enlazada a un bool: InputCheckbox con su etiqueta y una ayuda opcional. Con Interruptor
+    se muestra como un switch (role="switch"). Se usa con @bind-Value, también en las páginas estáticas de Identity. Para una
+    casilla que no esté enlazada al modelo (p. ej. una lista de roles con @onchange) se usa el marcado con las clases
+    casilla-grupo, casilla o interruptor y casilla-etiqueta.
+*@
+<div class="casilla-grupo @Class">
+    <InputCheckbox id="@Id" class="@(Interruptor ? "interruptor" : "casilla")" role="@(Interruptor ? "switch" : null)"
+                   disabled="@Deshabilitado" aria-describedby="@(string.IsNullOrEmpty(Ayuda) ? null : IdAyuda)"
+                   Value="Value" ValueChanged="ValueChanged" ValueExpression="ValueExpression" @attributes="AtributosAdicionales" />
+    <div class="flex flex-col gap-0.5">
+        <label class="casilla-etiqueta" for="@Id">@Etiqueta</label>
+        @if (!string.IsNullOrEmpty(Ayuda))
+        {
+            <div class="campo-ayuda" id="@IdAyuda">@Ayuda</div>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Id { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public string Etiqueta { get; set; } = string.Empty;
+
+    [Parameter]
+    public string? Ayuda { get; set; }
+
+    /// <summary>Muestra la casilla como un interruptor (switch).</summary>
+    [Parameter]
+    public bool Interruptor { get; set; }
+
+    [Parameter]
+    public bool Deshabilitado { get; set; }
+
+    [Parameter]
+    public string? Class { get; set; }
+
+    [Parameter]
+    public bool Value { get; set; }
+
+    [Parameter]
+    public EventCallback<bool> ValueChanged { get; set; }
+
+    [Parameter]
+    public Expression<Func<bool>>? ValueExpression { get; set; }
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object>? AtributosAdicionales { get; set; }
+
+    private string IdAyuda => $"{Id}-ayuda";
+}

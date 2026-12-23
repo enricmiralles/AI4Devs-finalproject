@@ -1,13 +1,14 @@
-﻿
 @inherits LayoutComponentBase
 @layout IrregularVerbsWeb.Client.Layout.MainLayout
 
 @inject IStringLocalizer<RecursosApp> L
 
-<h1>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.GestionCuentaTitulo)]</h1>
+@* «Mi cuenta» (páginas estáticas de Identity con sesión): dentro del layout principal, con su menú lateral. *@
+<header class="flex flex-col gap-1">
+    <h1 class="titulo-pagina">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.GestionCuentaTitulo)]</h1>
+    <h2 class="subtitulo-pagina">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.GestionCuentaSubtitulo)]</h2>
+</header>
 
-<div>
-    <h2>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.GestionCuentaSubtitulo)]</h2>
-    <hr />
+<div class="flex max-w-2xl flex-col gap-6">
     @Body
 </div>

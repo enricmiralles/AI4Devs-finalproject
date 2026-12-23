@@ -970,6 +970,15 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Verbos Irregulares.
+        /// </summary>
+        public static string NombreAplicacion {
+            get {
+                return ResourceManager.GetString("NombreAplicacion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Hay una nueva versión disponible..
         /// </summary>
         public static string NuevaVersionDisponible {

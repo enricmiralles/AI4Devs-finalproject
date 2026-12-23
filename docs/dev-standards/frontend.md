@@ -1,8 +1,8 @@
 # Instrucciones de frontend
 
-Instrucciones para trabajar en el cliente Blazor: `IrregularVerbsWeb.Client` (páginas, layout y servicios), los componentes
-Razor del host y `IrregularVerbs.Idioma`. Las indicaciones generales (comandos, estructura y capas) están en
-[AGENTS.md](../../AGENTS.md); la comunicación con la API (DTO, validación, `RespuestaApi`, versión del cliente), en
+Instrucciones para trabajar en el cliente Blazor: `IrregularVerbsWeb.Client` (páginas, layout, componentes y servicios), los
+componentes Razor del host, los estilos (Tailwind CSS, `IrregularVerbsWeb/Estilos`) y `IrregularVerbs.Idioma`. Las indicaciones
+generales (comandos, estructura y capas) están en [AGENTS.md](../../AGENTS.md); la comunicación con la API (DTO, validación, `RespuestaApi`, versión del cliente), en
 [api-cliente.md](api-cliente.md); los textos y el idioma, en [localizacion.md](localizacion.md); el servidor, en
 [backend.md](backend.md); la autenticación y las
 cuentas de usuario, en [autenticacion.md](autenticacion.md), y los tests, en [tests.md](tests.md).
@@ -63,6 +63,72 @@ en `NavMenu` y en las páginas; los tests E2E lo usan para saber si la pestaña 
 - `MensajeLogAdd` y `EstadisticaUsoAdd` siguen siendo para procesos internos: aceptan el usuario en el DTO y no se exponen
   en la API.
 
+## Estilos y componentes de la interfaz
+
+Ver [ADR-T-0008](adr-tecnico.md#adr-t-0008-tailwind-css-compilado-con-npm-en-lugar-de-bootstrap-con-los-estilos-en-tres-capas).
+La interfaz usa Tailwind CSS (v4) sin ningún otro framework de CSS ni de componentes (ni Bootstrap). El diseño de referencia es
+el proyecto de Stitch «Irregular Verbs - Propuesta UI (Tailwind)».
+
+**Compilación del CSS.** El punto de entrada es `IrregularVerbsWeb/Estilos/app.css`; la CLI de Tailwind (npm, versión fijada
+en `IrregularVerbsWeb/package.json`) lo compila en `wwwroot/app.css`, que es un fichero generado: no se edita ni se sube a git.
+- Lo compila el build de `IrregularVerbsWeb` (target `CompilarCssTailwind` del `.csproj`), que la primera vez instala las
+  dependencias (`npm ci`), cuando cambia algún CSS de `Estilos/` o algún `.razor`/`.cs` del host o del cliente. A mano:
+  `npm run css` (o `npm run css:watch`, que lo regenera al guardar) desde `src/IrregularVerbsWeb`.
+- El Dockerfile lo genera en su propia fase (`estilos`, con Node) y compila con `CompilarCssTailwind=false`. El contenedor de
+  hot reload no lo compila (código en solo lectura y sin Node): usa el que se genera en el equipo.
+- Tailwind busca las clases en el código (`@source` de `app.css` para el cliente). Una clase MUST aparecer completa en el
+  código: no se construye concatenando trozos (`"insignia-" + tipo`), porque Tailwind no la encontraría.
+
+**Las tres capas.** El CSS se organiza en tres ficheros de `Estilos/` y cada capa solo lee la anterior:
+1. `1-primitivos.css` (primitivos): el inventario de valores crudos con nombres descriptivos y sin decir dónde se usan
+   (`--indigo-600`, `--rojo-600`, `--espacio-1`, `--texto-lg`, `--radio-4`, `--sombra-2`, `--fuente-inter`), y las fuentes
+   (`@font-face`). Nada fuera de la capa semántica los lee.
+2. `2-semanticos.css` (semánticos): para qué se usa cada valor (`--color-accion-principal`, `--color-texto-sutil`,
+   `--color-borde-error`, `--radius-tarjeta`, `--shadow-tarjeta`, `--text-cuerpo`, `--font-titulos`). Va en `@theme`, así
+   que Tailwind genera utilidades con estos nombres (`bg-fondo-superficie`, `text-texto-secundario`, `rounded-tarjeta`,
+   `text-etiqueta`). Anula antes la paleta, las fuentes, los tamaños de texto, los radios y las sombras por defecto de Tailwind:
+   no existen utilidades como `bg-red-500`. Se conservan la escala numérica de espacio (`p-4`, `gap-2`, que sale de
+   `--espacio-1`), los puntos de ruptura y las utilidades de maquetación.
+3. `3-componentes.css` (componentes): los tokens que lee cada componente (`--boton-fondo-principal`, `--campo-borde-foco`,
+   `--menu-fondo-activo`), que apuntan siempre a un semántico, y las clases de los componentes (`boton`, `boton-principal`,
+   `campo-control`, `alerta-error`, `tarjeta`, `insignia-exito`, `tabla`, `menu-enlace`...), construidas con `@apply` sobre
+   sus tokens (`bg-(--boton-fondo-principal)`, `text-(color:--campo-texto)`).
+
+Reglas:
+- Un valor nuevo (un color, un radio) se añade como primitivo y se le da uso en un semántico; un componente nuevo declara sus
+  tokens apuntando a semánticos y sus clases leen esos tokens. Ningún fichero fuera de `Estilos/` define colores, radios o
+  sombras con valores literales.
+- El marcado de las páginas usa las clases de componente y, para maquetar, las utilidades de Tailwind (flex, grid, escala de
+  espacio, puntos de ruptura) y las utilidades semánticas. No usa valores arbitrarios de color (`bg-[#4f46e5]`).
+- El CSS aislado de un componente (`.razor.css`) solo se usa cuando el marcado no se puede escribir con clases (p. ej.
+  `ReconnectModal`, que da Blazor) y también lee tokens de componente (`--reconexion-*`).
+- Una sola fuente, Inter, autoalojada en `wwwroot/fuentes` (sin peticiones a servicios externos); la jerarquía sale del tamaño
+  y del peso. Los iconos son SVG en línea con el componente `Icono`, sin fuente de iconos.
+
+**Componentes de interfaz.** Están en `IrregularVerbsWeb.Client/Componentes` (los usan las páginas del cliente y las de
+Identity del host) y se reutilizan en lugar de repetir su marcado:
+- `CampoTexto`: etiqueta, `InputText`, ayuda opcional y mensaje de validación del campo. Se usa con `@bind-Value`; vale
+  también en las páginas estáticas de Identity, donde el nombre del campo enviado sale de la expresión enlazada. Los atributos
+  que no son parámetros (`autocomplete`, `aria-required`...) pasan al `<input>`.
+- `CampoCasilla`: casilla enlazada a un `bool` (o interruptor con `Interruptor="true"`), con etiqueta y ayuda. Una casilla no
+  enlazada al modelo (p. ej. una lista de roles con `@onchange`) usa el marcado con las clases `casilla-grupo`, `casilla` o
+  `interruptor` y `casilla-etiqueta`.
+- `Alerta`: mensaje de error, éxito, información o aviso (`TipoAlerta`) con su icono; por defecto, `role="alert"` en los de
+  error y `role="status"` en los de éxito.
+- `Modal`: ver "Formularios en modal y pestañas".
+- `Icono`: SVG en línea de Material Symbols (`NombreIcono`); un icono nuevo se añade al enum y a sus trazados.
+- `MensajeCuenta` (`IrregularVerbsWeb/Components/Account/Shared`): icono, título y texto de las páginas de cuenta que solo
+  muestran un mensaje.
+
+Los botones, tarjetas, insignias, tablas y pestañas no son componentes de Blazor sino clases (`boton boton-principal`,
+`tarjeta`, `insignia insignia-error`...): así conservan sus atributos nativos (`type`, `form`, `name`/`value`, `disabled`).
+
+**Layouts.** `MainLayout` tiene un menú lateral (`NavMenu`) fijo desde `lg`; en pantallas pequeñas es un panel que abre el botón
+de la barra superior y se cierra con su botón, el velo, Escape o al pulsar un enlace. Lo controla `wwwroot/menu-lateral.js` con
+el atributo `data-menu-abierto` de `<html>`, fuera del árbol de Blazor, porque `MainLayout` también se renderiza en estático
+(«Mi cuenta», con `ManageLayout`). `AuthLayout` (páginas de cuenta sin sesión) es una tarjeta centrada, sin menú ni selector de
+idioma.
+
 ## Formularios y carga de datos
 
 **Comunicación con la API, textos e idioma.** Los servicios del cliente, los DTO compartidos como modelo de los
@@ -71,15 +137,16 @@ están en [api-cliente.md](api-cliente.md). Los recursos de textos, las claves c
 en [localizacion.md](localizacion.md).
 
 **Formularios en modal y pestañas.** Todos los formularios de alta o edición de un registro (crear usuario, roles y los
-que se añadan) MUST abrirse en un
-`ModalBootstrap`, no incrustados en la página ni en un acordeón: un botón de la página o de la fila abre el modal, los
-botones Cancelar/Guardar van en su `Pie` y el de guardar envía el formulario con el atributo `form="<id>"` (o, con
-`EditForm EditContext`, validando a mano). Los errores del servidor se muestran dentro del modal, que sigue abierto; al
-guardar con éxito se cierra y el mensaje de éxito sale en la página. `ModalBootstrap` admite `Grande="true"` para
-formularios largos (`modal-lg` con desplazamiento del cuerpo). Las excepciones son los formularios de búsqueda o filtro
-(el filtro de `Usuarios`) y las páginas dedicadas por entero a editar un único registro. Las páginas con varios listados
-los separan en pestañas de Bootstrap (`nav nav-tabs`, con `role="tablist"`/`tab`/`tabpanel`) controladas con el estado de
-Blazor, sin JS interop, igual que el modal; solo se pinta el panel activo.
+que se añadan) MUST abrirse en un `Modal` (`IrregularVerbsWeb.Client/Componentes`), no incrustados en la página ni en un
+acordeón: un botón de la página o de la fila abre el modal, los botones Cancelar/Guardar van en su `Pie` y el de guardar envía
+el formulario con el atributo `form="<id>"` (o, con `EditForm EditContext`, validando a mano). Los errores del servidor se
+muestran dentro del modal, que sigue abierto; al guardar con éxito se cierra y el mensaje de éxito sale en la página. `Modal`
+se controla solo con el estado de Blazor (`Visible`, `OnCerrar`), sin JS interop; se cierra con su botón, el del pie o la
+tecla Escape, nunca al pulsar el fondo, y admite `Grande="true"` para formularios largos (más ancho y con desplazamiento del
+cuerpo). Las excepciones son los formularios de búsqueda o filtro (el filtro de `Usuarios`) y las páginas dedicadas por entero
+a editar un único registro. Las páginas con varios listados los separan en pestañas (clases `pestanas` y `pestana`, con
+`role="tablist"`/`tab`/`tabpanel` y `aria-selected` en la activa) controladas con el estado de Blazor, sin JS interop, igual
+que el modal; solo se pinta el panel activo.
 
 **Carga de datos en el prerender (`PersistentState`, caché de los servicios y `StreamRendering`).** En una carga completa
 el ciclo de vida de la página se ejecuta dos veces (prerender en el servidor y render interactivo), así que una carga de la

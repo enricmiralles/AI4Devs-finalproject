@@ -19,67 +19,48 @@
 
 <PageTitle>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.LogIn)]</PageTitle>
 
-<h1>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.LogIn)]</h1>
+<h1 class="auth-titulo">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.LogIn)]</h1>
+
 <StatusMessage Message="@errorMessage" />
-<div class="d-flex flex-wrap gap-4">
-    @* Sin usuarios locales (Autenticacion:LocalUsers = false) solo se ofrecen los proveedores externos. *@
-    @if (Autenticacion.Value.LocalUsers)
-    {
-    <div class="flex-fill">
-        <section>
-            <EditForm EditContext="editContext" method="post" OnSubmit="LoginUser" FormName="login">
-                <DataAnnotationsValidator />
-                <h5>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.UseLocalAccountToLogIn)]</h5>
-                <hr />
-                <ValidationSummary class="text-danger" role="alert" />
-                <div class="form-floating mb-3">
-                    <InputText @bind-Value="Input.Email" id="Input.Email" class="form-control" autocomplete="username webauthn" aria-required="true" placeholder="name@example.com" />
-                    <label for="Input.Email" class="form-label">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Usuario)]</label>
-                    <ValidationMessage For="() => Input.Email" class="text-danger" />
-                </div>
-                <div class="form-floating mb-3">
-                    <InputText type="password" @bind-Value="Input.Password" id="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Password)]" />
-                    <label for="Input.Password" class="form-label">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Password)]</label>
-                    <ValidationMessage For="() => Input.Password" class="text-danger" />
-                </div>
-                <div class="checkbox mb-3">
-                    <label class="form-label">
-                        <InputCheckbox @bind-Value="Input.RememberMe" class="darker-border-checkbox form-check-input" />
-                        @LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.RememberMe)]
-                    </label>
-                </div>
-                <div>
-                    <button type="submit" class="w-100 btn btn-lg btn-primary">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.LogIn)]</button>
-                </div>
-                <hr />
-                <div>
-                    @* Recuperar la contraseña envía un enlace por correo: sin proveedor de correo real no se ofrece. *@
-                    @if (EmailSender is not IrregularVerbs.Application.Interfaces.INoOpEmailSender)
-                    {
-                    <p>
-                        <a href="Account/ForgotPassword">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ForgotYourPassword)]</a>
-                    </p>
-                    }
-                    @if (Autenticacion.Value.UserRegistration)
-                    {
-                    <p>
-                        <a href="@(NavigationManager.GetUriWithQueryParameters("Account/Register", new Dictionary<string, object?> { ["ReturnUrl"] = ReturnUrl }))">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.RegisterAsNewUser)]</a>
-                    </p>
-                    }
-                </div>
-            </EditForm>
-        </section>
-    </div>
-    }
-    <div class="flex-fill">
-        <section>
-            <h5>@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.UseAnotherServiceToLogIn)]</h5>
-            <hr />
-            <ExternalLoginPicker />
-        </section>
-    </div>
-    
-</div>
+
+@* Sin usuarios locales (Autenticacion:LocalUsers = false) solo se ofrecen los proveedores externos. *@
+@if (Autenticacion.Value.LocalUsers)
+{
+    <section class="flex flex-col gap-4">
+        <p class="auth-subtitulo">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.UseLocalAccountToLogIn)]</p>
+        <EditForm EditContext="editContext" method="post" OnSubmit="LoginUser" FormName="login" class="formulario">
+            <DataAnnotationsValidator />
+            <ValidationSummary role="alert" />
+            <CampoTexto Id="Input.Email" @bind-Value="Input.Email" autocomplete="username webauthn" aria-required="true" Placeholder="name@example.com"
+                        Etiqueta="@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Usuario)]" />
+            <CampoTexto Id="Input.Password" Tipo="password" @bind-Value="Input.Password" autocomplete="current-password" aria-required="true"
+                        Etiqueta="@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.Password)]" />
+            <CampoCasilla Id="Input.RememberMe" @bind-Value="Input.RememberMe" Etiqueta="@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.RememberMe)]" />
+            <button type="submit" class="boton boton-principal boton-bloque boton-lg">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.LogIn)]</button>
+        </EditForm>
+
+        @* Recuperar la contraseña envía un enlace por correo: sin proveedor de correo real no se ofrece. *@
+        @if (EmailSender is not IrregularVerbs.Application.Interfaces.INoOpEmailSender || Autenticacion.Value.UserRegistration)
+        {
+            <div class="flex flex-col items-center gap-2 text-etiqueta">
+                @if (EmailSender is not IrregularVerbs.Application.Interfaces.INoOpEmailSender)
+                {
+                    <a class="enlace" href="Account/ForgotPassword">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.ForgotYourPassword)]</a>
+                }
+                @if (Autenticacion.Value.UserRegistration)
+                {
+                    <a class="enlace" href="@(NavigationManager.GetUriWithQueryParameters("Account/Register", new Dictionary<string, object?> { ["ReturnUrl"] = ReturnUrl }))">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.RegisterAsNewUser)]</a>
+                }
+            </div>
+        }
+    </section>
+}
+
+<section class="flex flex-col gap-4">
+    <p class="separador-texto">@LocAuth[nameof(IrregularVerbs.Idioma.Recursos.Auth.UseAnotherServiceToLogIn)]</p>
+    <ExternalLoginPicker />
+</section>
+
 <HeaderRenderInfo Texto="Login" />
 
 @code {
