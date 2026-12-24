@@ -44,7 +44,7 @@ que se muestra como respuesta correcta y como pista cuando la pista es la traduc
 | RN1 | No puede haber dos verbos con el mismo infinitivo, aunque se escriban con otras mayúsculas o con espacios al principio o al final ([ADR-N-0014](../../adr-negocio.md#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos)). Se tienen en cuenta también los verbos desactivados. |
 | RN2 | Un verbo no puede tener dos traducciones iguales, aunque difieran en mayúsculas o en espacios al principio o al final. |
 | RN3 | Cada forma es una sola palabra, solo con letras (sin acentos, números ni signos). Las formas con dos palabras se indican como se describe en E12-HU03. |
-| RN4 | Las traducciones admiten letras, también con acentos, espacios, guiones y apóstrofos (p. ej. «adonar-se», «posar-se d'acord»). |
+| RN4 | Las traducciones admiten letras, también con acentos, espacios, guiones, apóstrofos y el punto volado de la ela geminada (p. ej. «adonar-se», «posar-se d'acord», «col·locar»). |
 | RN5 | Cada forma admite hasta 50 caracteres y cada traducción, hasta 100. |
 | RN6 | Se quitan los espacios del principio y del final de las formas y las traducciones antes de guardarlas. |
 | RN7 | Solo el administrador da de alta verbos. |
@@ -124,3 +124,4 @@ que se muestra como respuesta correcta y como pista cuando la pista es la traduc
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Movida de E02-HU02 a E12-HU02: la consulta y la edición del catálogo se aplazan a después de E09 ([ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |
+| 2026-12-24 | Las traducciones admiten la ela geminada (RN4) | Enric Miralles (redacción asistida por IA) |

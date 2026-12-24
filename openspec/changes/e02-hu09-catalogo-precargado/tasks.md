@@ -5,17 +5,17 @@ Historia: E02-HU09. Reglas: [backend.md](../../../docs/dev-standards/backend.md)
 [AGENTS.md](../../../AGENTS.md). Los cambios en `docs/` y `AGENTS.md` se proponen y se aplican con la confirmación del usuario.
 La API no cambia: no se sube `VersionCliente.Actual` ni `Version`.
 
-Las tareas 4.3 y 5.2 están **bloqueadas** hasta que el responsable de producto aporte el listado y las imágenes (RN2).
+Las tareas 4.1 y 5.2 están **bloqueadas** hasta que el responsable de producto aporte el listado y las imágenes (RN2).
 
 ## 1. Dominio (AGENTS.md "Arquitectura", localizacion.md "Recursos y claves")
 
 - [ ] 1.1 `TipoFormaVerbal` en `IrregularVerbs.Shared` y `FormaVerbal` en `Domain/Verbos` con sus reglas (design, decisión 1). Verificación: unit tests `FormaVerbalTests` — una palabra, dos obligatorias, dos alternativas, segunda palabra ausente o sobrante según el tipo, palabras iguales con distintas mayúsculas, acentos, números, más de 50 caracteres, recorte de espacios.
-- [ ] 1.2 Agregado `Verbo` con `Corregir` (decisión 1), después de confirmar si se admite la ela geminada (design, "Open Questions"). Verificación: unit tests `VerboTests` — activo al crearse, orden de las traducciones, sin traducciones, traducción repetida con otras mayúsculas o espacios, caracteres admitidos («adonar-se», «posar-se d'acord»), más de 100 caracteres, `Corregir` no cambia nada si un dato no es válido ni toca `Activo`.
+- [ ] 1.2 Agregado `Verbo` (decisión 1). Verificación: unit tests `VerboTests` — activo al crearse, orden de las traducciones, sin traducciones, traducción repetida con otras mayúsculas o espacios, caracteres admitidos («adonar-se», «posar-se d'acord», «col·locar») y no admitidos, más de 100 caracteres.
 - [ ] 1.3 Claves de error de la decisión 7 en `Textos.resx`, `Textos.ca.resx` y `Textos.Designer.cs`. Verificación: `RecursoTextosTests` en verde.
 
 ## 2. Tablas (backend.md "EF Core")
 
-- [ ] 2.1 Configuración de `Verbo` en `Persistence/DBContext/EntitiesConfiguration`, `DbSet` en `DbContext` y migración `CatalogoVerbos` con los índices de `lower()` en SQL (decisión 2). Verificación: test de integración `Verbos/PersistenciaVerbosTests` — guarda y lee un verbo con los tres tipos de forma y sus traducciones en orden; la BD rechaza un infinitivo repetido con otras mayúsculas, un código repetido y una traducción repetida en el mismo verbo.
+- [ ] 2.1 Configuración de `Verbo` en `Persistence/DBContext/EntitiesConfiguration`, `DbSet` en `DbContext` y migración `CatalogoVerbos` con los índices de `lower()` en SQL (decisión 2). Verificación: test de integración `Verbos/PersistenciaVerbosTests` — guarda y lee un verbo con los tres tipos de forma y sus traducciones en orden; la BD rechaza un infinitivo repetido con otras mayúsculas y una traducción repetida en el mismo verbo; al corregir los datos de un verbo por SQL, también su infinitivo, `ListarPorIdsAsync` lo devuelve corregido con el mismo id (CA7; se completa con 3.1).
 - [ ] 2.2 Proponer al usuario el cambio de `backend.md` (tabla de contextos: el catálogo en `DbContext`) y de `AGENTS.md` (entidades de `IrregularVerbs.Domain`). Verificación: diff aprobado por el usuario.
 
 ## 3. Consultas (backend.md "Arquitectura del servidor")
@@ -26,15 +26,13 @@ Las tareas 4.3 y 5.2 están **bloqueadas** hasta que el responsable de producto 
 
 ## 4. Seed de carga del catálogo (backend.md "EF Core", tests.md)
 
-- [ ] 4.1 `CargadorCatalogoVerbos` con el formato JSON de la decisión 4 y `catalogo-verbos.json` embebido, de momento `[]`. Verificación: tests de integración `Verbos/CargadorCatalogoVerbosTests` con listados propios y códigos únicos — carga inicial; segunda carga igual sin cambios; corrección de formas, traducciones, imagen e infinitivo con el mismo `idVerbo` (CA7); verbo ausente del listado que se conserva; `Activo` no cambia; listado no válido (cada escenario de RN1) que no guarda nada e indica el código y la regla.
-- [ ] 4.2 Llamada desde `DatabaseInitializer` tras las migraciones de `DbContext`. Verificación: la app arranca con `docker compose up -d --build --wait` sobre una BD vacía y otra vez sobre la misma BD; los tests de integración existentes siguen en verde.
-- [ ] 4.3 **Bloqueada (listado del responsable de producto).** Crear el seed: pasar el listado aportado a `catalogo-verbos.json`, con las formas de dos palabras indicadas, traducciones en castellano y catalán y la castellana primero. Verificación: test de integración `Verbos/CatalogoPrecargadoTests` sobre una instalación nueva — están todos los verbos del listado y activos (CA1), *be* y *learn* (CA2), *swim* con «nadar» primero (CA6); revisión del fichero por el responsable de producto (RN2).
-- [ ] 4.4 Proponer al usuario el cambio de `backend.md` (carga del catálogo al arrancar, formato del fichero, el código de un verbo no cambia nunca) y el ADR técnico de la decisión 4. Verificación: diff aprobado por el usuario; el ADR solo se registra si lo confirma.
+- [ ] 4.1 **Bloqueada (listado del responsable de producto).** Migración de datos `CargaInicialCatalogoVerbos` (decisión 3): verbos con sus formas de dos palabras indicadas y traducciones en castellano y catalán, la castellana primero. Verificación: test de integración `Verbos/CatalogoPrecargadoTests` sobre la BD recién migrada — están todos los verbos del listado y activos (CA1), *be* y *learn* (CA2), *swim* con «nadar» primero (CA6), y cada verbo se reconstruye con el constructor de `Verbo` sin errores (RN1); la app arranca dos veces sobre la misma BD y el catálogo no cambia (R8); revisión del listado cargado por el responsable de producto (RN2).
+- [ ] 4.2 Proponer al usuario el cambio de `backend.md`: el catálogo se carga y se corrige con migraciones de datos, nunca editando una ya publicada (decisiones 3 y 4). Verificación: diff aprobado por el usuario.
 
 ## 5. Imágenes (design, decisión 6)
 
-- [ ] 5.1 Carpeta `wwwroot/imagenes/verbos` y test `Verbos/ImagenesCatalogoTests`: cada `imagen` del JSON existe, es WebP y cumple los límites de tamaño, y no hay ficheros sin verbo. Verificación: el test pasa con el listado vacío y falla al añadir un fichero sin verbo.
-- [ ] 5.2 **Bloqueada (imágenes del responsable de producto; requiere 4.3).** Incorporar las imágenes con el nombre de su verbo e informar `imagen` en el JSON. Verificación: `ImagenesCatalogoTests` en verde; con la app en marcha, la ruta de una imagen responde 200 sin sesión y un verbo sin imagen se obtiene con `Imagen = null` (CA9).
+- [ ] 5.1 Carpeta `wwwroot/imagenes/verbos` y test de integración `Verbos/ImagenesCatalogoTests`: cada `Imagen` de la tabla existe, es PNG y cumple los límites (800 px de lado mayor, 200 KB), y no hay ficheros sin verbo. Verificación: el test pasa sin imágenes y falla al añadir un fichero sin verbo.
+- [ ] 5.2 **Bloqueada (imágenes del responsable de producto; requiere 4.1).** Incorporar los PNG e informar `Imagen`: en la migración de 4.1 si todavía no se ha integrado en `main`; si no, en una migración de datos nueva. Verificación: `ImagenesCatalogoTests` en verde; con la app en marcha, la ruta de una imagen responde 200 sin sesión y un verbo sin imagen se obtiene con `Imagen = null` (CA9).
 
 ## 6. Comprobación de conjunto
 

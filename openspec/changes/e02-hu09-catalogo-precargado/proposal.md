@@ -15,15 +15,16 @@ leerlo.
   alternativas), sus traducciones en orden, su imagen opcional y si está activo, con las reglas que debe cumplir.
 - **Consultas para las épicas que lo usan** (CA1, CA2, CA6, CA9): los verbos activos entre los que elige el profesor y los
   datos de unos verbos concretos, que necesitarán las rondas, la práctica y la corrección.
-- **Carga con la versión** (R1, R8; CA1, CA7): al ponerse en marcha una versión, el catálogo queda como lo trae esa versión.
-  Una instalación nueva lo recibe completo y una en uso recibe las correcciones sin perder la identidad de cada verbo.
+- **Carga con la versión** (R1, R8; CA1, CA7): una migración de datos carga el catálogo una sola vez, al crear o actualizar la
+  base de datos; no hay ninguna carga en cada arranque. Una corrección posterior llega con otra migración de datos, sin perder
+  la identidad del verbo.
 - **Imágenes con la versión** (R3, CA9): las trae la propia versión, asociadas a su verbo.
 
 ### Requisitos previos que aporta el responsable de producto (RN2)
 
 - **El listado de verbos.** Sigue abierta en la historia la duda de cuál se precarga. El resto del cambio no depende de él: el
   seed con los datos reales es una tarea propia, bloqueada hasta tener el listado.
-- **Las imágenes**, de uso libre. También en una tarea propia. Un verbo sin imagen es válido.
+- **Las imágenes**, de uso libre y en PNG. También en una tarea propia. Un verbo sin imagen es válido.
 
 Sin el listado no se cumplen R1 ni CA1, así que la historia no puede pasar a `Implementada`.
 
@@ -40,13 +41,12 @@ Sin el listado no se cumplen R1 ni CA1, así que la historia no puede pasar a `I
 
 - **Dominio y Shared**: agregado `Verbo` nuevo y tipo de forma verbal.
 - **Aplicación y DTO**: repositorio de lectura, consulta de los verbos activos y sus DTO.
-- **Infraestructura**: dos tablas nuevas con su migración en `DbContext`, y la carga del catálogo al arrancar, después de las
-  migraciones.
+- **Infraestructura**: en `DbContext`, dos tablas nuevas con su migración y otra migración con los datos del catálogo.
 - **Host**: carpeta de imágenes en los ficheros estáticos.
 - **Idioma**: claves de error de las reglas del verbo (es, ca).
 - **API y cliente**: sin cambios; no se sube la versión del cliente.
 - **Tests**: unit de Domain y Application, e integración.
-- **Docs**: `backend.md` y `AGENTS.md`, con confirmación del usuario. Se propone un ADR técnico (ver `design.md`).
+- **Docs**: `backend.md` y `AGENTS.md`, con confirmación del usuario.
 
 ### Fuera de alcance
 

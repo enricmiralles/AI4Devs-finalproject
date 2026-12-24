@@ -42,27 +42,22 @@ castellana (R7). El catálogo SHALL NOT indicar el idioma de cada traducción (R
 ### Requirement: Reglas de los verbos del catálogo
 Todo verbo SHALL cumplir las reglas de alta de un verbo (RN1; E12-HU02 y E12-HU03): infinitivo único, al menos una traducción,
 ninguna traducción repetida y dos palabras distintas en las formas que tienen dos. Las comparaciones SHALL NOT distinguir
-mayúsculas ni espacios al principio o al final. Si el listado de una versión incumple alguna regla, no SHALL cargarse nada de él.
+mayúsculas ni espacios al principio o al final. Las traducciones SHALL admitir la ela geminada («col·locar»).
+
+#### Scenario: RN1 El catálogo precargado cumple las reglas
+- **GIVEN** una instalación nueva
+- **WHEN** se revisan todos los verbos del catálogo
+- **THEN** ninguno repite infinitivo, le faltan traducciones, tiene una traducción repetida o una forma con la misma palabra dos veces
 
 #### Scenario: RN1 Infinitivo repetido
-- **GIVEN** un listado con dos verbos cuyo infinitivo solo difiere en las mayúsculas
-- **WHEN** se intenta cargar
-- **THEN** se rechaza indicando el verbo que falla y el catálogo queda como estaba
+- **GIVEN** un catálogo con el verbo *swim*
+- **WHEN** se intenta guardar otro verbo con el infinitivo *Swim*
+- **THEN** se rechaza y el catálogo queda como estaba
 
-#### Scenario: RN1 Verbo sin traducciones
-- **GIVEN** un listado con un verbo sin ninguna traducción
-- **WHEN** se intenta cargar
-- **THEN** se rechaza indicando el verbo que falla y el catálogo queda como estaba
-
-#### Scenario: RN1 Traducción repetida
-- **GIVEN** un listado con un verbo que tiene dos veces la misma traducción, con distintas mayúsculas
-- **WHEN** se intenta cargar
-- **THEN** se rechaza indicando el verbo que falla y el catálogo queda como estaba
-
-#### Scenario: RN1 Forma con dos palabras iguales
-- **GIVEN** un listado con un verbo que tiene una forma con la misma palabra dos veces
-- **WHEN** se intenta cargar
-- **THEN** se rechaza indicando el verbo que falla y el catálogo queda como estaba
+#### Scenario: RN1 Traducción con ela geminada
+- **GIVEN** un verbo con la traducción «col·locar»
+- **WHEN** se guarda en el catálogo
+- **THEN** se acepta y se obtiene escrita igual
 
 ### Requirement: Imagen opcional del verbo
 La versión de la plataforma SHALL traer las imágenes del catálogo, cada una asociada a su verbo (R3). Un verbo SHALL tener como
@@ -82,15 +77,10 @@ verbo corregido (R8). El verbo SHALL seguir siendo el mismo para lo que ya lo us
 - **WHEN** se pone en marcha una nueva versión que la corrige
 - **THEN** quien ya usaba ese verbo obtiene sus datos corregidos y no aparece un verbo duplicado
 
-#### Scenario: R8 Versión sin cambios en el catálogo
+#### Scenario: R8 Reinicio sin cambios en el catálogo
 - **GIVEN** una instalación con el catálogo cargado
 - **WHEN** se vuelve a poner en marcha la misma versión
-- **THEN** el catálogo no cambia
-
-#### Scenario: R8 Verbo que falta en el listado de la nueva versión
-- **GIVEN** un verbo ya cargado
-- **WHEN** se pone en marcha una versión cuyo listado no lo incluye
-- **THEN** el verbo se conserva en el catálogo
+- **THEN** el catálogo no cambia ni se vuelve a cargar
 
 ### Requirement: Una corrección solo afecta al catálogo
 Corregir un verbo con una nueva versión SHALL cambiar solo los datos de ese verbo en el catálogo; SHALL NOT volver a corregir
