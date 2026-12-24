@@ -1,0 +1,116 @@
+# Spec Delta
+
+## Purpose
+
+Define el catálogo común de verbos irregulares: qué datos y reglas tiene cada verbo, cómo llega precargado y se corrige con
+cada versión de la plataforma, y qué ofrece a las rondas, la práctica y la corrección. Origen: E02-HU09.
+
+## ADDED Requirements
+
+### Requirement: Catálogo precargado en una instalación nueva
+Una instalación nueva SHALL tener el catálogo cargado con el listado de verbos irregulares de esa versión, sin que nadie haga
+nada (R1). Todos los verbos precargados SHALL estar activos (R4).
+
+#### Scenario: CA1 Instalación nueva
+- **GIVEN** una instalación nueva de la plataforma
+- **WHEN** un profesor consulta los verbos que puede elegir para una ronda
+- **THEN** obtiene todo el listado de verbos irregulares de la versión, todos activos y en orden alfabético del infinitivo
+
+### Requirement: Formas del verbo
+Cada verbo SHALL tener infinitivo, pasado simple y participio (R2). Cada forma SHALL ser una sola palabra, dos palabras
+obligatorias o dos alternativas de las que vale cualquiera, y SHALL indicar cuál de los tres casos es (RN1).
+
+#### Scenario: CA2 Dos palabras obligatorias
+- **GIVEN** una instalación nueva
+- **WHEN** se consulta el verbo *be*
+- **THEN** su pasado simple son las palabras *was* y *were*, indicadas como obligatorias las dos
+
+#### Scenario: CA2 Dos alternativas
+- **GIVEN** una instalación nueva
+- **WHEN** se consulta el verbo *learn*
+- **THEN** su pasado simple son las palabras *learnt* y *learned*, indicadas como alternativas de las que vale cualquiera
+
+### Requirement: Traducciones del verbo
+Cada verbo precargado SHALL tener traducciones en castellano y en catalán (R2), en un orden fijo en el que la primera es la
+castellana (R7). El catálogo SHALL NOT indicar el idioma de cada traducción (RN3).
+
+#### Scenario: CA6 Traducción castellana primero
+- **GIVEN** una instalación nueva
+- **WHEN** se consulta el verbo *swim*
+- **THEN** «nadar» es su primera traducción
+
+### Requirement: Reglas de los verbos del catálogo
+Todo verbo SHALL cumplir las reglas de alta de un verbo (RN1; E12-HU02 y E12-HU03): infinitivo único, al menos una traducción,
+ninguna traducción repetida y dos palabras distintas en las formas que tienen dos. Las comparaciones SHALL NOT distinguir
+mayúsculas ni espacios al principio o al final. Si el listado de una versión incumple alguna regla, no SHALL cargarse nada de él.
+
+#### Scenario: RN1 Infinitivo repetido
+- **GIVEN** un listado con dos verbos cuyo infinitivo solo difiere en las mayúsculas
+- **WHEN** se intenta cargar
+- **THEN** se rechaza indicando el verbo que falla y el catálogo queda como estaba
+
+#### Scenario: RN1 Verbo sin traducciones
+- **GIVEN** un listado con un verbo sin ninguna traducción
+- **WHEN** se intenta cargar
+- **THEN** se rechaza indicando el verbo que falla y el catálogo queda como estaba
+
+#### Scenario: RN1 Traducción repetida
+- **GIVEN** un listado con un verbo que tiene dos veces la misma traducción, con distintas mayúsculas
+- **WHEN** se intenta cargar
+- **THEN** se rechaza indicando el verbo que falla y el catálogo queda como estaba
+
+#### Scenario: RN1 Forma con dos palabras iguales
+- **GIVEN** un listado con un verbo que tiene una forma con la misma palabra dos veces
+- **WHEN** se intenta cargar
+- **THEN** se rechaza indicando el verbo que falla y el catálogo queda como estaba
+
+### Requirement: Imagen opcional del verbo
+La versión de la plataforma SHALL traer las imágenes del catálogo, cada una asociada a su verbo (R3). Un verbo SHALL tener como
+máximo una imagen y SHALL poder usarse sin ella.
+
+#### Scenario: CA9 Verbo con imagen y verbo sin imagen
+- **GIVEN** una instalación nueva con un verbo que trae imagen y otro que no
+- **WHEN** se consultan los dos verbos
+- **THEN** el primero ofrece su imagen, que se puede ver, y el segundo se obtiene igualmente e indica que no tiene imagen
+
+### Requirement: Corrección del catálogo con una nueva versión
+Al ponerse en marcha una versión que corrige un verbo (sus formas, sus traducciones o su imagen), el catálogo SHALL ofrecer el
+verbo corregido (R8). El verbo SHALL seguir siendo el mismo para lo que ya lo usa, también si se corrige su infinitivo.
+
+#### Scenario: CA7 Corrección de un verbo con una nueva versión
+- **GIVEN** un verbo precargado con una errata, en uso en la plataforma
+- **WHEN** se pone en marcha una nueva versión que la corrige
+- **THEN** quien ya usaba ese verbo obtiene sus datos corregidos y no aparece un verbo duplicado
+
+#### Scenario: R8 Versión sin cambios en el catálogo
+- **GIVEN** una instalación con el catálogo cargado
+- **WHEN** se vuelve a poner en marcha la misma versión
+- **THEN** el catálogo no cambia
+
+#### Scenario: R8 Verbo que falta en el listado de la nueva versión
+- **GIVEN** un verbo ya cargado
+- **WHEN** se pone en marcha una versión cuyo listado no lo incluye
+- **THEN** el verbo se conserva en el catálogo
+
+### Requirement: Una corrección solo afecta al catálogo
+Corregir un verbo con una nueva versión SHALL cambiar solo los datos de ese verbo en el catálogo; SHALL NOT volver a corregir
+las pruebas ya hechas ni cambiar su nota (RN4).
+
+#### Scenario: CA8 Las pruebas ya hechas no se vuelven a corregir
+- **GIVEN** una prueba hecha con un verbo que tenía una errata
+- **WHEN** se pone en marcha una nueva versión que la corrige
+- **THEN** la nota de esa prueba no cambia
+
+### Requirement: Catálogo sin cambios desde la plataforma
+La plataforma SHALL NOT ofrecer a nadie, tampoco al administrador, ninguna forma de añadir, modificar, desactivar o borrar
+verbos ni sus imágenes (R8). La lista de verbos que se pueden elegir SHALL estar disponible solo para profesores.
+
+#### Scenario: R8 Sin edición del catálogo
+- **GIVEN** un administrador con sesión
+- **WHEN** busca cómo cambiar un verbo en la plataforma
+- **THEN** no existe ninguna opción para hacerlo
+
+#### Scenario: Consulta sin perfil de profesor
+- **GIVEN** una persona con sesión que no tiene el perfil de profesor
+- **WHEN** intenta consultar los verbos que se pueden elegir para una ronda
+- **THEN** se le deniega la consulta

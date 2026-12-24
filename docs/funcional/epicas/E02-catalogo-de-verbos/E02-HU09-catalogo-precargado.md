@@ -3,10 +3,10 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E02 — Catálogo de verbos](epica.md) |
-| Estado | Pendiente de validar |
+| Estado | Validada |
 | Prioridad | Alta |
 | Perfil | Profesor |
-| Validada por | — |
+| Validada por | Enric Miralles (2026-12-24) |
 
 ## Historia
 
@@ -130,3 +130,4 @@ filtro de verbos sin imagen del catálogo.* En la primera fase, las imágenes pr
 | 2026-12-21 | Primera fase con un catálogo fijo ([ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)): la historia pasa a ser del profesor, se comprueba con las rondas y la práctica (CA1, CA2, CA6), el catálogo solo cambia con una nueva versión (R8, CA7) y R5, R6, CA3, CA4 y CA5 se mueven a E12-HU01 | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Duda resuelta: una corrección con una nueva versión antes de E12 no vuelve a corregir las pruebas ya hechas; solo se prevén cambios menores y uno más importante lo gestiona el equipo de desarrollo (R8, RN4, CA8) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Las imágenes se precargan con la propia versión, asociadas a sus verbos, y siguen siendo opcionales ([ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)): Historia, Descripción, R3, R8, RN2, CA3, CA9 y Fuera de alcance | Enric Miralles (redacción asistida por IA) |
+| 2026-12-24 | Validada | Enric Miralles |

@@ -5,7 +5,7 @@
 | Estado | Borrador |
 | Prioridad | Alta |
 | Responsable de negocio | Enric Miralles |
-| Última actualización | 2026-12-21 |
+| Última actualización | 2026-12-24 |
 
 ## Objetivo de negocio
 
@@ -56,7 +56,7 @@ En esta primera fase el catálogo es fijo y llega precargado: la plataforma solo
 
 | Historia | Título | Prioridad | Estado |
 |---|---|---|---|
-| [E02-HU09](E02-HU09-catalogo-precargado.md) | Catálogo inicial precargado | Alta | Pendiente de validar |
+| [E02-HU09](E02-HU09-catalogo-precargado.md) | Catálogo inicial precargado | Alta | Validada |
 
 E02-HU01 a E02-HU08 se han movido a la épica [E12](../E12-mantenimiento-del-catalogo/epica.md) como E12-HU01 a
 E12-HU08; sus identificadores no se reutilizan. Parte de E02-HU09 (R5, R6, CA3, CA4 y CA5) ha pasado a E12-HU01.
