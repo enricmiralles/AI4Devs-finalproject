@@ -793,4 +793,19 @@
   <data name="UsuariosEmailPropioAyuda" xml:space="preserve">
     <value>No puedes cambiar tu propio correo.</value>
   </data>
+  <data name="VerboFormaNoValida" xml:space="preserve">
+    <value>Una forma del verbo no es válida: cada palabra admite solo letras sin acentos, hasta 50.</value>
+  </data>
+  <data name="VerboFormaPalabrasRepetidas" xml:space="preserve">
+    <value>Las dos palabras de una forma tienen que ser distintas.</value>
+  </data>
+  <data name="VerboTraduccionObligatoria" xml:space="preserve">
+    <value>El verbo necesita al menos una traducción.</value>
+  </data>
+  <data name="VerboTraduccionNoValida" xml:space="preserve">
+    <value>La traducción no es válida: admite letras, espacios, guiones, apóstrofos y el punto volado, hasta 100 caracteres.</value>
+  </data>
+  <data name="VerboTraduccionRepetida" xml:space="preserve">
+    <value>El verbo no puede tener dos traducciones iguales.</value>
+  </data>
 </root>

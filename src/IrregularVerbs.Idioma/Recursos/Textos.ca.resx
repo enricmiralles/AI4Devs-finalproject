@@ -793,4 +793,19 @@
   <data name="UsuariosEmailPropioAyuda" xml:space="preserve">
     <value>No pots canviar el teu propi correu.</value>
   </data>
+  <data name="VerboFormaNoValida" xml:space="preserve">
+    <value>Una forma del verb no és vàlida: cada paraula només admet lletres sense accents, fins a 50.</value>
+  </data>
+  <data name="VerboFormaPalabrasRepetidas" xml:space="preserve">
+    <value>Les dues paraules d’una forma han de ser diferents.</value>
+  </data>
+  <data name="VerboTraduccionObligatoria" xml:space="preserve">
+    <value>El verb necessita almenys una traducció.</value>
+  </data>
+  <data name="VerboTraduccionNoValida" xml:space="preserve">
+    <value>La traducció no és vàlida: admet lletres, espais, guionets, apòstrofs i el punt volat, fins a 100 caràcters.</value>
+  </data>
+  <data name="VerboTraduccionRepetida" xml:space="preserve">
+    <value>El verb no pot tenir dues traduccions iguals.</value>
+  </data>
 </root>

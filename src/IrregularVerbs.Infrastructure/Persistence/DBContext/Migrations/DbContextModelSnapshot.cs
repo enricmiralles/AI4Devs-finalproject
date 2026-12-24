@@ -17,7 +17,7 @@ namespace IrregularVerbs.Infrastructure.Persistence.DBContext.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.14")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "vector");
@@ -112,6 +112,35 @@ namespace IrregularVerbs.Infrastructure.Persistence.DBContext.Migrations
                         .HasDatabaseName("UserNameIndex");
 
                     b.ToTable("Usuarios", (string)null);
+                });
+
+            modelBuilder.Entity("IrregularVerbs.Domain.Verbos.Verbo", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Activo")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true);
+
+                    b.Property<DateTime>("FechaModificacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Imagen")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("ModificadoPor")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Verbos", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole<int>", b =>
@@ -452,6 +481,77 @@ namespace IrregularVerbs.Infrastructure.Persistence.DBContext.Migrations
                     b.HasIndex("ApplicationId", "Status", "Subject", "Type");
 
                     b.ToTable("OpenIddictTokens", (string)null);
+                });
+
+            modelBuilder.Entity("IrregularVerbs.Domain.Verbos.Verbo", b =>
+                {
+                    b.OwnsMany("IrregularVerbs.Domain.Verbos.FormaVerbo", "Formas", b1 =>
+                        {
+                            b1.Property<int>("VerboId")
+                                .HasColumnType("integer");
+
+                            b1.Property<short>("Forma")
+                                .HasColumnType("smallint");
+
+                            b1.Property<short>("Combinacion")
+                                .HasColumnType("smallint");
+
+                            b1.Property<string>("Palabra1")
+                                .IsRequired()
+                                .HasMaxLength(50)
+                                .HasColumnType("character varying(50)");
+
+                            b1.Property<string>("Palabra2")
+                                .HasMaxLength(50)
+                                .HasColumnType("character varying(50)");
+
+                            b1.HasKey("VerboId", "Forma");
+
+                            b1.ToTable("FormasVerbo", null, t =>
+                                {
+                                    t.HasCheckConstraint("CK_FormasVerbo_Combinacion", "(\"Combinacion\" = 1) = (\"Palabra2\" IS NULL)");
+                                });
+
+                            b1.WithOwner()
+                                .HasForeignKey("VerboId");
+                        });
+
+                    b.OwnsMany("IrregularVerbs.Domain.Verbos.TraduccionVerbo", "Traducciones", b1 =>
+                        {
+                            b1.Property<int>("Id")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("integer");
+
+                            NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b1.Property<int>("Id"));
+
+                            b1.Property<bool>("EsPrincipal")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("boolean")
+                                .HasDefaultValue(false);
+
+                            b1.Property<string>("Texto")
+                                .IsRequired()
+                                .HasMaxLength(100)
+                                .HasColumnType("character varying(100)");
+
+                            b1.Property<int>("VerboId")
+                                .HasColumnType("integer");
+
+                            b1.HasKey("Id");
+
+                            b1.HasIndex("VerboId")
+                                .IsUnique()
+                                .HasFilter("\"EsPrincipal\"");
+
+                            b1.ToTable("TraduccionesVerbo", (string)null);
+
+                            b1.WithOwner()
+                                .HasForeignKey("VerboId");
+                        });
+
+                    b.Navigation("Formas");
+
+                    b.Navigation("Traducciones");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<int>", b =>
