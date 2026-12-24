@@ -75,6 +75,7 @@ En Docker (`docker compose`, perfil `Docker` de Visual Studio) salen del fichero
 | `OpenIddict:EncryptionCertPassword` | Contraseña de `certs/encryption.pfx` (solo en `Production`) |
 | `Autenticacion:UsuarioAdmin` | Email de la cuenta administradora inicial |
 | `Autenticacion:PasswordUsuarioAdmin` | Contraseña inicial de esa cuenta |
+| `Autenticacion:AlumnosPruebas` | Lista JSON de los alumnos del curso de pruebas (`Email`, `Password`, `Nombre` y, opcional, `Apellidos`); obligatoria. En `.env`, en una línea, sin comillas alrededor y sin `$` en las contraseñas |
 | `Smtp:Usuario` | Usuario del servidor SMTP (solo con `EmailProvider:Provider = SMTP` y `Smtp:RequiereAutenticacion = true`) |
 | `Smtp:Password` | Contraseña de ese usuario (mismas condiciones) |
 | `Smtp:Host` | Servidor SMTP (solo con `EmailProvider:Provider = SMTP`). No es sensible, pero es configuración de secretos: en `.env` (`Smtp__Host`) o, para `dotnet run`, en User Secrets o variable de entorno |
@@ -92,6 +93,7 @@ dotnet user-secrets set "ConnectionStrings:LogConnection" "Host=localhost;Port=5
 
 dotnet user-secrets set "Autenticacion:UsuarioAdmin" "<email>"
 dotnet user-secrets set "Autenticacion:PasswordUsuarioAdmin" "<password>"
+dotnet user-secrets set "Autenticacion:AlumnosPruebas" '[{"Email":"alumno1@example.com","Password":"<password>","Nombre":"Alumno 1"}]'
 
 dotnet user-secrets list
 ```
@@ -107,7 +109,8 @@ dotnet user-secrets list
 - Los User Secrets solo se cargan en `Development`. `Program.cs` (`ComprobarConfiguracionObligatoria`) falla al arrancar,
   con un mensaje que lista lo que falta, si no hay `DefaultConnection` o la cuenta administradora (sin valores por defecto)
   y, solo en `Production`, si faltan las contraseñas de los certificados o los `.pfx`. Con `EmailProvider:Provider = SMTP`,
-  también si faltan `Smtp:Host`, `Smtp:EmailFrom` o, con autenticación, `Smtp:Usuario`/`Smtp:Password`.
+  también si faltan `Smtp:Host`, `Smtp:EmailFrom` o, con autenticación, `Smtp:Usuario`/`Smtp:Password`. En todos los entornos falla
+  si la lista `Autenticacion:AlumnosPruebas` falta o no es válida.
 - Un valor sensible nuevo MUST NOT añadirse a `appsettings*.json` ni a `launchSettings.json`: va a User Secrets y a `.env.example`.
 
 Ejecutar la app (al arrancar aplica las migraciones de EF Core y hace el seed, ver `OpenIddctWorker`):
