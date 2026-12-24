@@ -27,14 +27,20 @@ Reglas de código aplicables: [backend.md](../../../docs/dev-standards/backend.m
 
 1. **Agregado `Curso`** (`Domain/Cursos`, `IAggregateRoot<int>`), según el modelo de datos del readme.
    - `Curso(nombre, profesorId, fechaCreacion)` recorta el nombre y exige de 1 a 100 caracteres (`CursoNombreNoValido`); nace sin
-     finalizar. `NombreNormalizado` es el nombre recortado y en minúsculas invariantes (E13-HU01 RN3).
+     finalizar. `NombreNormalizado` es el nombre recortado, en minúsculas y sin acentos, según la
+     convención `*Normalizado` del readme. Lo calcula `TextoBusqueda.Normalizar` (`Shared`), nuevo, con el mismo criterio que
+     `Contiene`; lo reutilizará `Ronda` (E04).
    - `AnadirAlumno(alumnoId, fechaAlta)` crea el `CursoAlumno`, entidad del agregado; rechaza a quien ya está (`CursoAlumnoRepetido`)
      y admite al propio profesor.
    - Las fechas son UTC y las informa quien llama. `ProfesorId` y `AlumnoId` son ids, sin navegación a `Usuario`.
-   - La regla «un solo curso activo por alumno» afecta a varios cursos y llega con E13-HU03: con un único curso no se puede
-     incumplir.
+   - La regla «un solo curso activo por alumno» afecta a varios cursos y llega al dominio con E13-HU03. Hasta entonces la
+     cumple la precarga, la única que añade alumnos (decisión 3).
    - Alternativa descartada: solo un marcador de «curso de pruebas» sin tablas. Obligaría a rehacer E04 a E08 al llegar E13.
-2. **Tablas** `Cursos` y `CursoAlumnos` en `DbContext`, con las columnas del readme.
+2. **Tablas** `Cursos` y `CursoAlumnos` en `DbContext`, con las columnas del readme: `Nombre` y `NombreNormalizado` de 100,
+   `Finalizado` con `false` por defecto, `FechaCreacion`, `FechaAlta` y `FechaBaja` (la única *nullable*) en `timestamptz` UTC, e
+   `Id` propio en `CursoAlumnos`.
+   - `CursoAlumno` se configura con `HasMany`, no con `OwnsMany` como las formas del verbo: una entidad *owned* se borra en cascada
+     con su raíz y el readme exige `Restrict`. A cambio, el repositorio la carga con `Include`.
    - FK a `Usuarios` y de `CursoAlumnos` a `Cursos`, todas `Restrict`. Son relaciones de negocio reales, así que llevan FK
      (backend.md, "Trazabilidad de usuario"). Las cuentas no se eliminan, solo se desactivan, y no hace falta atender
      `UsuarioEliminadoEvent`.
@@ -46,9 +52,10 @@ Reglas de código aplicables: [backend.md](../../../docs/dev-standards/backend.m
    - **Sin ningún curso:** da el rol `Profesor` a la cuenta administradora si no lo tiene y crea el curso con ella como profesora y
      como alumna (E13-HU03 RN2 lo admite).
    - **Con cursos:** busca el de la cuenta administradora con el nombre «Curso de pruebas»; si no está (E13 podrá renombrarlo o
-     pasarlo a otro profesor), termina sin hacer nada. Los perfiles no se tocan nunca más (RN3).
+     pasarlo a otro profesor) o está finalizado, termina sin hacer nada. Los perfiles no se tocan nunca más (RN3).
    - **En ambos casos**, por cada alumno de la lista: busca la cuenta por su usuario y, si no existe, la crea; si no tiene ninguna
-     fila en el curso, lo añade. Una fila con `FechaBaja` cuenta como existente: una baja de E13 no se deshace al reiniciar.
+     fila en el curso ni está en otro curso activo (`ObtenerActivoDeAlumnoAsync`), lo añade; así se cumple «un solo curso activo
+     por alumno». Una fila con `FechaBaja` cuenta como existente: una baja de E13 no se deshace al reiniciar.
      Nunca modifica una cuenta existente ni quita a nadie (R7).
    - Todo va en una transacción de `DbContext` (`UserManager` usa la misma instancia): un fallo no deja nada a medias, impide
      arrancar con el detalle y el siguiente arranque lo reintenta.
@@ -69,7 +76,7 @@ Reglas de código aplicables: [backend.md](../../../docs/dev-standards/backend.m
    - `AlumnosPruebasConfiguracion` (host) la lee con `System.Text.Json` y devuelve los alumnos o los errores. La usan
      `ComprobarConfiguracionObligatoria` y el seed, para que haya una sola interpretación.
    - No se arranca si falta, no es un JSON válido, está vacía, un alumno no tiene `Email`, `Password` o `Nombre` (`Apellidos` es
-     opcional), un correo se repite o es el de `UsuarioAdmin` (sin espacios ni mayúsculas). Los mensajes indican la posición del
+     opcional), alguno pasa de 200 caracteres (el límite del alta de cuentas), un correo se repite o es el de `UsuarioAdmin` (sin espacios ni mayúsculas). Los mensajes indican la posición del
      alumno y el campo, nunca el contenido de la lista. Se comprueba en todos los arranques, antes de acceder a la BD.
    - En `.env` va en una línea y sin comillas alrededor. Comprobado con `docker compose config`: las comillas del JSON se conservan,
      pero Compose interpola `$`, así que una contraseña de la lista no debe llevarlo. `FicheroEnvTests` corta por el primer `=`, y
@@ -82,6 +89,10 @@ Reglas de código aplicables: [backend.md](../../../docs/dev-standards/backend.m
    - `ObtenerActivoDeAlumnoAsync(alumnoId)`: el curso sin finalizar en el que está y no es baja, o `null` (la usará E08-HU01).
    - `ExisteAlgunoAsync()` y `Add(curso)`, para la precarga.
    - Filtran por la persona, no por su rol: la autorización la ponen los requests de las historias que las usen.
+   - **Encaje con los endpoints del readme (4.2).** Este cambio no añade ninguno. Las dos lecturas cubren los datos de cursos de
+     los primeros que harán falta: `GET /api/cursos` para el profesor (id, nombre, finalizado y alumnos; el número de rondas llega
+     con E04) y el curso activo de `GET /api/mi-cuenta` (E08-HU01). Los demás de `/api/cursos` y `/api/cursos/{id}/alumnos` son
+     gestión o consulta del administrador (E13).
 7. **Claves de error** en `Textos` (es, ca): `CursoNombreNoValido` y `CursoAlumnoRepetido`. Ningún endpoint las devuelve todavía; las
    reutilizará E13.
 

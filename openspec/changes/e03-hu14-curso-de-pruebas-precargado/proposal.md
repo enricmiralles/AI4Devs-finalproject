@@ -42,7 +42,7 @@ propia versión.
 - **Idioma**: claves de error de las reglas del curso (es, ca).
 - **API y cliente**: sin cambios; no se sube la versión del cliente.
 - **Tests**: unit de Domain e integración.
-- **Docs**: `AGENTS.md` y `backend.md`, con confirmación del usuario.
+- **Docs**: `AGENTS.md`, `backend.md` y `readme.md`, con confirmación del usuario.
 
 ### Fuera de alcance
 
@@ -57,3 +57,6 @@ cursos (E13), incluidas las reglas de baja, finalización y nombre repetido.
 ### Punto pendiente en la documentación funcional
 
 La historia conserva abierta la duda de si el alumno del piloto usará una de las cuentas de pruebas; no afecta a este cambio.
+
+El modelo de datos del readme compara el nombre del curso sin distinguir acentos y E13-HU01 (RN3) solo menciona los espacios y las
+mayúsculas. Este cambio sigue el readme; conviene aclarar E13-HU01 cuando se revise.

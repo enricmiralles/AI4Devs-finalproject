@@ -70,12 +70,17 @@ contraseña.
 
 ### Requirement: Alumnos añadidos después a la configuración
 Al arrancar con el curso de pruebas ya creado, la plataforma SHALL crear y añadir al curso los alumnos de la configuración que no
-hayan estado nunca en él (R7).
+hayan estado nunca en él (R7), salvo los que ya estén en otro curso activo (RN2).
 
 #### Scenario: CA4 Alumno nuevo en la lista
 - **GIVEN** una instalación con el curso de pruebas ya creado
 - **WHEN** se añade un alumno a la lista de la configuración y la plataforma se reinicia
 - **THEN** el alumno nuevo puede entrar y está en el curso, y los demás alumnos siguen igual
+
+#### Scenario: RN2 Ya está en otro curso activo
+- **GIVEN** una cuenta que está como alumna en otro curso activo
+- **WHEN** se añade a la lista de la configuración y la plataforma se reinicia
+- **THEN** sigue solo en su curso y no se añade al de pruebas
 
 ### Requirement: Un reinicio no modifica lo que ya existe
 Con el curso de pruebas ya creado, un arranque SHALL NOT modificar ni quitar a los alumnos que ya están en él, aunque cambien o
