@@ -188,7 +188,7 @@ Ver "Ejecutar tests" en [docs/dev-standards/tests.md](docs/dev-standards/tests.m
 ```
 IrregularVerbs.slnx
 src/
-  IrregularVerbs.Domain/            Entidades (Usuario, MensajesLog/EstadisticaUso) con sus eventos;
+  IrregularVerbs.Domain/            Entidades propias del dominio de la aplicación, con sus eventos;
                                Common/ con los bloques de dominio base (Entities, Events)
   IrregularVerbs.Application/       Commands/queries de MediatR + handlers (CQRS), pipeline behaviours (Authorization, LogPerformance,
                                Transaction), Configuration/*Settings, Interfaces

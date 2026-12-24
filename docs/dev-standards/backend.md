@@ -13,7 +13,7 @@ Hay **dos contextos** independientes, cada uno con su cadena de conexión y sus 
 
 | Contexto | Contenido | Connection string | Migraciones |
 |---|---|---|---|
-| `DbContext` | Identity, OpenIddict, dominio (`Usuario`) | `DefaultConnection` | `Persistence/DBContext/Migrations` |
+| `DbContext` | Identity, OpenIddict y las entidades propias del dominio de la aplicación | `DefaultConnection` | `Persistence/DBContext/Migrations` |
 | `LogDbContext` | `MensajeLog`, `EstadisticaUso`, `LogPerformanceEntity` | `LogConnection` (si no existe, `DefaultConnection`) | `Persistence/LogDBContext/Migrations` |
 
 Cada contexto tiene su propia tabla de historial (`__EFMigrationsHistory` y `__EFMigrationsHistory_Log`), así que pueden
@@ -24,6 +24,11 @@ dotnet ef migrations add "<Name>" --project IrregularVerbs.Infrastructure --star
 dotnet ef database update --project IrregularVerbs.Infrastructure --startup-project IrregularVerbsWeb --context DbContext
 dotnet ef migrations remove --project IrregularVerbs.Infrastructure --startup-project IrregularVerbsWeb --context DbContext
 ```
+
+**Catálogo de verbos.** Se carga y se corrige con migraciones de datos (`migrationBuilder.Sql`), nunca al arrancar. Una
+migración ya publicada no se edita: una corrección es otra migración que hace `UPDATE` del verbo, localizado por su
+infinitivo actual, sin cambiar su `Id`. Para cambiar la traducción principal, primero se desmarca la anterior y después se
+marca la nueva.
 
 Normalmente `database update` no hace falta: `DatabaseInitializer` aplica las migraciones pendientes de ambos contextos al
 arrancar (`InitializeDatabasesAsync`, primero `DbContext`). El seed (scope `api`, clientes de OpenIddict, roles y cuenta

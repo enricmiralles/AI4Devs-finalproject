@@ -16,7 +16,7 @@ Las tareas 4.1 y 5.2 están **bloqueadas** hasta que el responsable de producto 
 ## 2. Tablas (backend.md "EF Core")
 
 - [x] 2.1 Configuración de `Verbo`, `FormaVerbo` y `TraduccionVerbo` en `Persistence/DBContext/EntitiesConfiguration`, `DbSet` en `DbContext` y migración `CatalogoVerbos` con los índices de `lower()` en SQL, el índice único filtrado de `EsPrincipal` y el `CHECK` de `Combinacion` (decisión 2). Verificación: test de integración `Verbos/PersistenciaVerbosTests` — guarda y lee un verbo con los tres tipos de forma y sus traducciones, con la principal marcada; la BD rechaza un infinitivo repetido con otras mayúsculas, una traducción repetida y una segunda traducción principal en el mismo verbo; al corregir los datos de un verbo por SQL, también su infinitivo, `ListarPorIdsAsync` lo devuelve corregido con el mismo id (CA7; se completa con 3.1).
-- [ ] 2.2 Proponer al usuario el cambio de `backend.md` (tabla de contextos: el catálogo en `DbContext`) y de `AGENTS.md` (entidades de `IrregularVerbs.Domain`). Verificación: diff aprobado por el usuario.
+- [x] 2.2 Proponer al usuario el cambio de `backend.md` (tabla de contextos: el catálogo en `DbContext`) y de `AGENTS.md` (entidades de `IrregularVerbs.Domain`). Verificación: diff aprobado por el usuario.
 
 ## 3. Consultas (backend.md "Arquitectura del servidor")
 
@@ -27,7 +27,7 @@ Las tareas 4.1 y 5.2 están **bloqueadas** hasta que el responsable de producto 
 ## 4. Seed de carga del catálogo (backend.md "EF Core", tests.md)
 
 - [ ] 4.1 **Bloqueada (listado del responsable de producto).** Migración de datos `CargaInicialCatalogoVerbos` (decisión 3): verbos con sus formas de dos palabras indicadas y traducciones en castellano y catalán, la castellana marcada como principal (`EsPrincipal`). Verificación: test de integración `Verbos/CatalogoPrecargadoTests` sobre la BD recién migrada — están todos los verbos del listado y activos (CA1), *be* y *learn* (CA2), *swim* con «nadar» como principal (CA6), exactamente una principal por verbo (R7), y cada verbo se reconstruye con el constructor de `Verbo` sin errores (RN1); la app arranca dos veces sobre la misma BD y el catálogo no cambia (R8); revisión del listado cargado por el responsable de producto (RN2).
-- [ ] 4.2 Proponer al usuario el cambio de `backend.md`: el catálogo se carga y se corrige con migraciones de datos, nunca editando una ya publicada (decisiones 3 y 4). Verificación: diff aprobado por el usuario.
+- [x] 4.2 Proponer al usuario el cambio de `backend.md`: el catálogo se carga y se corrige con migraciones de datos, nunca editando una ya publicada (decisiones 3 y 4). Verificación: diff aprobado por el usuario.
 
 ## 5. Imágenes (design, decisión 6)
 
