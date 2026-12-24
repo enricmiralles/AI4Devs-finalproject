@@ -8,7 +8,7 @@ E08 → E09 → E12 → E13 → E10 → E11. E09 (corrección con IA), E12 (mant
 y E10 (acceso con Google) son las últimas en implementarse, en ese orden: hasta E12 el catálogo de verbos es fijo y
 llega precargado
 ([ADR-N-0025](../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)),
-hasta E13 solo hay un curso de pruebas con alumnos de pruebas
+hasta E13 solo hay un curso de pruebas con un alumno de pruebas
 ([ADR-N-0026](../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas)),
 y hasta E10 solo hay cuentas locales
 ([ADR-N-0013](../adr-negocio.md#adr-n-0013-el-acceso-con-google-pasa-a-una-épica-propia-la-última-en-implementarse)). El idioma (castellano y catalán) y el uso en el móvil, la tableta y el ordenador no son una épica: los cumple
@@ -18,7 +18,7 @@ cada historia.
 |---|---|---|---|
 | [E01 — Acceso y cuentas](E01-acceso-y-cuentas/epica.md) | Que solo entren las personas dadas de alta por un administrador o un profesor, con cuentas locales | 14 | Completada |
 | [E02 — Catálogo de verbos](E02-catalogo-de-verbos/epica.md) | Un catálogo común, fijo y precargado, con las formas y las traducciones de los verbos | 1 | Borrador |
-| [E03 — Cursos](E03-cursos/epica.md) | Un curso de pruebas con alumnos de pruebas, sin gestión de cursos | 1 | Borrador |
+| [E03 — Cursos](E03-cursos/epica.md) | Un curso de pruebas con un alumno de pruebas, sin gestión de cursos | 1 | En curso |
 | [E04 — Rondas](E04-rondas/epica.md) | Que el profesor planifique el estudio en rondas | 7 | Borrador |
 | [E05 — Corrección y puntuación](E05-correccion-y-puntuacion/epica.md) | Decidir si una respuesta es correcta y cuánto vale | 6 | Borrador |
 | [E06 — Práctica](E06-practica/epica.md) | Que el alumno estudie con corrección inmediata | 4 | Borrador |

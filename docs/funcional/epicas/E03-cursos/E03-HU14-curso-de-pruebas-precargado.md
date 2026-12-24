@@ -3,20 +3,20 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E03 — Cursos](epica.md) |
-| Estado | Pendiente de validar |
+| Estado | Validada |
 | Prioridad | Alta |
 | Perfil | Profesor |
-| Validada por | — |
+| Validada por | Enric Miralles (2026-12-24) |
 
 ## Historia
 
-**Como** profesor, **quiero** que la plataforma traiga ya un curso de pruebas con sus alumnos **para** preparar rondas
-y que los alumnos practiquen y hagan pruebas sin esperar a la gestión de cursos.
+**Como** profesor, **quiero** que la plataforma traiga ya un curso de pruebas con un alumno **para** preparar rondas
+y que el alumno practique y haga pruebas sin esperar a la gestión de cursos.
 
 ## Descripción
 
-En una primera fase no hay gestión de cursos: la plataforma trae un único curso de pruebas, con un conjunto de alumnos
-de pruebas, creados por la propia versión de la plataforma. Su profesor es la cuenta administradora inicial. Con ese
+En una primera fase no hay gestión de cursos: la plataforma trae un único curso de pruebas, con un único alumno de
+pruebas, creados por la propia versión de la plataforma. Su profesor es la cuenta administradora inicial. Con ese
 curso trabajan las rondas (E04), la práctica (E06), la prueba (E07) y el seguimiento (E08). La gestión de cursos desde
 la plataforma llega con E13, después de E12
 ([ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas)).
@@ -26,18 +26,21 @@ Por eso esta historia se comprueba a través de esas épicas.
 
 | ID | Requerimiento |
 |---|---|
-| R1 | Una instalación nueva trae un curso de pruebas, activo, con un conjunto de alumnos de pruebas, sin que nadie haga nada. |
+| R1 | Una instalación nueva trae un curso de pruebas, activo, llamado «Curso de pruebas», con un único alumno de pruebas ficticio, sin más que indicar su usuario y su contraseña en la configuración de la instalación (R6). |
 | R2 | El profesor del curso de pruebas es la cuenta administradora inicial, que recibe también el perfil de profesor. |
-| R3 | Los alumnos de pruebas son cuentas que trae la propia versión de la plataforma. No tienen ningún perfil: son alumnos porque están en el curso de pruebas, que es su curso activo. |
-| R4 | El profesor entra en el curso de pruebas para preparar sus rondas (E04) y ver los resultados de sus alumnos (E08). Los alumnos de pruebas entran directamente en él (E08-HU01). |
+| R3 | El alumno de pruebas es una cuenta que crea la propia versión de la plataforma. No tiene ningún perfil: es alumno porque está en el curso de pruebas, que es su curso activo. |
+| R4 | El profesor entra en el curso de pruebas para preparar sus rondas (E04) y ver los resultados de su alumno (E08). El alumno de pruebas entra directamente en él (E08-HU01). |
 | R5 | Hasta E13 no hay ninguna gestión de cursos desde la plataforma: no se pueden crear, cambiar, finalizar, reabrir ni borrar cursos, ni añadir, dar de baja o gestionar alumnos en ellos. No se ofrece ninguna de esas acciones. |
+| R6 | El usuario (correo) y la contraseña del alumno de pruebas se indican en la configuración de cada instalación, y el alumno entra con ellos. |
 
 ## Reglas de negocio
 
 | ID | Regla |
 |---|---|
-| RN1 | Las cuentas de los alumnos de pruebas son cuentas locales como cualquier otra: el administrador las gestiona desde la gestión de cuentas (E01). |
+| RN1 | La cuenta del alumno de pruebas es una cuenta local como cualquier otra: el administrador la gestiona desde la gestión de cuentas (E01). |
 | RN2 | El curso de pruebas sigue las reglas de los cursos: el alumno solo está en un curso activo y el profesor solo ve los datos de sus alumnos ([ADR-N-0017](../../adr-negocio.md#adr-n-0017-pertenencia-a-las-clases-y-gestión-de-los-alumnos-por-el-profesor)). |
+| RN3 | Se puede quitar el perfil de profesor a la cuenta administradora inicial (E01-HU09), aunque el curso de pruebas se quede sin un profesor que pueda usarlo. La plataforma no se lo devuelve sola: se lo puede volver a dar un administrador. |
+| RN4 | Al llegar E13, el curso y el alumno de pruebas se conservan como un curso y una cuenta más. |
 
 ## Criterios de aceptación
 
@@ -50,7 +53,7 @@ Por eso esta historia se comprueba a través de esas épicas.
 ### CA2: Un alumno de pruebas entra
 
 - **Dado** una instalación nueva
-- **Cuando** un alumno de pruebas entra en la plataforma
+- **Cuando** el alumno de pruebas entra en la plataforma con el usuario y la contraseña de la configuración
 - **Entonces** va directamente al curso de pruebas (E08-HU01)
 
 ### CA3: Sin gestión de cursos
@@ -75,13 +78,14 @@ Por eso esta historia se comprueba a través de esas épicas.
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| ¿Cómo se llama el curso de pruebas, cuántos alumnos de pruebas trae, con qué datos y cómo reciben su contraseña? | Responsable de producto | |
+| ¿Cómo se llama el curso de pruebas, cuántos alumnos de pruebas trae, con qué datos y cómo reciben su contraseña? | Responsable de producto | Un único curso, «Curso de pruebas», con un único alumno ficticio hasta E13. Su usuario y su contraseña se indican en la configuración (R1, R6). |
 | ¿El alumno del piloto (PRD, riesgos) usa una de las cuentas de pruebas? | Responsable de producto | |
-| Hasta E13 nada impide quitar el perfil de profesor a la cuenta administradora (E01-HU09), y el curso de pruebas se quedaría sin profesor. ¿Se acepta? | Responsable de producto | |
-| ¿Qué pasa con el curso y los alumnos de pruebas al llegar E13 (se conservan como un curso más o se retiran)? | Responsable de producto | |
+| Hasta E13 nada impide quitar el perfil de profesor a la cuenta administradora (E01-HU09), y el curso de pruebas se quedaría sin profesor. ¿Se acepta? | Responsable de producto | Sí (RN3). |
+| ¿Qué pasa con el curso y los alumnos de pruebas al llegar E13 (se conservan como un curso más o se retiran)? | Responsable de producto | Se conservan (RN4). |
 
 ## Historial
 
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-21 | Creación: primera fase con un curso de pruebas ([ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas)) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-24 | Validada por el responsable de producto. Resueltas las dudas: un único alumno de pruebas, con el usuario y la contraseña en la configuración (R1, R3, R6), se puede quitar el perfil de profesor a la cuenta administradora (RN3) y el curso se conserva al llegar E13 (RN4) | Enric Miralles (redacción asistida por IA) |
