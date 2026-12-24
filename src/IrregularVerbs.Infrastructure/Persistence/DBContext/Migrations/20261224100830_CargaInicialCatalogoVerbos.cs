@@ -144,6 +144,9 @@ namespace IrregularVerbs.Infrastructure.Persistence.DBContext.Migrations
             ("write", "wrote", "written", ["escriure", "escribir"]),
         ];
 
+        // Cada verbo lleva la imagen «infinitivo.png» de wwwroot/imagenes/verbos, menos estos.
+        private static readonly string[] SinImagen = ["lead", "lose", "overtake", "spoil"];
+
         private const string Fecha = "TIMESTAMPTZ '2026-12-24 00:00:00+00'";
 
         /// <inheritdoc />
@@ -154,10 +157,12 @@ namespace IrregularVerbs.Infrastructure.Persistence.DBContext.Migrations
                 string formas = string.Join(", ", Forma(1, verbo.Infinitivo), Forma(2, verbo.PasadoSimple), Forma(3, verbo.Participio));
                 string traducciones = string.Join(", ", verbo.Traducciones.Select((texto, i) => $"({i}, {Literal(texto)}, {(i == 0 ? "TRUE" : "FALSE")})"));
 
+                string imagen = SinImagen.Contains(verbo.Infinitivo) ? "NULL" : Literal(verbo.Infinitivo + ".png");
+
                 // El ORDER BY hace que los id de las traducciones sigan el orden del listado.
                 migrationBuilder.Sql($"""
                     WITH verbo AS (
-                        INSERT INTO "Verbos" ("Activo", "FechaModificacion") VALUES (TRUE, {Fecha}) RETURNING "Id"
+                        INSERT INTO "Verbos" ("Activo", "Imagen", "FechaModificacion") VALUES (TRUE, {imagen}, {Fecha}) RETURNING "Id"
                     ), formas AS (
                         INSERT INTO "FormasVerbo" ("VerboId", "Forma", "Palabra1", "Palabra2", "Combinacion")
                         SELECT verbo."Id", f.forma, f.palabra1, f.palabra2, f.combinacion

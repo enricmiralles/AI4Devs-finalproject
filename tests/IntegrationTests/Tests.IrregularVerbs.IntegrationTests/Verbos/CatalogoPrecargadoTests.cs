@@ -70,6 +70,17 @@ namespace Tests.IrregularVerbs.IntegrationTests.Verbos
         }
 
         [Fact]
+        public async Task CA9_los_verbos_llevan_su_imagen_menos_los_que_no_la_tienen()
+        {
+            List<Verbo> verbos = await CatalogoAsync();
+
+            Assert.Equal(
+                ["lead", "lose", "overtake", "spoil"],
+                verbos.Where(v => v.Imagen is null).Select(v => v.Infinitivo.Palabra1).Order());
+            Assert.All(verbos.Where(v => v.Imagen is not null), v => Assert.Equal(v.Infinitivo.Palabra1 + ".png", v.Imagen));
+        }
+
+        [Fact]
         public async Task Las_traducciones_con_coma_se_separan_sin_repetir()
         {
             Verbo be = await VerboAsync("be");
