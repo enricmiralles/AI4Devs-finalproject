@@ -117,8 +117,8 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 - Hay un único catálogo para toda la plataforma. Cada verbo tiene su infinitivo, su pasado simple, su participio, una
   o varias traducciones válidas y, opcionalmente, una imagen de uso libre. No puede haber dos verbos con el mismo
   infinitivo.
-- La primera traducción es la que se muestra como respuesta correcta, pero se acepta cualquiera de ellas. No se indica
-  a qué idioma pertenece cada una.
+- Cada verbo tiene una sola traducción principal, que es la que se muestra como respuesta correcta, pero se acepta
+  cualquiera de ellas. El orden de las demás no importa y no se indica a qué idioma pertenece cada una.
 - Una forma puede tener dos palabras que hay que dar las dos (p. ej. *was / were*), o dos alternativas de las que vale
   cualquiera (p. ej. *learnt / learned*), marcadas como opcionales. Esto ya viene indicado en el catálogo.
 - Una instalación nueva trae el catálogo precargado, con las formas y las traducciones en castellano y catalán y las
@@ -273,7 +273,7 @@ informes.
 - Si los verbos nuevos de una ronda superan el máximo de la prueba, se elige al azar entre ellos.
 - Cuenta como una práctica cada verbo que se le corrige al alumno en la práctica con al menos una forma respondida;
   si lo repite, cuenta otra vez.
-- Cuando la pista es la traducción, se muestra la primera traducción del catálogo.
+- Cuando la pista es la traducción, se muestra la traducción principal del catálogo.
 - En una forma con dos alternativas opcionales, vale cualquiera de las dos, y dar las dos no resta.
 
 **Restricciones**
@@ -346,3 +346,4 @@ historia.
 | 0.20 | 2026-12-21 | La gestión de cursos se aplaza: en una primera fase hay un curso de pruebas con alumnos de pruebas, cuyo profesor es la cuenta administradora inicial (E03), y la gestión de cursos pasa a la nueva E13, después de E12 y antes de E10, junto con los cursos pasados del alumno | [ADR-N-0026](adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas) |
 | 0.21 | 2026-12-21 | El catálogo precargado trae las imágenes de los verbos que la tienen, con la propia versión; la imagen sigue siendo opcional | [ADR-N-0025](adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado) |
 | 0.22 | 2026-12-21 | Practicar solo los verbos fallados en una prueba queda fuera de alcance, como posible mejora futura | — |
+| 0.23 | 2026-12-24 | Las traducciones de un verbo no tienen orden: una sola es la principal, la que se muestra como respuesta correcta y como pista | — |

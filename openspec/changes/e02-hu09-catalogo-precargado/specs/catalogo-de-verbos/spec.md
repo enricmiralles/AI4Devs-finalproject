@@ -31,13 +31,24 @@ obligatorias o dos alternativas de las que vale cualquiera, y SHALL indicar cuá
 - **THEN** su pasado simple son las palabras *learnt* y *learned*, indicadas como alternativas de las que vale cualquiera
 
 ### Requirement: Traducciones del verbo
-Cada verbo precargado SHALL tener traducciones en castellano y en catalán (R2), en un orden fijo en el que la primera es la
-castellana (R7). El catálogo SHALL NOT indicar el idioma de cada traducción (RN3).
+Cada verbo precargado SHALL tener traducciones en castellano y en catalán (R2). Cada verbo SHALL tener una sola traducción
+principal, que en la precarga es la castellana (R7); el orden de las demás no significa nada. El catálogo SHALL NOT indicar el
+idioma de cada traducción (RN3).
 
-#### Scenario: CA6 Traducción castellana primero
+#### Scenario: CA6 Traducción principal en castellano
 - **GIVEN** una instalación nueva
 - **WHEN** se consulta el verbo *swim*
-- **THEN** «nadar» es su primera traducción
+- **THEN** «nadar» es su traducción principal y las demás no lo son
+
+#### Scenario: R7 Una sola traducción principal
+- **GIVEN** un verbo con una traducción principal
+- **WHEN** se intenta guardar otra de sus traducciones también como principal
+- **THEN** se rechaza y el verbo queda como estaba
+
+#### Scenario: R7 Traducción principal por defecto
+- **GIVEN** un verbo nuevo con varias traducciones, sin indicar cuál es la principal
+- **WHEN** se guarda en el catálogo
+- **THEN** la primera que se indicó es la principal
 
 ### Requirement: Reglas de los verbos del catálogo
 Todo verbo SHALL cumplir las reglas de alta de un verbo (RN1; E12-HU02 y E12-HU03): infinitivo único, al menos una traducción,
@@ -47,7 +58,7 @@ mayúsculas ni espacios al principio o al final. Las traducciones SHALL admitir 
 #### Scenario: RN1 El catálogo precargado cumple las reglas
 - **GIVEN** una instalación nueva
 - **WHEN** se revisan todos los verbos del catálogo
-- **THEN** ninguno repite infinitivo, le faltan traducciones, tiene una traducción repetida o una forma con la misma palabra dos veces
+- **THEN** ninguno repite infinitivo, le faltan traducciones o la principal, tiene una traducción repetida o una forma con la misma palabra dos veces
 
 #### Scenario: RN1 Infinitivo repetido
 - **GIVEN** un catálogo con el verbo *swim*

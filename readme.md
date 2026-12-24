@@ -554,8 +554,8 @@ erDiagram
     TraduccionVerbo {
         int Id PK
         int VerboId FK
-        smallint Orden "UK con VerboId; 1 = la que se muestra"
         string Texto "max 100; UK lower con VerboId"
+        bool EsPrincipal "una por verbo; la que se muestra"
     }
 
     %% ---------- Cursos (E03, E13) ----------
@@ -709,8 +709,8 @@ E12 lo mantiene el administrador.
 
 - Relaciones: 1:3 con `FormaVerbo`, 1:N (al menos una) con `TraduccionVerbo` (las dos en cascada al
   borrar el verbo), y N:M con `Ronda` a través de `RondaVerbo`.
-- El infinitivo es único: índice único de expresión sobre `FormasVerbo` (`lower("Palabra1")`, `lower(coalesce("Palabra2", ''))`)
-  filtrado por `Forma = Infinitivo`.
+- El infinitivo es único: índice único de expresión sobre `FormasVerbo` (`lower("Palabra1")`) filtrado por
+  `Forma = Infinitivo`. La segunda palabra no cuenta (E12-HU03, RN5).
 - Solo se borra un verbo que no está en ninguna ronda (FK `Restrict` desde `RondaVerbo`).
 
 **`FormaVerbo` (`FormasVerbo`)** — cada una de las tres formas (entidad dependiente de `Verbo`).
@@ -729,8 +729,8 @@ E12 lo mantiene el administrador.
 |---|---|---|---|
 | `Id` | `int` | PK | |
 | `VerboId` | `int` | FK → `Verbos.Id` (cascada) | |
-| `Orden` | `smallint` | único (`VerboId`, `Orden`) | La de `Orden = 1` es la que se muestra como respuesta correcta y como pista. |
 | `Texto` | `varchar(100)` | único (`VerboId`, `lower("Texto")`) | Sin traducciones repetidas en el mismo verbo. |
+| `EsPrincipal` | `bool` | default `false`; índice único filtrado (`VerboId`) `WHERE "EsPrincipal"` | La traducción principal, que se muestra como respuesta correcta y como pista: una sola por verbo y, por defecto, la primera que se añade. El orden de las demás no importa. |
 
 **Imágenes de los verbos** — no se guardan en la base de datos.
 - Son ficheros que se almacenan en el servidor web (el frontal) y que los clientes descargan con llamadas
@@ -946,9 +946,9 @@ Propuesta esquemática de la API que necesitan las épicas, agrupada por entidad
 | | `/api/usuarios/{id}/password` | POST | Contraseña nueva | — (fija la contraseña) |
 | | `/api/usuarios/{id}/cambio-password` | POST | — | — (exige el cambio en el siguiente acceso) |
 | **Mi cuenta** (`MiCuentaController`, ya existe; E01-HU05, E08-HU01) — sesión de persona | `/api/mi-cuenta` | GET | — | Datos de la cuenta: nombre, correo, perfiles y curso activo como alumno (id y nombre, o ninguno), para llevarlo directamente a su curso |
-| **Verbos** (`VerbosController`; E02, E12) | `/api/verbos` | GET | Texto de búsqueda (formas y traducciones, sin acentos), situación (activos, desactivados, todos), solo sin imagen. Prof: solo activos | Lista ordenada por infinitivo: id, tres formas, primera traducción, si tiene imagen, situación; y el total |
-| | `/api/verbos/{id}` | GET — Adm, Prof | — | Ficha del verbo: tres formas (palabras y combinación), traducciones en orden, URL de la imagen, situación |
-| | `/api/verbos` | POST — Adm | Tres formas (una o dos palabras y combinación), traducciones en orden | Id del verbo creado |
+| **Verbos** (`VerbosController`; E02, E12) | `/api/verbos` | GET | Texto de búsqueda (formas y traducciones, sin acentos), situación (activos, desactivados, todos), solo sin imagen. Prof: solo activos | Lista ordenada por infinitivo: id, tres formas, traducción principal, si tiene imagen, situación; y el total |
+| | `/api/verbos/{id}` | GET — Adm, Prof | — | Ficha del verbo: tres formas (palabras y combinación), traducciones con la principal indicada, URL de la imagen, situación |
+| | `/api/verbos` | POST — Adm | Tres formas (una o dos palabras y combinación), traducciones con la principal indicada | Id del verbo creado |
 | | `/api/verbos/{id}` | PUT — Adm | Mismos datos que el alta | — (si cambian formas o traducciones, recalcula las notas de las pruebas, E12-HU10) |
 | | `/api/verbos/{id}/imagen` | PUT / DELETE — Adm | Fichero de imagen (multipart) / — | URL de la imagen nueva / — |
 | | `/api/verbos/{id}/uso` | GET — Adm | — | Cursos y rondas que incluyen el verbo (aviso antes de desactivarlo) |
@@ -973,7 +973,7 @@ Propuesta esquemática de la API que necesitan las épicas, agrupada por entidad
 | | `/api/rondas/{id}` | PUT — Prof | Nombre, fechas, máximo de verbos de la prueba | — |
 | | `/api/rondas/{id}/verbos` | PUT — Prof | Lista completa de ids de verbos y confirmación de borrar las pruebas | — (sube la versión de los verbos y borra las pruebas de la ronda) |
 | | `/api/rondas/{id}` | DELETE — Prof | — | — (solo sin prácticas ni pruebas) |
-| | `/api/rondas/{id}/tarjetas` | GET — Prof, Alum | — | Verbos de la ronda en orden alfabético, con las tres formas, la primera traducción y la URL de la imagen (E06-HU01) |
+| | `/api/rondas/{id}/tarjetas` | GET — Prof, Alum | — | Verbos de la ronda en orden alfabético, con las tres formas, la traducción principal y la URL de la imagen (E06-HU01) |
 | **Práctica** (`PracticasController`; E06, con la corrección de E05 y E09) — Alum | `/api/rondas/{id}/practica/siguiente` | GET | Pista elegida (forma, traducción o al azar) | Verbo siguiente al último practicado (vuelve al primero tras el último): id, campo de la pista y su texto, campos a completar, URL de la imagen, posición del verbo en la ronda y total de verbos de la ronda (para «Verbo 3 de 10») |
 | | `/api/rondas/{id}/practica` | POST | Id del verbo, campo de la pista, respuestas por campo | Corrección por campo (resultado, tipo de error, respuesta correcta) y número de prácticas del alumno en la ronda. Cuenta como práctica si hay alguna forma respondida |
 | **Prueba** (`PruebasController`; E07, con la corrección de E05 y E09) — Alum | `/api/rondas/{id}/pruebas` | POST | — | Prueba nueva (descarta la que hubiera en curso): id y verbos en orden aleatorio, con la pista de cada uno, los campos a completar y la URL de la imagen (si el verbo la tiene) |

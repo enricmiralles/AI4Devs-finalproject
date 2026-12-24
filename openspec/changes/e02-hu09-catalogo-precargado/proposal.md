@@ -12,7 +12,7 @@ leerlo.
 ## What Changes
 
 - **Catálogo de verbos** (R2, R3, R4, R7; RN1, RN3): cada verbo guarda sus tres formas (una palabra, dos obligatorias o dos
-  alternativas), sus traducciones en orden, su imagen opcional y si está activo, con las reglas que debe cumplir.
+  alternativas), sus traducciones con una marcada como principal, su imagen opcional y si está activo, con las reglas que debe cumplir.
 - **Consultas para las épicas que lo usan** (CA1, CA2, CA6, CA9): los verbos activos entre los que elige el profesor y los
   datos de unos verbos concretos, que necesitarán las rondas, la práctica y la corrección.
 - **Carga con la versión** (R1, R8; CA1, CA7): una migración de datos carga el catálogo una sola vez, al crear o actualizar la
@@ -39,9 +39,9 @@ Sin el listado no se cumplen R1 ni CA1, así que la historia no puede pasar a `I
 
 ## Impact
 
-- **Dominio y Shared**: agregado `Verbo` nuevo y tipo de forma verbal.
+- **Dominio y Shared**: agregado `Verbo` nuevo y las enumeraciones de sus formas.
 - **Aplicación y DTO**: repositorio de lectura, consulta de los verbos activos y sus DTO.
-- **Infraestructura**: en `DbContext`, dos tablas nuevas con su migración y otra migración con los datos del catálogo.
+- **Infraestructura**: en `DbContext`, tres tablas nuevas con su migración y otra migración con los datos del catálogo.
 - **Host**: carpeta de imágenes en los ficheros estáticos.
 - **Idioma**: claves de error de las reglas del verbo (es, ca).
 - **API y cliente**: sin cambios; no se sube la versión del cliente.

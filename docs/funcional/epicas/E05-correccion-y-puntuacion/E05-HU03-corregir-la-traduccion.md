@@ -32,7 +32,7 @@ la respuesta entera y no se aplica la proporción de las palabras de E05-HU02.
 | R3 | Se compara la respuesta entera con cada traducción. Si el alumno escribe varias traducciones (p. ej. «coger, agafar»), la respuesta no coincide con ninguna y vale 0. |
 | R4 | Una respuesta en blanco vale 0 y se indica que no se ha respondido. |
 | R5 | Una respuesta que no coincide con ninguna traducción vale 0 y se indica que es incorrecta. |
-| R6 | Si la respuesta es correcta, se muestra como respuesta correcta la traducción del catálogo con la que coincide. Si no lo es, se muestra la primera traducción del catálogo. |
+| R6 | Si la respuesta es correcta, se muestra como respuesta correcta la traducción del catálogo con la que coincide. Si no lo es, se muestra la traducción principal del catálogo. |
 
 ## Reglas de negocio
 
@@ -65,7 +65,7 @@ la respuesta entera y no se aplica la proporción de las palabras de E05-HU02.
 
 ### CA4: Traducción incorrecta
 
-- **Dado** el verbo *take*, con las traducciones «coger» y «agafar», en este orden
+- **Dado** el verbo *take*, con las traducciones «coger» (la principal) y «agafar»
 - **Cuando** respondo «comer»
 - **Entonces** la traducción es incorrecta, vale 0 y veo «coger» como respuesta correcta
 
@@ -85,7 +85,7 @@ la respuesta entera y no se aplica la proporción de las palabras de E05-HU02.
 
 - **Dado** el verbo *take*
 - **Cuando** dejo la traducción en blanco
-- **Entonces** se indica que no he respondido, vale 0 y veo la primera traducción del catálogo
+- **Entonces** se indica que no he respondido, vale 0 y veo la traducción principal del catálogo
 
 ## Fuera de alcance
 
@@ -111,3 +111,4 @@ la respuesta entera y no se aplica la proporción de las palabras de E05-HU02.
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU02) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-24 | Las traducciones no tienen orden: una es la principal, la que se muestra (R6, CA4, CA7) | Enric Miralles (redacción asistida por IA) |

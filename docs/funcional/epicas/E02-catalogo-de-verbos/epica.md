@@ -28,13 +28,13 @@ En esta primera fase el catálogo es fijo y llega precargado: la plataforma solo
 
 - Cada verbo tiene su infinitivo, su pasado simple, su participio, una o varias traducciones válidas y, opcionalmente,
   una imagen de uso libre. Un verbo sin imagen se puede usar en las rondas.
-- La primera traducción es la que se muestra como respuesta correcta; se acepta cualquiera de ellas. No se indica a
-  qué idioma pertenece cada una.
+- Cada verbo tiene una sola traducción principal, que es la que se muestra como respuesta correcta; se acepta cualquiera
+  de ellas. El orden de las demás no importa y no se indica a qué idioma pertenece cada una.
 - Una forma puede tener dos palabras que hay que dar las dos (p. ej. *was / were*), o dos alternativas de las que vale
   cualquiera (p. ej. *learnt / learned*), marcadas como opcionales. Como máximo, dos.
 - No puede haber dos verbos con el mismo infinitivo.
 - Una instalación nueva trae el catálogo precargado con las formas y las traducciones en castellano y catalán (la
-  castellana primero) y las imágenes de los verbos que la tienen, que trae la propia versión asociadas a cada verbo.
+  castellana, como principal) y las imágenes de los verbos que la tienen, que trae la propia versión asociadas a cada verbo.
   Todos sus verbos están activos.
 - Las demás épicas usan el catálogo: los profesores eligen los verbos de las rondas (E04), la corrección los compara con
   las respuestas (E05) y los alumnos los ven en la práctica, en la prueba y en el historial (E06 a E08).
