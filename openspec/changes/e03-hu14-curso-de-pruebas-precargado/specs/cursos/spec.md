@@ -8,13 +8,13 @@ mientras no hay gestión de cursos. Origen: E03-HU14.
 ## ADDED Requirements
 
 ### Requirement: Curso de pruebas en una instalación nueva
-Una instalación nueva SHALL tener un único curso, activo, llamado «Curso de pruebas», con un único alumno, sin más
-intervención que la configuración de la instalación (R1).
+Una instalación nueva SHALL tener un único curso, activo, llamado «Curso de pruebas», cuyos alumnos son la cuenta administradora
+inicial y los alumnos de pruebas de la configuración, sin más intervención que esa configuración (R1).
 
 #### Scenario: CA1 Curso de una instalación nueva
-- **GIVEN** una instalación nueva de la plataforma
+- **GIVEN** una instalación nueva con dos alumnos de pruebas en la configuración
 - **WHEN** se consultan los cursos de la cuenta administradora inicial como profesor
-- **THEN** hay un único curso, «Curso de pruebas», activo y con un único alumno
+- **THEN** hay un único curso, «Curso de pruebas», activo y con tres alumnos: ella misma y los dos de la configuración
 
 ### Requirement: Profesor del curso de pruebas
 El profesor del curso de pruebas SHALL ser la cuenta administradora inicial, que SHALL recibir también el perfil de profesor al
@@ -25,43 +25,71 @@ crearse el curso y conservar el de administrador (R2).
 - **WHEN** la cuenta administradora inicial entra
 - **THEN** tiene los perfiles de administrador y de profesor
 
-### Requirement: Alumno de pruebas
-El alumno de pruebas SHALL ser una cuenta local, activa y con el correo confirmado, sin ningún perfil, cuyo curso activo es el
-curso de pruebas (R3, RN1). SHALL entrar con el usuario y la contraseña indicados en la configuración, sin tener que cambiarla
-(R6).
+### Requirement: El profesor es también alumno del curso de pruebas
+La cuenta administradora inicial SHALL ser también alumna del curso de pruebas, que es su curso activo (R2).
 
-#### Scenario: CA2 El alumno de pruebas entra
-- **GIVEN** una instalación nueva
-- **WHEN** el alumno de pruebas inicia sesión con el usuario y la contraseña de la configuración
+#### Scenario: CA1 Profesora y alumna
+- **GIVEN** una instalación nueva de la plataforma
+- **WHEN** se consulta el curso activo de la cuenta administradora inicial como alumna
+- **THEN** es el curso de pruebas, del que es también profesora
+
+### Requirement: Alumnos de pruebas de la configuración
+Cada alumno de pruebas de la configuración SHALL ser una cuenta local, activa y con el correo confirmado, sin ningún perfil, cuyo
+curso activo es el curso de pruebas (R3, RN1). SHALL entrar con su usuario y su contraseña de la configuración, sin tener que
+cambiarla (R6).
+
+#### Scenario: CA2 Los alumnos de pruebas entran
+- **GIVEN** una instalación nueva con dos alumnos de pruebas en la configuración
+- **WHEN** cualquiera de ellos inicia sesión con su usuario y su contraseña de la configuración
 - **THEN** entra en la plataforma, no tiene ningún perfil y su curso activo es el curso de pruebas
 
-#### Scenario: RN1 Cuenta como cualquier otra
+#### Scenario: RN1 Cuentas como cualquier otra
 - **GIVEN** una instalación nueva
 - **WHEN** el administrador consulta las cuentas
-- **THEN** la del alumno de pruebas aparece y se puede gestionar como las demás
+- **THEN** las de los alumnos de pruebas aparecen y se pueden gestionar como las demás
 
-### Requirement: Configuración del alumno de pruebas
-La plataforma SHALL NOT arrancar si falta el usuario o la contraseña del alumno de pruebas, o si su usuario es el de la cuenta
-administradora inicial, y SHALL indicar qué hay que corregir (R3, R6).
+### Requirement: Configuración de los alumnos de pruebas
+La plataforma SHALL NOT arrancar sin una lista válida de uno o más alumnos de pruebas, con usuario, contraseña y nombre, y con
+usuarios distintos entre sí y del de la cuenta administradora inicial (R6). SHALL indicar qué hay que corregir sin mostrar ninguna
+contraseña.
 
-#### Scenario: R6 Falta un valor
-- **GIVEN** una configuración sin la contraseña del alumno de pruebas
+#### Scenario: R6 Sin alumnos
+- **GIVEN** una configuración sin la lista de alumnos de pruebas, o con la lista vacía o mal escrita
 - **WHEN** arranca la plataforma
-- **THEN** no arranca e indica el valor que falta
+- **THEN** no arranca e indica que la lista falta o no es válida
 
-#### Scenario: R3 Mismo usuario que la cuenta administradora
-- **GIVEN** una configuración en la que el alumno de pruebas y la cuenta administradora inicial tienen el mismo usuario
+#### Scenario: R6 Alumno incompleto
+- **GIVEN** una lista cuyo segundo alumno no tiene contraseña
 - **WHEN** arranca la plataforma
-- **THEN** no arranca e indica que tienen que ser distintos
+- **THEN** no arranca e indica qué alumno y qué dato falta
 
-### Requirement: La precarga ocurre una sola vez
-Si ya existe algún curso, un arranque SHALL NOT crear ni modificar cursos, alumnos, cuentas ni perfiles, aunque la configuración
-del alumno de pruebas haya cambiado (RN1, RN3).
+#### Scenario: R6 Usuario repetido
+- **GIVEN** una lista en la que dos alumnos tienen el mismo usuario, o uno tiene el de la cuenta administradora inicial
+- **WHEN** arranca la plataforma
+- **THEN** no arranca e indica que los usuarios tienen que ser distintos
 
-#### Scenario: Reinicio sin cambios
-- **GIVEN** una instalación con el curso de pruebas, cuyo alumno ha cambiado su contraseña
-- **WHEN** la plataforma se reinicia
-- **THEN** sigue habiendo un único curso con el mismo alumno, que entra con su contraseña nueva
+### Requirement: Alumnos añadidos después a la configuración
+Al arrancar con el curso de pruebas ya creado, la plataforma SHALL crear y añadir al curso los alumnos de la configuración que no
+hayan estado nunca en él (R7).
+
+#### Scenario: CA4 Alumno nuevo en la lista
+- **GIVEN** una instalación con el curso de pruebas ya creado
+- **WHEN** se añade un alumno a la lista de la configuración y la plataforma se reinicia
+- **THEN** el alumno nuevo puede entrar y está en el curso, y los demás alumnos siguen igual
+
+### Requirement: Un reinicio no modifica lo que ya existe
+Con el curso de pruebas ya creado, un arranque SHALL NOT modificar ni quitar a los alumnos que ya están en él, aunque cambien o
+desaparezcan de la configuración, ni cambiar los perfiles de ninguna cuenta (R7, RN3).
+
+#### Scenario: R7 Datos cambiados en la lista
+- **GIVEN** un alumno de pruebas que ha cambiado su contraseña
+- **WHEN** la plataforma se reinicia, con la misma contraseña inicial u otra distinta en la configuración
+- **THEN** el alumno sigue en el curso y entra con la contraseña que eligió
+
+#### Scenario: R7 Alumno retirado de la lista
+- **GIVEN** un alumno de pruebas que está en el curso
+- **WHEN** se quita de la lista de la configuración y la plataforma se reinicia
+- **THEN** sigue en el curso y puede entrar
 
 #### Scenario: RN3 Perfil de profesor retirado
 - **GIVEN** que a la cuenta administradora inicial se le ha quitado el perfil de profesor
@@ -70,17 +98,18 @@ del alumno de pruebas haya cambiado (RN1, RN3).
 
 ### Requirement: Instalación existente sin cursos
 Una instalación que se actualiza y no tiene ningún curso SHALL recibir el curso de pruebas igual que una nueva. Si ya existe una
-cuenta con el usuario configurado para el alumno, SHALL usarse sin modificar sus datos, su contraseña ni sus perfiles.
+cuenta con el usuario de un alumno de la configuración, SHALL añadirse al curso sin modificar sus datos, su contraseña ni sus
+perfiles.
 
 #### Scenario: Actualización
 - **GIVEN** una instalación en uso, sin cursos
 - **WHEN** arranca con esta versión
-- **THEN** tiene el curso de pruebas con su alumno y las demás cuentas no cambian
+- **THEN** tiene el curso de pruebas con sus alumnos y las demás cuentas no cambian
 
-#### Scenario: La cuenta del alumno ya existe
-- **GIVEN** una instalación sin cursos con una cuenta cuyo usuario es el configurado para el alumno de pruebas
+#### Scenario: La cuenta de un alumno ya existe
+- **GIVEN** una instalación sin cursos con una cuenta cuyo usuario es el de un alumno de la configuración
 - **WHEN** arranca con esta versión
-- **THEN** esa cuenta es la alumna del curso y conserva sus datos, su contraseña y sus perfiles
+- **THEN** esa cuenta está en el curso como alumna y conserva sus datos, su contraseña y sus perfiles
 
 ### Requirement: Cada profesor ve solo sus cursos y sus alumnos
 Los cursos que se obtienen para un profesor SHALL ser solo aquellos de los que es profesor, con sus alumnos (RN2).
@@ -88,7 +117,7 @@ Los cursos que se obtienen para un profesor SHALL ser solo aquellos de los que e
 #### Scenario: RN2 Otro profesor
 - **GIVEN** una cuenta con el perfil de profesor que no es la profesora del curso de pruebas
 - **WHEN** se consultan sus cursos
-- **THEN** no obtiene el curso de pruebas ni su alumno
+- **THEN** no obtiene el curso de pruebas ni sus alumnos
 
 ### Requirement: Sin gestión de cursos
 La plataforma SHALL NOT ofrecer ninguna acción para crear, cambiar, finalizar, reabrir o borrar cursos, ni para añadir, dar de

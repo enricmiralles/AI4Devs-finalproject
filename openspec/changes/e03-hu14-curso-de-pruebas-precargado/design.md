@@ -28,7 +28,8 @@ Reglas de código aplicables: [backend.md](../../../docs/dev-standards/backend.m
 1. **Agregado `Curso`** (`Domain/Cursos`, `IAggregateRoot<int>`), según el modelo de datos del readme.
    - `Curso(nombre, profesorId, fechaCreacion)` recorta el nombre y exige de 1 a 100 caracteres (`CursoNombreNoValido`); nace sin
      finalizar. `NombreNormalizado` es el nombre recortado y en minúsculas invariantes (E13-HU01 RN3).
-   - `AnadirAlumno(alumnoId, fechaAlta)` crea el `CursoAlumno`, entidad del agregado; rechaza a quien ya está (`CursoAlumnoRepetido`).
+   - `AnadirAlumno(alumnoId, fechaAlta)` crea el `CursoAlumno`, entidad del agregado; rechaza a quien ya está (`CursoAlumnoRepetido`)
+     y admite al propio profesor.
    - Las fechas son UTC y las informa quien llama. `ProfesorId` y `AlumnoId` son ids, sin navegación a `Usuario`.
    - La regla «un solo curso activo por alumno» afecta a varios cursos y llega con E13-HU03: con un único curso no se puede
      incumplir.
@@ -40,26 +41,42 @@ Reglas de código aplicables: [backend.md](../../../docs/dev-standards/backend.m
    - Únicos (`ProfesorId`, `NombreNormalizado`) y (`CursoId`, `AlumnoId`); índice en `AlumnoId` con filtro `"FechaBaja" IS NULL`.
 3. **Precarga en el arranque, no en una migración.** `CursoPruebasSeed` (host, junto a `OpenIddctWorker`), llamado al final de su
    seed, cuando ya existen los roles y la cuenta administradora.
-   - Una migración de datos, como la del catálogo, no sirve: el correo y la contraseña salen de la configuración, el hash lo
+   - Una migración de datos, como la del catálogo, no sirve: los alumnos salen de la configuración, el hash de la contraseña lo
      genera Identity y las migraciones se aplican antes de que exista la cuenta administradora.
-   - Si existe algún curso, termina sin leer ni escribir nada más. El curso es la marca de «ya precargado»: así no se devuelve el
-     perfil de profesor retirado (RN3) ni se rehace la cuenta.
-   - Si no existe: da el rol `Profesor` a la cuenta administradora si no lo tiene, busca o crea la cuenta del alumno y, por último,
-     guarda el curso con su alumno en un solo `SaveChanges`. Todo va en una transacción de `DbContext` (`UserManager` usa la misma
-     instancia): un fallo no deja nada a medias, impide arrancar con el detalle y el siguiente arranque lo reintenta.
+   - **Sin ningún curso:** da el rol `Profesor` a la cuenta administradora si no lo tiene y crea el curso con ella como profesora y
+     como alumna (E13-HU03 RN2 lo admite).
+   - **Con cursos:** busca el de la cuenta administradora con el nombre «Curso de pruebas»; si no está (E13 podrá renombrarlo o
+     pasarlo a otro profesor), termina sin hacer nada. Los perfiles no se tocan nunca más (RN3).
+   - **En ambos casos**, por cada alumno de la lista: busca la cuenta por su usuario y, si no existe, la crea; si no tiene ninguna
+     fila en el curso, lo añade. Una fila con `FechaBaja` cuenta como existente: una baja de E13 no se deshace al reiniciar.
+     Nunca modifica una cuenta existente ni quita a nadie (R7).
+   - Todo va en una transacción de `DbContext` (`UserManager` usa la misma instancia): un fallo no deja nada a medias, impide
+     arrancar con el detalle y el siguiente arranque lo reintenta.
    - Usa `UserManager` directamente, como el resto de `OpenIddctWorker`: `CrearUsuarioCommand` exige una sesión de administrador y
      envía correos.
-4. **Cuenta del alumno.** `UserName` y `Email` recortados y en minúsculas; nombre «Alumno» y apellidos «de pruebas»; `EmailConfirmed`,
-   porque la dirección es ficticia y no recibiría la confirmación; `DebeCambiarPassword = false` (R6); sin roles. La contraseña
-   cumple la política de Identity o la aplicación no arranca. Una cuenta que ya exista con ese correo se añade sin modificarla.
-5. **Configuración.** `Autenticacion:UsuarioAlumnoPruebas` y `Autenticacion:PasswordUsuarioAlumnoPruebas`, junto a las de la cuenta
-   administradora y con su mismo tratamiento: vacías en `appsettings.json`, en User Secrets o `.env`, y obligatorias en
-   `ComprobarConfiguracionObligatoria`, que además rechaza un usuario igual a `UsuarioAdmin` (sin espacios ni mayúsculas).
-   - Se exigen siempre, también con el curso ya creado, porque la comprobación se hace antes de acceder a la BD, igual que las de
-     la cuenta administradora.
-   - Alternativas descartadas: una contraseña en el código (el repositorio es público) y no crear el alumno si faltan los valores,
-     que dejaría la instalación sin cumplir R1 sin que nadie lo notara.
-   - `.env.example` propone un correo de `example.com`, dominio reservado que no pertenece a nadie.
+   - Alternativa descartada: usar la lista solo al crear el curso. Hasta E13 no habría forma de añadir alumnos sin una BD nueva
+     (decisión del usuario).
+4. **Cuentas de los alumnos.** `UserName` y `Email` recortados y en minúsculas; nombre y apellidos de la lista; `EmailConfirmed`,
+   porque las direcciones son ficticias y no recibirían la confirmación; `DebeCambiarPassword = false` (R6); sin roles. La
+   contraseña cumple la política de Identity o la aplicación no arranca, con un mensaje que indica el alumno y no la contraseña.
+5. **Configuración.** Una sola clave, `Autenticacion:AlumnosPruebas`, con la lista serializada en JSON (decisión del usuario):
+
+   ```
+   Autenticacion__AlumnosPruebas=[{"Email":"alumno1@example.com","Password":"...","Nombre":"Alumno 1","Apellidos":"de pruebas"},{"Email":"alumno2@example.com","Password":"...","Nombre":"Alumno 2"}]
+   ```
+
+   - Es sensible: vacía en `appsettings.json` y con valor en User Secrets o `.env`.
+   - `AlumnosPruebasConfiguracion` (host) la lee con `System.Text.Json` y devuelve los alumnos o los errores. La usan
+     `ComprobarConfiguracionObligatoria` y el seed, para que haya una sola interpretación.
+   - No se arranca si falta, no es un JSON válido, está vacía, un alumno no tiene `Email`, `Password` o `Nombre` (`Apellidos` es
+     opcional), un correo se repite o es el de `UsuarioAdmin` (sin espacios ni mayúsculas). Los mensajes indican la posición del
+     alumno y el campo, nunca el contenido de la lista. Se comprueba en todos los arranques, antes de acceder a la BD.
+   - En `.env` va en una línea y sin comillas alrededor. Comprobado con `docker compose config`: las comillas del JSON se conservan,
+     pero Compose interpola `$`, así que una contraseña de la lista no debe llevarlo. `FicheroEnvTests` corta por el primer `=`, y
+     el valor le llega entero.
+   - Alternativas descartadas: una clave por dato y alumno (`AlumnosPruebas__0__Email`...), más larga de mantener en `.env`;
+     contraseñas en el código (el repositorio es público), y arrancar sin la lista, que incumpliría R1 sin que nadie lo notara.
+   - Los ejemplos usan `example.com`, dominio reservado que no pertenece a nadie.
 6. **Lectura.** `IRepositoryCurso` (`Application/Cursos/IRepositories`), sin seguimiento de cambios:
    - `ListarPorProfesorAsync(profesorId)`: solo sus cursos, con sus alumnos (RN2; la usará E04-HU01).
    - `ObtenerActivoDeAlumnoAsync(alumnoId)`: el curso sin finalizar en el que está y no es baja, o `null` (la usará E08-HU01).
@@ -72,19 +89,21 @@ No se propone ningún ADR: la decisión de negocio ya está en ADR-N-0026 y las 
 
 ## Risks / Trade-offs
 
-- [Un despliegue o un equipo de desarrollo sin las claves nuevas deja de arrancar] → El mensaje de arranque las nombra; se
-  documentan en `.env.example` y `AGENTS.md` y se avisa en el PR.
-- [En producción queda una cuenta de pruebas con una contraseña compartida] → No tiene ningún perfil, la contraseña es un secreto
-  de cada instalación y el administrador puede cambiarla o desactivar la cuenta (RN1).
-- [Cambiar la contraseña en la configuración después de la precarga no tiene efecto] → Igual que la cuenta administradora; se
+- [Un despliegue o un equipo de desarrollo sin la clave nueva deja de arrancar] → El mensaje de arranque la nombra; se
+  documenta en `.env.example` y `AGENTS.md` y se avisa en el PR.
+- [En producción quedan cuentas de pruebas con contraseñas conocidas por quien configura] → No tienen ningún perfil, las
+  contraseñas son un secreto de cada instalación y el administrador puede cambiarlas o desactivar las cuentas (RN1).
+- [Cambiar los datos o la contraseña de un alumno en la lista después de crearlo no tiene efecto] → Igual que la cuenta administradora; se
   indica en el comentario de `.env.example`.
-- [Dos instancias arrancan a la vez con la BD vacía] → El índice único de `Cursos` impide el duplicado: la segunda falla y, al
-  reiniciarse, encuentra el curso.
+- [El administrador cambia el correo de un alumno de pruebas y la lista conserva el antiguo: el siguiente arranque crea otra cuenta
+  con él] → Hay que cambiarlo también en la lista; se indica en `.env.example`.
+- [Dos instancias arrancan a la vez con la BD vacía] → El índice único de `Cursos` y el de `CursoAlumnos` impiden los duplicados: la segunda
+  falla y, al reiniciarse, encuentra el curso.
 - [Los tests que quitan perfiles a la cuenta inicial afectan a los del curso en la BD compartida] → Ese test le devuelve los dos
   perfiles al terminar, y los de la precarga desde cero usan una BD propia.
 
 ## Migration Plan
 
-1. Informar las dos claves nuevas en cada entorno (`.env`, User Secrets, `.env.tests`) antes de desplegar.
+1. Informar la clave nueva en cada entorno (`.env`, User Secrets, `.env.tests`) antes de desplegar.
 2. Al arrancar se aplica la migración de las tablas y después la precarga, en una BD nueva o en una existente.
-3. Rollback: la versión anterior ignora las tablas y las claves nuevas; la cuenta del alumno y el perfil de profesor permanecen.
+3. Rollback: la versión anterior ignora las tablas y la clave nuevas; las cuentas de los alumnos y el perfil de profesor permanecen.

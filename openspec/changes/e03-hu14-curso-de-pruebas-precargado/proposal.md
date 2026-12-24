@@ -5,7 +5,7 @@
 
 ## Why
 
-Las rondas, la práctica, la prueba y el seguimiento (E04 a E08) necesitan un curso con un profesor y un alumno, y la
+Las rondas, la práctica, la prueba y el seguimiento (E04 a E08) necesitan un curso con un profesor y alumnos, y la
 plataforma todavía no tiene cursos. Su gestión se aplaza a E13 (ADR-N-0026), así que en la primera fase el curso llega con la
 propia versión.
 
@@ -14,16 +14,19 @@ propia versión.
 - **Cursos y sus alumnos** (R3, RN2): la plataforma guarda los cursos, con su profesor, y qué alumnos están en cada uno.
 - **Curso de pruebas** (R1, R2; CA1): al arrancar una instalación sin ningún curso se crea «Curso de pruebas», activo. Su
   profesor es la cuenta administradora inicial, que recibe el perfil de profesor.
-- **Alumno de pruebas** (R1, R3, R6; CA2): se crea una única cuenta, sin perfiles, con el usuario y la contraseña de la
-  configuración, y se añade al curso.
-- **Una sola vez** (RN1, RN3): con el curso ya creado, los arranques siguientes no cambian el curso, las cuentas ni sus perfiles.
-- **BREAKING (despliegue)**: la configuración exige dos valores nuevos, el usuario y la contraseña del alumno de pruebas; sin
-  ellos la aplicación no arranca.
+  Es también alumna del curso.
+- **Alumnos de pruebas** (R1, R3, R6; CA2): se crean las cuentas, sin perfiles, de la lista de la configuración y se añaden al
+  curso.
+- **Lista ampliable** (R7; CA4): cada arranque añade al curso los alumnos de la lista que falten, sin modificar ni quitar a los que
+  ya están. Tampoco se devuelve un perfil retirado (RN3).
+- **BREAKING (despliegue)**: la configuración exige un valor nuevo, la lista de alumnos de pruebas; sin ella la aplicación no
+  arranca.
 
 ## Capabilities
 
 ### New Capabilities
-- `cursos`: qué es un curso, quién es su profesor y quiénes sus alumnos, y el curso de pruebas con el que nace una instalación.
+- `cursos`: qué es un curso, quién es su profesor y quiénes sus alumnos, y el curso de pruebas con el que nace una instalación,
+  con los alumnos de su configuración.
 
 ### Modified Capabilities
 - Ninguna. Que se pueda quitar un perfil al administrador inicial y que no se le devuelva al reiniciar ya es compatible con
@@ -34,8 +37,8 @@ propia versión.
 - **Dominio**: agregado `Curso` nuevo.
 - **Aplicación e infraestructura**: repositorio de cursos y, en `DbContext`, dos tablas nuevas con su migración.
 - **Host**: precarga en el arranque y comprobación de la configuración obligatoria.
-- **Configuración**: dos claves nuevas en `appsettings.json` (vacías), `.env.example` y `.env.tests.example`. Cada persona del
-  equipo y cada despliegue tiene que informarlas.
+- **Configuración**: una clave nueva en `appsettings.json` (vacía), `.env.example` y `.env.tests.example`, con la lista en JSON. Cada
+  persona del equipo y cada despliegue tiene que informarla.
 - **Idioma**: claves de error de las reglas del curso (es, ca).
 - **API y cliente**: sin cambios; no se sube la versión del cliente.
 - **Tests**: unit de Domain e integración.
@@ -45,14 +48,12 @@ propia versión.
 
 De la historia:
 - La comprobación en pantalla de CA1 (preparar rondas, E04-HU01) y de CA2 (entrar directamente en el curso, E08-HU01), y de R4
-  (rondas y resultados, E04 y E08). Aquí se garantizan el perfil, el curso, la cuenta y la pertenencia.
-- RN4 (conservar el curso y el alumno al llegar E13): no requiere nada en este cambio; lo cumple E13.
+  (rondas y resultados, E04 y E08). Aquí se garantizan el perfil, el curso, las cuentas y la pertenencia.
+- RN4 (conservar el curso y los alumnos al llegar E13): no requiere nada en este cambio; lo cumple E13.
 
 Además: pantallas, endpoints y servicios del cliente de cursos (los añade la primera historia que los use) y toda la gestión de
 cursos (E13), incluidas las reglas de baja, finalización y nombre repetido.
 
 ### Punto pendiente en la documentación funcional
 
-La historia pasa a tener un único alumno de pruebas, pero el PRD (4.1, Cursos) todavía habla de «un conjunto de alumnos de
-pruebas». Su corrección la decide el responsable de producto. La historia conserva abierta la duda de si el alumno del piloto
-usará esta cuenta; no afecta a este cambio.
+La historia conserva abierta la duda de si el alumno del piloto usará una de las cuentas de pruebas; no afecta a este cambio.
