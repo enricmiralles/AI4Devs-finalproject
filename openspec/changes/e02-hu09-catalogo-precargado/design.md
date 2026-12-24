@@ -62,7 +62,7 @@ código de carga en el arranque.
    catálogo en SQL (`migrationBuilder.Sql`). EF la aplica una sola vez: después, la base de datos ya está inicializada y los
    arranques no cargan ni comprueban nada.
    - Inserta los verbos sin indicar `Id` (lo asigna la secuencia, que queda bien para las altas de E12) y las traducciones
-     con `EsPrincipal = true` solo en la castellana que se muestra. `FechaModificacion` es la de la precarga y `ModificadoPor`,
+     con `EsPrincipal = true` solo en la primera del listado aportado. `FechaModificacion` es la de la precarga y `ModificadoPor`,
      `null`. `Down` borra los verbos insertados.
    - Va en una transacción: si un dato incumple un índice, no se guarda nada y la app no arranca.
    - No sobrescribe nada más adelante, así que ya cumple lo que E12-HU01 R10 pedirá sobre los cambios del administrador.

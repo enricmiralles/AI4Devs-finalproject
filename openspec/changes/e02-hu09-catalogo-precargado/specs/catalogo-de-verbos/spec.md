@@ -32,10 +32,10 @@ obligatorias o dos alternativas de las que vale cualquiera, y SHALL indicar cuá
 
 ### Requirement: Traducciones del verbo
 Cada verbo precargado SHALL tener traducciones en castellano y en catalán (R2). Cada verbo SHALL tener una sola traducción
-principal, que en la precarga es la castellana (R7); el orden de las demás no significa nada. El catálogo SHALL NOT indicar el
+principal, que en la precarga es la primera del listado aportado (R7); el orden de las demás no significa nada. El catálogo SHALL NOT indicar el
 idioma de cada traducción (RN3).
 
-#### Scenario: CA6 Traducción principal en castellano
+#### Scenario: CA6 Traducción principal de la precarga
 - **GIVEN** una instalación nueva
 - **WHEN** se consulta el verbo *swim*
 - **THEN** «nadar» es su traducción principal y las demás no lo son

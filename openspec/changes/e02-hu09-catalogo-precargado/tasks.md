@@ -5,7 +5,7 @@ Historia: E02-HU09. Reglas: [backend.md](../../../docs/dev-standards/backend.md)
 [AGENTS.md](../../../AGENTS.md). Los cambios en `docs/` y `AGENTS.md` se proponen y se aplican con la confirmación del usuario.
 La API no cambia: no se sube `VersionCliente.Actual` ni `Version`.
 
-Las tareas 4.1 y 5.2 están **bloqueadas** hasta que el responsable de producto aporte el listado y las imágenes (RN2).
+La tarea 5.2 está **bloqueada** hasta que el responsable de producto aporte las imágenes (RN2).
 
 ## 1. Dominio (AGENTS.md "Arquitectura", localizacion.md "Recursos y claves")
 
@@ -26,17 +26,17 @@ Las tareas 4.1 y 5.2 están **bloqueadas** hasta que el responsable de producto 
 
 ## 4. Seed de carga del catálogo (backend.md "EF Core", tests.md)
 
-- [ ] 4.1 **Bloqueada (listado del responsable de producto).** Migración de datos `CargaInicialCatalogoVerbos` (decisión 3): verbos con sus formas de dos palabras indicadas y traducciones en castellano y catalán, la castellana marcada como principal (`EsPrincipal`). Verificación: test de integración `Verbos/CatalogoPrecargadoTests` sobre la BD recién migrada — están todos los verbos del listado y activos (CA1), *be* y *learn* (CA2), *swim* con «nadar» como principal (CA6), exactamente una principal por verbo (R7), y cada verbo se reconstruye con el constructor de `Verbo` sin errores (RN1); la app arranca dos veces sobre la misma BD y el catálogo no cambia (R8); revisión del listado cargado por el responsable de producto (RN2).
+- [ ] 4.1 Migración de datos `CargaInicialCatalogoVerbos` (decisión 3): verbos con sus formas de dos palabras indicadas y traducciones en castellano y catalán, la primera del listado marcada como principal (`EsPrincipal`). Verificación: test de integración `Verbos/CatalogoPrecargadoTests` sobre la BD recién migrada — están todos los verbos del listado y activos (CA1), *be* y *learn* (CA2), *swim* con «nadar» como principal (CA6), exactamente una principal por verbo (R7), y cada verbo se reconstruye con el constructor de `Verbo` sin errores (RN1); la app arranca dos veces sobre la misma BD y el catálogo no cambia (R8); revisión del listado cargado por el responsable de producto (RN2).
 - [x] 4.2 Proponer al usuario el cambio de `backend.md`: el catálogo se carga y se corrige con migraciones de datos, nunca editando una ya publicada (decisiones 3 y 4). Verificación: diff aprobado por el usuario. Resultado: el usuario decide no incluirlo en `backend.md`; la regla queda en las decisiones 3 y 4 del diseño.
 
 ## 5. Imágenes (design, decisión 6)
 
 - [x] 5.1 Carpeta `wwwroot/imagenes/verbos` y test de integración `Verbos/ImagenesCatalogoTests`: cada `Imagen` de la tabla existe, es PNG y cumple los límites (800 px de lado mayor, 200 KB), y no hay ficheros sin verbo. Verificación: el test pasa sin imágenes y falla al añadir un fichero sin verbo.
-- [ ] 5.2 **Bloqueada (imágenes del responsable de producto; requiere 4.1).** Incorporar los PNG e informar `Imagen`: en la migración de 4.1 si todavía no se ha integrado en `main`; si no, en una migración de datos nueva. Verificación: `ImagenesCatalogoTests` en verde; con la app en marcha, la ruta de una imagen responde 200 sin sesión y un verbo sin imagen se obtiene con `Imagen = null` (CA9).
+- [ ] 5.2 **Bloqueada (imágenes del responsable de producto; requiere 4.1, ya hecha).** Incorporar los PNG e informar `Imagen`: en la migración de 4.1 si todavía no se ha integrado en `main`; si no, en una migración de datos nueva. Verificación: `ImagenesCatalogoTests` en verde; con la app en marcha, la ruta de una imagen responde 200 sin sesión y un verbo sin imagen se obtiene con `Imagen = null` (CA9).
 
 ## 6. Comprobación de conjunto
 
-- [ ] 6.1 Suites completas: `dotnet test IrregularVerbs.slnx --filter "Category!=Integration&Category!=E2E"` (incluye `ReferenciasProyectosTests`) y `dotnet test tests/IntegrationTests/Tests.IrregularVerbs.IntegrationTests` en verde.
+- [x] 6.1 Suites completas: `dotnet test IrregularVerbs.slnx --filter "Category!=Integration&Category!=E2E"` (incluye `ReferenciasProyectosTests`) y `dotnet test tests/IntegrationTests/Tests.IrregularVerbs.IntegrationTests` en verde.
 
 ## Workflow follow-up
 

@@ -33,8 +33,8 @@ En esta primera fase el catálogo es fijo y llega precargado: la plataforma solo
 - Una forma puede tener dos palabras que hay que dar las dos (p. ej. *was / were*), o dos alternativas de las que vale
   cualquiera (p. ej. *learnt / learned*), marcadas como opcionales. Como máximo, dos.
 - No puede haber dos verbos con el mismo infinitivo.
-- Una instalación nueva trae el catálogo precargado con las formas y las traducciones en castellano y catalán (la
-  castellana, como principal) y las imágenes de los verbos que la tienen, que trae la propia versión asociadas a cada verbo.
+- Una instalación nueva trae el catálogo precargado con las formas y las traducciones en castellano y catalán (como
+  principal, la primera del listado) y las imágenes de los verbos que la tienen, que trae la propia versión asociadas a cada verbo.
   Todos sus verbos están activos.
 - Las demás épicas usan el catálogo: los profesores eligen los verbos de las rondas (E04), la corrección los compara con
   las respuestas (E05) y los alumnos los ven en la práctica, en la prueba y en el historial (E06 a E08).
