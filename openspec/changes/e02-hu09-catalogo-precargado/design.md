@@ -71,8 +71,7 @@ código de carga en el arranque.
 4. **Correcciones con otra migración de datos (R8, CA7).** Una migración ya publicada no se edita. Una corrección es una migración
    nueva que hace `UPDATE` del verbo, localizado por su infinitivo actual: el `Id` no cambia, tampoco al corregir el
    infinitivo, y las rondas lo ven corregido. Solo toca las tres tablas del catálogo (CA8). Para
-   cambiar la principal, primero desmarca la anterior y después marca la nueva, por el índice filtrado. La regla se documenta en
-   `backend.md`.
+   cambiar la principal, primero desmarca la anterior y después marca la nueva, por el índice filtrado.
 5. **Consultas.**
    - `IRepositoryVerbo` (`Application/Verbos/IRepositories`): `ListarActivosAsync` (orden alfabético del infinitivo) y
      `ListarPorIdsAsync` (activos o no). Solo lectura, sin seguimiento de cambios.

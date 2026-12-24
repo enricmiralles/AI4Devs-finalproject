@@ -25,11 +25,6 @@ dotnet ef database update --project IrregularVerbs.Infrastructure --startup-proj
 dotnet ef migrations remove --project IrregularVerbs.Infrastructure --startup-project IrregularVerbsWeb --context DbContext
 ```
 
-**Catálogo de verbos.** Se carga y se corrige con migraciones de datos (`migrationBuilder.Sql`), nunca al arrancar. Una
-migración ya publicada no se edita: una corrección es otra migración que hace `UPDATE` del verbo, localizado por su
-infinitivo actual, sin cambiar su `Id`. Para cambiar la traducción principal, primero se desmarca la anterior y después se
-marca la nueva.
-
 Normalmente `database update` no hace falta: `DatabaseInitializer` aplica las migraciones pendientes de ambos contextos al
 arrancar (`InitializeDatabasesAsync`, primero `DbContext`). El seed (scope `api`, clientes de OpenIddict, roles y cuenta
 administradora) lo hace el servicio hospedado `OpenIddctWorker`. Cada contexto parte de una migración `EstructuraInicial`;

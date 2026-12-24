@@ -27,7 +27,7 @@ Las tareas 4.1 y 5.2 están **bloqueadas** hasta que el responsable de producto 
 ## 4. Seed de carga del catálogo (backend.md "EF Core", tests.md)
 
 - [ ] 4.1 **Bloqueada (listado del responsable de producto).** Migración de datos `CargaInicialCatalogoVerbos` (decisión 3): verbos con sus formas de dos palabras indicadas y traducciones en castellano y catalán, la castellana marcada como principal (`EsPrincipal`). Verificación: test de integración `Verbos/CatalogoPrecargadoTests` sobre la BD recién migrada — están todos los verbos del listado y activos (CA1), *be* y *learn* (CA2), *swim* con «nadar» como principal (CA6), exactamente una principal por verbo (R7), y cada verbo se reconstruye con el constructor de `Verbo` sin errores (RN1); la app arranca dos veces sobre la misma BD y el catálogo no cambia (R8); revisión del listado cargado por el responsable de producto (RN2).
-- [x] 4.2 Proponer al usuario el cambio de `backend.md`: el catálogo se carga y se corrige con migraciones de datos, nunca editando una ya publicada (decisiones 3 y 4). Verificación: diff aprobado por el usuario.
+- [x] 4.2 Proponer al usuario el cambio de `backend.md`: el catálogo se carga y se corrige con migraciones de datos, nunca editando una ya publicada (decisiones 3 y 4). Verificación: diff aprobado por el usuario. Resultado: el usuario decide no incluirlo en `backend.md`; la regla queda en las decisiones 3 y 4 del diseño.
 
 ## 5. Imágenes (design, decisión 6)
 
