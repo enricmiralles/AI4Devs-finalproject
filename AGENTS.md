@@ -277,6 +277,11 @@ fase técnica del trabajo. Sus skills están instaladas **dentro del proyecto** 
   cambio no sustituyen al ADR ni se registran en él automáticamente.
 - Un cambio de OpenSpec MUST referenciar el identificador de la historia de la que parte (p. ej. `E01-HU01`) y no
   duplicar su contenido funcional: lo enlaza.
+- `readme.md` define el modelo de datos completo de la herramienta (sección 3, "Modelo de Datos") y los endpoints principales
+  de la API (sección 4.2, "Endpoints principales"). Antes de redactar la `proposal` y el `design` de un cambio que afecte a
+  datos o a la API hay que leer las dos, y el cambio MUST seguir esas definiciones: entidades, tablas, columnas,
+  restricciones, relaciones, convenciones, rutas y métodos. Si el cambio necesita apartarse de ellas o ampliarlas, el
+  `design` lo indica con su motivo y se propone al usuario actualizar `readme.md`; no se diverge sin avisar.
 - Se usan las skills del proyecto (`openspec-propose`, `openspec-new-change`, `openspec-continue-change`,
   `openspec-ff-change`, `openspec-update-change`, `openspec-apply-change`, `openspec-verify-change`,
   `openspec-archive-change`, `openspec-explore`...); `openspec` es el punto de partida si no está claro cuál usar y por
