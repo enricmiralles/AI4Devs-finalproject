@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E02 — Catálogo de verbos](epica.md) |
-| Estado | Validada |
+| Estado | Implementada |
 | Prioridad | Alta |
 | Perfil | Profesor |
 | Validada por | Enric Miralles (2026-12-24) |
@@ -149,3 +149,4 @@ filtro de verbos sin imagen del catálogo.* En la primera fase, las imágenes pr
 | 2026-12-24 | Qué traducción se toma como principal si no hay ninguna marcada o si hay más de una por error (RN5, CA10, CA11). Cambio decidido por el responsable de producto; la historia sigue Validada | Enric Miralles (redacción asistida por IA) |
 | 2026-12-24 | Listado aportado y cargado (127 verbos, sin «lie, lay, lain»); la traducción principal es la primera del listado, no necesariamente la castellana (R7, RN3, CA6). Cambio decidido por el responsable de producto; la historia sigue Validada | Enric Miralles (redacción asistida por IA) |
 | 2026-12-24 | Las imágenes las busca la IA a petición del responsable de producto, en dominio público (123 de 127 verbos), para que él las revise (RN2) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-24 | Implementada: validada la implementación por el responsable de producto | Enric Miralles |
