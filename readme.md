@@ -737,6 +737,7 @@ E12 lo mantiene el administrador.
   independientes, fuera de las respuestas de la API. La base de datos solo guarda su nombre en `Verbos.Imagen`.
 - Las imágenes del catálogo precargado llegan con la propia versión de la plataforma; con E12, las que sube el
   administrador se guardan en la misma ubicación (formatos habituales y tamaño máximo, validados al subirla).
+- El nombre del fichero es un identificador al azar, para que la URL de la imagen no revele el verbo.
 - Cada cambio de imagen usa un nombre de fichero nuevo, para que el navegador no muestre una copia antigua de su caché, y
   al cambiarla o quitarla se borra el fichero anterior.
 

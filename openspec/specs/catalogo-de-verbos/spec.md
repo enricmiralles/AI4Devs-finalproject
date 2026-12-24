@@ -94,6 +94,11 @@ máximo una imagen y SHALL poder usarse sin ella.
 - **WHEN** se consultan los dos verbos
 - **THEN** el primero ofrece su imagen, que se puede ver, y el segundo se obtiene igualmente e indica que no tiene imagen
 
+#### Scenario: La imagen no revela el verbo
+- **GIVEN** un verbo precargado con imagen
+- **WHEN** se consulta la dirección de su imagen
+- **THEN** la dirección no contiene ninguna forma ni traducción del verbo
+
 ### Requirement: Corrección del catálogo con una nueva versión
 Al ponerse en marcha una versión que corrige un verbo (sus formas, sus traducciones o su imagen), el catálogo SHALL ofrecer el
 verbo corregido (R8). El verbo SHALL seguir siendo el mismo para lo que ya lo usa, también si se corrige su infinitivo.

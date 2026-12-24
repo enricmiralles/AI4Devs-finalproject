@@ -77,7 +77,11 @@ namespace Tests.IrregularVerbs.IntegrationTests.Verbos
             Assert.Equal(
                 ["lead", "lose", "overtake", "spoil"],
                 verbos.Where(v => v.Imagen is null).Select(v => v.Infinitivo.Palabra1).Order());
-            Assert.All(verbos.Where(v => v.Imagen is not null), v => Assert.Equal(v.Infinitivo.Palabra1 + ".png", v.Imagen));
+
+            // El nombre del fichero es un identificador: no revela el verbo, y cada verbo tiene el suyo.
+            List<string> imagenes = verbos.Where(v => v.Imagen is not null).Select(v => v.Imagen!).ToList();
+            Assert.All(imagenes, imagen => Assert.Matches("^[0-9a-f]{32}\\.png$", imagen));
+            Assert.Equal(imagenes.Count, imagenes.Distinct().Count());
         }
 
         [Fact]
