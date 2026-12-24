@@ -35,7 +35,7 @@ Cuántas prácticas se cuentan lo recoge E06-HU03, y continuar donde se dejó la
 | R4 | Con «al azar», la pista de cada verbo es una de las cuatro (infinitivo, pasado simple, participio o traducción) elegida al azar, distinta de un verbo a otro. |
 | R5 | La plataforma propone los verbos de la ronda de uno en uno, en orden alfabético del infinitivo, empezando por el primero. Al llegar al último, vuelve a empezar por el primero. |
 | R6 | De cada verbo se muestra la pista y el alumno completa las otras tres formas (las que no son la pista, incluida la traducción si no es la pista). |
-| R7 | Cuando la pista es la traducción, se muestra la primera traducción del catálogo. |
+| R7 | Cuando la pista es la traducción, se muestra la traducción principal del catálogo. |
 | R8 | El alumno envía sus respuestas y se le corrigen al momento, con los criterios de E05. Puede dejar formas en blanco. |
 | R9 | Tras la corrección, el alumno ve de cada forma si es correcta, parcialmente correcta, incorrecta o sin responder, la respuesta correcta y, si hay error, de qué tipo es (otra forma del verbo, error leve de escritura, aceptada por la IA...). No se muestra ninguna nota. |
 | R10 | Después de ver la corrección, el alumno pasa al verbo siguiente. |
@@ -168,3 +168,4 @@ Cuántas prácticas se cuentan lo recoge E06-HU03, y continuar donde se dejó la
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU06, E12-HU09) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU15) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-24 | Las traducciones no tienen orden: una es la principal, la que se muestra como pista (R7) | Enric Miralles (redacción asistida por IA) |

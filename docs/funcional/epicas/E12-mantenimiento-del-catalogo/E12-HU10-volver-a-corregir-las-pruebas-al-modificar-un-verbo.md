@@ -32,7 +32,7 @@ recalculadas se consultan en el seguimiento y el historial (E08).
 | R3 | La nota de cada prueba afectada se vuelve a calcular con la regla de E05-HU04, con las respuestas y las pistas de aquella prueba. |
 | R4 | La nota puede subir o bajar. |
 | R5 | El recálculo se ve reflejado en la nota de la prueba en el seguimiento y el historial (E08). |
-| R6 | Un cambio que no afecta a la corrección (el orden de las traducciones, la imagen) no recalcula ninguna nota. |
+| R6 | Un cambio que no afecta a la corrección (cuál es la traducción principal, la imagen) no recalcula ninguna nota. |
 | R7 | Las pruebas que no incluían el verbo, las descartadas y las que están en curso no se tocan. |
 | R8 | El recálculo no avisa a los alumnos. |
 
@@ -80,10 +80,10 @@ recalculadas se consultan en el seguimiento y el historial (E08).
 - **Cuando** el administrador modifica *go*
 - **Entonces** mis respuestas de *sing* se mantienen igual y solo puede cambiar lo de *go*
 
-### CA6: Solo el orden de las traducciones
+### CA6: Solo la traducción principal
 
 - **Dado** pruebas hechas con *go*
-- **Cuando** el administrador solo cambia el orden de sus traducciones
+- **Cuando** el administrador solo cambia cuál es su traducción principal
 - **Entonces** ninguna nota cambia
 
 ### CA7: Pista de la prueba
@@ -131,3 +131,4 @@ recalculadas se consultan en el seguimiento y el historial (E08).
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Movida de E07-HU06 a E12-HU10: la consulta y la edición del catálogo se aplazan a después de E09 ([ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |
+| 2026-12-24 | Las traducciones no tienen orden: una es la principal, la que se muestra (R6, CA6) | Enric Miralles (redacción asistida por IA) |

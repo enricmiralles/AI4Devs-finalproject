@@ -32,7 +32,7 @@ se corrige en E07-HU03.
 | R3 | Si la ronda tiene más verbos que el máximo, entran todos los verbos nuevos de la ronda y el resto se completa con una selección aleatoria de los demás, hasta llegar al máximo. |
 | R4 | Si los verbos nuevos superan el máximo, entran solo tantos como el máximo, elegidos al azar entre ellos. |
 | R5 | De cada verbo de la prueba se da como pista una forma elegida al azar (infinitivo, pasado simple, participio o traducción), distinta de un verbo a otro. |
-| R6 | Cuando la pista es la traducción, se muestra la primera traducción del catálogo. |
+| R6 | Cuando la pista es la traducción, se muestra la traducción principal del catálogo. |
 | R7 | Los verbos de la prueba se presentan en orden aleatorio. |
 | R8 | La prueba se abre en el primer verbo. Al empezar, el alumno ve cuántos verbos tiene la prueba. |
 | R9 | Si el alumno ya tenía una prueba empezada sin enviar y empieza otra, la anterior se descarta (E07-HU02). |
@@ -136,7 +136,7 @@ se corrige en E07-HU03.
 | Duda | Responde | Respuesta |
 |---|---|---|
 | ¿Qué verbos entran cuando la ronda tiene más verbos que el máximo? | Responsable de producto | Todos los nuevos y el resto al azar; si los nuevos superan el máximo, entre ellos al azar (R3, R4). |
-| ¿La pista puede ser la traducción? | Responsable de producto | Sí, la pista puede ser la traducción; se muestra la primera del catálogo (R5, R6). |
+| ¿La pista puede ser la traducción? | Responsable de producto | Sí, la pista puede ser la traducción; se muestra la principal del catálogo (R5, R6). |
 | ¿En qué orden salen los verbos? | Responsable de producto | Al azar (R7). |
 | ¿Qué pasa con una prueba anterior sin enviar? | Responsable de producto | Se descarta (R9). |
 
@@ -147,3 +147,4 @@ se corrige en E07-HU03.
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU06, E12-HU09) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU08) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-24 | Las traducciones no tienen orden: una es la principal, la que se muestra como pista (R6) | Enric Miralles (redacción asistida por IA) |

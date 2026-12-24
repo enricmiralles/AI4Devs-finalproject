@@ -43,7 +43,7 @@ El detalle se ve al terminar la prueba. Consultarlo después, desde el historial
 | RN2 | El detalle solo se ve al terminar la prueba. Una vez que el alumno sale de esa pantalla, no se puede volver a ver (E08). |
 | RN3 | Una forma parcialmente correcta o con un error leve de escritura se muestra en el detalle, con su aviso, aunque puntúe algo. |
 | RN4 | Una forma en blanco cuenta como error (sin responder) y se muestra con su respuesta correcta. |
-| RN5 | La respuesta correcta que se muestra de la traducción es la primera del catálogo. |
+| RN5 | La respuesta correcta que se muestra de la traducción es la principal del catálogo. |
 | RN6 | El detalle solo lo ve el alumno que hizo la prueba. El profesor consulta solo la nota y el número de pruebas (E08). |
 
 ## Criterios de aceptación
@@ -132,3 +132,4 @@ El detalle se ve al terminar la prueba. Consultarlo después, desde el historial
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-24 | Las traducciones no tienen orden: una es la principal, la que se muestra como respuesta correcta (RN5) | Enric Miralles (redacción asistida por IA) |

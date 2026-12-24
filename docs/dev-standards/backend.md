@@ -13,7 +13,7 @@ Hay **dos contextos** independientes, cada uno con su cadena de conexión y sus 
 
 | Contexto | Contenido | Connection string | Migraciones |
 |---|---|---|---|
-| `DbContext` | Identity, OpenIddict, dominio (`Usuario`) | `DefaultConnection` | `Persistence/DBContext/Migrations` |
+| `DbContext` | Identity, OpenIddict y las entidades propias del dominio de la aplicación | `DefaultConnection` | `Persistence/DBContext/Migrations` |
 | `LogDbContext` | `MensajeLog`, `EstadisticaUso`, `LogPerformanceEntity` | `LogConnection` (si no existe, `DefaultConnection`) | `Persistence/LogDBContext/Migrations` |
 
 Cada contexto tiene su propia tabla de historial (`__EFMigrationsHistory` y `__EFMigrationsHistory_Log`), así que pueden

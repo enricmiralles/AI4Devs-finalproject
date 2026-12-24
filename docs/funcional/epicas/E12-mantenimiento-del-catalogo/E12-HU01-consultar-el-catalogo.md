@@ -25,13 +25,13 @@ propia vista, de solo lectura (E12-HU08).
 
 | ID | Requerimiento |
 |---|---|
-| R1 | El listado muestra de cada verbo su infinitivo, su pasado simple, su participio, su primera traducción, si tiene imagen y su situación (activo o desactivado). |
+| R1 | El listado muestra de cada verbo su infinitivo, su pasado simple, su participio, su traducción principal, si tiene imagen y su situación (activo o desactivado). |
 | R2 | Los verbos se ordenan alfabéticamente por el infinitivo. |
-| R3 | El listado se puede buscar por un texto que se busca en las tres formas y en todas las traducciones del verbo, no solo en la primera. |
+| R3 | El listado se puede buscar por un texto que se busca en las tres formas y en todas las traducciones del verbo, no solo en la principal. |
 | R4 | El listado se puede filtrar por situación: «Activos» (la opción inicial), «Desactivados» y «Todos». |
 | R5 | El listado se puede filtrar para ver solo los verbos que no tienen imagen. |
 | R6 | El listado indica cuántos verbos se muestran con los filtros aplicados. |
-| R7 | Al abrir un verbo se ve su ficha: las tres formas, todas sus traducciones en su orden (la primera, señalada como la que se muestra como respuesta correcta) y su imagen, si la tiene. |
+| R7 | Al abrir un verbo se ve su ficha: las tres formas, todas sus traducciones (la principal, señalada como la que se muestra como respuesta correcta) y su imagen, si la tiene. |
 | R8 | Si ningún verbo cumple los filtros, o el catálogo está vacío, se muestra un mensaje que lo indica en lugar de un listado vacío. |
 | R9 | El listado y la ficha se pueden usar en el móvil, la tableta y el ordenador, en castellano y en catalán. |
 | R10 | La precarga del catálogo (E02-HU09) solo se hace al poner en marcha una instalación nueva. Después no añade, cambia ni recupera ningún verbo: los cambios del administrador se conservan y los verbos que haya borrado no vuelven. *Procede de E02-HU09 (R5).* |
@@ -51,7 +51,7 @@ propia vista, de solo lectura (E12-HU08).
 
 - **Dado** que soy administrador y el catálogo tiene verbos
 - **Cuando** abro el catálogo
-- **Entonces** veo los verbos activos ordenados por el infinitivo, con sus tres formas, su primera traducción, si tienen imagen y su situación
+- **Entonces** veo los verbos activos ordenados por el infinitivo, con sus tres formas, su traducción principal, si tienen imagen y su situación
 
 ### CA2: Buscar por una forma
 
@@ -59,9 +59,9 @@ propia vista, de solo lectura (E12-HU08).
 - **Cuando** busco «went»
 - **Entonces** el verbo *go* aparece en el listado
 
-### CA3: Buscar por una traducción que no es la primera
+### CA3: Buscar por una traducción que no es la principal
 
-- **Dado** un verbo con las traducciones «coger» y «agafar», en este orden
+- **Dado** un verbo con las traducciones «coger» (la principal) y «agafar»
 - **Cuando** busco «Agafar»
 - **Entonces** el verbo aparece en el listado
 
@@ -87,7 +87,7 @@ propia vista, de solo lectura (E12-HU08).
 
 - **Dado** un verbo con varias traducciones y una imagen
 - **Cuando** abro su ficha
-- **Entonces** veo sus tres formas, todas sus traducciones en su orden, con la primera señalada, y su imagen
+- **Entonces** veo sus tres formas, todas sus traducciones, con la principal señalada, y su imagen
 
 ### CA8: Sin acceso
 
@@ -151,3 +151,4 @@ propia vista, de solo lectura (E12-HU08).
 | 2026-12-10 | Duda resuelta: la búsqueda no distingue las palabras con o sin acento (RN2, CA9) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Movida de E02-HU01 a E12-HU01: la consulta y la edición del catálogo se aplazan a después de E09 ([ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)). Recibe de E02-HU09 R5, R6, CA3, CA4 y CA5 (R10, R11, CA10 a CA12). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | El catálogo precargado trae las imágenes de algunos verbos (E02-HU09, [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)): Descripción y CA12 | Enric Miralles (redacción asistida por IA) |
+| 2026-12-24 | Las traducciones no tienen orden: una es la principal, la que se muestra (R1, R3, R7, CA1, CA3 y ficha del verbo) | Enric Miralles (redacción asistida por IA) |

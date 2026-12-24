@@ -2068,6 +2068,51 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Una forma del verbo no es válida: cada palabra admite solo letras sin acentos, hasta 50..
+        /// </summary>
+        public static string VerboFormaNoValida {
+            get {
+                return ResourceManager.GetString("VerboFormaNoValida", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Las dos palabras de una forma tienen que ser distintas..
+        /// </summary>
+        public static string VerboFormaPalabrasRepetidas {
+            get {
+                return ResourceManager.GetString("VerboFormaPalabrasRepetidas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to La traducción no es válida: admite letras, espacios, guiones, apóstrofos y el punto volado, hasta 100 caracteres..
+        /// </summary>
+        public static string VerboTraduccionNoValida {
+            get {
+                return ResourceManager.GetString("VerboTraduccionNoValida", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to El verbo necesita al menos una traducción..
+        /// </summary>
+        public static string VerboTraduccionObligatoria {
+            get {
+                return ResourceManager.GetString("VerboTraduccionObligatoria", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to El verbo no puede tener dos traducciones iguales..
+        /// </summary>
+        public static string VerboTraduccionRepetida {
+            get {
+                return ResourceManager.GetString("VerboTraduccionRepetida", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Hay una nueva versión de la aplicación. Se recargará la página para actualizarla..
         /// </summary>
         public static string VersionClienteObsoleta {

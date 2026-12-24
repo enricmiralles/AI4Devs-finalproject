@@ -33,7 +33,7 @@ La IA nunca cambia el resultado de una respuesta que ya es correcta o parcialmen
 | R1 | Solo se consulta la IA para la traducción, nunca para las formas en inglés. |
 | R2 | Solo se consulta si la corrección de E05 ha dado la traducción por incorrecta: no es correcta (E05-HU03) ni un error leve de escritura o de acento (E05-HU05 y E05-HU06), y no está en blanco. Una traducción correcta o parcialmente correcta no se consulta. |
 | R3 | La IA comprueba si la respuesta es un sinónimo de las traducciones del verbo o una traducción del verbo en cualquier idioma, salvo el inglés. |
-| R4 | Si la IA la acepta, la traducción es correcta y vale 1 punto. Se muestra un aviso («Aceptada como sinónimo» o «Aceptada como traducción en otro idioma») y la primera traducción del catálogo. |
+| R4 | Si la IA la acepta, la traducción es correcta y vale 1 punto. Se muestra un aviso («Aceptada como sinónimo» o «Aceptada como traducción en otro idioma») y la traducción principal del catálogo. |
 | R5 | Si la IA no la acepta, la traducción sigue siendo incorrecta y vale 0, como en E05-HU03. |
 | R6 | Si el servicio de IA no responde a tiempo o no está disponible, la traducción se corrige como si no hubiera IA (vale 0) y no se muestra ningún aviso. |
 | R7 | Se consulta la IA cada vez que hay que corregir, también cuando se vuelve a corregir una prueba porque el administrador ha modificado el verbo (E12-HU05 y E07). |
@@ -129,3 +129,4 @@ La IA nunca cambia el resultado de una respuesta que ya es correcta o parcialmen
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Movida de E05 (era E05-HU07) a E09, la nueva épica de corrección con IA. La IA solo actúa cuando la corrección de E05 da la traducción por incorrecta (R2, RN6). Pendiente de revisar | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU05) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-24 | Las traducciones no tienen orden: una es la principal, la que se muestra (R4) | Enric Miralles (redacción asistida por IA) |

@@ -5,7 +5,7 @@
 | Estado | Borrador |
 | Prioridad | Alta |
 | Responsable de negocio | Enric Miralles |
-| Última actualización | 2026-12-21 |
+| Última actualización | 2026-12-24 |
 
 ## Objetivo de negocio
 
@@ -28,13 +28,13 @@ En esta primera fase el catálogo es fijo y llega precargado: la plataforma solo
 
 - Cada verbo tiene su infinitivo, su pasado simple, su participio, una o varias traducciones válidas y, opcionalmente,
   una imagen de uso libre. Un verbo sin imagen se puede usar en las rondas.
-- La primera traducción es la que se muestra como respuesta correcta; se acepta cualquiera de ellas. No se indica a
-  qué idioma pertenece cada una.
+- Cada verbo tiene una sola traducción principal, que es la que se muestra como respuesta correcta; se acepta cualquiera
+  de ellas. El orden de las demás no importa y no se indica a qué idioma pertenece cada una.
 - Una forma puede tener dos palabras que hay que dar las dos (p. ej. *was / were*), o dos alternativas de las que vale
   cualquiera (p. ej. *learnt / learned*), marcadas como opcionales. Como máximo, dos.
 - No puede haber dos verbos con el mismo infinitivo.
-- Una instalación nueva trae el catálogo precargado con las formas y las traducciones en castellano y catalán (la
-  castellana primero) y las imágenes de los verbos que la tienen, que trae la propia versión asociadas a cada verbo.
+- Una instalación nueva trae el catálogo precargado con las formas y las traducciones en castellano y catalán (como
+  principal, la primera del listado) y las imágenes de los verbos que la tienen, que trae la propia versión asociadas a cada verbo.
   Todos sus verbos están activos.
 - Las demás épicas usan el catálogo: los profesores eligen los verbos de las rondas (E04), la corrección los compara con
   las respuestas (E05) y los alumnos los ven en la práctica, en la prueba y en el historial (E06 a E08).
@@ -56,7 +56,7 @@ En esta primera fase el catálogo es fijo y llega precargado: la plataforma solo
 
 | Historia | Título | Prioridad | Estado |
 |---|---|---|---|
-| [E02-HU09](E02-HU09-catalogo-precargado.md) | Catálogo inicial precargado | Alta | Pendiente de validar |
+| [E02-HU09](E02-HU09-catalogo-precargado.md) | Catálogo inicial precargado | Alta | Implementada |
 
 E02-HU01 a E02-HU08 se han movido a la épica [E12](../E12-mantenimiento-del-catalogo/epica.md) como E12-HU01 a
 E12-HU08; sus identificadores no se reutilizan. Parte de E02-HU09 (R5, R6, CA3, CA4 y CA5) ha pasado a E12-HU01.

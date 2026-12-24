@@ -33,7 +33,7 @@ o de los que se le ha dado de baja) se abren desde el historial (E08), y sus tar
 | R3 | Las tarjetas se muestran en orden alfabético del infinitivo. |
 | R4 | Si el verbo no tiene imagen, la tarjeta se muestra sin ella y con el resto de los datos, sin ningún hueco vacío ni aviso. |
 | R5 | Una forma con dos palabras obligatorias se muestra con las dos (p. ej. *was / were*) y una forma con dos alternativas indica que vale cualquiera de las dos (p. ej. *learnt / learned*), tal como está en el catálogo (E12-HU03). |
-| R6 | Como traducción se muestra la primera traducción del catálogo. |
+| R6 | Como traducción se muestra la traducción principal del catálogo. |
 | R7 | Las tarjetas se leen bien en el móvil, la tableta y el ordenador. |
 | R8 | Desde la ronda, el alumno puede empezar a practicar (E06-HU02). |
 
@@ -121,7 +121,7 @@ o de los que se le ha dado de baja) se abren desde el historial (E08), y sus tar
 |---|---|---|
 | ¿Las tarjetas muestran todo a la vista o se giran para descubrir las formas? | Responsable de producto | Todo a la vista (R2). Para comprobar si se los sabe, el alumno practica (E06-HU02). |
 | ¿En qué orden se muestran los verbos de la ronda? | Responsable de producto | En orden alfabético del infinitivo (R3), el mismo de la práctica (E06-HU02). |
-| ¿La tarjeta muestra solo la primera traducción o todas las del catálogo? | Responsable de producto | Solo la primera (R6), la misma que se muestra como pista y como respuesta correcta. |
+| ¿La tarjeta muestra solo la traducción principal o todas las del catálogo? | Responsable de producto | Solo la principal (R6), la misma que se muestra como pista y como respuesta correcta. |
 
 ## Historial
 
@@ -130,3 +130,4 @@ o de los que se le ha dado de baja) se abren desde el historial (E08), y sus tar
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | Confirmado que la tarjeta muestra solo la primera traducción | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU03, E12-HU04, E12-HU05, E12-HU06, E12-HU09) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-24 | Las traducciones no tienen orden: una es la principal, la que se muestra (R6) | Enric Miralles (redacción asistida por IA) |
