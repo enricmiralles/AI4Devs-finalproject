@@ -70,6 +70,7 @@ namespace IrregularVerbs.Infrastructure
             services.AddScoped<IrregularVerbs.Application.MensajeLog.IRepositories.IRepositoryMensajeLog, IrregularVerbs.Infrastructure.Persistence.Repositories.MensajeLog.RepositoryMensajeLog>();
             services.AddScoped<IrregularVerbs.Application.Usuario.IRepositories.IRepositoryUsuario, IrregularVerbs.Infrastructure.Persistence.Repositories.Usuario.RepositoryUsuario>();
             services.AddScoped<IrregularVerbs.Application.Verbos.IRepositories.IRepositoryVerbo, Persistence.Repositories.Verbos.RepositoryVerbo>();
+            services.AddScoped<IrregularVerbs.Application.Cursos.IRepositories.IRepositoryCurso, Persistence.Repositories.Cursos.RepositoryCurso>();
 
             services.AddScoped<Application.Interfaces.ICurrentUser, CurrentUser>();
 

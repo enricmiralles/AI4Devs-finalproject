@@ -23,6 +23,74 @@ namespace IrregularVerbs.Infrastructure.Persistence.DBContext.Migrations
             NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "vector");
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("IrregularVerbs.Domain.Cursos.Curso", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("Finalizado")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("NombreNormalizado")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<int>("ProfesorId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProfesorId", "NombreNormalizado")
+                        .IsUnique();
+
+                    b.ToTable("Cursos", (string)null);
+                });
+
+            modelBuilder.Entity("IrregularVerbs.Domain.Cursos.CursoAlumno", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AlumnoId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("CursoId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("FechaAlta")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaBaja")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AlumnoId")
+                        .HasFilter("\"FechaBaja\" IS NULL");
+
+                    b.HasIndex("CursoId", "AlumnoId")
+                        .IsUnique();
+
+                    b.ToTable("CursoAlumnos", (string)null);
+                });
+
             modelBuilder.Entity("IrregularVerbs.Domain.Usuario.Usuario", b =>
                 {
                     b.Property<int>("Id")
@@ -483,6 +551,30 @@ namespace IrregularVerbs.Infrastructure.Persistence.DBContext.Migrations
                     b.ToTable("OpenIddictTokens", (string)null);
                 });
 
+            modelBuilder.Entity("IrregularVerbs.Domain.Cursos.Curso", b =>
+                {
+                    b.HasOne("IrregularVerbs.Domain.Usuario.Usuario", null)
+                        .WithMany()
+                        .HasForeignKey("ProfesorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("IrregularVerbs.Domain.Cursos.CursoAlumno", b =>
+                {
+                    b.HasOne("IrregularVerbs.Domain.Usuario.Usuario", null)
+                        .WithMany()
+                        .HasForeignKey("AlumnoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("IrregularVerbs.Domain.Cursos.Curso", null)
+                        .WithMany("Alumnos")
+                        .HasForeignKey("CursoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("IrregularVerbs.Domain.Verbos.Verbo", b =>
                 {
                     b.OwnsMany("IrregularVerbs.Domain.Verbos.FormaVerbo", "Formas", b1 =>
@@ -627,6 +719,11 @@ namespace IrregularVerbs.Infrastructure.Persistence.DBContext.Migrations
                     b.Navigation("Application");
 
                     b.Navigation("Authorization");
+                });
+
+            modelBuilder.Entity("IrregularVerbs.Domain.Cursos.Curso", b =>
+                {
+                    b.Navigation("Alumnos");
                 });
 
             modelBuilder.Entity("OpenIddict.EntityFrameworkCore.Models.OpenIddictEntityFrameworkCoreApplication", b =>

@@ -430,6 +430,24 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Ese alumno ya está en el curso..
+        /// </summary>
+        public static string CursoAlumnoRepetido {
+            get {
+                return ResourceManager.GetString("CursoAlumnoRepetido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to El nombre del curso es obligatorio y admite hasta 100 caracteres..
+        /// </summary>
+        public static string CursoNombreNoValido {
+            get {
+                return ResourceManager.GetString("CursoNombreNoValido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Identificador de la solicitud:.
         /// </summary>
         public static string ErrorIdSolicitud {

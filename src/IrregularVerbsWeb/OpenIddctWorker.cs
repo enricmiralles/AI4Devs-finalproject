@@ -208,6 +208,8 @@ namespace IrregularVerbsWeb
                     throw new Exception(error);
                 }
             }
+
+            await CursoPruebasSeed.EjecutarAsync(scope.ServiceProvider, user, cancellationToken);
         }
 
         /// <summary>

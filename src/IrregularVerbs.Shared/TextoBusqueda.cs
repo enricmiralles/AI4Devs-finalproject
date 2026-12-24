@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text;
 
 namespace IrregularVerbs.Shared
 {
@@ -27,6 +28,25 @@ namespace IrregularVerbs.Shared
             }
 
             return CultureInfo.InvariantCulture.CompareInfo.IndexOf(texto, buscado, Opciones) >= 0;
+        }
+
+        /// <summary>
+        /// Forma normalizada de un texto para guardarlo y compararlo con el mismo criterio que <see cref="Contiene"/>: sin
+        /// espacios al principio ni al final, en minúsculas y sin acentos. Un texto nulo da una cadena vacía.
+        /// </summary>
+        public static string Normalizar(string texto)
+        {
+            var normalizado = new StringBuilder();
+
+            foreach (char caracter in (texto ?? string.Empty).Trim().ToLowerInvariant().Normalize(NormalizationForm.FormD))
+            {
+                if (CharUnicodeInfo.GetUnicodeCategory(caracter) != UnicodeCategory.NonSpacingMark)
+                {
+                    normalizado.Append(caracter);
+                }
+            }
+
+            return normalizado.ToString().Normalize(NormalizationForm.FormC);
         }
     }
 }

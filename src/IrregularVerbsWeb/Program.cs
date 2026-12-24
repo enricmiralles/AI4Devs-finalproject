@@ -860,6 +860,8 @@ static void ComprobarConfiguracionObligatoria(IConfiguration cfg, IHostEnvironme
         .Select(clave => $"falta la clave de configuración '{clave}'")
         .ToList();
 
+    errores.AddRange(AlumnosPruebasConfiguracion.Leer(cfg).Errores);
+
     if (cfg.GetValue("Autenticacion:RecuperacionPassword:MinutosEnlace", 30) <= 0)
     {
         errores.Add("'Autenticacion:RecuperacionPassword:MinutosEnlace' debe ser mayor que cero");

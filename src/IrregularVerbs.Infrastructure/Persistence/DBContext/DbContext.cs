@@ -30,6 +30,8 @@ namespace IrregularVerbs.Infrastructure.Persistence.DBContext
 
         public DbSet<Domain.Verbos.Verbo> Verbos { get; set; }
 
+        public DbSet<Domain.Cursos.Curso> Cursos { get; set; }
+
         //// MensajeLog, EstadisticaUso y LogPerformanceEntity viven en LogDbContext (Persistence/LogDBContext).
 
         protected override void OnModelCreating(ModelBuilder builder)
