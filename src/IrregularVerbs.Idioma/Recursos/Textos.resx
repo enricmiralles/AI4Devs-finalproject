@@ -808,4 +808,10 @@
   <data name="VerboTraduccionRepetida" xml:space="preserve">
     <value>El verbo no puede tener dos traducciones iguales.</value>
   </data>
+  <data name="CursoAlumnoRepetido" xml:space="preserve">
+    <value>Ese alumno ya está en el curso.</value>
+  </data>
+  <data name="CursoNombreNoValido" xml:space="preserve">
+    <value>El nombre del curso es obligatorio y admite hasta 100 caracteres.</value>
+  </data>
 </root>

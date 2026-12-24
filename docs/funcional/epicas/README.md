@@ -18,7 +18,7 @@ cada historia.
 |---|---|---|---|
 | [E01 — Acceso y cuentas](E01-acceso-y-cuentas/epica.md) | Que solo entren las personas dadas de alta por un administrador o un profesor, con cuentas locales | 14 | Completada |
 | [E02 — Catálogo de verbos](E02-catalogo-de-verbos/epica.md) | Un catálogo común, fijo y precargado, con las formas y las traducciones de los verbos | 1 | Borrador |
-| [E03 — Cursos](E03-cursos/epica.md) | Un curso de pruebas con alumnos de pruebas, sin gestión de cursos | 1 | Borrador |
+| [E03 — Cursos](E03-cursos/epica.md) | Un curso de pruebas con alumnos de pruebas, sin gestión de cursos | 1 | Completada |
 | [E04 — Rondas](E04-rondas/epica.md) | Que el profesor planifique el estudio en rondas | 7 | Borrador |
 | [E05 — Corrección y puntuación](E05-correccion-y-puntuacion/epica.md) | Decidir si una respuesta es correcta y cuánto vale | 6 | Borrador |
 | [E06 — Práctica](E06-practica/epica.md) | Que el alumno estudie con corrección inmediata | 4 | Borrador |

@@ -46,6 +46,17 @@ namespace Tests.IrregularVerbs.IntegrationTests
         /// <summary>Contraseña inicial que le pone el seed a la cuenta administradora.</summary>
         public const string PasswordAdministradorInicial = "P@ssword";
 
+        /// <summary>Usuarios de los alumnos del curso de pruebas en los tests.</summary>
+        public const string EmailAlumnoPruebas1 = "alumno1.pruebas@example.com";
+
+        public const string EmailAlumnoPruebas2 = "alumno2.pruebas@example.com";
+
+        public const string PasswordAlumnoPruebas = "Alumno-Pruebas1";
+
+        /// <summary>Lista de <c>Autenticacion:AlumnosPruebas</c> de los tests.</summary>
+        public const string AlumnosPruebas =
+            $$"""[{"Email":"{{EmailAlumnoPruebas1}}","Password":"{{PasswordAlumnoPruebas}}","Nombre":"Alumno 1","Apellidos":"de pruebas"},{"Email":"{{EmailAlumnoPruebas2}}","Password":"{{PasswordAlumnoPruebas}}","Nombre":"Alumno 2"}]""";
+
         private readonly string? _servidorExterno = Environment.GetEnvironmentVariable(VariablePostgreSqlExterno);
         private readonly PostgreSqlContainer? _postgreSql;
         private string? _nombreBaseDatosExterna;
@@ -124,6 +135,7 @@ namespace Tests.IrregularVerbs.IntegrationTests
 
             builder.UseSetting("Autenticacion:UsuarioAdmin", EmailAdministradorInicial);
             builder.UseSetting("Autenticacion:PasswordUsuarioAdmin", PasswordAdministradorInicial);
+            builder.UseSetting("Autenticacion:AlumnosPruebas", AlumnosPruebas);
 
             // Registro abierto de cuentas, del que dependen los tests de registro. La app lo trae cerrado por defecto
             // (ADR-T-0004, sin autorregistro) y se fuerza aquí para probar esa funcionalidad; los tests que lo prueban

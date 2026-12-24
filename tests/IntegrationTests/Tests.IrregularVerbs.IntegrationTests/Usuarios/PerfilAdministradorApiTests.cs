@@ -453,13 +453,16 @@ namespace Tests.IrregularVerbs.IntegrationTests.Usuarios
             }
             finally
             {
-                // Otros tests de la colección usan la cuenta inicial: se le devuelve el perfil.
+                // Otros tests de la colección usan la cuenta inicial: se le devuelven sus dos perfiles.
                 using var scope = factory.Services.CreateScope();
                 var userManager = scope.ServiceProvider.GetRequiredService<UserManager<UsuarioDominio>>();
                 var cuenta = (await userManager.FindByIdAsync(idInicial.ToString()))!;
-                if (!await userManager.IsInRoleAsync(cuenta, nameof(Rol.Administrador)))
+                foreach (string rol in new[] { nameof(Rol.Administrador), nameof(Rol.Profesor) })
                 {
-                    await userManager.AddToRoleAsync(cuenta, nameof(Rol.Administrador));
+                    if (!await userManager.IsInRoleAsync(cuenta, rol))
+                    {
+                        await userManager.AddToRoleAsync(cuenta, rol);
+                    }
                 }
             }
         }

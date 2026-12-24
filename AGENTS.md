@@ -75,6 +75,7 @@ En Docker (`docker compose`, perfil `Docker` de Visual Studio) salen del fichero
 | `OpenIddict:EncryptionCertPassword` | Contraseña de `certs/encryption.pfx` (solo en `Production`) |
 | `Autenticacion:UsuarioAdmin` | Email de la cuenta administradora inicial |
 | `Autenticacion:PasswordUsuarioAdmin` | Contraseña inicial de esa cuenta |
+| `Autenticacion:AlumnosPruebas` | Lista JSON de los alumnos del curso de pruebas (`Email`, `Password`, `Nombre` y, opcional, `Apellidos`); obligatoria. En `.env`, en una línea, sin comillas alrededor y sin `$` en las contraseñas |
 | `Smtp:Usuario` | Usuario del servidor SMTP (solo con `EmailProvider:Provider = SMTP` y `Smtp:RequiereAutenticacion = true`) |
 | `Smtp:Password` | Contraseña de ese usuario (mismas condiciones) |
 | `Smtp:Host` | Servidor SMTP (solo con `EmailProvider:Provider = SMTP`). No es sensible, pero es configuración de secretos: en `.env` (`Smtp__Host`) o, para `dotnet run`, en User Secrets o variable de entorno |
@@ -92,6 +93,7 @@ dotnet user-secrets set "ConnectionStrings:LogConnection" "Host=localhost;Port=5
 
 dotnet user-secrets set "Autenticacion:UsuarioAdmin" "<email>"
 dotnet user-secrets set "Autenticacion:PasswordUsuarioAdmin" "<password>"
+dotnet user-secrets set "Autenticacion:AlumnosPruebas" '[{"Email":"alumno1@example.com","Password":"<password>","Nombre":"Alumno 1"}]'
 
 dotnet user-secrets list
 ```
@@ -107,7 +109,8 @@ dotnet user-secrets list
 - Los User Secrets solo se cargan en `Development`. `Program.cs` (`ComprobarConfiguracionObligatoria`) falla al arrancar,
   con un mensaje que lista lo que falta, si no hay `DefaultConnection` o la cuenta administradora (sin valores por defecto)
   y, solo en `Production`, si faltan las contraseñas de los certificados o los `.pfx`. Con `EmailProvider:Provider = SMTP`,
-  también si faltan `Smtp:Host`, `Smtp:EmailFrom` o, con autenticación, `Smtp:Usuario`/`Smtp:Password`.
+  también si faltan `Smtp:Host`, `Smtp:EmailFrom` o, con autenticación, `Smtp:Usuario`/`Smtp:Password`. En todos los entornos falla
+  si la lista `Autenticacion:AlumnosPruebas` falta o no es válida.
 - Un valor sensible nuevo MUST NOT añadirse a `appsettings*.json` ni a `launchSettings.json`: va a User Secrets y a `.env.example`.
 
 Ejecutar la app (al arrancar aplica las migraciones de EF Core y hace el seed, ver `OpenIddctWorker`):
@@ -277,6 +280,11 @@ fase técnica del trabajo. Sus skills están instaladas **dentro del proyecto** 
   cambio no sustituyen al ADR ni se registran en él automáticamente.
 - Un cambio de OpenSpec MUST referenciar el identificador de la historia de la que parte (p. ej. `E01-HU01`) y no
   duplicar su contenido funcional: lo enlaza.
+- `readme.md` define el modelo de datos completo de la herramienta (sección 3, "Modelo de Datos") y los endpoints principales
+  de la API (sección 4.2, "Endpoints principales"). Antes de redactar la `proposal` y el `design` de un cambio que afecte a
+  datos o a la API hay que leer las dos, y el cambio MUST seguir esas definiciones: entidades, tablas, columnas,
+  restricciones, relaciones, convenciones, rutas y métodos. Si el cambio necesita apartarse de ellas o ampliarlas, el
+  `design` lo indica con su motivo y se propone al usuario actualizar `readme.md`; no se diverge sin avisar.
 - Se usan las skills del proyecto (`openspec-propose`, `openspec-new-change`, `openspec-continue-change`,
   `openspec-ff-change`, `openspec-update-change`, `openspec-apply-change`, `openspec-verify-change`,
   `openspec-archive-change`, `openspec-explore`...); `openspec` es el punto de partida si no está claro cuál usar y por

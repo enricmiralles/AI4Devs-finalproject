@@ -153,6 +153,7 @@ Hay que rellenar:
 
 - `POSTGRES_PASSWORD`, con la misma contraseña en las dos cadenas de conexión.
 - `Autenticacion__UsuarioAdmin` (un email) y `Autenticacion__PasswordUsuarioAdmin`.
+- `Autenticacion__AlumnosPruebas`: lista JSON con al menos un alumno de pruebas, con contraseñas propias (el formato está en `.env.example`).
 - El correo (ver más abajo).
 
 **User Secrets** (solo para ejecutar con el SDK):
@@ -163,6 +164,7 @@ dotnet user-secrets set 'ConnectionStrings:DefaultConnection' 'Host=localhost;Po
 dotnet user-secrets set 'ConnectionStrings:LogConnection' 'Host=localhost;Port=15432;Database=IrregularVerbsWebLogs;Username=postgres;Password=<password>'
 dotnet user-secrets set 'Autenticacion:UsuarioAdmin' '<email>'
 dotnet user-secrets set 'Autenticacion:PasswordUsuarioAdmin' '<password>'
+dotnet user-secrets set 'Autenticacion:AlumnosPruebas' '[{"Email":"alumno1@example.com","Password":"<password>","Nombre":"Alumno 1"}]'
 ```
 
 **Correo (obligatorio elegir una opción).** El proveedor por defecto es SMTP y la aplicación no arranca si le faltan datos:
@@ -743,7 +745,7 @@ E12 lo mantiene el administrador.
 
 #### Cursos (E03, E13)
 
-En la primera fase solo existe el curso de pruebas de la precarga, con la cuenta administradora inicial como profesor.
+En la primera fase solo existe el curso de pruebas de la precarga, con la cuenta administradora inicial como profesora y también alumna; los demás alumnos salen de la configuración.
 
 **`Curso` (`Cursos`)**
 
