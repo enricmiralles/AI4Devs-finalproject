@@ -311,7 +311,9 @@ namespace Tests.IrregularVerbs.IntegrationTests.Cursos
 
             string mensaje = error.GetBaseException().Message;
             Assert.Contains("alumno 2", mensaje);
+            Assert.Contains("PasswordTooShort", mensaje);
             Assert.DoesNotContain("corta", mensaje);
+            Assert.DoesNotContain(Dos, mensaje);
 
             await using var conexion = new NpgsqlConnection(new NpgsqlConnectionStringBuilder(CadenaConexion) { Pooling = false }.ConnectionString);
             await conexion.OpenAsync();

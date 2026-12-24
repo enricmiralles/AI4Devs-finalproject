@@ -153,7 +153,7 @@ Hay que rellenar:
 
 - `POSTGRES_PASSWORD`, con la misma contraseña en las dos cadenas de conexión.
 - `Autenticacion__UsuarioAdmin` (un email) y `Autenticacion__PasswordUsuarioAdmin`.
-- `Autenticacion__AlumnosPruebas`: lista JSON con al menos un alumno de pruebas (ver el ejemplo de `.env.example`).
+- `Autenticacion__AlumnosPruebas`: lista JSON con al menos un alumno de pruebas, con contraseñas propias (el formato está en `.env.example`).
 - El correo (ver más abajo).
 
 **User Secrets** (solo para ejecutar con el SDK):

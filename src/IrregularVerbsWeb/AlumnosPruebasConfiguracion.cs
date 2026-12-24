@@ -1,4 +1,6 @@
+using System.ComponentModel.DataAnnotations;
 using System.Text.Json;
+using IrregularVerbs.Shared;
 
 namespace IrregularVerbsWeb
 {
@@ -62,6 +64,12 @@ namespace IrregularVerbsWeb
 
                 if (correo.Length > 0)
                 {
+                    // Lo mismo que exige Identity al crear la cuenta, para fallar aquí y no a mitad del arranque.
+                    if (!new EmailAddressAttribute().IsValid(correo) || !NombreUsuario.CaracteresValidos(correo))
+                    {
+                        errores.Add($"{alumno}: '{nameof(Entrada.Email)}' no es un correo válido (sin acentos ni símbolos distintos de - . _ @ +)");
+                    }
+
                     if (!correos.Add(correo))
                     {
                         errores.Add($"{alumno}: el usuario está repetido y tienen que ser distintos");

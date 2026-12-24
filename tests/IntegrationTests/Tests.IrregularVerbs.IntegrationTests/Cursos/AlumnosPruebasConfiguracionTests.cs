@@ -44,6 +44,9 @@ namespace Tests.IrregularVerbs.IntegrationTests.Cursos
             { $"[{Alumno()},{Alumno("dos@example.com", password: "")}]", "alumno 2: falta 'Password'" },
             { $"[{Alumno(email: "")}]", "alumno 1: falta 'Email'" },
             { $"[{Alumno(nombre: " ")}]", "alumno 1: falta 'Nombre'" },
+            { $"[{Alumno("sin-arroba")}]", "alumno 1: 'Email' no es un correo válido" },
+            { $"[{Alumno("núria@example.com")}]", "alumno 1: 'Email' no es un correo válido" },
+            { $"[{Alumno("o'neill@example.com")}]", "alumno 1: 'Email' no es un correo válido" },
             { $"[{Alumno(nombre: new string('a', 201))}]", "'Nombre' pasa de 200 caracteres" },
             { $"[{Alumno()},{Alumno("UNO@example.com ")}]", "alumno 2: el usuario está repetido" },
             { $"[{Alumno(" Admin@Example.COM ")}]", "el usuario es el de la cuenta administradora" },
@@ -57,7 +60,7 @@ namespace Tests.IrregularVerbs.IntegrationTests.Cursos
 
             Assert.Empty(alumnos);
             Assert.Contains(errores, e => e.Contains(error));
-            Assert.DoesNotContain(errores, e => e.Contains(Secreto));
+            Assert.DoesNotContain(errores, e => e.Contains(Secreto) || e.Contains("@example.com") || e.Contains("sin-arroba"));
         }
     }
 

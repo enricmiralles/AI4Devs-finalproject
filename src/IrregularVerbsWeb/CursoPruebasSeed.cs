@@ -95,7 +95,8 @@ namespace IrregularVerbsWeb
             if (!resultado.Succeeded)
             {
                 throw new InvalidOperationException(
-                    $"Precarga del curso de pruebas, {que}: {string.Join(" ", resultado.Errors.Select(e => e.Description))}");
+                    // Solo los códigos: varios textos de Identity incluyen el correo de la cuenta.
+                    $"Precarga del curso de pruebas, {que}: {string.Join(", ", resultado.Errors.Select(e => e.Code))}");
             }
         }
     }
