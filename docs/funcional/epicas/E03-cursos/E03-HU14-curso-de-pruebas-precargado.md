@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E03 — Cursos](epica.md) |
-| Estado | Validada |
+| Estado | Implementada |
 | Prioridad | Alta |
 | Perfil | Profesor |
 | Validada por | Enric Miralles (2026-12-24) |
@@ -97,3 +97,4 @@ Por eso esta historia se comprueba a través de esas épicas.
 | 2026-12-21 | Creación: primera fase con un curso de pruebas ([ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas)) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-24 | Validada por el responsable de producto. Resueltas las dudas: un único alumno de pruebas, con el usuario y la contraseña en la configuración (R1, R3, R6), se puede quitar el perfil de profesor a la cuenta administradora (RN3) y el curso se conserva al llegar E13 (RN4) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-24 | Cambio de criterio del responsable de producto: varios alumnos de pruebas en lugar de uno. La cuenta administradora inicial es profesora y alumna, y los demás se definen en una lista de la configuración, que se puede ampliar (R1 a R4, R6, R7, RN1, RN4, CA1, CA2, CA4). La historia sigue Validada | Enric Miralles (redacción asistida por IA) |
+| 2026-12-24 | Implementada. CA1 y CA2 se terminan de comprobar en pantalla con E04-HU01 y E08-HU01 | Enric Miralles (redacción asistida por IA) |

@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | En curso |
+| Estado | Completada |
 | Prioridad | Alta |
 | Responsable de negocio | Enric Miralles |
 | Última actualización | 2026-12-24 |
@@ -45,7 +45,7 @@ de la plataforma, sin gestión de cursos. La gestión de cursos desde la platafo
 
 | Historia | Título | Prioridad | Estado |
 |---|---|---|---|
-| [E03-HU14](E03-HU14-curso-de-pruebas-precargado.md) | Curso de pruebas precargado | Alta | Validada |
+| [E03-HU14](E03-HU14-curso-de-pruebas-precargado.md) | Curso de pruebas precargado | Alta | Implementada |
 
 E03-HU01 a E03-HU13 se han movido a la épica [E13](../E13-gestion-de-cursos/epica.md) como E13-HU01 a E13-HU13; sus
 identificadores no se reutilizan.
