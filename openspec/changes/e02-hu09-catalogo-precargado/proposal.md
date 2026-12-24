@@ -13,7 +13,7 @@ leerlo.
 
 - **Catálogo de verbos** (R2, R3, R4, R7; RN1, RN3): cada verbo guarda sus tres formas (una palabra, dos obligatorias o dos
   alternativas), sus traducciones con una marcada como principal, su imagen opcional y si está activo, con las reglas que debe cumplir.
-- **Consultas para las épicas que lo usan** (CA1, CA2, CA6, CA9): los verbos activos entre los que elige el profesor y los
+- **Consultas para las épicas que lo usan** (CA1, CA2, CA6, CA9 a CA11): los verbos activos entre los que elige el profesor y los
   datos de unos verbos concretos, que necesitarán las rondas, la práctica y la corrección.
 - **Carga con la versión** (R1, R8; CA1, CA7): una migración de datos carga el catálogo una sola vez, al crear o actualizar la
   base de datos; no hay ninguna carga en cada arranque. Una corrección posterior llega con otra migración de datos, sin perder
@@ -51,7 +51,7 @@ Sin el listado no se cumplen R1 ni CA1, así que la historia no puede pasar a `I
 ### Fuera de alcance
 
 De la historia:
-- La comprobación en pantalla de CA1 (elegir los verbos de una ronda, E04-HU01) y de CA2, CA6 y CA9 (tarjetas de la práctica,
+- La comprobación en pantalla de CA1 (elegir los verbos de una ronda, E04-HU01) y de CA2, CA6 y CA9 a CA11 (tarjetas de la práctica,
   E06-HU01). Este cambio los cumple en los datos que ofrece el catálogo; la pantalla llega con esas historias.
 - De CA7, que la ronda muestre el verbo corregido (E04): aquí se garantiza que el verbo se corrige y sigue siendo el mismo.
 - De CA8 y RN4, la conservación de la nota (E07): todavía no hay pruebas. Aquí se garantiza que corregir el catálogo no

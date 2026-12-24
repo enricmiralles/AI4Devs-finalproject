@@ -50,6 +50,21 @@ idioma de cada traducción (RN3).
 - **WHEN** se guarda en el catálogo
 - **THEN** la primera que se indicó es la principal
 
+### Requirement: Traducción principal cuando la marca falta o se repite
+Si un verbo no tiene ninguna traducción marcada como principal, el catálogo SHALL ofrecer como principal la primera que se
+añadió. Si por error tiene más de una marcada, SHALL ofrecer la primera que se añadió de las marcadas. En los dos casos SHALL
+ofrecer exactamente una (RN5).
+
+#### Scenario: CA10 Verbo sin traducción principal marcada
+- **GIVEN** un verbo con las traducciones «coger» y «agafar», añadidas en ese orden, sin ninguna marcada como principal
+- **WHEN** se consulta el verbo
+- **THEN** su traducción principal es «coger» y «agafar» no lo es
+
+#### Scenario: CA11 Verbo con más de una traducción principal por error
+- **GIVEN** un verbo con «coger», «agafar» y «prendre», añadidas en ese orden, con las dos últimas marcadas como principales
+- **WHEN** se consulta el verbo
+- **THEN** su traducción principal es «agafar» y las demás no lo son
+
 ### Requirement: Reglas de los verbos del catálogo
 Todo verbo SHALL cumplir las reglas de alta de un verbo (RN1; E12-HU02 y E12-HU03): infinitivo único, al menos una traducción,
 ninguna traducción repetida y dos palabras distintas en las formas que tienen dos. Las comparaciones SHALL NOT distinguir

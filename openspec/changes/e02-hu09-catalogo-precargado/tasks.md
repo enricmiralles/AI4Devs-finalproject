@@ -10,7 +10,7 @@ Las tareas 4.1 y 5.2 están **bloqueadas** hasta que el responsable de producto 
 ## 1. Dominio (AGENTS.md "Arquitectura", localizacion.md "Recursos y claves")
 
 - [ ] 1.1 `CombinacionPalabras` y `CampoVerbo` en `IrregularVerbs.Shared` y `FormaVerbo` en `Domain/Verbos` con sus reglas (design, decisión 1). Verificación: unit tests `FormaVerboTests` — una palabra, dos obligatorias, dos alternativas, segunda palabra ausente o sobrante según la combinación, palabras iguales con distintas mayúsculas, acentos, números, más de 50 caracteres, recorte de espacios.
-- [ ] 1.2 Agregado `Verbo` (decisión 1). Verificación: unit tests `VerboTests` — activo al crearse, la primera traducción es la principal y ninguna otra lo es, sin traducciones, traducción repetida con otras mayúsculas o espacios, caracteres admitidos («adonar-se», «posar-se d'acord», «col·locar») y no admitidos, más de 100 caracteres.
+- [ ] 1.2 Agregado `Verbo` (decisión 1). Verificación: unit tests `VerboTests` — activo al crearse, la primera traducción es la principal y ninguna otra lo es, `TraduccionPrincipal` sin ninguna marcada (CA10) y con varias marcadas (CA11), sin traducciones, traducción repetida con otras mayúsculas o espacios, caracteres admitidos («adonar-se», «posar-se d'acord», «col·locar») y no admitidos, más de 100 caracteres.
 - [ ] 1.3 Claves de error de la decisión 7 en `Textos.resx`, `Textos.ca.resx` y `Textos.Designer.cs`. Verificación: `RecursoTextosTests` en verde.
 
 ## 2. Tablas (backend.md "EF Core")
@@ -20,8 +20,8 @@ Las tareas 4.1 y 5.2 están **bloqueadas** hasta que el responsable de producto 
 
 ## 3. Consultas (backend.md "Arquitectura del servidor")
 
-- [ ] 3.1 `IRepositoryVerbo` y `RepositoryVerbo`, registrado en `AddInfraestructure` (decisión 5). Verificación: tests de integración `Verbos/RepositoryVerboTests` — `ListarActivosAsync` excluye los inactivos y ordena por infinitivo; `ListarPorIdsAsync` incluye los inactivos e ignora los id inexistentes.
-- [ ] 3.2 `VerboDTO`, `FormaVerboDTO` y `TraduccionVerboDTO` en `IrregularVerbs.DTO/Verbos`, y su mapeo en `Application/Verbos`. Verificación: unit tests del mapeo — tipos de forma, traducción principal, ruta de la imagen y `null` sin imagen (CA9).
+- [ ] 3.1 `IRepositoryVerbo` y `RepositoryVerbo`, registrado en `AddInfraestructure` (decisión 5). Verificación: tests de integración `Verbos/RepositoryVerboTests` — `ListarActivosAsync` excluye los inactivos y ordena por infinitivo; `ListarPorIdsAsync` incluye los inactivos e ignora los id inexistentes; un verbo sin ninguna traducción marcada (quitando la marca por SQL) devuelve como principal la de menor `Id` (CA10).
+- [ ] 3.2 `VerboDTO`, `FormaVerboDTO` y `TraduccionVerboDTO` en `IrregularVerbs.DTO/Verbos`, y su mapeo en `Application/Verbos`. Verificación: unit tests del mapeo — tipos de forma, una sola traducción con `EsPrincipal` también si no hay ninguna marcada o hay varias (CA10, CA11), ruta de la imagen y `null` sin imagen (CA9).
 - [ ] 3.3 `ListarVerbosActivosQuery` con `[AuthorizeActions(Rol.Profesor)]`. Verificación: unit test del handler; `CoberturaAutorizacionTests` y `ConvencionesAutorizacionTests` en verde; test de integración que la deniega a una cuenta sin el perfil de profesor.
 
 ## 4. Seed de carga del catálogo (backend.md "EF Core", tests.md)
@@ -40,6 +40,6 @@ Las tareas 4.1 y 5.2 están **bloqueadas** hasta que el responsable de producto 
 
 ## Workflow follow-up
 
-- CA1, CA2, CA6 y CA9 se comprueban en pantalla con E04-HU01 y E06-HU01; CA7, con E04; CA8, con E07 (ver "Fuera de alcance" en `proposal.md`).
+- CA1, CA2, CA6 y CA9 a CA11 se comprueban en pantalla con E04-HU01 y E06-HU01; CA7, con E04; CA8, con E07 (ver "Fuera de alcance" en `proposal.md`).
 - Validación humana: la historia pasa a `Implementada` a mano antes de archivar, con el listado ya cargado.
 - Al cerrar la unidad de trabajo: `openspec-archive-change`, PR y sugerencia de `adversarial-reviewer` (AGENTS.md → Reglas de proceso).

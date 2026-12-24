@@ -730,7 +730,7 @@ E12 lo mantiene el administrador.
 | `Id` | `int` | PK | |
 | `VerboId` | `int` | FK → `Verbos.Id` (cascada) | |
 | `Texto` | `varchar(100)` | único (`VerboId`, `lower("Texto")`) | Sin traducciones repetidas en el mismo verbo. |
-| `EsPrincipal` | `bool` | default `false`; índice único filtrado (`VerboId`) `WHERE "EsPrincipal"` | La traducción principal, que se muestra como respuesta correcta y como pista: una sola por verbo y, por defecto, la primera que se añade. El orden de las demás no importa. |
+| `EsPrincipal` | `bool` | default `false`; índice único filtrado (`VerboId`) `WHERE "EsPrincipal"` | La traducción principal, que se muestra como respuesta correcta y como pista: una sola por verbo y, por defecto, la primera que se añade. Si ninguna está marcada, se toma la de menor `Id`; si por error hubiera varias, la de menor `Id` de las marcadas. |
 
 **Imágenes de los verbos** — no se guardan en la base de datos.
 - Son ficheros que se almacenan en el servidor web (el frontal) y que los clientes descargan con llamadas

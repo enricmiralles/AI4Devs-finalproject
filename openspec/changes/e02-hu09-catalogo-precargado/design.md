@@ -34,6 +34,10 @@ código de carga en el arranque.
      El constructor recibe la fecha (el dominio no lee el reloj) y lo valida todo. No hay métodos para modificarlo: los añade E12.
    - **Traducción principal.** El constructor marca `EsPrincipal = true` en la primera traducción que recibe y `false` en el
      resto, así que un verbo siempre tiene exactamente una. No se guarda ningún orden.
+   - **Lectura de la principal (RN5).** `Verbo.TraduccionPrincipal` es el único sitio que la decide: primero las marcadas y, a
+     igualdad, la de menor `Id`; así cubre también que no haya ninguna o que haya varias. `Id` refleja el orden de alta, así que no
+     hace falta una fecha. Es una propiedad calculada (no se guarda ni corrige el dato) que E04 a E08 usan en lugar de leer
+     `EsPrincipal`.
    - `CombinacionPalabras` (`Una`, `Ambas`, `Alternativas`) y `CampoVerbo` van en `Shared`: los usan el dominio y los DTO.
    - Reglas de RN1 (E12-HU02 RN1 a RN6, E12-HU03 RN1 a RN5): se recortan los espacios; cada palabra, solo letras sin acentos y
      hasta 50 caracteres; cada traducción, hasta 100, con letras, espacios, guiones, apóstrofos y el punto volado de la ela
@@ -50,7 +54,7 @@ código de carga en el arranque.
    | `TraduccionesVerbo` | `Id`, `VerboId`, `Texto` (100), `EsPrincipal` | FK en cascada; único en (`VerboId`, `lower("Texto")`); único en (`VerboId`) `WHERE "EsPrincipal"` |
 
    - El índice filtrado impide dos principales en un verbo. Que haya al menos una no lo puede garantizar un índice: lo aseguran el
-     constructor y el test del catálogo precargado. `EsPrincipal` es `false` por defecto en la BD.
+     constructor y el test del catálogo precargado, y si faltara se aplica RN5. `EsPrincipal` es `false` por defecto en la BD.
    - Las enumeraciones se guardan como `smallint`. Los índices con `lower()` se escriben en SQL en la migración (backend.md,
      "Collation y búsquedas por texto"); el de `EsPrincipal`, con `HasIndex(...).IsUnique().HasFilter(...)`.
    - Las rondas tendrán una FK a `Verbos` (E04): por eso el `Id` no cambia nunca al corregir.
@@ -73,7 +77,7 @@ código de carga en el arranque.
    - `IRepositoryVerbo` (`Application/Verbos/IRepositories`): `ListarActivosAsync` (orden alfabético del infinitivo) y
      `ListarPorIdsAsync` (activos o no). Solo lectura, sin seguimiento de cambios.
    - `ListarVerbosActivosQuery`, con `[AuthorizeActions(Rol.Profesor)]`, devuelve `List<VerboDTO>`: `Id`, las tres formas
-     (`FormaVerboDTO`), `Traducciones` (`TraduccionVerboDTO`: `Texto` y `EsPrincipal`) e `Imagen` (ruta relativa o `null`). Devuelve el listado completo: son poco más
+     (`FormaVerboDTO`), `Traducciones` (`TraduccionVerboDTO`: `Texto` y `EsPrincipal`, que es `true` solo en `Verbo.TraduccionPrincipal`) e `Imagen` (ruta relativa o `null`). Devuelve el listado completo: son poco más
      de un centenar de verbos y la búsqueda se hará en el cliente con `TextoBusqueda`, como en las cuentas.
    - `ListarPorIdsAsync` no tiene query propia: quién puede ver un verbo depende de la ronda, así que lo usarán los handlers de
      E04 a E07 con su autorización. Leer otro agregado no necesita evento de dominio (no lo modifica).

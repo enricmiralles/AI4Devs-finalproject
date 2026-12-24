@@ -48,6 +48,7 @@ práctica.
 | RN2 | El listado que se precarga y sus imágenes los aporta y los revisa el responsable de producto antes de implementar esta historia. Las imágenes son de uso libre. |
 | RN3 | No se indica el idioma de las traducciones ([ADR-N-0001](../../adr-negocio.md#adr-n-0001-traducción-válida-en-cualquier-idioma-de-la-plataforma)): la principal de cada verbo (la castellana, en la precarga; R7) es la que se muestra como respuesta correcta en los dos idiomas de la plataforma. |
 | RN4 | Una corrección de un verbo con una nueva versión (R8) no vuelve a corregir las pruebas ya hechas: su nota no cambia. Si hiciera falta un cambio más importante, el equipo de desarrollo decide qué hacer con las pruebas ya registradas (borrarlas o volver a corregirlas). Volver a corregir las pruebas al modificar un verbo llega con E12 (E12-HU10). |
+| RN5 | Un verbo tiene una sola traducción principal. Si no hubiera ninguna marcada, se toma como principal la primera que se añadió; si por error hubiera más de una, la primera que se añadió de las marcadas. |
 
 ## Criterios de aceptación
 
@@ -100,6 +101,19 @@ filtro de verbos sin imagen del catálogo.* En la primera fase, las imágenes pr
 - **Cuando** un alumno ve sus tarjetas en la práctica (E06-HU01)
 - **Entonces** el primero muestra su imagen y el segundo se muestra sin imagen
 
+### CA10: Verbo sin traducción principal marcada
+
+- **Dado** un verbo con las traducciones «coger» y «agafar», añadidas en ese orden, sin ninguna marcada como principal
+- **Cuando** se muestra su traducción
+- **Entonces** se muestra «coger»
+
+### CA11: Verbo con más de una traducción principal por error
+
+- **Dado** un verbo con las traducciones «coger», «agafar» y «prendre», añadidas en ese orden, con las dos últimas marcadas por
+  error como principales
+- **Cuando** se muestra su traducción
+- **Entonces** se muestra «agafar»
+
 ## Fuera de alcance
 
 - Consultar el catálogo, dar de alta, modificar, desactivar o borrar verbos y gestionar sus imágenes (E12).
@@ -132,3 +146,4 @@ filtro de verbos sin imagen del catálogo.* En la primera fase, las imágenes pr
 | 2026-12-21 | Las imágenes se precargan con la propia versión, asociadas a sus verbos, y siguen siendo opcionales ([ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)): Historia, Descripción, R3, R8, RN2, CA3, CA9 y Fuera de alcance | Enric Miralles (redacción asistida por IA) |
 | 2026-12-24 | Validada | Enric Miralles |
 | 2026-12-24 | Las traducciones no tienen orden: una es la principal, la que se muestra como respuesta correcta; en la precarga, la castellana (R7, RN3, CA6). Cambio decidido por el responsable de producto; la historia sigue Validada | Enric Miralles (redacción asistida por IA) |
+| 2026-12-24 | Qué traducción se toma como principal si no hay ninguna marcada o si hay más de una por error (RN5, CA10, CA11). Cambio decidido por el responsable de producto; la historia sigue Validada | Enric Miralles (redacción asistida por IA) |
