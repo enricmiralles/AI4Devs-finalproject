@@ -1,0 +1,98 @@
+@page "/mis-cursos"
+@attribute [Authorize]
+@* StreamRendering: la lista de cursos viene de la API. Motivo: sin él el prerender bloquea la respuesta HTML hasta que termina la
+   llamada. Se combina con [PersistentState] (ver el código). *@
+@attribute [StreamRendering]
+@inject ICursosService CursosService
+@inject NavigationManager Navigation
+@inject IStringLocalizer<RecursosApp> L
+
+<PageTitle>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MisCursosTitulo)]</PageTitle>
+
+<header class="flex flex-col gap-1">
+    <h1 class="titulo-pagina">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MisCursosTitulo)]</h1>
+</header>
+
+@if (!string.IsNullOrEmpty(mensajeError))
+{
+    <Alerta Tipo="TipoAlerta.Error">@mensajeError</Alerta>
+}
+
+@if (Datos is null || Datos.EntrarEnCursoId is not null)
+{
+    @if (!cargaFallida)
+    {
+        <p class="texto-secundario">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.Cargando)]</p>
+    }
+}
+else if (Datos.Cursos.Count == 0)
+{
+    <p class="texto-secundario">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MisCursosSinCursos)]</p>
+}
+else
+{
+    <ul class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        @foreach (var curso in Datos.Cursos)
+        {
+            <li class="tarjeta flex flex-col items-start gap-4">
+                <span class="insignia @(curso.Finalizado ? "insignia-neutra" : "insignia-exito")">
+                    @(curso.Finalizado
+                        ? L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CursoEstadoFinalizado)]
+                        : L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CursoEstadoActivo)])
+                </span>
+                <h2 class="titulo-seccion">@curso.Nombre</h2>
+                @if (curso.NumeroAlumnos is int alumnos)
+                {
+                    <p class="texto-secundario">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CursoNumeroAlumnos), alumnos]</p>
+                }
+                <a class="boton boton-principal boton-bloque mt-auto" href="mis-cursos/@curso.Id">
+                    @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CursoVerRondas)]
+                </a>
+            </li>
+        }
+    </ul>
+}
+
+<HeaderRenderInfo Texto="MisCursos" />
+
+@code {
+    /// <summary>
+    /// Se persiste del prerender al render interactivo. Motivo: la página se inicializa dos veces y, sin persistirlo, la
+    /// llamada a la API se repetiría en la segunda.
+    /// </summary>
+    [PersistentState]
+    public MisCursosDTO? Datos { get; set; }
+
+    private bool cargaFallida;
+    private string? mensajeError;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Guarda: tras el prerender el dato llega ya rellenado. Motivo: no repetir la llamada en el render interactivo.
+        if (Datos is not null)
+        {
+            return;
+        }
+
+        var resultado = await CursosService.ListarMiosAsync();
+
+        if (resultado.Success)
+        {
+            Datos = resultado.Data;
+        }
+        else
+        {
+            cargaFallida = true;
+            mensajeError = resultado.Mensaje;
+        }
+    }
+
+    // El salto se hace en el render interactivo, y sustituyendo la entrada del historial para que «Atrás» no vuelva a saltar.
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (Datos?.EntrarEnCursoId is int idCurso)
+        {
+            Navigation.NavigateTo($"mis-cursos/{idCurso}", replace: true);
+        }
+    }
+}

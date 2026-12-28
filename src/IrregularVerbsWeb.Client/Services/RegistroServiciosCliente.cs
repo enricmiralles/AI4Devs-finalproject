@@ -34,6 +34,7 @@ public static class RegistroServiciosCliente
 
         services.AddScoped<IUsuariosService, UsuariosService>();
         services.AddScoped<IMiCuentaService, MiCuentaService>();
+        services.AddScoped<ICursosService, CursosService>();
         services.AddScoped<IVersionService, VersionService>();
         services.AddScoped<IClientLogsService, ClientLogsService>();
 

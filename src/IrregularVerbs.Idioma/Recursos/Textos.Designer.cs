@@ -439,11 +439,65 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Activo.
+        /// </summary>
+        public static string CursoEstadoActivo {
+            get {
+                return ResourceManager.GetString("CursoEstadoActivo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Finalizado.
+        /// </summary>
+        public static string CursoEstadoFinalizado {
+            get {
+                return ResourceManager.GetString("CursoEstadoFinalizado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No se ha encontrado el curso..
+        /// </summary>
+        public static string CursoNoEncontrado {
+            get {
+                return ResourceManager.GetString("CursoNoEncontrado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to El nombre del curso es obligatorio y admite hasta 100 caracteres..
         /// </summary>
         public static string CursoNombreNoValido {
             get {
                 return ResourceManager.GetString("CursoNombreNoValido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Alumnos: {0}.
+        /// </summary>
+        public static string CursoNumeroAlumnos {
+            get {
+                return ResourceManager.GetString("CursoNumeroAlumnos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rondas.
+        /// </summary>
+        public static string CursoPestanaRondas {
+            get {
+                return ResourceManager.GetString("CursoPestanaRondas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ver rondas.
+        /// </summary>
+        public static string CursoVerRondas {
+            get {
+                return ResourceManager.GetString("CursoVerRondas", resourceCulture);
             }
         }
         
@@ -966,6 +1020,24 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string MenuUsuarios {
             get {
                 return ResourceManager.GetString("MenuUsuarios", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Todavía no tienes cursos..
+        /// </summary>
+        public static string MisCursosSinCursos {
+            get {
+                return ResourceManager.GetString("MisCursosSinCursos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mis cursos.
+        /// </summary>
+        public static string MisCursosTitulo {
+            get {
+                return ResourceManager.GetString("MisCursosTitulo", resourceCulture);
             }
         }
         

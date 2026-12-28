@@ -21,4 +21,5 @@ public enum NombreIcono
     Cuenta,
     Libro,
     Administracion,
+    Cursos,
 }

@@ -32,6 +32,13 @@
                 <span>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.InicioTitulo)]</span>
             </NavLink>
 
+            <AuthorizeView>
+                <NavLink class="menu-enlace" href="mis-cursos">
+                    <Icono Nombre="NombreIcono.Cursos" />
+                    <span>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MisCursosTitulo)]</span>
+                </NavLink>
+            </AuthorizeView>
+
             <AuthorizeView Policy="@nameof(Rol.Administrador)">
                 <p class="menu-seccion-titulo">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MenuAdministracion)]</p>
                 <NavLink class="menu-enlace" href="usuarios">

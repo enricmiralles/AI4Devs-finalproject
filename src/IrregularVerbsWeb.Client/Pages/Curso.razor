@@ -1,0 +1,80 @@
+@page "/mis-cursos/{CursoId:int}"
+@attribute [Authorize]
+@inject ICursosService CursosService
+@inject IStringLocalizer<RecursosApp> L
+
+<PageTitle>@(Datos?.Nombre ?? L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MisCursosTitulo)])</PageTitle>
+
+@if (!string.IsNullOrEmpty(mensajeError))
+{
+    <Alerta Tipo="TipoAlerta.Error">@mensajeError</Alerta>
+}
+
+@if (Datos is null || Datos.Id != CursoId)
+{
+    @if (!cargaFallida)
+    {
+        <p class="texto-secundario">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.Cargando)]</p>
+    }
+}
+else
+{
+    <header class="flex flex-col items-start gap-1">
+        @* Quien solo es alumno vuelve a saltar aquí desde la lista, así que el enlace de vuelta es para el profesor. *@
+        @if (Datos.EsProfesor)
+        {
+            <a class="enlace" href="mis-cursos">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MisCursosTitulo)]</a>
+        }
+        <h1 class="titulo-pagina">@Datos.Nombre</h1>
+    </header>
+
+    <div class="pestanas" role="tablist">
+        <button type="button" class="pestana" role="tab" id="pestana-rondas" aria-selected="true" aria-controls="panel-rondas">
+            @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CursoPestanaRondas)]
+        </button>
+    </div>
+
+    @* Las rondas del profesor las añade E04-HU03 y las del alumno, E04-HU08. *@
+    <div id="panel-rondas" role="tabpanel" aria-labelledby="pestana-rondas"></div>
+}
+
+<HeaderRenderInfo Texto="Curso" />
+
+@code {
+    [Parameter]
+    public int CursoId { get; set; }
+
+    /// <summary>
+    /// Se persiste del prerender al render interactivo. Motivo: la página se inicializa dos veces y, sin persistirlo, la
+    /// llamada a la API se repetiría en la segunda.
+    /// </summary>
+    [PersistentState]
+    public CursoDetalleDTO? Datos { get; set; }
+
+    private bool cargaFallida;
+    private string? mensajeError;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        // Guarda: compara con el parámetro. Motivo: no repetir la llamada tras el prerender y recargar si cambia la ruta.
+        if (Datos?.Id == CursoId)
+        {
+            return;
+        }
+
+        cargaFallida = false;
+        mensajeError = null;
+
+        var resultado = await CursosService.ObtenerAsync(CursoId);
+
+        if (resultado.Success)
+        {
+            Datos = resultado.Data;
+        }
+        else
+        {
+            cargaFallida = true;
+            mensajeError = resultado.Mensaje;
+        }
+    }
+}
