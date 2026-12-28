@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E04 — Rondas](epica.md) |
-| Estado | Validada |
+| Estado | Implementada |
 | Prioridad | Alta |
 | Perfil | Profesor |
 | Validada por | Enric Miralles (2026-12-28) |
@@ -150,3 +150,4 @@ una lista ya hecha, ver E04-HU02). Puede haber varias rondas activas a la vez.
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU08) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-28 | Nombre de 100 caracteres como máximo, búsqueda por el infinitivo, verbos marcados que se conservan y zona horaria (R3, R8, R9, RN2, CA3, CA11, CA12), tras revisar los casos límite con el responsable de producto | Enric Miralles (redacción asistida por IA) |
 | 2026-12-28 | Validada por el responsable de producto | Enric Miralles (redacción asistida por IA) |
+| 2026-12-28 | Implementada. La comprobación por el responsable de producto queda por terminar | Enric Miralles (redacción asistida por IA) |

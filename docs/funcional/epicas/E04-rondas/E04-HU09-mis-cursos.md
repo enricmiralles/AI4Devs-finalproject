@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E04 — Rondas](epica.md) |
-| Estado | Validada |
+| Estado | Implementada |
 | Prioridad | Alta |
 | Perfil | Profesor, alumno y administrador |
 | Validada por | Enric Miralles (2026-12-28) |
@@ -106,3 +106,4 @@ curso no se detiene en ella: va directamente a su curso. Es de solo lectura: la 
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-28 | Creación y validación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-28 | Implementada. La comprobación por el responsable de producto queda por terminar | Enric Miralles (redacción asistida por IA) |
