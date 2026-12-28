@@ -1,4 +1,5 @@
 using IrregularVerbs.Application.Rondas.Commands;
+using IrregularVerbs.Application.Rondas.Queries;
 using IrregularVerbs.DTO.Respuestas;
 using IrregularVerbs.DTO.Rondas;
 using MediatR;
@@ -18,6 +19,42 @@ public class RondasController : BaseAPIController
     {
         this.mediator = mediator;
     }
+
+    /// <summary>Las rondas de un curso propio, de la más reciente a la más antigua.</summary>
+    /// <remarks>Profesor del curso.</remarks>
+    /// <param name="idCurso">Id del curso.</param>
+    /// <param name="cancellationToken">Token de cancelación de la petición.</param>
+    /// <response code="200">Rondas del curso.</response>
+    /// <response code="400">El curso no existe o no es del profesor (<c>CursoNoEncontrado</c>).</response>
+    /// <response code="401">No hay sesión.</response>
+    /// <response code="403">Sin el perfil de profesor.</response>
+    /// <response code="500">Error inesperado.</response>
+    [HttpGet("cursos/{idCurso:int}/rondas")]
+    [ProducesResponseType<RespuestaApi<List<RondaResumenDTO>>>(StatusCodes.Status200OK)]
+    [ProducesResponseType<RespuestaApi>(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType<RespuestaApi>(StatusCodes.Status500InternalServerError)]
+    public async Task<RespuestaApi<List<RondaResumenDTO>>> Listar(int idCurso, CancellationToken cancellationToken)
+        => this.Respuesta(await this.mediator.Send(new ListarRondasCursoQuery(idCurso), cancellationToken));
+
+    /// <summary>Una ronda de un curso propio, con sus verbos y los nuevos señalados.</summary>
+    /// <remarks>Profesor del curso.</remarks>
+    /// <param name="idRonda">Id de la ronda.</param>
+    /// <param name="cancellationToken">Token de cancelación de la petición.</param>
+    /// <response code="200">La ronda.</response>
+    /// <response code="400">La ronda no existe o no es de un curso del profesor (<c>RondaNoEncontrada</c>).</response>
+    /// <response code="401">No hay sesión.</response>
+    /// <response code="403">Sin el perfil de profesor.</response>
+    /// <response code="500">Error inesperado.</response>
+    [HttpGet("rondas/{idRonda:int}")]
+    [ProducesResponseType<RespuestaApi<RondaDetalleDTO>>(StatusCodes.Status200OK)]
+    [ProducesResponseType<RespuestaApi>(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType<RespuestaApi>(StatusCodes.Status500InternalServerError)]
+    public async Task<RespuestaApi<RondaDetalleDTO>> Obtener(int idRonda, CancellationToken cancellationToken)
+        => this.Respuesta(await this.mediator.Send(new ObtenerRondaQuery(idRonda), cancellationToken));
 
     /// <summary>Crea una ronda en un curso propio.</summary>
     /// <remarks>Profesor del curso.</remarks>

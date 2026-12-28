@@ -907,4 +907,52 @@
   <data name="RondaVerboNoDisponible" xml:space="preserve">
     <value>Algun dels verbs triats ja no està disponible.</value>
   </data>
+  <data name="RondaSinRondas" xml:space="preserve">
+    <value>El curs encara no té rondes. Crea la primera.</value>
+  </data>
+  <data name="RondaSituacionNoEmpezada" xml:space="preserve">
+    <value>No començada</value>
+  </data>
+  <data name="RondaSituacionActiva" xml:space="preserve">
+    <value>Activa</value>
+  </data>
+  <data name="RondaSituacionPasada" xml:space="preserve">
+    <value>Passada</value>
+  </data>
+  <data name="RondaSituacionNoAbierta" xml:space="preserve">
+    <value>No oberta</value>
+  </data>
+  <data name="RondaSituacionSinVerbos" xml:space="preserve">
+    <value>Sense verbs</value>
+  </data>
+  <data name="RondaNumeroVerbos" xml:space="preserve">
+    <value>Nombre de verbs</value>
+  </data>
+  <data name="RondaMaximoPrueba" xml:space="preserve">
+    <value>Màxim de verbs de la prova</value>
+  </data>
+  <data name="RondaTodos" xml:space="preserve">
+    <value>Tots</value>
+  </data>
+  <data name="RondaVerVerbos" xml:space="preserve">
+    <value>Veure els verbs</value>
+  </data>
+  <data name="RondaVerboNuevo" xml:space="preserve">
+    <value>Nou</value>
+  </data>
+  <data name="RondaNoEncontrada" xml:space="preserve">
+    <value>No s'ha trobat la ronda.</value>
+  </data>
+  <data name="VerboInfinitivo" xml:space="preserve">
+    <value>Infinitiu</value>
+  </data>
+  <data name="VerboPasadoSimple" xml:space="preserve">
+    <value>Passat simple</value>
+  </data>
+  <data name="VerboParticipio" xml:space="preserve">
+    <value>Participi</value>
+  </data>
+  <data name="VerboTraduccion" xml:space="preserve">
+    <value>Traducció</value>
+  </data>
 </root>

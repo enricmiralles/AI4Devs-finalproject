@@ -1,0 +1,26 @@
+@* Situación de una ronda como insignia. *@
+@inject IStringLocalizer<RecursosApp> L
+
+<span class="insignia @Clase">@Texto</span>
+
+@code {
+    [Parameter, EditorRequired]
+    public SituacionRonda Situacion { get; set; }
+
+    private string Clase => Situacion switch
+    {
+        SituacionRonda.Activa => "insignia-exito",
+        SituacionRonda.NoEmpezada => "insignia-accion",
+        SituacionRonda.SinVerbos => "insignia-aviso",
+        _ => "insignia-neutra",
+    };
+
+    private string Texto => Situacion switch
+    {
+        SituacionRonda.NoEmpezada => L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaSituacionNoEmpezada)],
+        SituacionRonda.Activa => L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaSituacionActiva)],
+        SituacionRonda.Pasada => L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaSituacionPasada)],
+        SituacionRonda.NoAbierta => L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaSituacionNoAbierta)],
+        _ => L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaSituacionSinVerbos)],
+    };
+}

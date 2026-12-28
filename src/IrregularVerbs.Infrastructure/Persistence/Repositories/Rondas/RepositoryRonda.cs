@@ -10,6 +10,12 @@ namespace IrregularVerbs.Infrastructure.Persistence.Repositories.Rondas
 {
     public class RepositoryRonda(DbContext dbContext) : IRepositoryRonda
     {
+        public Task<List<Ronda>> ListarPorCursoAsync(int idCurso, CancellationToken cancellationToken)
+            => dbContext.Set<Ronda>().AsNoTracking().Include(r => r.Verbos).Where(r => r.CursoId == idCurso).ToListAsync(cancellationToken);
+
+        public Task<Ronda?> ObtenerAsync(int idRonda, CancellationToken cancellationToken)
+            => dbContext.Set<Ronda>().AsNoTracking().Include(r => r.Verbos).SingleOrDefaultAsync(r => r.Id == idRonda, cancellationToken);
+
         public Task<bool> ExisteNombreAsync(int cursoId, string nombreNormalizado, CancellationToken cancellationToken)
             => dbContext.Set<Ronda>().AnyAsync(r => r.CursoId == cursoId && r.NombreNormalizado == nombreNormalizado, cancellationToken);
 

@@ -83,6 +83,39 @@ namespace IrregularVerbs.Domain.Rondas
 
         public IReadOnlyCollection<RondaVerbo> Verbos => this.verbos;
 
+        /// <summary>
+        /// Situación el día <paramref name="hoy"/>. En un curso finalizado es pasada, o no abierta si no había empezado.
+        /// </summary>
+        public SituacionRonda Situacion(DateOnly hoy, bool cursoFinalizado)
+        {
+            if (this.verbos.Count == 0)
+            {
+                return SituacionRonda.SinVerbos;
+            }
+
+            if (hoy < this.FechaInicio)
+            {
+                return cursoFinalizado ? SituacionRonda.NoAbierta : SituacionRonda.NoEmpezada;
+            }
+
+            return cursoFinalizado || hoy > this.FechaFin ? SituacionRonda.Pasada : SituacionRonda.Activa;
+        }
+
+        /// <summary>
+        /// Los verbos de esta ronda que no están en ninguna ronda anterior del curso. Anterior es la que empieza antes: entre
+        /// rondas con la misma fecha de inicio, ninguna lo es.
+        /// </summary>
+        public IReadOnlySet<int> VerbosNuevos(IEnumerable<Ronda> rondasDelCurso)
+        {
+            HashSet<int> nuevos = this.verbos.Select(v => v.VerboId).ToHashSet();
+            nuevos.ExceptWith(rondasDelCurso
+                .Where(r => r.CursoId == this.CursoId && r.FechaInicio < this.FechaInicio)
+                .SelectMany(r => r.verbos)
+                .Select(v => v.VerboId));
+
+            return nuevos;
+        }
+
         private static ValidationException Error(string codigo) => new(codigo, string.Empty, null);
     }
 }

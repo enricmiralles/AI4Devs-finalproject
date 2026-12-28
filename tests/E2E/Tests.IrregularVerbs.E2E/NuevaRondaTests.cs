@@ -15,6 +15,8 @@ namespace Tests.IrregularVerbs.E2E
             await Page.Locator("#Input\\.Email").FillAsync(CuentaAdministradora.Email);
             await Page.Locator("#Input\\.Password").FillAsync(CuentaAdministradora.Password);
             await Page.Locator("button[type=submit]:not([name=provider])").ClickAsync();
+            // Pulsar antes de que la página sea interactiva deja la dirección nueva con la pantalla anterior.
+            await Page.WaitForLoadStateAsync(Microsoft.Playwright.LoadState.NetworkIdle);
             await Page.Locator("a[href^='mis-cursos/']").First.ClickAsync();
             await Page.Locator("a[href$='/rondas/nueva']").ClickAsync();
             await Page.WaitForLoadStateAsync(Microsoft.Playwright.LoadState.NetworkIdle);

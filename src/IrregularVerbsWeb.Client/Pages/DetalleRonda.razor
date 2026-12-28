@@ -1,0 +1,123 @@
+@page "/mis-cursos/rondas/{RondaId:int}"
+@attribute [Authorize(Policy = nameof(Rol.Profesor))]
+@* StreamRendering: la tabla de verbos viene de la API. Motivo: no bloquear la respuesta del prerender hasta que llega. *@
+@attribute [StreamRendering]
+@inject IRondasService RondasService
+@inject IStringLocalizer<RecursosApp> L
+
+<PageTitle>@(Datos?.Nombre ?? L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MisCursosTitulo)])</PageTitle>
+
+@if (!string.IsNullOrEmpty(mensajeError))
+{
+    <Alerta Tipo="TipoAlerta.Error">@mensajeError</Alerta>
+}
+
+@if (Datos is null || Datos.Id != RondaId)
+{
+    @if (!cargaFallida)
+    {
+        <p class="texto-secundario">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.Cargando)]</p>
+    }
+}
+else
+{
+    <header class="flex flex-col items-start gap-1">
+        <a class="enlace" href="mis-cursos/@Datos.CursoId">@Datos.CursoNombre</a>
+        <div class="flex flex-wrap items-center gap-3">
+            <h1 class="titulo-pagina">@Datos.Nombre</h1>
+            <SituacionRondaInsignia Situacion="Datos.Situacion" />
+        </div>
+    </header>
+
+    <section class="tarjeta">
+        <DatosRonda Ronda="Datos" />
+    </section>
+
+    @* En móvil cada fila se apila: se oculta la cabecera y cada celda lleva su etiqueta. *@
+    <div class="tabla-contenedor">
+        <table class="tabla">
+            <thead class="max-md:hidden">
+                <tr>
+                    @foreach (var columna in Columnas)
+                    {
+                        <th scope="col">@columna</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var fila in Datos.Verbos)
+                {
+                    <tr class="max-md:block max-md:py-2" @key="fila.Verbo.Id">
+                        <td class="max-md:block max-md:border-0 max-md:py-1">
+                            <span class="flex flex-wrap items-center gap-2">
+                                <strong>@L.Forma(fila.Verbo.Infinitivo)</strong>
+                                @if (fila.EsNuevo)
+                                {
+                                    <span class="insignia insignia-accion">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaVerboNuevo)]</span>
+                                }
+                            </span>
+                        </td>
+                        <td class="max-md:block max-md:border-0 max-md:py-1">
+                            <span class="campo-ayuda md:hidden">@Columnas[1]: </span>@L.Forma(fila.Verbo.PasadoSimple)
+                        </td>
+                        <td class="max-md:block max-md:border-0 max-md:py-1">
+                            <span class="campo-ayuda md:hidden">@Columnas[2]: </span>@L.Forma(fila.Verbo.Participio)
+                        </td>
+                        <td class="max-md:block max-md:border-0 max-md:py-1">
+                            <span class="campo-ayuda md:hidden">@Columnas[3]: </span>@fila.Verbo.Traduccion()
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<HeaderRenderInfo Texto="DetalleRonda" />
+
+@code {
+    [Parameter]
+    public int RondaId { get; set; }
+
+    /// <summary>
+    /// Se persiste del prerender al render interactivo. Motivo: la página se inicializa dos veces y, sin persistirlo, la
+    /// llamada a la API se repetiría en la segunda.
+    /// </summary>
+    [PersistentState]
+    public RondaDetalleDTO? Datos { get; set; }
+
+    private bool cargaFallida;
+    private string? mensajeError;
+
+    private string[] Columnas =>
+    [
+        L[nameof(IrregularVerbs.Idioma.Recursos.Textos.VerboInfinitivo)],
+        L[nameof(IrregularVerbs.Idioma.Recursos.Textos.VerboPasadoSimple)],
+        L[nameof(IrregularVerbs.Idioma.Recursos.Textos.VerboParticipio)],
+        L[nameof(IrregularVerbs.Idioma.Recursos.Textos.VerboTraduccion)],
+    ];
+
+    protected override async Task OnParametersSetAsync()
+    {
+        // Guarda: compara con el parámetro. Motivo: no repetir la llamada tras el prerender y recargar si cambia la ruta.
+        if (Datos?.Id == RondaId)
+        {
+            return;
+        }
+
+        cargaFallida = false;
+        mensajeError = null;
+
+        var resultado = await RondasService.ObtenerAsync(RondaId);
+
+        if (resultado.Success)
+        {
+            Datos = resultado.Data;
+        }
+        else
+        {
+            cargaFallida = true;
+            mensajeError = resultado.Mensaje;
+        }
+    }
+}

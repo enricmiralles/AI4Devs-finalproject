@@ -11,6 +11,8 @@ namespace Tests.IrregularVerbs.E2E
             await IniciarSesionAsync(CuentaAdministradora.Email, CuentaAdministradora.Password);
 
             await Expect(Page).ToHaveURLAsync(new Regex("/mis-cursos$"));
+            // Pulsar antes de que la página sea interactiva deja la dirección nueva con la pantalla anterior.
+            await Page.WaitForLoadStateAsync(Microsoft.Playwright.LoadState.NetworkIdle);
             await Page.Locator("a[href^='mis-cursos/']").First.ClickAsync();
             await Expect(Page).ToHaveURLAsync(new Regex("/mis-cursos/[0-9]+$"));
             await Expect(Page.Locator("[role=tab][aria-selected=true]")).ToHaveCountAsync(1);

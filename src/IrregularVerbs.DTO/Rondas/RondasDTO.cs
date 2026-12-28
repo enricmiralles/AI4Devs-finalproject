@@ -1,0 +1,48 @@
+using System;
+using System.Collections.Generic;
+using IrregularVerbs.DTO.Verbos;
+using IrregularVerbs.Shared;
+
+namespace IrregularVerbs.DTO.Rondas
+{
+    /// <summary>Una ronda de la lista de un curso.</summary>
+    public class RondaResumenDTO
+    {
+        public int Id { get; set; }
+
+        public string Nombre { get; set; } = string.Empty;
+
+        public DateOnly FechaInicio { get; set; }
+
+        public DateOnly FechaFin { get; set; }
+
+        public SituacionRonda Situacion { get; set; }
+
+        public int NumeroVerbos { get; set; }
+
+        /// <summary>Sin valor, la prueba incluye todos los verbos.</summary>
+        public int? MaximoVerbosPrueba { get; set; }
+    }
+
+    /// <summary>Una ronda con sus verbos, en orden alfabético del infinitivo.</summary>
+    public class RondaDetalleDTO : RondaResumenDTO
+    {
+        public int CursoId { get; set; }
+
+        public string CursoNombre { get; set; } = string.Empty;
+
+        public List<VerboRondaDTO> Verbos { get; set; } = new();
+    }
+
+    /// <summary>Un verbo dentro de una ronda.</summary>
+    public class VerboRondaDTO
+    {
+        public VerboDTO Verbo { get; set; } = new();
+
+        /// <summary>No está en ninguna ronda anterior del curso.</summary>
+        public bool EsNuevo { get; set; }
+
+        /// <summary>Sigue activo en el catálogo.</summary>
+        public bool Activo { get; set; }
+    }
+}
