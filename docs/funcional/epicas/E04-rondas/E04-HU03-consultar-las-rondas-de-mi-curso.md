@@ -31,6 +31,10 @@ de prácticas, de pruebas y las notas de cada alumno se consultan en el seguimie
 | R4 | En la lista de verbos, los nuevos de esa ronda aparecen señalados. |
 | R5 | Si el curso todavía no tiene rondas, se le indica y se le ofrece crear la primera (E04-HU01). |
 | R6 | En un curso finalizado, las rondas se ven en solo lectura (E13-HU08). |
+| R7 | Las rondas con la misma fecha de inicio aparecen con la creada más tarde primero. |
+| R8 | Los verbos de una ronda se muestran en orden alfabético del infinitivo. |
+| R9 | De cada verbo se muestra solo su traducción principal. |
+| R10 | En las formas de dos palabras se distingue si son las dos obligatorias («was / were») o si vale cualquiera («learnt o learned»). |
 
 ## Reglas de negocio
 
@@ -99,6 +103,18 @@ de prácticas, de pruebas y las notas de cada alumno se consultan en el seguimie
 - **Cuando** la abro
 - **Entonces** veo sus rondas y sus verbos, sin opción de crearlas ni modificarlas
 
+### CA10: Misma fecha de inicio
+
+- **Dado** dos rondas de mi curso con la misma fecha de inicio
+- **Cuando** consulto la lista
+- **Entonces** aparece primero la que creé más tarde
+
+### CA11: Cómo se ven los verbos
+
+- **Dado** una ronda con *learn*, *be* y *go*
+- **Cuando** la abro
+- **Entonces** veo *be*, *go* y *learn*, en ese orden, cada uno con su traducción principal; el pasado de *be* se ve como «was / were» y el de *learn* como «learnt o learned»
+
 ## Fuera de alcance
 
 - Las prácticas, las pruebas y las notas de cada alumno (E08).
@@ -121,3 +137,4 @@ de prácticas, de pruebas y las notas de cada alumno se consultan en el seguimie
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU09) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU08) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-28 | Orden de rondas y verbos, traducción principal y formas de dos palabras (R7 a R10, CA10, CA11), tras revisar los casos límite con el responsable de producto | Enric Miralles (redacción asistida por IA) |

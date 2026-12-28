@@ -30,6 +30,7 @@ original: cambiar una no cambia la otra.
 | R3 | Solo se cargan los verbos que siguen activos en el catálogo. Si la ronda de origen tiene verbos desactivados, se avisa de cuántos no se han copiado. |
 | R4 | El nombre y las fechas los indica el profesor, como en E04-HU01. No se copian de la ronda de origen. |
 | R5 | Las reglas de E04-HU01 (al menos un verbo, nombre único, fechas...) se aplican igual. |
+| R6 | La copia sustituye los verbos y el máximo que hubiera en la ronda nueva (si la de origen no tiene máximo, queda sin él). Si ya había verbos marcados, antes se avisa y se pide confirmación. El nombre y las fechas ya escritos no cambian. |
 
 ## Reglas de negocio
 
@@ -77,6 +78,12 @@ original: cambiar una no cambia la otra.
 - **Cuando** elijo el punto de partida
 - **Entonces** solo veo las rondas de ese curso
 
+### CA7: Ya había verbos marcados
+
+- **Dado** que he marcado algunos verbos en la ronda nueva
+- **Cuando** elijo una ronda como punto de partida
+- **Entonces** se me avisa de que se sustituirán y, si confirmo, quedan solo los verbos y el máximo de la ronda elegida; si cancelo, no cambia nada
+
 ## Fuera de alcance
 
 - Compartir una misma ronda entre varios cursos.
@@ -98,3 +105,4 @@ original: cambiar una no cambia la otra.
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-28 | La copia sustituye lo ya marcado, con aviso (R6, CA7), tras revisar los casos límite con el responsable de producto | Enric Miralles (redacción asistida por IA) |
