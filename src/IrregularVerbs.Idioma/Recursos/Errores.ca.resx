@@ -144,4 +144,10 @@
   <data name="Error_SinAcentos" xml:space="preserve">
     <value>{0} no pot tenir accents ni altres caràcters especials: només lletres sense accents, dígits i els caràcters - . _ @ +.</value>
   </data>
+  <data name="Error_Entero1" xml:space="preserve">
+    <value>{0} ha de ser un nombre enter d'1 o més</value>
+  </data>
+  <data name="Error_SinVerbos" xml:space="preserve">
+    <value>Tria almenys un verb</value>
+  </data>
 </root>

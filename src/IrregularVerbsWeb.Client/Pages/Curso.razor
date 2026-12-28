@@ -28,6 +28,11 @@ else
         <h1 class="titulo-pagina">@Datos.Nombre</h1>
     </header>
 
+    @if (Creada)
+    {
+        <Alerta Tipo="TipoAlerta.Exito">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaCreada)]</Alerta>
+    }
+
     <div class="pestanas" role="tablist">
         <button type="button" class="pestana" role="tab" id="pestana-rondas" aria-selected="true" aria-controls="panel-rondas">
             @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CursoPestanaRondas)]
@@ -35,7 +40,10 @@ else
     </div>
 
     @* Las rondas del profesor las añade E04-HU03 y las del alumno, E04-HU08. *@
-    <div id="panel-rondas" role="tabpanel" aria-labelledby="pestana-rondas"></div>
+    <div id="panel-rondas" role="tabpanel" aria-labelledby="pestana-rondas" class="flex flex-col items-start gap-4">@if (Datos.EsProfesor && !Datos.Finalizado)
+        {
+            <a class="boton boton-principal" href="mis-cursos/@CursoId/rondas/nueva">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaNueva)]</a>
+        }</div>
 }
 
 <HeaderRenderInfo Texto="Curso" />
@@ -43,6 +51,10 @@ else
 @code {
     [Parameter]
     public int CursoId { get; set; }
+
+    /// <summary>Se llega tras crear una ronda.</summary>
+    [SupplyParameterFromQuery]
+    public bool Creada { get; set; }
 
     /// <summary>
     /// Se persiste del prerender al render interactivo. Motivo: la página se inicializa dos veces y, sin persistirlo, la

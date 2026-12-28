@@ -1,6 +1,7 @@
 using IrregularVerbs.Application.Cursos.IRepositories;
 using IrregularVerbs.Application.Cursos.Queries;
 using IrregularVerbs.Application.Interfaces;
+using IrregularVerbs.Application.Rondas.IRepositories;
 using IrregularVerbs.Domain.Cursos;
 using IrregularVerbs.DTO.Cursos;
 using IrregularVerbs.Shared;
@@ -14,12 +15,15 @@ namespace Tests.IrregularVerbs.UnitTests.Application.Cursos
         private const int Otro = 8;
 
         private readonly IRepositoryCurso repositorio = Substitute.For<IRepositoryCurso>();
+        private readonly IRepositoryRonda rondas = Substitute.For<IRepositoryRonda>();
         private readonly ICurrentUser usuario = Substitute.For<ICurrentUser>();
 
         public CursosQueriesTests()
         {
             usuario.GetUserId(Arg.Any<CancellationToken>()).Returns(Yo);
             repositorio.ListarPorProfesorAsync(Yo, Arg.Any<CancellationToken>()).Returns(new List<Curso>());
+            rondas.ContarPorCursoAsync(Arg.Any<IReadOnlyCollection<int>>(), Arg.Any<CancellationToken>())
+                .Returns(new Dictionary<int, int> { [1] = 3 });
         }
 
         private void ConPerfiles(params Rol[] perfiles)
@@ -50,7 +54,7 @@ namespace Tests.IrregularVerbs.UnitTests.Application.Cursos
             => repositorio.ObtenerActivoDeAlumnoAsync(Yo, Arg.Any<CancellationToken>()).Returns(curso);
 
         private Task<MisCursosDTO> ListarAsync()
-            => new ListarMisCursosQueryHandler(repositorio, usuario).Handle(new ListarMisCursosQuery(), CancellationToken.None);
+            => new ListarMisCursosQueryHandler(repositorio, rondas, usuario).Handle(new ListarMisCursosQuery(), CancellationToken.None);
 
         private Task<CursoDetalleDTO> ObtenerAsync(Curso? curso)
         {
@@ -70,6 +74,7 @@ namespace Tests.IrregularVerbs.UnitTests.Application.Cursos
             CursoResumenDTO curso = Assert.Single(resultado.Cursos);
             Assert.True(curso.EsProfesor);
             Assert.Equal(2, curso.NumeroAlumnos);
+            Assert.Equal(3, curso.NumeroRondas);
             Assert.Null(resultado.EntrarEnCursoId);
         }
 

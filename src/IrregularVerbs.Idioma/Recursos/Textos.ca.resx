@@ -838,4 +838,73 @@
   <data name="CursoNoEncontrado" xml:space="preserve">
     <value>No s'ha trobat el curs.</value>
   </data>
+  <data name="RondaNombreEtiqueta" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="RondaFechaInicioEtiqueta" xml:space="preserve">
+    <value>Data d'inici</value>
+  </data>
+  <data name="RondaFechaFinEtiqueta" xml:space="preserve">
+    <value>Data de fi</value>
+  </data>
+  <data name="RondaMaximoEtiqueta" xml:space="preserve">
+    <value>Màxim de verbs de la prova (opcional)</value>
+  </data>
+  <data name="RondaMaximoAyuda" xml:space="preserve">
+    <value>Si ho deixes buit hi entren tots.</value>
+  </data>
+  <data name="RondaNueva" xml:space="preserve">
+    <value>Nova ronda</value>
+  </data>
+  <data name="RondaCreada" xml:space="preserve">
+    <value>La ronda s'ha creat.</value>
+  </data>
+  <data name="RondaGuardar" xml:space="preserve">
+    <value>Desar la ronda</value>
+  </data>
+  <data name="RondaVerbos" xml:space="preserve">
+    <value>Verbs</value>
+  </data>
+  <data name="RondaBuscarVerbo" xml:space="preserve">
+    <value>Cerca per l'infinitiu</value>
+  </data>
+  <data name="RondaVerbosElegidos" xml:space="preserve">
+    <value>Verbs triats ({0})</value>
+  </data>
+  <data name="RondaQuitarVerbo" xml:space="preserve">
+    <value>Treu {0}</value>
+  </data>
+  <data name="RondaSinCoincidencias" xml:space="preserve">
+    <value>Cap verb coincideix amb la cerca.</value>
+  </data>
+  <data name="VerboFormaAlternativa" xml:space="preserve">
+    <value>{0} o {1}</value>
+  </data>
+  <data name="CursoNumeroRondas" xml:space="preserve">
+    <value>Rondes: {0}</value>
+  </data>
+  <data name="CursoFinalizado" xml:space="preserve">
+    <value>El curs està finalitzat.</value>
+  </data>
+  <data name="RondaDatosNoValidos" xml:space="preserve">
+    <value>Les dades de la ronda no són vàlides.</value>
+  </data>
+  <data name="RondaNombreNoValido" xml:space="preserve">
+    <value>El nom és obligatori i admet com a màxim 100 caràcters.</value>
+  </data>
+  <data name="RondaNombreRepetido" xml:space="preserve">
+    <value>Ja hi ha una ronda amb aquest nom al curs.</value>
+  </data>
+  <data name="RondaFechasNoValidas" xml:space="preserve">
+    <value>Indica les dues dates; la de fi no pot ser anterior a la d'inici.</value>
+  </data>
+  <data name="RondaMaximoNoValido" xml:space="preserve">
+    <value>El màxim de verbs de la prova ha de ser un nombre enter d'1 o més.</value>
+  </data>
+  <data name="RondaSinVerbos" xml:space="preserve">
+    <value>La ronda necessita almenys un verb.</value>
+  </data>
+  <data name="RondaVerboNoDisponible" xml:space="preserve">
+    <value>Algun dels verbs triats ja no està disponible.</value>
+  </data>
 </root>

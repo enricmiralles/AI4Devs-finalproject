@@ -2,6 +2,7 @@ using IrregularVerbs.Application.Behaviours.Authorization;
 using IrregularVerbs.Application.Behaviours.Transaction;
 using IrregularVerbs.Application.Cursos.IRepositories;
 using IrregularVerbs.Application.Interfaces;
+using IrregularVerbs.Application.Rondas.IRepositories;
 using IrregularVerbs.Domain.Cursos;
 using IrregularVerbs.DTO.Cursos;
 using IrregularVerbs.Shared;
@@ -19,7 +20,8 @@ namespace IrregularVerbs.Application.Cursos.Queries
     {
     }
 
-    public class ListarMisCursosQueryHandler(IRepositoryCurso repositorio, ICurrentUser currentUser)
+    public class ListarMisCursosQueryHandler(
+        IRepositoryCurso repositorio, IRepositoryRonda repositorioRonda, ICurrentUser currentUser)
         : IRequestHandler<ListarMisCursosQuery, MisCursosDTO>
     {
         public async Task<MisCursosDTO> Handle(ListarMisCursosQuery request, CancellationToken cancellationToken)
@@ -32,7 +34,11 @@ namespace IrregularVerbs.Application.Cursos.Queries
 
             if (esProfesor)
             {
-                foreach (Curso curso in await repositorio.ListarPorProfesorAsync(idUsuario, cancellationToken))
+                List<Curso> propios = await repositorio.ListarPorProfesorAsync(idUsuario, cancellationToken);
+                Dictionary<int, int> rondas = await repositorioRonda.ContarPorCursoAsync(
+                    propios.Select(c => c.Id).ToList(), cancellationToken);
+
+                foreach (Curso curso in propios)
                 {
                     cursos.Add(new CursoResumenDTO
                     {
@@ -41,6 +47,7 @@ namespace IrregularVerbs.Application.Cursos.Queries
                         Finalizado = curso.Finalizado,
                         EsProfesor = true,
                         NumeroAlumnos = curso.Alumnos.Count(a => a.FechaBaja is null),
+                        NumeroRondas = rondas.GetValueOrDefault(curso.Id),
                     });
                 }
             }

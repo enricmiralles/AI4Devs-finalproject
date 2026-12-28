@@ -838,4 +838,73 @@
   <data name="CursoNoEncontrado" xml:space="preserve">
     <value>No se ha encontrado el curso.</value>
   </data>
+  <data name="RondaNombreEtiqueta" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="RondaFechaInicioEtiqueta" xml:space="preserve">
+    <value>Fecha de inicio</value>
+  </data>
+  <data name="RondaFechaFinEtiqueta" xml:space="preserve">
+    <value>Fecha de fin</value>
+  </data>
+  <data name="RondaMaximoEtiqueta" xml:space="preserve">
+    <value>Máximo de verbos de la prueba (opcional)</value>
+  </data>
+  <data name="RondaMaximoAyuda" xml:space="preserve">
+    <value>Si lo dejas vacío entran todos.</value>
+  </data>
+  <data name="RondaNueva" xml:space="preserve">
+    <value>Nueva ronda</value>
+  </data>
+  <data name="RondaCreada" xml:space="preserve">
+    <value>La ronda se ha creado.</value>
+  </data>
+  <data name="RondaGuardar" xml:space="preserve">
+    <value>Guardar ronda</value>
+  </data>
+  <data name="RondaVerbos" xml:space="preserve">
+    <value>Verbos</value>
+  </data>
+  <data name="RondaBuscarVerbo" xml:space="preserve">
+    <value>Buscar por infinitivo</value>
+  </data>
+  <data name="RondaVerbosElegidos" xml:space="preserve">
+    <value>Verbos elegidos ({0})</value>
+  </data>
+  <data name="RondaQuitarVerbo" xml:space="preserve">
+    <value>Quitar {0}</value>
+  </data>
+  <data name="RondaSinCoincidencias" xml:space="preserve">
+    <value>Ningún verbo coincide con la búsqueda.</value>
+  </data>
+  <data name="VerboFormaAlternativa" xml:space="preserve">
+    <value>{0} o {1}</value>
+  </data>
+  <data name="CursoNumeroRondas" xml:space="preserve">
+    <value>Rondas: {0}</value>
+  </data>
+  <data name="CursoFinalizado" xml:space="preserve">
+    <value>El curso está finalizado.</value>
+  </data>
+  <data name="RondaDatosNoValidos" xml:space="preserve">
+    <value>Los datos de la ronda no son válidos.</value>
+  </data>
+  <data name="RondaNombreNoValido" xml:space="preserve">
+    <value>El nombre es obligatorio y admite como máximo 100 caracteres.</value>
+  </data>
+  <data name="RondaNombreRepetido" xml:space="preserve">
+    <value>Ya hay una ronda con ese nombre en el curso.</value>
+  </data>
+  <data name="RondaFechasNoValidas" xml:space="preserve">
+    <value>Indica las dos fechas; la de fin no puede ser anterior a la de inicio.</value>
+  </data>
+  <data name="RondaMaximoNoValido" xml:space="preserve">
+    <value>El máximo de verbos de la prueba debe ser un número entero de 1 o más.</value>
+  </data>
+  <data name="RondaSinVerbos" xml:space="preserve">
+    <value>La ronda necesita al menos un verbo.</value>
+  </data>
+  <data name="RondaVerboNoDisponible" xml:space="preserve">
+    <value>Alguno de los verbos elegidos ya no está disponible.</value>
+  </data>
 </root>

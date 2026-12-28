@@ -25,6 +25,9 @@ namespace IrregularVerbs.DTO.Cursos
 
         /// <summary>Alumnos que están en el curso. Solo en los cursos de los que la persona es profesora.</summary>
         public int? NumeroAlumnos { get; set; }
+
+        /// <summary>Solo en los cursos de los que la persona es profesora.</summary>
+        public int? NumeroRondas { get; set; }
     }
 
     /// <summary>Datos de un curso propio.</summary>

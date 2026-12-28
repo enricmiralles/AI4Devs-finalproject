@@ -45,6 +45,10 @@ else
                 {
                     <p class="texto-secundario">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CursoNumeroAlumnos), alumnos]</p>
                 }
+                @if (curso.NumeroRondas is int rondas)
+                {
+                    <p class="texto-secundario">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CursoNumeroRondas), rondas]</p>
+                }
                 <a class="boton boton-principal boton-bloque mt-auto" href="mis-cursos/@curso.Id">
                     @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CursoVerRondas)]
                 </a>
