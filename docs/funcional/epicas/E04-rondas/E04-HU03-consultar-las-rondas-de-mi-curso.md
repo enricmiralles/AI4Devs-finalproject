@@ -3,10 +3,10 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E04 — Rondas](epica.md) |
-| Estado | Pendiente de validar |
+| Estado | Validada |
 | Prioridad | Alta |
 | Perfil | Profesor |
-| Validada por | — |
+| Validada por | Enric Miralles (2026-12-28) |
 
 ## Historia
 
@@ -138,3 +138,4 @@ de prácticas, de pruebas y las notas de cada alumno se consultan en el seguimie
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU09) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU08) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-28 | Orden de rondas y verbos, traducción principal y formas de dos palabras (R7 a R10, CA10, CA11), tras revisar los casos límite con el responsable de producto | Enric Miralles (redacción asistida por IA) |
+| 2026-12-28 | Validada por el responsable de producto | Enric Miralles (redacción asistida por IA) |

@@ -5,7 +5,7 @@
 | Estado | Borrador |
 | Prioridad | Alta |
 | Responsable de negocio | Enric Miralles |
-| Última actualización | 2026-12-21 |
+| Última actualización | 2026-12-28 |
 
 ## Objetivo de negocio
 
@@ -41,15 +41,16 @@ saber en cada momento y cómo será la prueba.
 
 | Historia | Título | Prioridad | Estado |
 |---|---|---|---|
-| [E04-HU01](E04-HU01-crear-una-ronda.md) | Crear una ronda | Alta | Pendiente de validar |
-| [E04-HU02](E04-HU02-crear-una-ronda-a-partir-de-otra.md) | Crear una ronda a partir de otra | Media | Pendiente de validar |
-| [E04-HU03](E04-HU03-consultar-las-rondas-de-mi-curso.md) | Consultar las rondas de mi curso | Alta | Pendiente de validar |
+| [E04-HU01](E04-HU01-crear-una-ronda.md) | Crear una ronda | Alta | Validada |
+| [E04-HU02](E04-HU02-crear-una-ronda-a-partir-de-otra.md) | Crear una ronda a partir de otra | Media | Validada |
+| [E04-HU03](E04-HU03-consultar-las-rondas-de-mi-curso.md) | Consultar las rondas de mi curso | Alta | Validada |
 | [E04-HU04](E04-HU04-cambiar-nombre-fechas-y-maximo-de-una-ronda.md) | Cambiar el nombre, las fechas y el máximo de una ronda | Media | Pendiente de validar |
 | [E04-HU05](E04-HU05-cambiar-los-verbos-de-una-ronda.md) | Cambiar los verbos de una ronda | Alta | Pendiente de validar |
 | [E04-HU06](E04-HU06-borrar-una-ronda-sin-actividad.md) | Borrar una ronda sin actividad | Baja | Pendiente de validar |
 | [E04-HU08](E04-HU08-consultar-las-rondas-como-alumno.md) | Consultar las rondas de mi curso como alumno | Alta | Pendiente de validar |
+| [E04-HU09](E04-HU09-mis-cursos.md) | Entrar a mis cursos | Alta | Validada |
 
-Orden de implementación propuesto: E04-HU01, E04-HU03 y E04-HU08 (el profesor crea y consulta rondas y el alumno las ve,
+Orden de implementación propuesto: E04-HU09, E04-HU01, E04-HU03 y E04-HU08 (el profesor crea y consulta rondas y el alumno las ve,
 lo mínimo para el piloto), después E04-HU05 y E04-HU04 y, por último, E04-HU02 y E04-HU06. Lo relativo a la
 práctica y a la prueba se valida del todo con E06 y E07, y las notas y prácticas con E08.
 
