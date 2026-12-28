@@ -18,6 +18,7 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-T-0006](#adr-t-0006-los-enlaces-de-los-correos-se-construyen-con-serverbaseurl-no-con-el-host-de-la-petición) | Los enlaces de los correos se construyen con `Server:BaseURL`, no con el host de la petición | 2026-12-13 | Aceptada |
 | [ADR-T-0007](#adr-t-0007-el-bloqueo-indefinido-del-administrador-se-sustituye-por-la-cuenta-inactiva) | El bloqueo indefinido del administrador se sustituye por la cuenta inactiva | 2026-12-13 | Aceptada |
 | [ADR-T-0008](#adr-t-0008-tailwind-css-compilado-con-npm-en-lugar-de-bootstrap-con-los-estilos-en-tres-capas) | Tailwind CSS compilado con npm en lugar de Bootstrap, con los estilos en tres capas | 2026-12-21 | Aceptada |
+| [ADR-T-0009](#adr-t-0009-los-días-de-las-rondas-se-calculan-en-una-zona-horaria-configurable-no-en-la-del-servidor) | Los días de las rondas se calculan en una zona horaria configurable, no en la del servidor | 2026-12-28 | Aceptada |
 
 ## Decisiones
 
@@ -541,6 +542,39 @@ repositorio se puede olvidar regenerarlo.
   páginas de cuenta.
 - Relacionadas: [ADR-T-0000](#adr-t-0000-plataforma-net-10-con-blazor-web-app-en-servidor-y-cliente).
 - Documentado en: "Estilos y componentes de la interfaz" de `docs/dev-standards/frontend.md` y "Comandos" de `AGENTS.md`.
+
+## ADR-T-0009: Los días de las rondas se calculan en una zona horaria configurable, no en la del servidor
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-28
+- **Decisores:** Responsable de producto (Enric Miralles)
+
+### Contexto y planteamiento del problema
+
+Las fechas de las rondas son días completos, pero no estaba fijado en qué zona horaria se decide qué día es «hoy». Con un
+servidor en UTC, una ronda empezaría y acabaría una o dos horas tarde.
+
+### Opciones consideradas
+
+1. `Europe/Madrid`, configurable por instalación en `appsettings.json`.
+2. La zona horaria del servidor.
+
+### Resultado de la decisión
+
+Opción elegida: «`Europe/Madrid`, configurable por instalación», porque el día de una ronda no debe depender de la zona
+horaria del servidor donde se despliegue.
+
+#### Consecuencias de la decisión
+
+- Neutral, porque la zona se indica en `Plataforma:ZonaHoraria` y, si no existe, la aplicación no arranca.
+
+### Más información
+
+- Sustituye a: —
+- Componentes afectados: `IFechaPlataforma` (`IrregularVerbs.Application`), `FechaPlataforma` (`IrregularVerbs.Infrastructure`),
+  `Program.cs` y `appsettings.json` de `IrregularVerbsWeb`.
+- Relacionadas: [ADR-N-0018](../funcional/adr-negocio.md#adr-n-0018-rondas-edición-borrado-y-rondas-sin-verbos).
+- Documentado en: "Configuración e integraciones" de `docs/dev-standards/backend.md`.
 
 ## Plantilla de una decisión
 
