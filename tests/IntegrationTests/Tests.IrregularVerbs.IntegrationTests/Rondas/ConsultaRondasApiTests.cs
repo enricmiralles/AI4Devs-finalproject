@@ -54,6 +54,33 @@ namespace Tests.IrregularVerbs.IntegrationTests.Rondas
         }
 
         [Fact]
+        public async Task El_detalle_marca_el_verbo_desactivado_y_la_ronda_creada_a_partir_de_el_es_independiente()
+        {
+            var (idCurso, cliente, verbos) = await PrepararAsync();
+            VerboDTO activo = verbos[^1], desactivado = verbos[^2];
+            int origen = await CrearAsync(cliente, idCurso, "Origen", new DateOnly(2026, 12, 1), activo, desactivado);
+            await factory.SqlAsync($"UPDATE \"Verbos\" SET \"Activo\" = FALSE WHERE \"Id\" = {desactivado.Id}");
+
+            try
+            {
+                var detalle = await (await cliente.GetAsync($"/api/rondas/{origen}")).LeerAsync<RondaDetalleDTO>();
+                VerboDTO[] copiados = detalle.Verbos.Where(v => v.Activo).Select(v => v.Verbo).ToArray();
+                Assert.Equal([activo.Id], copiados.Select(v => v.Id));
+
+                int copia = await CrearAsync(cliente, idCurso, "Copia", new DateOnly(2026, 12, 8), copiados);
+                await factory.SqlAsync($"DELETE FROM \"RondaVerbos\" WHERE \"RondaId\" = {origen}");
+
+                var despues = await (await cliente.GetAsync($"/api/rondas/{copia}")).LeerAsync<RondaDetalleDTO>();
+                Assert.Equal([activo.Id], despues.Verbos.Select(v => v.Verbo.Id));
+            }
+            finally
+            {
+                // La base de datos la comparten todos los tests: el catálogo se deja como estaba.
+                await factory.SqlAsync($"UPDATE \"Verbos\" SET \"Activo\" = TRUE WHERE \"Id\" = {desactivado.Id}");
+            }
+        }
+
+        [Fact]
         public async Task En_un_curso_finalizado_se_ven_como_pasadas_o_no_abiertas()
         {
             var (idCurso, cliente, verbos) = await PrepararAsync();

@@ -1393,6 +1393,33 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Copia sus verbos y el máximo de la prueba..
+        /// </summary>
+        public static string RondaPartirAyuda {
+            get {
+                return ResourceManager.GetString("RondaPartirAyuda", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ninguna.
+        /// </summary>
+        public static string RondaPartirDeNinguna {
+            get {
+                return ResourceManager.GetString("RondaPartirDeNinguna", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Partir de otra ronda.
+        /// </summary>
+        public static string RondaPartirDeOtra {
+            get {
+                return ResourceManager.GetString("RondaPartirDeOtra", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Quitar {0}.
         /// </summary>
         public static string RondaQuitarVerbo {
@@ -1474,6 +1501,24 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Los verbos elegidos y el máximo se sustituirán por los de «{0}»..
+        /// </summary>
+        public static string RondaSustituirAviso {
+            get {
+                return ResourceManager.GetString("RondaSustituirAviso", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sustituir los verbos elegidos.
+        /// </summary>
+        public static string RondaSustituirTitulo {
+            get {
+                return ResourceManager.GetString("RondaSustituirTitulo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Todos.
         /// </summary>
         public static string RondaTodos {
@@ -1515,6 +1560,15 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string RondaVerbosElegidos {
             get {
                 return ResourceManager.GetString("RondaVerbosElegidos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Verbos desactivados que no se han copiado: {0}..
+        /// </summary>
+        public static string RondaVerbosNoCopiados {
+            get {
+                return ResourceManager.GetString("RondaVerbosNoCopiados", resourceCulture);
             }
         }
         

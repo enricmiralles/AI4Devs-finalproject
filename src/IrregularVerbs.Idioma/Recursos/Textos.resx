@@ -955,4 +955,22 @@
   <data name="VerboTraduccion" xml:space="preserve">
     <value>Traducción</value>
   </data>
+  <data name="RondaPartirDeOtra" xml:space="preserve">
+    <value>Partir de otra ronda</value>
+  </data>
+  <data name="RondaPartirDeNinguna" xml:space="preserve">
+    <value>Ninguna</value>
+  </data>
+  <data name="RondaPartirAyuda" xml:space="preserve">
+    <value>Copia sus verbos y el máximo de la prueba.</value>
+  </data>
+  <data name="RondaSustituirTitulo" xml:space="preserve">
+    <value>Sustituir los verbos elegidos</value>
+  </data>
+  <data name="RondaSustituirAviso" xml:space="preserve">
+    <value>Los verbos elegidos y el máximo se sustituirán por los de «{0}».</value>
+  </data>
+  <data name="RondaVerbosNoCopiados" xml:space="preserve">
+    <value>Verbos desactivados que no se han copiado: {0}.</value>
+  </data>
 </root>
