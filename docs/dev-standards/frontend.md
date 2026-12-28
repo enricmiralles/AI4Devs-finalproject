@@ -144,7 +144,7 @@ muestran dentro del modal, que sigue abierto; al guardar con éxito se cierra y 
 se controla solo con el estado de Blazor (`Visible`, `OnCerrar`), sin JS interop; se cierra con su botón, el del pie o la
 tecla Escape, nunca al pulsar el fondo, y admite `Grande="true"` para formularios largos (más ancho y con desplazamiento del
 cuerpo). Las excepciones son los formularios de búsqueda o filtro (el filtro de `Usuarios`) y las páginas dedicadas por entero
-a editar un único registro. Las páginas con varios listados los separan en pestañas (clases `pestanas` y `pestana`, con
+a crear o editar un único registro cuando el formulario no cabe bien en un modal (p. ej. elegir entre una lista larga). Las páginas con varios listados los separan en pestañas (clases `pestanas` y `pestana`, con
 `role="tablist"`/`tab`/`tabpanel` y `aria-selected` en la activa) controladas con el estado de Blazor, sin JS interop, igual
 que el modal; solo se pinta el panel activo.
 

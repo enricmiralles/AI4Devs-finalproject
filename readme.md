@@ -958,7 +958,8 @@ Propuesta esquemática de la API que necesitan las épicas, agrupada por entidad
 | | `/api/verbos/{id}/desactivacion` | POST / DELETE — Adm | — | — (desactiva / reactiva; lo quita de las rondas no empezadas) |
 | | `/api/verbos/{id}` | DELETE — Adm | — | — (solo si no está en ninguna ronda) |
 | **Cursos** (`CursosController`; E03, E13) | `/api/cursos` | GET — Prof, Adm | Prof: sus cursos; Adm: todos, con filtro por profesor y situación | Lista de cursos: id, nombre, profesor, finalizado, número de alumnos y de rondas |
-| | `/api/cursos/{id}` | GET — Prof, Adm | — | Datos del curso |
+| | `/api/cursos/mios` | GET — sesión de persona | — | Cursos propios (como profesor y como alumno en activo), con el número de alumnos y de rondas en los que es profesor, y el curso al que saltar directamente, si procede (E04-HU09) |
+| | `/api/cursos/{id}` | GET — Prof, Adm, Alum (solo sus cursos) | — | Datos del curso y si quien consulta es su profesor |
 | | `/api/cursos` | POST — Prof | Nombre | Id del curso creado |
 | | `/api/cursos/{id}` | PUT — Prof | Nombre | — |
 | | `/api/cursos/{id}` | DELETE — Prof | — | — (solo si nunca ha tenido alumnos ni rondas) |
@@ -972,7 +973,7 @@ Propuesta esquemática de la API que necesitan las épicas, agrupada por entidad
 | | `/api/cursos/{id}/alumnos/{alumnoId}/bloqueo` | DELETE | — | — (desbloquea la cuenta del alumno) |
 | **Rondas** (`RondasController`; E04, E12-HU09) | `/api/cursos/{id}/rondas` | GET — Prof, Alum | — | Rondas del curso: id, nombre, fechas, situación (activa, pasada, sin empezar, sin verbos), número de verbos y máximo de la prueba. Alum: solo las empezadas, con sus prácticas, pruebas y nota máxima (E08-HU02) |
 | | `/api/cursos/{id}/rondas` | POST — Prof | Nombre, fechas de inicio y fin, máximo de verbos de la prueba, ids de los verbos | Id de la ronda creada |
-| | `/api/rondas/{id}` | GET — Prof | — | Datos de la ronda, sus verbos (marcando los nuevos) y si tiene prácticas o pruebas (para el aviso al cambiar los verbos). Sirve también como punto de partida de una ronda nueva (E04-HU02), con los verbos desactivados ya descontados |
+| | `/api/rondas/{id}` | GET — Prof | — | Datos de la ronda, sus verbos (marcando los nuevos) y si tiene prácticas o pruebas (para el aviso al cambiar los verbos). Sirve también como punto de partida de una ronda nueva (E04-HU02), que marca los verbos desactivados para no copiarlos |
 | | `/api/rondas/{id}` | PUT — Prof | Nombre, fechas, máximo de verbos de la prueba | — |
 | | `/api/rondas/{id}/verbos` | PUT — Prof | Lista completa de ids de verbos y confirmación de borrar las pruebas | — (sube la versión de los verbos y borra las pruebas de la ronda) |
 | | `/api/rondas/{id}` | DELETE — Prof | — | — (solo sin prácticas ni pruebas) |

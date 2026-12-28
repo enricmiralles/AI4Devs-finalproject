@@ -37,7 +37,7 @@ operations:
   archive:
     guidance:
       - Antes de archivar, comprobar que la historia de origen (docs/funcional/epicas/, por su identificador, p. ej. E01-HU01) está en estado Implementada. Solo se comprueba: no se cambia su estado ni su contenido.
-      - Si no está en Implementada (o no se encuentra la historia), no archivar; avisar al usuario indicando la historia y su estado actual.
+      - "Si no está en Implementada (o no se encuentra la historia), no archivar; avisar al usuario indicando la historia y su estado actual."
 
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.

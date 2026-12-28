@@ -218,10 +218,10 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
   con él y su nota puede subir o bajar.
 
 **Seguimiento e historial**
-- Al entrar, el alumno va directamente a su curso activo. Desde ahí puede consultar las rondas pasadas y los cursos
+- Al entrar, quien solo es alumno va directamente a su curso activo; el profesor y el administrador pasan antes por
+  «Mis cursos». Desde el curso puede consultar las rondas pasadas y los cursos
   finalizados. De cada ronda ve los verbos, el número de prácticas y de pruebas y su nota máxima.
-- Si el alumno no tiene curso activo, ve un mensaje y sus cursos pasados; quien es profesor y alumno entra en su curso
-  activo como alumno. Los cursos pasados, también aquellos de los que lo dieron de baja, son de solo consulta: ve sus resultados y
+- Si el alumno no tiene curso activo, ve un mensaje y sus cursos pasados. Los cursos pasados, también aquellos de los que lo dieron de baja, son de solo consulta: ve sus resultados y
   los verbos de sus rondas, pero ni practica ni hace pruebas en ellas.
 - El profesor ve, para cada alumno y ronda, el número de prácticas, el número de pruebas y la nota máxima, por ronda y
   por alumno. Los alumnos dados de baja se ocultan por defecto y se pueden mostrar. La nota máxima es un número entero
@@ -347,3 +347,4 @@ historia.
 | 0.21 | 2026-12-21 | El catálogo precargado trae las imágenes de los verbos que la tienen, con la propia versión; la imagen sigue siendo opcional | [ADR-N-0025](adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado) |
 | 0.22 | 2026-12-21 | Practicar solo los verbos fallados en una prueba queda fuera de alcance, como posible mejora futura | — |
 | 0.23 | 2026-12-24 | Las traducciones de un verbo no tienen orden: una sola es la principal, la que se muestra como respuesta correcta y como pista | — |
+| 0.24 | 2026-12-28 | Pantalla «Mis cursos»: el profesor y el administrador pasan siempre por ella, aunque también sean alumnos, y quien solo es alumno va directamente a su curso (E04-HU09) | — |

@@ -21,7 +21,7 @@ herramienta.
 
 ### Incluido
 
-- Al entrar, el alumno va directamente a su curso activo.
+- Al entrar, quien solo es alumno va directamente a su curso activo.
 - El alumno consulta las rondas activas y pasadas de su curso. De cada ronda ve los verbos (tarjetas de E06), el número
   de prácticas y de pruebas y su nota máxima.
 - El profesor ve, para cada alumno y ronda de su curso, el número de prácticas, el número de pruebas y la nota máxima.
@@ -61,7 +61,7 @@ cuando se finaliza un curso o se da de baja a un alumno ([ADR-N-0026](../../adr-
 Al redactar las historias se ha decidido:
 
 - Un alumno sin curso activo ve un mensaje y sus cursos pasados (E08-HU01).
-- Quien es profesor y alumno a la vez entra en su curso activo como alumno (E08-HU01).
+- El profesor y el administrador, aunque sean alumnos, pasan por «Mis cursos» (E04-HU09, E08-HU01).
 - El profesor ve los resultados por ronda y por alumno, en historias separadas (E08-HU05 y E08-HU06).
 - Los alumnos dados de baja se ocultan por defecto en la vista del profesor y se pueden mostrar (E08-HU05).
 - La nota máxima se ve como número entero y, sin pruebas, se indica «sin pruebas» (E08-HU02).
