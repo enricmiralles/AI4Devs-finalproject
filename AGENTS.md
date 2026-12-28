@@ -95,6 +95,14 @@ dotnet user-secrets set "Autenticacion:UsuarioAdmin" "<email>"
 dotnet user-secrets set "Autenticacion:PasswordUsuarioAdmin" "<password>"
 dotnet user-secrets set "Autenticacion:AlumnosPruebas" '[{"Email":"alumno1@example.com","Password":"<password>","Nombre":"Alumno 1"}]'
 
+# Solo con EmailProvider:Provider = SMTP (el proveedor por defecto)
+dotnet user-secrets set "Smtp:Host" "<servidor>"
+dotnet user-secrets set "Smtp:EmailFrom" "<remitente>"
+dotnet user-secrets set "Smtp:Usuario" "<usuario>"
+dotnet user-secrets set "Smtp:Password" "<password>"
+# Opcional: nombre visible del remitente (por defecto, el de appsettings.json)
+dotnet user-secrets set "Smtp:NombreFrom" "<nombre>"
+
 dotnet user-secrets list
 ```
 
