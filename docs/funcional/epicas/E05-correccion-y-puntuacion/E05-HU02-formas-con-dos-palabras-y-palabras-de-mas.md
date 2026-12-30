@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E05 — Corrección y puntuación](epica.md) |
-| Estado | Validada |
+| Estado | Implementada |
 | Prioridad | Alta (prioridad 1 del plazo) |
 | Perfil | Alumno |
 | Validada por | Enric Miralles |
@@ -152,3 +152,4 @@ las palabras que el alumno ha acertado, y las palabras de más reducen esa parte
 | 2026-12-30 | La corrección ya no devuelve mensajes que expliquen el resultado (R6 eliminado, CA2, CA5 a CA7, CA9, CA10) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | «y», «i» y «and» también son separadores (R1) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Historia validada | Enric Miralles |
+| 2026-12-30 | Implementada | Enric Miralles |
