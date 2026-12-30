@@ -10,15 +10,19 @@
 
 ## Historia
 
-**Como** alumno, **quiero** que un despiste al escribir (una tecla de al lado, una letra que falta o que sobra, dos
-letras cambiadas de orden) cuente en parte, **para** distinguir un despiste de no saberme el verbo.
+**Como** alumno, **quiero** que un despiste al escribir (una tecla de al lado, una letra que se confunde con otra
+por su forma, una letra que falta o que sobra, dos letras cambiadas de orden) cuente en parte, **para** distinguir un despiste de no saberme el verbo.
 
 ## Descripción
 
-Es el elemento diferencial del producto: un error leve de escritura (*b* por *v*, una *o* en lugar de *oo*) no
+Es el elemento diferencial del producto: un error leve de escritura (*b* por *v*, *b* por *d*, una *o* en lugar de *oo*) no
 significa que el alumno no se sepa el verbo. En lugar de dar la respuesta por mala, se da por parcialmente correcta,
 con un descuento
 ([ADR-N-0002](../../adr-negocio.md#adr-n-0002-puntuación-parcial-de-los-errores-leves-de-escritura)).
+
+También se tienen en cuenta las letras que se confunden por su forma, como *b* y *d*, una confusión habitual en personas
+con dislexia. Se aplica a todos los alumnos
+([ADR-N-0031](../../adr-negocio.md#adr-n-0031-las-letras-que-se-confunden-por-su-forma-son-un-error-leve)).
 
 Solo se comprueba si la respuesta no es correcta, después de compararla con el catálogo y antes de la corrección con IA (E09)
 ([ADR-N-0005](../../adr-negocio.md#adr-n-0005-corrección-por-pasos-con-la-ia-como-último-recurso)). Los acentos se
@@ -29,7 +33,7 @@ respuestas valen 0.
 
 | ID | Requerimiento |
 |---|---|
-| R1 | Son errores leves de escritura: una letra cambiada por la de una tecla vecina, una letra que falta, una letra que sobra o dos letras seguidas cambiadas de orden. Las teclas vecinas son, en el teclado habitual de castellano y catalán, las de al lado en la misma fila y las dos que la tocan en la fila de arriba y en la de abajo. |
+| R1 | Son errores leves de escritura: una letra cambiada por la de una tecla vecina, una letra cambiada por otra con la que se confunde por su forma (R12), una letra que falta, una letra que sobra o dos letras seguidas cambiadas de orden. Las teclas vecinas son, en el teclado habitual de castellano y catalán, las de al lado en la misma fila y las dos que la tocan en la fila de arriba y en la de abajo. |
 | R2 | Una palabra con un solo error leve es parcialmente correcta y vale la mitad de lo que valdría bien escrita: medio punto en una forma de una palabra. |
 | R3 | Una palabra con dos o más errores leves es incorrecta y vale 0. |
 | R4 | Una respuesta con un error leve consta como parcialmente correcta y se muestra la respuesta correcta, sin explicar el error. |
@@ -40,6 +44,7 @@ respuestas valen 0.
 | R9 | Una palabra o traducción respondida con una sola letra no se considera un error leve: es incorrecta. |
 | R10 | Si el error leve se parece por igual a varias traducciones, se muestra la principal si es una de ellas y, si no, la primera que se añadió. |
 | R11 | *Eliminado: la corrección no devuelve mensajes.* |
+| R12 | Las letras que se confunden por su forma son *b* y *d*, *p* y *q*, *b* y *p*, y *n* y *u*, en los dos sentidos. |
 
 ## Reglas de negocio
 
@@ -144,10 +149,22 @@ respuestas valen 0.
 - **Cuando** respondo «wre»
 - **Entonces** la forma es parcialmente correcta y vale 1/4 de punto
 
+### CA16: Letras que se confunden por su forma
+
+- **Dado** que tengo que completar el pasado de *build*
+- **Cuando** respondo «duilt» (*d* por *b*)
+- **Entonces** la forma vale medio punto y veo «built» como respuesta correcta
+
+### CA17: Otra letra cambiada
+
+- **Dado** que tengo que completar el pasado de *send*
+- **Cuando** respondo «sant» (la *a* no es vecina de la *e* ni se confunde con ella por su forma)
+- **Entonces** la forma es incorrecta y vale 0
+
 ## Fuera de alcance
 
 - Los acentos que faltan o que sobran (E05-HU06).
-- Otros errores (letras que suenan igual sin ser teclas vecinas, varias letras de menos...).
+- Otros errores (letras que suenan igual o vocales parecidas, si no son teclas vecinas ni están en R12; varias letras de menos...).
 - Que el profesor ajuste el descuento o los tipos de error.
 - Otros teclados distintos del habitual en castellano y catalán.
 
@@ -156,6 +173,7 @@ respuestas valen 0.
 - [ADR-N-0002: Puntuación parcial de los errores leves de escritura](../../adr-negocio.md#adr-n-0002-puntuación-parcial-de-los-errores-leves-de-escritura)
 - [ADR-N-0005: Corrección por pasos con la IA como último recurso](../../adr-negocio.md#adr-n-0005-corrección-por-pasos-con-la-ia-como-último-recurso)
 - [ADR-N-0030: Criterios de corrección sin mensajes que expliquen el resultado](../../adr-negocio.md#adr-n-0030-criterios-de-corrección-sin-mensajes-que-expliquen-el-resultado)
+- [ADR-N-0031: Las letras que se confunden por su forma son un error leve](../../adr-negocio.md#adr-n-0031-las-letras-que-se-confunden-por-su-forma-son-un-error-leve)
 
 ## Dudas abiertas
 
@@ -169,6 +187,7 @@ respuestas valen 0.
 | ¿Un espacio, guion o punto volado mal puesto es un error leve? | Responsable de producto | Sí, en la traducción (R8). |
 | ¿Se admite un error leve en una respuesta de una sola letra? | Responsable de producto | No (R9). |
 | Si se parece a dos traducciones, ¿cuál se muestra? | Responsable de producto | La principal, si es una de ellas (R10). |
+| ¿Qué letras no vecinas se admiten por ser una confusión habitual (p. ej. en la dislexia)? | Responsable de producto | Las que se confunden por su forma: *b/d*, *p/q*, *b/p* y *n/u* (R12). |
 
 ## Historial
 
@@ -177,3 +196,4 @@ respuestas valen 0.
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Casos límite: signos y espacios de la traducción, respuestas de una letra, empates entre traducciones y avisos combinados (R8 a R11, CA11 a CA15) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | La corrección ya no devuelve mensajes que expliquen el resultado (R4, R11 eliminado, RN5 y criterios de aceptación) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Las letras que se confunden por su forma son un error leve (R1, R12, CA16 y CA17), [ADR-N-0031](../../adr-negocio.md#adr-n-0031-las-letras-que-se-confunden-por-su-forma-son-un-error-leve) | Enric Miralles (redacción asistida por IA) |

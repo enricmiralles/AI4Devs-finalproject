@@ -45,7 +45,7 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
   Cada verbo se presenta como una tarjeta con sus tres formas, la traducción y una imagen que ayuda a recordarlo.
 - **Una corrección que distingue el despiste de no saberse el verbo.** Este es el elemento diferencial:
   - Se aceptan las respuestas alternativas válidas.
-  - Un error leve de escritura (*b* por *v*, una *o* en lugar de *oo*, dos letras cambiadas de orden) cuenta en parte
+  - Un error leve de escritura (*b* por *v*, *b* por *d*, una *o* en lugar de *oo*, dos letras cambiadas de orden) cuenta en parte
     en vez de dar toda la respuesta por mala. La herramienta aplica su propio criterio de
     puntuación, independiente del que use cada profesor en el aula.
   - Si es posible, se reconocen sinónimos y traducciones al otro idioma.
@@ -208,8 +208,8 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 - La corrección distingue las palabras con acento de las que no lo llevan (p. ej. «reir» no es igual a «reír»). Las
   búsquedas de la plataforma (cuentas, catálogo...), en cambio, no distinguen los acentos.
 - Un error leve de escritura cuenta como parcialmente correcto y la palabra vale la
-  mitad. Son errores leves: una tecla vecina, una letra que falta, una que sobra, dos letras cambiadas de orden y un
-  acento o una diéresis que falta, que sobra o equivocado. En la traducción también lo son un espacio o un signo mal
+  mitad. Son errores leves: una tecla vecina, una letra que se confunde con otra por su forma (*b/d*, *p/q*, *b/p* y
+  *n/u*), una letra que falta, una que sobra, dos letras cambiadas de orden y un acento o una diéresis que falta, que sobra o equivocado. En la traducción también lo son un espacio o un signo mal
   puesto y una «n» por «ñ» o una «c» por «ç», o al revés. Se admite uno solo por palabra en las formas y uno solo en
   toda la traducción.
 - La nota se muestra como un número entero redondeado.
@@ -353,3 +353,4 @@ historia.
 | 0.25 | 2026-12-30 | Rondas: se pueden borrar aunque tengan actividad, tras advertirlo; un curso sin alumnos cuyas rondas se han borrado se puede borrar; una ronda que se queda sin verbos pierde sus prácticas y pruebas | [ADR-N-0028](adr-negocio.md#adr-n-0028-rondas-edición-borrado-con-actividad-verbos-desactivados-y-rondas-sin-verbos) |
 | 0.26 | 2026-12-30 | Casos límite de la corrección (E05): más errores leves en la traducción y cada palabra escrita puntúa en las formas con dos alternativas | [ADR-N-0029](adr-negocio.md#adr-n-0029-criterios-de-corrección-puntuación-por-palabra-escrita-y-más-errores-leves) |
 | 0.27 | 2026-12-30 | La corrección da el estado, los puntos y la respuesta correcta, sin mensajes que expliquen el resultado | [ADR-N-0030](adr-negocio.md#adr-n-0030-criterios-de-corrección-sin-mensajes-que-expliquen-el-resultado) |
+| 0.28 | 2026-12-30 | Las letras que se confunden por su forma (*b/d*, *p/q*, *b/p* y *n/u*) son un error leve de escritura | [ADR-N-0031](adr-negocio.md#adr-n-0031-las-letras-que-se-confunden-por-su-forma-son-un-error-leve) |

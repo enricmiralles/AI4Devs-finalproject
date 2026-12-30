@@ -34,6 +34,7 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-N-0028](#adr-n-0028-rondas-edición-borrado-con-actividad-verbos-desactivados-y-rondas-sin-verbos) | Rondas: edición, borrado con actividad, verbos desactivados y rondas sin verbos | 2026-12-30 | Aceptada |
 | [ADR-N-0029](#adr-n-0029-criterios-de-corrección-puntuación-por-palabra-escrita-y-más-errores-leves) | Criterios de corrección: puntuación por palabra escrita y más errores leves | 2026-12-30 | Sustituida por ADR-N-0030 |
 | [ADR-N-0030](#adr-n-0030-criterios-de-corrección-sin-mensajes-que-expliquen-el-resultado) | Criterios de corrección sin mensajes que expliquen el resultado | 2026-12-30 | Aceptada |
+| [ADR-N-0031](#adr-n-0031-las-letras-que-se-confunden-por-su-forma-son-un-error-leve) | Las letras que se confunden por su forma son un error leve | 2026-12-30 | Aceptada |
 
 ## Decisiones
 
@@ -1344,6 +1345,42 @@ corrección. Los criterios quedan así:
 - Sustituye a: ADR-N-0029
 - Ámbito: PRD, 3 y 4.1 (práctica, corrección y puntuación); E05; E06-HU02; E07-HU04; E09-HU01
 - Relacionadas: ADR-N-0001, ADR-N-0002 (deja de aplicarse su aviso; el resto sigue vigente), ADR-N-0005, ADR-N-0016
+
+## ADR-N-0031: Las letras que se confunden por su forma son un error leve
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-30
+- **Decisores:** Responsable de producto (Enric Miralles)
+
+### Contexto y planteamiento del problema
+
+Los errores leves de escritura (ADR-N-0030) solo admiten una letra cambiada por otra si sus teclas son vecinas. Quedan fuera
+confusiones habituales en personas con dislexia, como *b* y *d*, que tampoco significan que el alumno no se sepa el verbo.
+
+### Opciones consideradas
+
+1. Añadir solo *b/d*.
+2. Añadir las letras que se confunden por su forma: *b/d*, *p/q*, *b/p* y *n/u*.
+3. Añadir también las que se confunden por su sonido (*d/t*, *c/g*) y las vocales parecidas (*a/e*, *e/i*).
+
+### Resultado de la decisión
+
+Opción elegida: «las letras que se confunden por su forma», porque son confusiones visuales y no de conocimiento. Las
+vocales y *d/t* son justo lo que se evalúa en los verbos irregulares (*begin / began / begun*, *send / sent*).
+
+Cambiar una letra por la otra de su par, en cualquiera de los dos sentidos, es un error leve más, con las reglas de
+ADR-N-0030: la palabra vale la mitad y cuenta como el único admitido. Se aplica a todos los alumnos.
+
+#### Consecuencias de la decisión
+
+- Bueno, porque una confusión habitual en la dislexia no da toda la respuesta por mala.
+- Bueno, porque no hace falta saber qué alumnos tienen dislexia.
+
+### Más información
+
+- Sustituye a: — (amplía los errores leves de escritura de ADR-N-0030, que sigue vigente)
+- Ámbito: PRD, 3 y 4.1 (corrección y puntuación); E05-HU05
+- Relacionadas: ADR-N-0002, ADR-N-0030
 
 ## ADR-N-nnnn: <Título breve de la decisión>
 
