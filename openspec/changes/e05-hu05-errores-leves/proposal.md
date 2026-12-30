@@ -9,12 +9,13 @@ Distinguirlo es el elemento diferencial del producto. Parte de
 ## What Changes
 
 - Una palabra o traducción con un solo error leve pasa a ser parcialmente correcta y vale la mitad.
+- También es un error leve confundir *c*, *ç*, *s* y *ss*, o *ñ* con *ny* o *n*.
 - Las teclas vecinas se deducen de la posición de las teclas del teclado QWERTY, no de una lista de casos.
 - En las formas, los puntos pasan a sumar lo que vale cada palabra acertada, también las que tienen un error leve.
 
 Fuera del alcance de este cambio:
 
-- Los acentos que faltan o sobran, y «n»/«ñ» y «c»/«ç» como error de acento (E05-HU06).
+- Los acentos y la diéresis que faltan, sobran o están equivocados (E05-HU06).
 - La corrección con IA (E09).
 - Que el profesor ajuste el descuento o los tipos de error, y otros teclados.
 - Cómo se presenta la corrección, sus textos, su API y lo que se guarda (E06 y E07).

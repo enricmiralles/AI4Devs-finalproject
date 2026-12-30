@@ -33,7 +33,7 @@ respuestas valen 0.
 
 | ID | Requerimiento |
 |---|---|
-| R1 | Son errores leves de escritura: una letra cambiada por la de una tecla vecina, una letra cambiada por otra con la que se confunde por su forma (R12), una letra que falta, una letra que sobra o dos letras seguidas cambiadas de orden. Las teclas vecinas son, en el teclado habitual de castellano y catalán, las de al lado en la misma fila y las dos que la tocan en la fila de arriba y en la de abajo. |
+| R1 | Son errores leves de escritura: una letra cambiada por la de una tecla vecina, una letra cambiada por otra con la que se confunde por su forma (R12) o por su sonido (R13), una letra que falta, una letra que sobra o dos letras seguidas cambiadas de orden. Las teclas vecinas son, en el teclado habitual de castellano y catalán, las de al lado en la misma fila y las dos que la tocan en la fila de arriba y en la de abajo. |
 | R2 | Una palabra con un solo error leve es parcialmente correcta y vale la mitad de lo que valdría bien escrita: medio punto en una forma de una palabra. |
 | R3 | Una palabra con dos o más errores leves es incorrecta y vale 0. |
 | R4 | Una respuesta con un error leve consta como parcialmente correcta y se muestra la respuesta correcta, sin explicar el error. |
@@ -45,6 +45,7 @@ respuestas valen 0.
 | R10 | Si el error leve se parece por igual a varias traducciones, se muestra la principal si es una de ellas y, si no, la primera que se añadió. |
 | R11 | *Eliminado: la corrección no devuelve mensajes.* |
 | R12 | Las letras que se confunden por su forma son *b* y *d*, *p* y *q*, *b* y *p*, y *n* y *u*, en los dos sentidos. |
+| R13 | Las grafías que se confunden por su sonido son *c*, *ç*, *s* y *ss* entre sí, y *ñ* con *ny* o con *n*, en los dos sentidos. Cambiar una por otra es un solo error leve, aunque cambie el número de letras. |
 
 ## Reglas de negocio
 
@@ -161,10 +162,34 @@ respuestas valen 0.
 - **Cuando** respondo «sant» (la *a* no es vecina de la *e* ni se confunde con ella por su forma)
 - **Entonces** la forma es incorrecta y vale 0
 
+### CA18: «ny» por «ñ»
+
+- **Dado** el verbo *dream*, con la traducción «soñar»
+- **Cuando** respondo «sonyar»
+- **Entonces** la traducción vale medio punto y veo «soñar» como respuesta correcta
+
+### CA19: «n» por «ñ»
+
+- **Dado** el verbo *teach*, con la traducción «enseñar»
+- **Cuando** respondo «ensenar»
+- **Entonces** la traducción vale medio punto y veo «enseñar» como respuesta correcta
+
+### CA20: «ss» por «ç»
+
+- **Dado** el verbo *begin*, con la traducción «començar»
+- **Cuando** respondo «comenssar»
+- **Entonces** la traducción vale medio punto y veo «començar» como respuesta correcta
+
+### CA21: «c» por «s»
+
+- **Dado** que tengo que completar el pasado de *send*
+- **Cuando** respondo «cent»
+- **Entonces** la forma vale medio punto y veo «sent» como respuesta correcta
+
 ## Fuera de alcance
 
 - Los acentos que faltan o que sobran (E05-HU06).
-- Otros errores (letras que suenan igual o vocales parecidas, si no son teclas vecinas ni están en R12; varias letras de menos...).
+- Otros errores (letras que suenan igual o vocales parecidas, si no son teclas vecinas ni están en R12 o R13; varias letras de menos...).
 - Que el profesor ajuste el descuento o los tipos de error.
 - Otros teclados distintos del habitual en castellano y catalán.
 
@@ -198,3 +223,4 @@ respuestas valen 0.
 | 2026-12-30 | La corrección ya no devuelve mensajes que expliquen el resultado (R4, R11 eliminado, RN5 y criterios de aceptación) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Las letras que se confunden por su forma son un error leve (R1, R12, CA16 y CA17), [ADR-N-0031](../../adr-negocio.md#adr-n-0031-las-letras-que-se-confunden-por-su-forma-son-un-error-leve) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Validada | Enric Miralles |
+| 2026-12-30 | Las confusiones entre *c*, *ç*, *s* y *ss*, y entre *ñ*, *ny* y *n*, son un error leve (R1, R13, CA18 a CA21). Cambio validado | Enric Miralles (redacción asistida por IA) |

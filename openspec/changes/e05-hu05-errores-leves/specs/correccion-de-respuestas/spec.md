@@ -30,7 +30,7 @@ incorrecta (E05-HU05 R1 a R3, R5). Se muestra la respuesta correcta, sin explica
 ### Requirement: Letra cambiada que es un error leve
 Una letra cambiada por otra SHALL ser un error leve solo si sus teclas son vecinas en el teclado QWERTY de castellano y
 catalán (la de al lado en la misma fila o las dos que la tocan en la fila de arriba y en la de abajo) o si se confunden
-por su forma: *b/d*, *p/q*, *b/p* y *n/u*, en los dos sentidos (E05-HU05 R1, R12).
+por su forma (*b/d*, *p/q*, *b/p* y *n/u*, en los dos sentidos) o por su sonido (E05-HU05 R1, R12, R13).
 
 #### Scenario: E05-HU05 CA1 Tecla de al lado
 - **GIVEN** que hay que completar el participio de *give*
@@ -51,6 +51,30 @@ por su forma: *b/d*, *p/q*, *b/p* y *n/u*, en los dos sentidos (E05-HU05 R1, R12
 - **GIVEN** que hay que completar el pasado de *send*
 - **WHEN** el alumno responde «sant»
 - **THEN** la forma es incorrecta y vale 0
+
+### Requirement: Grafías que se confunden por su sonido
+Confundir *c*, *ç*, *s* y *ss* entre sí, o *ñ* con *ny* o *n*, en los dos sentidos, SHALL ser un solo error leve aunque
+cambie el número de letras (E05-HU05 R13).
+
+#### Scenario: E05-HU05 CA18 «ny» por «ñ»
+- **GIVEN** el verbo *dream*, con la traducción «soñar»
+- **WHEN** el alumno responde «sonyar»
+- **THEN** la traducción vale 1/2 y la respuesta correcta es «soñar»
+
+#### Scenario: E05-HU05 CA19 «n» por «ñ»
+- **GIVEN** el verbo *teach*, con la traducción «enseñar»
+- **WHEN** el alumno responde «ensenar»
+- **THEN** la traducción vale 1/2 y la respuesta correcta es «enseñar»
+
+#### Scenario: E05-HU05 CA20 «ss» por «ç»
+- **GIVEN** el verbo *begin*, con la traducción «començar»
+- **WHEN** el alumno responde «comenssar»
+- **THEN** la traducción vale 1/2 y la respuesta correcta es «començar»
+
+#### Scenario: E05-HU05 CA21 «c» por «s»
+- **GIVEN** que hay que completar el pasado de *send*
+- **WHEN** el alumno responde «cent»
+- **THEN** la forma vale 1/2 y la respuesta correcta es «sent»
 
 ### Requirement: Respuestas que no son un error leve
 SHALL NOT ser un error leve una palabra que sea exactamente otra forma del mismo verbo (E05-HU05 RN2), ni una palabra o

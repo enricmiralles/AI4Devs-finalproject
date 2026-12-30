@@ -17,7 +17,7 @@ E05-HU06 añada los errores de acento.
 
 - **`ErrorLeve.Es(escrita, esperada)`**, función pura en `Correccion`, sobre textos ya normalizados y sin distinguir
   mayúsculas. Recorre los dos textos hasta la primera diferencia y comprueba que el resto coincide tras una sola
-  operación: sustitución admitida, letra que falta, letra que sobra o trasposición de dos seguidas. Devuelve `false` si
+  operación: sustitución admitida (también de una grafía por otra de distinta longitud), letra que falta, letra que sobra o trasposición de dos seguidas. Devuelve `false` si
   son iguales o si lo escrito tiene una sola letra. Alternativa descartada: distancia de Damerau-Levenshtein, que da
   la distancia pero no distingue qué sustituciones se admiten sin añadir más lógica.
 - **Teclas vecinas por distancia (`TecladoQwerty`).** Se declaran solo las tres filas de letras con su desplazamiento
@@ -26,9 +26,12 @@ E05-HU06 añada los errores de acento.
   de 1 (se tocan). No hay lista de pares ni casos de los criterios de aceptación en el código; los criterios son tests.
   Alternativa descartada: tabla de vecinas escrita a mano, más difícil de revisar y propensa a asimetrías.
 - **La «ñ» forma parte del teclado** (R1: teclado habitual de castellano y catalán), así que es vecina de *l* y *p*.
-  La «ç» no toca ninguna letra y no se declara.
+  La «ç» no toca ninguna letra y no se declara en las filas.
 - **Confusiones por la forma (R12):** no salen de ninguna distancia; son un conjunto explícito (*b/d*, *p/q*, *b/p*,
   *n/u*) junto a `TecladoQwerty`.
+- **Confusiones por el sonido (R13):** dos grupos explícitos, {*c*, *ç*, *s*, *ss*} y {*ñ*, *ny*, *n*}. En la primera
+  diferencia se prueba a cambiar una grafía por otra del mismo grupo y comparar el resto, así que «ss» por «ç» o «ny»
+  por «ñ» cuentan como un solo error. E05-HU06 queda solo con acentos y diéresis; su R6 da el mismo valor.
 - **Signos (R8).** Una sustitución entre espacio, guion, apóstrofo y punto es un error leve; entre una letra y un signo,
   no. Los signos que faltan o sobran ya los cubren la inserción y el borrado. La regla vale para la traducción; las
   formas no llegan con signos separadores. El punto volado ya se compara como punto.
