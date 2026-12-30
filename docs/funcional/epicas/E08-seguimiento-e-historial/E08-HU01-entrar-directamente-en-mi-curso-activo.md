@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E08 — Seguimiento e historial](epica.md) |
-| Estado | Pendiente de validar |
+| Estado | Pendiente de revisar |
 | Prioridad | Alta |
 | Perfil | Alumno |
 | Validada por | — |
@@ -20,8 +20,8 @@ rondas de su curso activo (E04-HU08), sin pasos intermedios. Si no tiene ningún
 su curso se ha finalizado o le han dado de baja), ve un mensaje que se lo explica y, debajo, sus cursos pasados
 (E13-HU14), para que pueda seguir repasando.
 
-Ser alumno no es un perfil, sino tener un curso (ADR-N-0007): una misma persona puede ser profesor y alumno. Esa persona
-también entra directamente en su curso activo como alumno, y accede a sus cursos de profesor desde el menú.
+Ser alumno no es un perfil, sino tener un curso (ADR-N-0007): una misma persona puede ser profesor y alumno. En ella manda
+el perfil: el profesor y el administrador no saltan a ningún curso, sino que pasan por «Mis cursos» (E04-HU09).
 
 ## Requerimientos
 
@@ -30,7 +30,7 @@ también entra directamente en su curso activo como alumno, y accede a sus curso
 | R1 | Al entrar, una persona que tiene un curso activo como alumno ve directamente las rondas de ese curso (E04-HU08). |
 | R2 | Si no tiene ningún curso activo, ve un mensaje que se lo indica, con la indicación de que hable con su profesor si cree que debería tenerlo, y debajo la lista de sus cursos pasados (E13-HU14). |
 | R3 | Si no ha tenido nunca ningún curso, ve solo el mensaje. |
-| R4 | Una persona con el perfil de profesor que además es alumno de un curso activo entra directamente en ese curso, y accede a sus cursos de profesor desde el menú. |
+| R4 | Una persona con el perfil de profesor o de administrador no entra directamente en ningún curso, aunque sea alumna de uno: pasa por «Mis cursos» (E04-HU09). |
 | R5 | Un profesor que no es alumno de ningún curso no ve esta pantalla: entra en sus cursos. |
 | R6 | La pantalla se ve bien en el móvil, la tableta y el ordenador, y en castellano y en catalán. |
 
@@ -72,7 +72,7 @@ también entra directamente en su curso activo como alumno, y accede a sus curso
 
 - **Dado** una persona con el perfil de profesor que además es alumno de un curso activo
 - **Cuando** inicia sesión
-- **Entonces** ve las rondas de su curso como alumno y encuentra sus cursos de profesor en el menú
+- **Entonces** ve «Mis cursos» y entra desde allí en el curso que quiera
 
 ### CA6: Profesor que no es alumno
 
@@ -85,6 +85,14 @@ también entra directamente en su curso activo como alumno, y accede a sus curso
 - **Dado** un alumno que está viendo otra pantalla
 - **Cuando** elige su curso en el menú
 - **Entonces** vuelve a las rondas de su curso activo
+
+### CA8: Ronda que estaba activa en un curso finalizado
+
+Procede de [E04-HU08](../E04-rondas/E04-HU08-consultar-las-rondas-como-alumno.md), CA8.
+
+- **Dado** un alumno cuyo curso ha sido finalizado
+- **Cuando** abre una ronda que estaba activa
+- **Entonces** la ve como pasada y no puede hacer pruebas en ella
 
 ## Fuera de alcance
 
@@ -102,7 +110,7 @@ también entra directamente en su curso activo como alumno, y accede a sus curso
 | Duda | Responde | Respuesta |
 |---|---|---|
 | ¿Qué ve el alumno que no tiene ningún curso activo? | Responsable de producto | Un mensaje y la lista de sus cursos pasados (R2). |
-| ¿A dónde va al entrar quien es profesor y alumno a la vez? | Responsable de producto | A su curso activo como alumno (R4). |
+| ¿A dónde va al entrar quien es profesor y alumno a la vez? | Responsable de producto | A «Mis cursos»: manda el perfil de profesor (R4). |
 
 ## Historial
 
@@ -110,3 +118,5 @@ también entra directamente en su curso activo como alumno, y accede a sus curso
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU03, E13-HU14, E13-HU15) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-28 | El profesor y el administrador pasan por «Mis cursos» aunque sean alumnos (R4, CA5), por E04-HU09 | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Recibe CA8 de E04-HU08. Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |

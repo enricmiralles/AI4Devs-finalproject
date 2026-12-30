@@ -1,4 +1,7 @@
 ﻿using IrregularVerbs.Application.Interfaces;
+using IrregularVerbs.Application.Rondas;
+using IrregularVerbs.Domain.Common.Events;
+using IrregularVerbs.Domain.Rondas.Events;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Hosting;
@@ -90,6 +93,9 @@ namespace Tests.IrregularVerbs.IntegrationTests
         /// </summary>
         public ProveedorClaimsDePrueba ProveedorClaims { get; } = new();
 
+        /// <summary>Actividad simulada de las rondas: solo afecta a las que la fijan.</summary>
+        public ActividadRondaDePrueba ActividadRondas { get; } = new();
+
         /// <summary>Avisos y errores que escribe la app.</summary>
         public LogDePrueba Logs { get; } = new();
 
@@ -158,6 +164,11 @@ namespace Tests.IrregularVerbs.IntegrationTests
 
                 services.RemoveAll<ICorreoCredenciales>();
                 services.AddSingleton<ICorreoCredenciales>(Correo);
+
+                services.AddSingleton<IProveedorActividadRonda>(ActividadRondas);
+                services.AddSingleton<INotificationHandler<DomainEventNotification<VerbosRondaCambiadosEvent>>>(ActividadRondas);
+                services.AddSingleton<INotificationHandler<DomainEventNotification<RondaSinVerbosEvent>>>(ActividadRondas);
+                services.AddSingleton<INotificationHandler<DomainEventNotification<RondaBorradaEvent>>>(ActividadRondas);
 
                 services.AddLogging(logging => logging.AddProvider(Logs));
 

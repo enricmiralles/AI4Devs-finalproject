@@ -70,7 +70,7 @@ E12-HU10 y E12-HU04 y, por último, E12-HU06 con E12-HU09, E12-HU07 y E12-HU08.
 
 - [ADR-N-0001: Traducción válida en cualquier idioma de la plataforma](../../adr-negocio.md#adr-n-0001-traducción-válida-en-cualquier-idioma-de-la-plataforma)
 - [ADR-N-0014: Catálogo precargado y ciclo de vida de sus verbos](../../adr-negocio.md#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos)
-- [ADR-N-0018: Rondas: edición, borrado y rondas sin verbos](../../adr-negocio.md#adr-n-0018-rondas-edición-borrado-y-rondas-sin-verbos)
+- [ADR-N-0028: Rondas: edición, borrado con actividad, verbos desactivados y rondas sin verbos](../../adr-negocio.md#adr-n-0028-rondas-edición-borrado-con-actividad-verbos-desactivados-y-rondas-sin-verbos)
 - [ADR-N-0025: El mantenimiento del catálogo se aplaza: primera fase con un catálogo fijo precargado](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)
 
 ## Dudas abiertas

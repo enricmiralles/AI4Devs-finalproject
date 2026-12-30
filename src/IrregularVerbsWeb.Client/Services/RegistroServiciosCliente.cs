@@ -34,10 +34,25 @@ public static class RegistroServiciosCliente
 
         services.AddScoped<IUsuariosService, UsuariosService>();
         services.AddScoped<IMiCuentaService, MiCuentaService>();
+        services.AddScoped<ICursosService, CursosService>();
         services.AddScoped<IVersionService, VersionService>();
         services.AddScoped<IClientLogsService, ClientLogsService>();
 
-        // Con caché (IServicioConCache): hoy no hay ninguno. Un servicio con caché se registra singleton en WebAssembly y scoped
+        services.AddScoped<IRondasService, RondasService>();
+
+        // Con caché (IServicioConCache): el catálogo de verbos.
+        if (webAssembly)
+        {
+            services.AddSingleton<IVerbosService, VerbosService>();
+        }
+        else
+        {
+            services.AddScoped<IVerbosService, VerbosService>();
+        }
+
+        services.AddTransient<IServicioConCache>(sp => (IServicioConCache)sp.GetRequiredService<IVerbosService>());
+
+        // Un servicio con caché se registra singleton en WebAssembly y scoped
         // en el host, también como IServicioConCache (para vaciarlo al cerrar sesión y al recibir un aviso de sincronización) y
         // con RegisterPersistentService en el host. Ejemplo completo (IClientesService) en la rama
         // Estructura-código-inicial---Carga-brownfield:

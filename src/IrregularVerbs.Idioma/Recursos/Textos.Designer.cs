@@ -106,6 +106,15 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to ¡Hola, {0}!.
+        /// </summary>
+        public static string AlumnoSaludo {
+            get {
+                return ResourceManager.GetString("AlumnoSaludo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Aceptar.
         /// </summary>
         public static string BotonAceptar {
@@ -439,11 +448,92 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Activo.
+        /// </summary>
+        public static string CursoEstadoActivo {
+            get {
+                return ResourceManager.GetString("CursoEstadoActivo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Finalizado.
+        /// </summary>
+        public static string CursoEstadoFinalizado {
+            get {
+                return ResourceManager.GetString("CursoEstadoFinalizado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to El curso está finalizado..
+        /// </summary>
+        public static string CursoFinalizado {
+            get {
+                return ResourceManager.GetString("CursoFinalizado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No se ha encontrado el curso..
+        /// </summary>
+        public static string CursoNoEncontrado {
+            get {
+                return ResourceManager.GetString("CursoNoEncontrado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Curso: {0}.
+        /// </summary>
+        public static string CursoNombreEtiquetado {
+            get {
+                return ResourceManager.GetString("CursoNombreEtiquetado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to El nombre del curso es obligatorio y admite hasta 100 caracteres..
         /// </summary>
         public static string CursoNombreNoValido {
             get {
                 return ResourceManager.GetString("CursoNombreNoValido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Alumnos: {0}.
+        /// </summary>
+        public static string CursoNumeroAlumnos {
+            get {
+                return ResourceManager.GetString("CursoNumeroAlumnos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rondas: {0}.
+        /// </summary>
+        public static string CursoNumeroRondas {
+            get {
+                return ResourceManager.GetString("CursoNumeroRondas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rondas.
+        /// </summary>
+        public static string CursoPestanaRondas {
+            get {
+                return ResourceManager.GetString("CursoPestanaRondas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ver rondas.
+        /// </summary>
+        public static string CursoVerRondas {
+            get {
+                return ResourceManager.GetString("CursoVerRondas", resourceCulture);
             }
         }
         
@@ -970,6 +1060,24 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Todavía no tienes cursos..
+        /// </summary>
+        public static string MisCursosSinCursos {
+            get {
+                return ResourceManager.GetString("MisCursosSinCursos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mis cursos.
+        /// </summary>
+        public static string MisCursosTitulo {
+            get {
+                return ResourceManager.GetString("MisCursosTitulo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Lo sentimos, el contenido que buscas no existe..
         /// </summary>
         public static string NoEncontradaMensaje {
@@ -1146,6 +1254,564 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string RolProfesor {
             get {
                 return ResourceManager.GetString("RolProfesor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ronda activa.
+        /// </summary>
+        public static string RondaActivaInsignia {
+            get {
+                return ResourceManager.GetString("RondaActivaInsignia", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Se borrarán {0} prácticas y {1} pruebas..
+        /// </summary>
+        public static string RondaAvisoBorraActividad {
+            get {
+                return ResourceManager.GetString("RondaAvisoBorraActividad", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Se borrarán {0} pruebas de {1} alumnos..
+        /// </summary>
+        public static string RondaAvisoBorraPruebas {
+            get {
+                return ResourceManager.GetString("RondaAvisoBorraPruebas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to La ronda se quedará sin verbos..
+        /// </summary>
+        public static string RondaAvisoSinVerbos {
+            get {
+                return ResourceManager.GetString("RondaAvisoSinVerbos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Revisa lo que se va a perder.
+        /// </summary>
+        public static string RondaAvisoTitulo {
+            get {
+                return ResourceManager.GetString("RondaAvisoTitulo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Estos verbos están desactivados y se quitarán de la ronda: {0}..
+        /// </summary>
+        public static string RondaAvisoVerbosQuitados {
+            get {
+                return ResourceManager.GetString("RondaAvisoVerbosQuitados", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to La ronda se ha borrado..
+        /// </summary>
+        public static string RondaBorrada {
+            get {
+                return ResourceManager.GetString("RondaBorrada", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to La ronda tiene actividad: se borrarán {0} prácticas y {1} pruebas..
+        /// </summary>
+        public static string RondaBorrarActividad {
+            get {
+                return ResourceManager.GetString("RondaBorrarActividad", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Si solo quieres bloquearla, puedes cambiar sus fechas..
+        /// </summary>
+        public static string RondaBorrarAlternativa {
+            get {
+                return ResourceManager.GetString("RondaBorrarAlternativa", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ¿Borrar la ronda «{0}»? No se puede deshacer..
+        /// </summary>
+        public static string RondaBorrarConfirmacion {
+            get {
+                return ResourceManager.GetString("RondaBorrarConfirmacion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Borrar la ronda.
+        /// </summary>
+        public static string RondaBorrarTitulo {
+            get {
+                return ResourceManager.GetString("RondaBorrarTitulo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Borrar.
+        /// </summary>
+        public static string RondaBotonBorrar {
+            get {
+                return ResourceManager.GetString("RondaBotonBorrar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Editar.
+        /// </summary>
+        public static string RondaBotonEditar {
+            get {
+                return ResourceManager.GetString("RondaBotonEditar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Buscar por infinitivo.
+        /// </summary>
+        public static string RondaBuscarVerbo {
+            get {
+                return ResourceManager.GetString("RondaBuscarVerbo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Confirmar.
+        /// </summary>
+        public static string RondaConfirmar {
+            get {
+                return ResourceManager.GetString("RondaConfirmar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to La ronda se ha creado..
+        /// </summary>
+        public static string RondaCreada {
+            get {
+                return ResourceManager.GetString("RondaCreada", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Los datos de la ronda no son válidos..
+        /// </summary>
+        public static string RondaDatosNoValidos {
+            get {
+                return ResourceManager.GetString("RondaDatosNoValidos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Editar ronda.
+        /// </summary>
+        public static string RondaEditarTitulo {
+            get {
+                return ResourceManager.GetString("RondaEditarTitulo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fecha de fin.
+        /// </summary>
+        public static string RondaFechaFinEtiqueta {
+            get {
+                return ResourceManager.GetString("RondaFechaFinEtiqueta", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fecha de inicio.
+        /// </summary>
+        public static string RondaFechaInicioEtiqueta {
+            get {
+                return ResourceManager.GetString("RondaFechaInicioEtiqueta", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Indica las dos fechas; la de fin no puede ser anterior a la de inicio..
+        /// </summary>
+        public static string RondaFechasNoValidas {
+            get {
+                return ResourceManager.GetString("RondaFechasNoValidas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Los cambios de la ronda se han guardado..
+        /// </summary>
+        public static string RondaGuardada {
+            get {
+                return ResourceManager.GetString("RondaGuardada", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Guardar ronda.
+        /// </summary>
+        public static string RondaGuardar {
+            get {
+                return ResourceManager.GetString("RondaGuardar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Si lo dejas vacío entran todos..
+        /// </summary>
+        public static string RondaMaximoAyuda {
+            get {
+                return ResourceManager.GetString("RondaMaximoAyuda", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Máximo de verbos de la prueba (opcional).
+        /// </summary>
+        public static string RondaMaximoEtiqueta {
+            get {
+                return ResourceManager.GetString("RondaMaximoEtiqueta", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to El máximo de verbos de la prueba debe ser un número entero de 1 o más..
+        /// </summary>
+        public static string RondaMaximoNoValido {
+            get {
+                return ResourceManager.GetString("RondaMaximoNoValido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Máximo de verbos de la prueba.
+        /// </summary>
+        public static string RondaMaximoPrueba {
+            get {
+                return ResourceManager.GetString("RondaMaximoPrueba", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No se ha encontrado la ronda..
+        /// </summary>
+        public static string RondaNoEncontrada {
+            get {
+                return ResourceManager.GetString("RondaNoEncontrada", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nombre.
+        /// </summary>
+        public static string RondaNombreEtiqueta {
+            get {
+                return ResourceManager.GetString("RondaNombreEtiqueta", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to El nombre es obligatorio y admite como máximo 100 caracteres..
+        /// </summary>
+        public static string RondaNombreNoValido {
+            get {
+                return ResourceManager.GetString("RondaNombreNoValido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ya hay una ronda con ese nombre en el curso..
+        /// </summary>
+        public static string RondaNombreRepetido {
+            get {
+                return ResourceManager.GetString("RondaNombreRepetido", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nueva ronda.
+        /// </summary>
+        public static string RondaNueva {
+            get {
+                return ResourceManager.GetString("RondaNueva", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Número de verbos.
+        /// </summary>
+        public static string RondaNumeroVerbos {
+            get {
+                return ResourceManager.GetString("RondaNumeroVerbos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copia sus verbos y el máximo de la prueba..
+        /// </summary>
+        public static string RondaPartirAyuda {
+            get {
+                return ResourceManager.GetString("RondaPartirAyuda", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ninguna.
+        /// </summary>
+        public static string RondaPartirDeNinguna {
+            get {
+                return ResourceManager.GetString("RondaPartirDeNinguna", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Partir de otra ronda.
+        /// </summary>
+        public static string RondaPartirDeOtra {
+            get {
+                return ResourceManager.GetString("RondaPartirDeOtra", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prácticas.
+        /// </summary>
+        public static string RondaPracticas {
+            get {
+                return ResourceManager.GetString("RondaPracticas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pruebas.
+        /// </summary>
+        public static string RondaPruebas {
+            get {
+                return ResourceManager.GetString("RondaPruebas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Puntuación máxima.
+        /// </summary>
+        public static string RondaPuntuacionMaxima {
+            get {
+                return ResourceManager.GetString("RondaPuntuacionMaxima", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Quitar {0}.
+        /// </summary>
+        public static string RondaQuitarVerbo {
+            get {
+                return ResourceManager.GetString("RondaQuitarVerbo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rondas activas.
+        /// </summary>
+        public static string RondasActivas {
+            get {
+                return ResourceManager.GetString("RondasActivas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ningún verbo coincide con la búsqueda..
+        /// </summary>
+        public static string RondaSinCoincidencias {
+            get {
+                return ResourceManager.GetString("RondaSinCoincidencias", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to El curso todavía no tiene rondas. Crea la primera..
+        /// </summary>
+        public static string RondaSinRondas {
+            get {
+                return ResourceManager.GetString("RondaSinRondas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Todavía no tienes rondas..
+        /// </summary>
+        public static string RondaSinRondasAlumno {
+            get {
+                return ResourceManager.GetString("RondaSinRondasAlumno", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to La ronda necesita al menos un verbo..
+        /// </summary>
+        public static string RondaSinVerbos {
+            get {
+                return ResourceManager.GetString("RondaSinVerbos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Activa.
+        /// </summary>
+        public static string RondaSituacionActiva {
+            get {
+                return ResourceManager.GetString("RondaSituacionActiva", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No abierta.
+        /// </summary>
+        public static string RondaSituacionNoAbierta {
+            get {
+                return ResourceManager.GetString("RondaSituacionNoAbierta", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No empezada.
+        /// </summary>
+        public static string RondaSituacionNoEmpezada {
+            get {
+                return ResourceManager.GetString("RondaSituacionNoEmpezada", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pasada.
+        /// </summary>
+        public static string RondaSituacionPasada {
+            get {
+                return ResourceManager.GetString("RondaSituacionPasada", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sin verbos.
+        /// </summary>
+        public static string RondaSituacionSinVerbos {
+            get {
+                return ResourceManager.GetString("RondaSituacionSinVerbos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rondas pasadas.
+        /// </summary>
+        public static string RondasPasadas {
+            get {
+                return ResourceManager.GetString("RondasPasadas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rondas anteriores del curso {0}.
+        /// </summary>
+        public static string RondasPasadasAyuda {
+            get {
+                return ResourceManager.GetString("RondasPasadasAyuda", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Los verbos elegidos y el máximo se sustituirán por los de «{0}»..
+        /// </summary>
+        public static string RondaSustituirAviso {
+            get {
+                return ResourceManager.GetString("RondaSustituirAviso", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sustituir los verbos elegidos.
+        /// </summary>
+        public static string RondaSustituirTitulo {
+            get {
+                return ResourceManager.GetString("RondaSustituirTitulo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Todos.
+        /// </summary>
+        public static string RondaTodos {
+            get {
+                return ResourceManager.GetString("RondaTodos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Desactivado.
+        /// </summary>
+        public static string RondaVerboDesactivado {
+            get {
+                return ResourceManager.GetString("RondaVerboDesactivado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Alguno de los verbos elegidos ya no está disponible..
+        /// </summary>
+        public static string RondaVerboNoDisponible {
+            get {
+                return ResourceManager.GetString("RondaVerboNoDisponible", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nuevo.
+        /// </summary>
+        public static string RondaVerboNuevo {
+            get {
+                return ResourceManager.GetString("RondaVerboNuevo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Verbos.
+        /// </summary>
+        public static string RondaVerbos {
+            get {
+                return ResourceManager.GetString("RondaVerbos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Verbos elegidos ({0}).
+        /// </summary>
+        public static string RondaVerbosElegidos {
+            get {
+                return ResourceManager.GetString("RondaVerbosElegidos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Verbos desactivados que no se han copiado: {0}..
+        /// </summary>
+        public static string RondaVerbosNoCopiados {
+            get {
+                return ResourceManager.GetString("RondaVerbosNoCopiados", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ver verbos.
+        /// </summary>
+        public static string RondaVerVerbos {
+            get {
+                return ResourceManager.GetString("RondaVerVerbos", resourceCulture);
             }
         }
         
@@ -2086,6 +2752,15 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} o {1}.
+        /// </summary>
+        public static string VerboFormaAlternativa {
+            get {
+                return ResourceManager.GetString("VerboFormaAlternativa", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Una forma del verbo no es válida: cada palabra admite solo letras sin acentos, hasta 50..
         /// </summary>
         public static string VerboFormaNoValida {
@@ -2100,6 +2775,42 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string VerboFormaPalabrasRepetidas {
             get {
                 return ResourceManager.GetString("VerboFormaPalabrasRepetidas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Infinitivo.
+        /// </summary>
+        public static string VerboInfinitivo {
+            get {
+                return ResourceManager.GetString("VerboInfinitivo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Participio.
+        /// </summary>
+        public static string VerboParticipio {
+            get {
+                return ResourceManager.GetString("VerboParticipio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pasado simple.
+        /// </summary>
+        public static string VerboPasadoSimple {
+            get {
+                return ResourceManager.GetString("VerboPasadoSimple", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Traducción.
+        /// </summary>
+        public static string VerboTraduccion {
+            get {
+                return ResourceManager.GetString("VerboTraduccion", resourceCulture);
             }
         }
         

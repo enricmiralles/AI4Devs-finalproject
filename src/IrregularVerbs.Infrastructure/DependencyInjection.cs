@@ -72,6 +72,9 @@ namespace IrregularVerbs.Infrastructure
             services.AddScoped<IrregularVerbs.Application.Verbos.IRepositories.IRepositoryVerbo, Persistence.Repositories.Verbos.RepositoryVerbo>();
             services.AddScoped<IrregularVerbs.Application.Cursos.IRepositories.IRepositoryCurso, Persistence.Repositories.Cursos.RepositoryCurso>();
 
+            services.AddScoped<IrregularVerbs.Application.Rondas.IRepositories.IRepositoryRonda, Persistence.Repositories.Rondas.RepositoryRonda>();
+            services.AddSingleton<IFechaPlataforma, FechaPlataforma>();
+
             services.AddScoped<Application.Interfaces.ICurrentUser, CurrentUser>();
 
             services.AddScoped<IrregularVerbs.Application.Interfaces.IDomainEventService, DomainEvents.DomainEventService>();

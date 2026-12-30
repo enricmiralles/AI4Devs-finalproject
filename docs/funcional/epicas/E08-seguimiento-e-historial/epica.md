@@ -5,7 +5,7 @@
 | Estado | Borrador |
 | Prioridad | Alta |
 | Responsable de negocio | Enric Miralles |
-| Última actualización | 2026-12-21 |
+| Última actualización | 2026-12-30 |
 
 ## Objetivo de negocio
 
@@ -21,7 +21,7 @@ herramienta.
 
 ### Incluido
 
-- Al entrar, el alumno va directamente a su curso activo.
+- Al entrar, quien solo es alumno va directamente a su curso activo.
 - El alumno consulta las rondas activas y pasadas de su curso. De cada ronda ve los verbos (tarjetas de E06), el número
   de prácticas y de pruebas y su nota máxima.
 - El profesor ve, para cada alumno y ronda de su curso, el número de prácticas, el número de pruebas y la nota máxima.
@@ -39,7 +39,7 @@ herramienta.
 
 | Historia | Título | Prioridad | Estado |
 |---|---|---|---|
-| [E08-HU01](E08-HU01-entrar-directamente-en-mi-curso-activo.md) | Entrar directamente en mi curso activo | Alta | Pendiente de validar |
+| [E08-HU01](E08-HU01-entrar-directamente-en-mi-curso-activo.md) | Entrar directamente en mi curso activo | Alta | Pendiente de revisar |
 | [E08-HU02](E08-HU02-ver-mis-practicas-pruebas-y-nota-maxima.md) | Ver mis prácticas, mis pruebas y mi nota máxima en cada ronda | Alta | Pendiente de validar |
 | [E08-HU05](E08-HU05-ver-los-resultados-de-los-alumnos-en-una-ronda.md) | Ver los resultados de los alumnos en una ronda | Alta | Pendiente de validar |
 | [E08-HU06](E08-HU06-ver-los-resultados-de-un-alumno-en-todas-las-rondas.md) | Ver los resultados de un alumno en todas las rondas | Media | Pendiente de validar |
@@ -61,7 +61,7 @@ cuando se finaliza un curso o se da de baja a un alumno ([ADR-N-0026](../../adr-
 Al redactar las historias se ha decidido:
 
 - Un alumno sin curso activo ve un mensaje y sus cursos pasados (E08-HU01).
-- Quien es profesor y alumno a la vez entra en su curso activo como alumno (E08-HU01).
+- El profesor y el administrador, aunque sean alumnos, pasan por «Mis cursos» (E04-HU09, E08-HU01).
 - El profesor ve los resultados por ronda y por alumno, en historias separadas (E08-HU05 y E08-HU06).
 - Los alumnos dados de baja se ocultan por defecto en la vista del profesor y se pueden mostrar (E08-HU05).
 - La nota máxima se ve como número entero y, sin pruebas, se indica «sin pruebas» (E08-HU02).

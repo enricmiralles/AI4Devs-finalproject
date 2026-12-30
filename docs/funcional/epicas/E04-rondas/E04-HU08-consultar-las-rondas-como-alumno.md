@@ -3,10 +3,10 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E04 — Rondas](epica.md) |
-| Estado | Pendiente de validar |
+| Estado | Implementada |
 | Prioridad | Alta |
 | Perfil | Alumno |
-| Validada por | — |
+| Validada por | Enric Miralles |
 
 ## Historia
 
@@ -91,9 +91,8 @@ qué ronda practicar (E06) o hacer la prueba (E07).
 
 ### CA8: Curso finalizado
 
-- **Dado** un alumno cuyo curso ha sido finalizado
-- **Cuando** abre una ronda que estaba activa
-- **Entonces** la ve como pasada y no puede hacer pruebas en ella
+Movido a [E08-HU01](../E08-seguimiento-e-historial/E08-HU01-entrar-directamente-en-mi-curso-activo.md), CA8: sin curso
+activo no se ven rondas desde esta consulta (R7).
 
 ### CA9: Rondas de otro curso
 
@@ -106,6 +105,18 @@ qué ronda practicar (E06) o hacer la prueba (E07).
 - **Dado** una ronda de mi curso
 - **Cuando** la consulto
 - **Entonces** veo los campos de prácticas, pruebas y nota máxima, todavía sin valor
+
+### CA11: Abrir una ronda ajena
+
+- **Dado** una persona que no es el profesor del curso de una ronda ni alumno en activo de ese curso
+- **Cuando** intenta abrirla, también conociendo su dirección
+- **Entonces** no ve sus datos ni sus verbos y se le responde igual que si la ronda no existiera
+
+### CA12: Abrir una ronda que todavía no puede ver
+
+- **Dado** un alumno de un curso con una ronda que no ha empezado o que está sin verbos
+- **Cuando** intenta abrirla conociendo su dirección
+- **Entonces** no ve sus datos ni sus verbos y se le responde igual que si la ronda no existiera
 
 ## Fuera de alcance
 
@@ -132,3 +143,7 @@ qué ronda practicar (E06) o hacer la prueba (E07).
 | 2026-12-10 | Los verbos de la ronda se muestran en orden alfabético del infinitivo (R3, CA2), según ADR-N-0020 | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU05, E12-HU06, E12-HU09) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU08) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Validada por negocio | Enric Miralles |
+| 2026-12-30 | CA8 movido a E08-HU01 (CA8), porque choca con R7; el identificador CA8 no se reutiliza | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Añadido el control de acceso directo a una ronda (CA11, CA12), a petición del responsable de producto | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Implementada | Enric Miralles (redacción asistida por IA) |

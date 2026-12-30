@@ -1,0 +1,29 @@
+@* Fechas, número de verbos y máximo de la prueba de una ronda. *@
+@using System.Globalization
+@inject IStringLocalizer<RecursosApp> L
+
+<dl class="grid grid-cols-2 gap-3 md:grid-cols-4">
+    <div>
+        <dt class="campo-ayuda">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaFechaInicioEtiqueta)]</dt>
+        <dd>@Fecha(Ronda.FechaInicio)</dd>
+    </div>
+    <div>
+        <dt class="campo-ayuda">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaFechaFinEtiqueta)]</dt>
+        <dd>@Fecha(Ronda.FechaFin)</dd>
+    </div>
+    <div>
+        <dt class="campo-ayuda">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaNumeroVerbos)]</dt>
+        <dd>@Ronda.NumeroVerbos</dd>
+    </div>
+    <div>
+        <dt class="campo-ayuda">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaMaximoPrueba)]</dt>
+        <dd>@(Ronda.MaximoVerbosPrueba?.ToString(CultureInfo.CurrentCulture) ?? L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaTodos)].Value)</dd>
+    </div>
+</dl>
+
+@code {
+    [Parameter, EditorRequired]
+    public RondaResumenDTO Ronda { get; set; } = default!;
+
+    private static string Fecha(DateOnly fecha) => fecha.ToString("d MMM yyyy", CultureInfo.CurrentCulture);
+}

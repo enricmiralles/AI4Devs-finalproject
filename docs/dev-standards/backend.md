@@ -218,6 +218,7 @@ toca nada. Vale también para la cuenta propia.
 | `LogPerformance` | `Success`/`Errors` → `Enabled` y `SaveContent` |
 | `SignalR:Enabled` | Registra SignalR y el hub `/IrregularVerbsHub` |
 | `LogsCliente:PeticionesPorMinuto` | Límite de `/api/logs-cliente` (ver [frontend.md](frontend.md)) |
+| `Plataforma:ZonaHoraria` | Zona horaria (identificador IANA, `Europe/Madrid` por defecto) con la que se decide qué día es «hoy» en las fechas que son días completos (`IFechaPlataforma`). Si no existe, la app no arranca |
 | `Version` | Versiones admitidas del cliente WebAssembly (ver [api-cliente.md](api-cliente.md)) |
 
 **Correo.** `IEmailClient` (en `IrregularVerbs.Application/Interfaces`, implementado en `IrregularVerbs.Infrastructure/Mail`)

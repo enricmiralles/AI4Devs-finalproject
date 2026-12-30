@@ -5,7 +5,7 @@
 | Estado | Borrador |
 | Prioridad | Alta |
 | Responsable de negocio | Enric Miralles |
-| Última actualización | 2026-12-21 |
+| Última actualización | 2026-12-30 |
 
 ## Objetivo de negocio
 
@@ -21,7 +21,7 @@ saber en cada momento y cómo será la prueba.
 
 ### Incluido
 
-- En cada curso, el profesor crea y edita rondas. Para cada ronda decide:
+- En cada curso, el profesor crea, edita y borra rondas. Para cada ronda decide:
   - las fechas entre las que está activa;
   - la lista completa de verbos del catálogo, que normalmente acumula los de las rondas anteriores pero no tiene por
     qué;
@@ -41,15 +41,16 @@ saber en cada momento y cómo será la prueba.
 
 | Historia | Título | Prioridad | Estado |
 |---|---|---|---|
-| [E04-HU01](E04-HU01-crear-una-ronda.md) | Crear una ronda | Alta | Pendiente de validar |
-| [E04-HU02](E04-HU02-crear-una-ronda-a-partir-de-otra.md) | Crear una ronda a partir de otra | Media | Pendiente de validar |
-| [E04-HU03](E04-HU03-consultar-las-rondas-de-mi-curso.md) | Consultar las rondas de mi curso | Alta | Pendiente de validar |
-| [E04-HU04](E04-HU04-cambiar-nombre-fechas-y-maximo-de-una-ronda.md) | Cambiar el nombre, las fechas y el máximo de una ronda | Media | Pendiente de validar |
-| [E04-HU05](E04-HU05-cambiar-los-verbos-de-una-ronda.md) | Cambiar los verbos de una ronda | Alta | Pendiente de validar |
-| [E04-HU06](E04-HU06-borrar-una-ronda-sin-actividad.md) | Borrar una ronda sin actividad | Baja | Pendiente de validar |
-| [E04-HU08](E04-HU08-consultar-las-rondas-como-alumno.md) | Consultar las rondas de mi curso como alumno | Alta | Pendiente de validar |
+| [E04-HU01](E04-HU01-crear-una-ronda.md) | Crear una ronda | Alta | Implementada |
+| [E04-HU02](E04-HU02-crear-una-ronda-a-partir-de-otra.md) | Crear una ronda a partir de otra | Media | Implementada |
+| [E04-HU03](E04-HU03-consultar-las-rondas-de-mi-curso.md) | Consultar las rondas de mi curso | Alta | Implementada |
+| [E04-HU04](E04-HU04-cambiar-nombre-fechas-y-maximo-de-una-ronda.md) | Cambiar el nombre, las fechas y el máximo de una ronda | Media | Implementada |
+| [E04-HU05](E04-HU05-cambiar-los-verbos-de-una-ronda.md) | Cambiar los verbos de una ronda | Alta | Implementada |
+| [E04-HU06](E04-HU06-borrar-una-ronda.md) | Borrar una ronda | Baja | Implementada |
+| [E04-HU08](E04-HU08-consultar-las-rondas-como-alumno.md) | Consultar las rondas de mi curso como alumno | Alta | Implementada |
+| [E04-HU09](E04-HU09-mis-cursos.md) | Entrar a mis cursos | Alta | Implementada |
 
-Orden de implementación propuesto: E04-HU01, E04-HU03 y E04-HU08 (el profesor crea y consulta rondas y el alumno las ve,
+Orden de implementación propuesto: E04-HU09, E04-HU01, E04-HU03 y E04-HU08 (el profesor crea y consulta rondas y el alumno las ve,
 lo mínimo para el piloto), después E04-HU05 y E04-HU04 y, por último, E04-HU02 y E04-HU06. Lo relativo a la
 práctica y a la prueba se valida del todo con E06 y E07, y las notas y prácticas con E08.
 
@@ -59,15 +60,17 @@ porque solo ocurre al desactivar verbos del catálogo ([ADR-N-0025](../../adr-ne
 ## Decisiones relacionadas
 
 - [ADR-N-0014: Catálogo precargado y ciclo de vida de sus verbos](../../adr-negocio.md#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos)
-- [ADR-N-0018: Rondas: edición, borrado y rondas sin verbos](../../adr-negocio.md#adr-n-0018-rondas-edición-borrado-y-rondas-sin-verbos)
+- [ADR-N-0028: Rondas: edición, borrado con actividad, verbos desactivados y rondas sin verbos](../../adr-negocio.md#adr-n-0028-rondas-edición-borrado-con-actividad-verbos-desactivados-y-rondas-sin-verbos)
 
 ## Dudas abiertas
 
 Las dudas pendientes están en cada historia, en su apartado «Dudas abiertas». Las que tenía la épica se han resuelto
 así:
 
-- Una ronda con prácticas o pruebas se puede editar: el nombre, las fechas y el máximo sin aviso y sin perder nada
-  (E04-HU04); si se cambian los verbos, se borran todas las pruebas de la ronda, con aviso y confirmación, y las
-  prácticas se conservan (E04-HU05). Solo se borra una ronda sin prácticas ni pruebas (E04-HU06).
+- Una ronda con prácticas o pruebas se puede editar: el nombre, las fechas y el máximo sin perder nada
+  (E04-HU04), salvo que al retrasar el inicio se quiten verbos desactivados, con aviso, y la ronda se quede sin
+  ninguno; si se cambian los verbos, se borran todas las pruebas de la ronda, con aviso y confirmación, y las
+  prácticas se conservan (E04-HU05). Una ronda se puede borrar aunque tenga actividad: antes se advierte de cuántas prácticas y
+  pruebas se borrarán y de que se puede bloquear cambiando sus fechas (E04-HU06).
 - Una ronda no empezada que se queda sin verbos por una desactivación se conserva, marcada como sin verbos, y no admite
   práctica ni prueba hasta que se le añada alguno (E12-HU09, antes E04-HU07).

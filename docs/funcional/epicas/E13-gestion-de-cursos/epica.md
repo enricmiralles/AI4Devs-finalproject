@@ -25,7 +25,7 @@ implementa después de E12 y antes de E10
 ### Incluido
 
 - El profesor crea sus cursos, con un nombre que no repite entre sus cursos, y les cambia el nombre. Puede borrar un
-  curso que nunca ha tenido alumnos ni rondas.
+  curso que nunca ha tenido alumnos y no tiene rondas.
 - El profesor invita a un alumno a un curso por su correo. Si el correo no tiene cuenta, se crea por invitación, con
   la contraseña temporal por correo y la marca de cambio obligatorio (E01-HU06), sea cual sea el dominio de su correo.
   Si ya tiene cuenta, se reutiliza y se vincula al curso, también si está inactiva (el profesor puede reactivarla).

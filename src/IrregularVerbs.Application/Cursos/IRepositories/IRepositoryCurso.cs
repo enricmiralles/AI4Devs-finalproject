@@ -17,6 +17,9 @@ namespace IrregularVerbs.Application.Cursos.IRepositories
         /// <summary>El curso de ese profesor con ese nombre normalizado, con seguimiento de cambios, o null.</summary>
         Task<Curso?> ObtenerParaModificarAsync(int profesorId, string nombreNormalizado, CancellationToken cancellationToken);
 
+        /// <summary>El curso con ese id, o null.</summary>
+        Task<Curso?> ObtenerAsync(int idCurso, CancellationToken cancellationToken);
+
         Task<bool> ExisteAlgunoAsync(CancellationToken cancellationToken);
 
         void Add(Curso curso);

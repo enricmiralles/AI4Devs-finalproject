@@ -1,0 +1,191 @@
+@page "/mis-cursos/rondas/{RondaId:int}/editar"
+@attribute [Authorize(Policy = nameof(Rol.Profesor))]
+@inject IVerbosService VerbosService
+@inject IRondasService RondasService
+@inject NavigationManager Navigation
+@inject IStringLocalizer<RecursosApp> L
+
+@* Página dedicada y no un Modal: elegir entre tantos verbos no cabe bien. *@
+<PageTitle>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaEditarTitulo)]</PageTitle>
+
+<header class="flex flex-col items-start gap-1">
+    <a class="enlace" href="mis-cursos/rondas/@RondaId">@(Datos?.Nombre ?? L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MisCursosTitulo)])</a>
+    <h1 class="titulo-pagina">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaEditarTitulo)]</h1>
+</header>
+
+@if (!string.IsNullOrEmpty(mensajeError))
+{
+    <Alerta Tipo="TipoAlerta.Error">@mensajeError</Alerta>
+}
+
+@if (Datos is null || Datos.Id != RondaId || Verbos is null)
+{
+    @if (!cargaFallida)
+    {
+        <p class="texto-secundario">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.Cargando)]</p>
+    }
+}
+else if (!Datos.CursoFinalizado)
+{
+    <Modal Visible="aviso is not null" Titulo="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaAvisoTitulo)]" OnCerrar="Cancelar">
+        <ChildContent>
+            @if (aviso is not null)
+            {
+                <div class="flex flex-col gap-2">
+                    @if (aviso.VerbosQuitados.Count > 0)
+                    {
+                        <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaAvisoVerbosQuitados), string.Join(", ", aviso.VerbosQuitados.Select(v => v.Infinitivo.Palabra1))]</p>
+                    }
+                    @if (aviso.QuedaSinVerbos)
+                    {
+                        <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaAvisoSinVerbos)]</p>
+                        <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaAvisoBorraActividad), aviso.Practicas, aviso.Pruebas]</p>
+                    }
+                    else if (aviso.Pruebas > 0)
+                    {
+                        <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaAvisoBorraPruebas), aviso.Pruebas, aviso.AlumnosConPruebas]</p>
+                    }
+                </div>
+            }
+        </ChildContent>
+        <Pie>
+            <button type="button" class="boton boton-secundario" @onclick="Cancelar">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonCancelar)]</button>
+            <button type="button" class="boton boton-principal" disabled="@guardando" @onclick="() => GuardarAsync(true)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaConfirmar)]</button>
+        </Pie>
+    </Modal>
+
+    <EditForm EditContext="contexto" OnValidSubmit="() => GuardarAsync(false)" id="formularioRonda" class="formulario tarjeta">
+        <DataAnnotationsValidator />
+        <CamposRonda Datos="formulario" />
+    </EditForm>
+
+    @* Fuera del formulario: así Intro en el buscador no guarda la ronda. *@
+    <SelectorVerbos Verbos="Verbos" Elegidos="elegidos" Desactivados="desactivados" OnMarcar="Marcar" />
+
+    <div class="flex flex-wrap justify-end gap-3">
+        <a class="boton boton-secundario" href="mis-cursos/rondas/@RondaId">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonCancelar)]</a>
+        <button type="submit" form="formularioRonda" class="boton boton-principal" disabled="@guardando">
+            @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaGuardar)]
+        </button>
+    </div>
+}
+else
+{
+    <Alerta Tipo="TipoAlerta.Aviso">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CursoFinalizado)]</Alerta>
+}
+
+<HeaderRenderInfo Texto="EditarRonda" />
+
+@code {
+    [Parameter]
+    public int RondaId { get; set; }
+
+    /// <summary>
+    /// Se persiste del prerender al render interactivo. Motivo: la página se inicializa dos veces y, sin persistirlo, la
+    /// llamada a la API se repetiría en la segunda.
+    /// </summary>
+    [PersistentState]
+    public RondaDetalleDTO? Datos { get; set; }
+
+    // El catálogo no se persiste aquí: lo guarda en caché el servicio.
+    private List<VerboDTO>? Verbos;
+
+    private readonly GuardarRondaRequest formulario = new();
+    private readonly HashSet<int> elegidos = new();
+    private HashSet<int> desactivados = new();
+    private EditContext contexto = default!;
+    private AvisoRondaDTO? aviso;
+    private bool guardando;
+    private bool cargaFallida;
+    private string? mensajeError;
+
+    protected override void OnInitialized() => contexto = new EditContext(formulario);
+
+    protected override async Task OnParametersSetAsync()
+    {
+        cargaFallida = false;
+        mensajeError = null;
+
+        // Guarda: compara con el parámetro. Motivo: no repetir la llamada tras el prerender y recargar si cambia la ruta.
+        if (Datos?.Id != RondaId)
+        {
+            var ronda = await RondasService.ObtenerAsync(RondaId);
+
+            if (!ronda.Success)
+            {
+                cargaFallida = true;
+                mensajeError = ronda.Mensaje;
+                return;
+            }
+
+            Datos = ronda.Data;
+        }
+
+        var catalogo = await VerbosService.ListarActivosAsync();
+
+        if (!catalogo.Success)
+        {
+            cargaFallida = true;
+            mensajeError = catalogo.Mensaje;
+            return;
+        }
+
+        Rellenar(Datos!, catalogo.Data!);
+    }
+
+    private void Rellenar(RondaDetalleDTO ronda, List<VerboDTO> catalogo)
+    {
+        formulario.Nombre = ronda.Nombre;
+        formulario.FechaInicio = ronda.FechaInicio;
+        formulario.FechaFin = ronda.FechaFin;
+        formulario.MaximoVerbosPrueba = ronda.MaximoVerbosPrueba;
+
+        elegidos.Clear();
+        elegidos.UnionWith(ronda.Verbos.Select(v => v.Verbo.Id));
+        formulario.IdsVerbos = elegidos.ToList();
+
+        // Los desactivados de la ronda no están en el catálogo: se añaden para poder verlos y quitarlos.
+        var inactivos = ronda.Verbos.Where(v => !v.Activo).Select(v => v.Verbo).ToList();
+        desactivados = inactivos.Select(v => v.Id).ToHashSet();
+        Verbos = catalogo
+            .Where(v => !desactivados.Contains(v.Id))
+            .Concat(inactivos)
+            .OrderBy(v => v.Infinitivo.Palabra1, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+    }
+
+    private void Marcar((int IdVerbo, bool Marcado) cambio)
+    {
+        if (cambio.Marcado)
+        {
+            elegidos.Add(cambio.IdVerbo);
+        }
+        else
+        {
+            elegidos.Remove(cambio.IdVerbo);
+        }
+
+        formulario.IdsVerbos = elegidos.ToList();
+    }
+
+    private void Cancelar() => aviso = null;
+
+    private async Task GuardarAsync(bool confirmado)
+    {
+        guardando = true;
+        mensajeError = null;
+        formulario.Confirmado = confirmado;
+
+        var resultado = await RondasService.GuardarAsync(RondaId, formulario);
+
+        if (resultado.Success && resultado.Data!.Realizado)
+        {
+            Navigation.NavigateTo($"mis-cursos/rondas/{RondaId}?guardada=true");
+            return;
+        }
+
+        aviso = resultado.Data?.Aviso;
+        mensajeError = resultado.Success ? null : resultado.Mensaje;
+        guardando = false;
+    }
+}

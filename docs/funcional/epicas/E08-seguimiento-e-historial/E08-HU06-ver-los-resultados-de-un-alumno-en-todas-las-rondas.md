@@ -26,7 +26,7 @@ concreto o ver su evolución de una ronda a otra. Como en E08-HU05, el profesor 
 | R1 | Desde la lista de alumnos de un curso suyo, el profesor abre a un alumno y ve los resultados de ese alumno en las rondas del curso. |
 | R2 | Se muestra una fila por ronda del curso, de la más reciente a la más antigua, con el nombre, las fechas y la situación de la ronda. |
 | R3 | De cada ronda se muestra el número de prácticas, el número de pruebas enviadas y la nota máxima del alumno, con las reglas de E08-HU02 (nota entera, «sin pruebas»). |
-| R4 | Las rondas que todavía no han empezado se muestran sin actividad, con 0 prácticas, 0 pruebas y «sin pruebas». |
+| R4 | Las rondas que todavía no han empezado muestran la actividad que tengan: 0 prácticas, 0 pruebas y «sin pruebas», salvo las que la conserven porque se les ha retrasado el inicio (E04-HU04). |
 | R5 | Se muestra también el total de prácticas y de pruebas del alumno en el curso. |
 | R6 | Un alumno dado de baja se puede abrir desde la lista del curso, donde aparece marcado como baja (E13-HU04): sus resultados se conservan. |
 | R7 | Si el curso no tiene rondas, se le indica. |
@@ -59,7 +59,7 @@ concreto o ver su evolución de una ronda a otra. Como en E08-HU05, el profesor 
 
 ### CA3: Ronda sin empezar
 
-- **Dado** una ronda que empieza la semana próxima
+- **Dado** una ronda sin actividad que empieza la semana próxima
 - **Cuando** abro a un alumno
 - **Entonces** esa ronda aparece con 0 prácticas, 0 pruebas y «sin pruebas»
 
@@ -99,6 +99,12 @@ concreto o ver su evolución de una ronda a otra. Como en E08-HU05, el profesor 
 - **Cuando** intento ver sus resultados
 - **Entonces** no los veo
 
+### CA10: Ronda no empezada con actividad
+
+- **Dado** una ronda en la que un alumno practicó e hizo pruebas y cuyo inicio he retrasado a un día posterior a hoy
+- **Cuando** abro a ese alumno
+- **Entonces** la ronda aparece como no empezada, con sus prácticas, pruebas y nota máxima
+
 ## Fuera de alcance
 
 - Los resultados de todos los alumnos en una ronda (E08-HU05).
@@ -123,3 +129,4 @@ concreto o ver su evolución de una ronda a otra. Como en E08-HU05, el profesor 
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU04) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Las rondas no empezadas muestran la actividad que conserven (R4, CA3, CA10) | Enric Miralles (redacción asistida por IA) |

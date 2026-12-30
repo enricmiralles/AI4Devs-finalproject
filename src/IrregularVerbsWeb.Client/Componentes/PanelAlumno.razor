@@ -1,0 +1,101 @@
+@* E04-HU08: las rondas de su curso tal como las ve un alumno, separadas en activas y pasadas. *@
+@using System.Globalization
+@inject IStringLocalizer<RecursosApp> L
+
+@if (Rondas.Count == 0)
+{
+    <p class="texto-secundario">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaSinRondasAlumno)]</p>
+}
+
+@if (Activas.Count > 0)
+{
+    <section id="rondas-activas" class="flex flex-col gap-4">
+        <h2 class="titulo-seccion">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondasActivas)]</h2>
+        @foreach (var ronda in Activas)
+        {
+            <article class="tarjeta flex flex-col gap-4" @key="ronda.Id">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="insignia insignia-accion">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaActivaInsignia)]</span>
+                    <span class="insignia insignia-neutra">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CursoNombreEtiquetado), CursoNombre]</span>
+                </div>
+                <h3 class="titulo-seccion">@ronda.Nombre</h3>
+                <dl class="grid grid-cols-2 gap-3 md:grid-cols-3">
+            <div class="dato">
+                <dt><Icono Nombre="NombreIcono.FechaInicio" Class="size-4" />@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaFechaInicioEtiqueta)]</dt>
+                <dd>@Fecha(ronda.FechaInicio)</dd>
+            </div>
+            <div class="dato">
+                <dt><Icono Nombre="NombreIcono.FechaFin" Class="size-4" />@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaFechaFinEtiqueta)]</dt>
+                <dd>@Fecha(ronda.FechaFin)</dd>
+            </div>
+            <div class="dato">
+                <dt><Icono Nombre="NombreIcono.Lista" Class="size-4" />@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaNumeroVerbos)]</dt>
+                <dd>@ronda.NumeroVerbos</dd>
+            </div>
+            <div class="dato">
+                <dt><Icono Nombre="NombreIcono.Practica" Class="size-4" />@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaPracticas)]</dt>
+                <dd>@Valor(ronda.NumeroPracticas)</dd>
+            </div>
+            <div class="dato">
+                <dt><Icono Nombre="NombreIcono.Prueba" Class="size-4" />@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaPruebas)]</dt>
+                <dd>@Valor(ronda.NumeroPruebas)</dd>
+            </div>
+            <div class="dato">
+                <dt><Icono Nombre="NombreIcono.Exito" Class="size-4" />@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaPuntuacionMaxima)]</dt>
+                <dd>@Valor(ronda.NotaMaxima)</dd>
+            </div>
+                </dl>
+                <a class="boton boton-principal self-start" href="@Enlace(ronda)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaVerVerbos)]</a>
+            </article>
+        }
+    </section>
+}
+
+@if (Pasadas.Count > 0)
+{
+    <section id="rondas-pasadas" class="tarjeta flex flex-col gap-4">
+        <div class="flex flex-col gap-1">
+            <h2 class="titulo-seccion">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondasPasadas)]</h2>
+            <p class="texto-secundario">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondasPasadasAyuda), CursoNombre]</p>
+        </div>
+        <ul class="flex flex-col gap-4">
+            @foreach (var ronda in Pasadas)
+            {
+                <li class="dato gap-3 md:flex-row md:items-center md:justify-between" @key="ronda.Id">
+                    <div class="flex flex-col gap-1">
+                        <h3 class="campo-etiqueta">@ronda.Nombre</h3>
+                        <p class="campo-ayuda">@Fecha(ronda.FechaInicio) – @Fecha(ronda.FechaFin)</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="insignia insignia-neutra">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaPracticas)]: @Valor(ronda.NumeroPracticas)</span>
+                        <span class="insignia insignia-neutra">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaPruebas)]: @Valor(ronda.NumeroPruebas)</span>
+                        <span class="insignia insignia-exito">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaPuntuacionMaxima)]: @Valor(ronda.NotaMaxima)</span>
+                        <a class="boton boton-secundario boton-sm" href="@Enlace(ronda)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaVerVerbos)]</a>
+                    </div>
+                </li>
+            }
+        </ul>
+    </section>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public int CursoId { get; set; }
+
+    [Parameter, EditorRequired]
+    public string CursoNombre { get; set; } = string.Empty;
+
+    /// <summary>Las rondas que la persona puede ver, ya ordenadas.</summary>
+    [Parameter, EditorRequired]
+    public IReadOnlyList<RondaResumenDTO> Rondas { get; set; } = default!;
+
+    private List<RondaResumenDTO> Activas => Rondas.Where(r => r.Situacion == SituacionRonda.Activa).ToList();
+
+    private List<RondaResumenDTO> Pasadas => Rondas.Where(r => r.Situacion == SituacionRonda.Pasada).ToList();
+
+    private string Enlace(RondaResumenDTO ronda) => $"mis-cursos/{CursoId}/rondas/{ronda.Id}";
+
+    private static string Fecha(DateOnly fecha) => fecha.ToString("d MMM yyyy", CultureInfo.CurrentCulture);
+
+    private static string Valor(int? valor) => valor?.ToString(CultureInfo.CurrentCulture) ?? "—";
+}

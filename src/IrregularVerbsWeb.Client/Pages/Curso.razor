@@ -1,0 +1,188 @@
+@page "/mis-cursos/{CursoId:int}"
+@attribute [Authorize]
+@* StreamRendering: la lista de rondas viene de la API. Motivo: no bloquear la respuesta del prerender hasta que llega. *@
+@attribute [StreamRendering]
+@inject ICursosService CursosService
+@inject IRondasService RondasService
+@inject IMiCuentaService MiCuentaService
+@inject IStringLocalizer<RecursosApp> L
+
+<PageTitle>@(Datos?.Nombre ?? L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MisCursosTitulo)])</PageTitle>
+
+@if (!string.IsNullOrEmpty(mensajeError))
+{
+    <Alerta Tipo="TipoAlerta.Error">@mensajeError</Alerta>
+}
+
+@if (Datos is null || Datos.Id != CursoId)
+{
+    @if (!cargaFallida)
+    {
+        <p class="texto-secundario">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.Cargando)]</p>
+    }
+}
+else
+{
+    <header class="flex flex-col items-start gap-1">
+        @* Quien solo es alumno vuelve a saltar aquí desde la lista, así que el enlace de vuelta es para el profesor. *@
+        @if (Datos.EsProfesor)
+        {
+            <a class="enlace" href="mis-cursos">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MisCursosTitulo)]</a>
+        }
+        @if (!Datos.EsProfesor && NombreAlumno is not null)
+        {
+            <h1 class="titulo-pagina">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.AlumnoSaludo), NombreAlumno]</h1>
+            <p class="texto-secundario">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CursoNombreEtiquetado), Datos.Nombre]</p>
+        }
+        else
+        {
+            <h1 class="titulo-pagina">@Datos.Nombre</h1>
+        }
+    </header>
+
+    @if (Creada)
+    {
+        <Alerta Tipo="TipoAlerta.Exito">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaCreada)]</Alerta>
+    }
+
+    @if (Borrada)
+    {
+        <Alerta Tipo="TipoAlerta.Exito">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaBorrada)]</Alerta>
+    }
+
+    <div class="pestanas" role="tablist">
+        <button type="button" class="pestana" role="tab" id="pestana-rondas" aria-selected="true" aria-controls="panel-rondas">
+            @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CursoPestanaRondas)]
+        </button>
+    </div>
+
+    <div id="panel-rondas" role="tabpanel" aria-labelledby="pestana-rondas" class="flex flex-col gap-4">
+        @if (!Datos.EsProfesor)
+        {
+            @if (Rondas is not null && CursoDeRondas == CursoId)
+            {
+                <PanelAlumno CursoId="CursoId" CursoNombre="@Datos.Nombre" Rondas="Rondas" />
+            }
+            else if (!cargaFallida)
+            {
+                <p class="texto-secundario">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.Cargando)]</p>
+            }
+        }
+        else
+        {
+            @if (!Datos.Finalizado)
+            {
+                <a class="boton boton-principal self-start" href="mis-cursos/@CursoId/rondas/nueva">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaNueva)]</a>
+            }
+            @if (Rondas is null || CursoDeRondas != CursoId)
+            {
+                @if (!cargaFallida)
+                {
+                    <p class="texto-secundario">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.Cargando)]</p>
+                }
+            }
+            else if (Rondas.Count == 0)
+            {
+                <p class="texto-secundario">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaSinRondas)]</p>
+            }
+            else
+            {
+                <ul class="flex flex-col gap-4">
+                    @foreach (var ronda in Rondas)
+                    {
+                        <li class="tarjeta flex flex-col gap-4" @key="ronda.Id">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex flex-wrap items-center gap-3">
+                                    <h2 class="titulo-seccion">@ronda.Nombre</h2>
+                                    <SituacionRondaInsignia Situacion="ronda.Situacion" />
+                                </div>
+                                <a class="boton boton-secundario" href="mis-cursos/rondas/@ronda.Id">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaVerVerbos)]</a>
+                            </div>
+                            <DatosRonda Ronda="ronda" />
+                        </li>
+                    }
+                </ul>
+            }
+        }</div>
+}
+
+<HeaderRenderInfo Texto="Curso" />
+
+@code {
+    [Parameter]
+    public int CursoId { get; set; }
+
+    /// <summary>Se llega tras crear una ronda.</summary>
+    [SupplyParameterFromQuery]
+    public bool Creada { get; set; }
+
+    /// <summary>Se llega tras borrar una ronda.</summary>
+    [SupplyParameterFromQuery]
+    public bool Borrada { get; set; }
+
+    /// <summary>
+    /// Se persiste del prerender al render interactivo. Motivo: la página se inicializa dos veces y, sin persistirlo, la
+    /// llamada a la API se repetiría en la segunda.
+    /// </summary>
+    [PersistentState]
+    public CursoDetalleDTO? Datos { get; set; }
+
+    /// <summary>Las rondas del curso que la persona puede ver. Se persisten por el mismo motivo que <see cref="Datos"/>.</summary>
+    [PersistentState]
+    public List<RondaResumenDTO>? Rondas { get; set; }
+
+    /// <summary>Curso al que pertenecen <see cref="Rondas"/>: solo se informa si la carga ha ido bien.</summary>
+    [PersistentState]
+    public int? CursoDeRondas { get; set; }
+
+    /// <summary>Para el saludo al alumno. Se persiste por el mismo motivo que <see cref="Datos"/>.</summary>
+    [PersistentState]
+    public string? NombreAlumno { get; set; }
+
+    private bool cargaFallida;
+    private string? mensajeError;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        cargaFallida = false;
+        mensajeError = null;
+
+        // Guarda: compara con el parámetro. Motivo: no repetir la llamada tras el prerender y recargar si cambia la ruta.
+        if (Datos?.Id != CursoId)
+        {
+            var curso = await CursosService.ObtenerAsync(CursoId);
+
+            if (!curso.Success)
+            {
+                cargaFallida = true;
+                mensajeError = curso.Mensaje;
+                return;
+            }
+
+            Datos = curso.Data;
+        }
+
+        // Guarda: no repetir la llamada tras el prerender. Sin el nombre, la cabecera se queda en el nombre del curso.
+        if (!Datos!.EsProfesor && NombreAlumno is null)
+        {
+            var cuenta = await MiCuentaService.ObtenerAsync();
+            NombreAlumno = cuenta.Success ? cuenta.Data?.Nombre : null;
+        }
+
+        if (CursoDeRondas != CursoId)
+        {
+            var rondas = await RondasService.ListarAsync(CursoId);
+
+            if (rondas.Success)
+            {
+                Rondas = rondas.Data;
+                CursoDeRondas = CursoId;
+            }
+            else
+            {
+                cargaFallida = true;
+                mensajeError = rondas.Mensaje;
+            }
+        }
+    }
+}

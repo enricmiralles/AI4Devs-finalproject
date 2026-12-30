@@ -1,0 +1,81 @@
+@page "/mis-cursos/{CursoId:int}/rondas/{RondaId:int}"
+@attribute [Authorize]
+@* StreamRendering: la tabla de verbos viene de la API. Motivo: no bloquear la respuesta del prerender hasta que llega. *@
+@attribute [StreamRendering]
+@using System.Globalization
+@inject IRondasService RondasService
+@inject IStringLocalizer<RecursosApp> L
+
+<PageTitle>@(Datos?.Nombre ?? L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MisCursosTitulo)])</PageTitle>
+
+@if (!string.IsNullOrEmpty(mensajeError))
+{
+    <Alerta Tipo="TipoAlerta.Error">@mensajeError</Alerta>
+}
+
+@if (Datos is null || Datos.Id != RondaId)
+{
+    @if (!cargaFallida)
+    {
+        <p class="texto-secundario">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.Cargando)]</p>
+    }
+}
+else
+{
+    <header class="flex flex-col items-start gap-1">
+        <a class="enlace" href="mis-cursos/@Datos.CursoId">@Datos.CursoNombre</a>
+        <div class="flex flex-wrap items-center gap-3">
+            <h1 class="titulo-pagina">@Datos.Nombre</h1>
+            <SituacionRondaInsignia Situacion="Datos.Situacion" />
+        </div>
+        <p class="texto-secundario">@Fecha(Datos.FechaInicio) – @Fecha(Datos.FechaFin)</p>
+    </header>
+
+    <TablaVerbos Verbos="Datos.Verbos.Select(v => new VerboRondaDTO { Verbo = v }).ToList()" />
+}
+
+<HeaderRenderInfo Texto="RondaAlumno" />
+
+@code {
+    [Parameter]
+    public int CursoId { get; set; }
+
+    [Parameter]
+    public int RondaId { get; set; }
+
+    /// <summary>
+    /// Se persiste del prerender al render interactivo. Motivo: la página se inicializa dos veces y, sin persistirlo, la
+    /// llamada a la API se repetiría en la segunda.
+    /// </summary>
+    [PersistentState]
+    public RondaTarjetasDTO? Datos { get; set; }
+
+    private bool cargaFallida;
+    private string? mensajeError;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        // Guarda: compara con el parámetro. Motivo: no repetir la llamada tras el prerender y recargar si cambia la ruta.
+        if (Datos?.Id == RondaId)
+        {
+            return;
+        }
+
+        cargaFallida = false;
+        mensajeError = null;
+
+        var resultado = await RondasService.ObtenerTarjetasAsync(RondaId);
+
+        if (resultado.Success)
+        {
+            Datos = resultado.Data;
+        }
+        else
+        {
+            cargaFallida = true;
+            mensajeError = resultado.Mensaje;
+        }
+    }
+
+    private static string Fecha(DateOnly fecha) => fecha.ToString("d MMM yyyy", CultureInfo.CurrentCulture);
+}

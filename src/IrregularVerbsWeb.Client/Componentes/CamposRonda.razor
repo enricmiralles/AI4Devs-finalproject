@@ -1,0 +1,29 @@
+@* Nombre, fechas y máximo de una ronda. Va dentro del EditForm de quien lo usa. *@
+@inject IStringLocalizer<RecursosApp> L
+
+<CampoTexto Id="rondaNombre" @bind-Value="Datos.Nombre" autocomplete="off" maxlength="100"
+            Etiqueta="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaNombreEtiqueta)]" />
+<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <div class="campo">
+        <label class="campo-etiqueta" for="rondaInicio">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaFechaInicioEtiqueta)]</label>
+        <InputDate id="rondaInicio" class="campo-control" @bind-Value="Datos.FechaInicio" />
+        <ValidationMessage For="() => Datos.FechaInicio" />
+    </div>
+    <div class="campo">
+        <label class="campo-etiqueta" for="rondaFin">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaFechaFinEtiqueta)]</label>
+        <InputDate id="rondaFin" class="campo-control" @bind-Value="Datos.FechaFin" />
+        <ValidationMessage For="() => Datos.FechaFin" />
+    </div>
+</div>
+<div class="campo md:max-w-xs">
+    <label class="campo-etiqueta" for="rondaMaximo">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaMaximoEtiqueta)]</label>
+    <InputNumber id="rondaMaximo" class="campo-control" min="1" step="1" @bind-Value="Datos.MaximoVerbosPrueba"
+                 ParsingErrorMessage="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaMaximoNoValido)]" />
+    <div class="campo-ayuda">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaMaximoAyuda)]</div>
+    <ValidationMessage For="() => Datos.MaximoVerbosPrueba" />
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public DatosRondaRequest Datos { get; set; } = default!;
+}

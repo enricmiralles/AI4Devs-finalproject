@@ -27,6 +27,12 @@ namespace IrregularVerbs.Infrastructure.Persistence.Repositories.Cursos
                 .Include(c => c.Alumnos)
                 .SingleOrDefaultAsync(c => c.ProfesorId == profesorId && c.NombreNormalizado == nombreNormalizado, cancellationToken);
 
+        public Task<Curso?> ObtenerAsync(int idCurso, CancellationToken cancellationToken)
+            => dbContext.Cursos
+                .AsNoTracking()
+                .Include(c => c.Alumnos)
+                .SingleOrDefaultAsync(c => c.Id == idCurso, cancellationToken);
+
         public Task<bool> ExisteAlgunoAsync(CancellationToken cancellationToken) => dbContext.Cursos.AnyAsync(cancellationToken);
 
         public void Add(Curso curso) => dbContext.Cursos.Add(curso);

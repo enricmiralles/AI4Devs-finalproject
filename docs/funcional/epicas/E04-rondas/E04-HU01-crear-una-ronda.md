@@ -3,10 +3,10 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E04 — Rondas](epica.md) |
-| Estado | Pendiente de validar |
+| Estado | Implementada |
 | Prioridad | Alta |
 | Perfil | Profesor |
-| Validada por | — |
+| Validada por | Enric Miralles (2026-12-28) |
 
 ## Historia
 
@@ -26,18 +26,20 @@ una lista ya hecha, ver E04-HU02). Puede haber varias rondas activas a la vez.
 |---|---|
 | R1 | El profesor crea una ronda en un curso suyo activo, indicando un nombre, una fecha de inicio, una fecha de fin y los verbos. |
 | R2 | Opcionalmente indica el número máximo de verbos de la prueba. Si no lo indica, la prueba incluye todos los verbos de la ronda. |
-| R3 | Para elegir los verbos, el profesor busca en el catálogo (solo los verbos activos) sin que importen las mayúsculas ni los acentos, y marca los que quiere. |
+| R3 | Para elegir los verbos, el profesor busca en el catálogo (solo los verbos activos) por el infinitivo, escribiéndolo entero o en parte, sin que importen las mayúsculas ni los acentos, y marca los que quiere. |
 | R4 | La ronda debe tener al menos un verbo. |
 | R5 | Si falta el nombre, una fecha o los verbos, o los datos no son válidos, se le indica qué hay que corregir y no se crea la ronda. |
 | R6 | La ronda creada aparece en la lista de rondas del curso (E04-HU03). |
 | R7 | No se avisa a los alumnos. |
+| R8 | El nombre admite como máximo 100 caracteres. Se guarda sin los espacios del principio y del final, y uno formado solo por espacios cuenta como no indicado. |
+| R9 | Los verbos marcados siguen marcados aunque el profesor cambie la búsqueda, y en todo momento ve cuántos y cuáles ha elegido. |
 
 ## Reglas de negocio
 
 | ID | Regla |
 |---|---|
 | RN1 | El nombre de la ronda no se repite entre las rondas del mismo curso, sin distinguir mayúsculas ni acentos. Dos cursos pueden tener rondas con el mismo nombre. |
-| RN2 | Las fechas son días completos: la ronda está activa desde el primer instante de su fecha de inicio hasta el último de su fecha de fin, ambos incluidos. |
+| RN2 | Las fechas son días completos: la ronda está activa desde el primer instante de su fecha de inicio hasta el último de su fecha de fin, ambos incluidos. «Hoy» es el día en la zona horaria de la plataforma, que es la de España peninsular salvo que la instalación indique otra. |
 | RN3 | La fecha de fin no puede ser anterior a la de inicio. Pueden ser el mismo día. |
 | RN4 | Las rondas de un curso pueden solaparse en el tiempo. No hay duración mínima ni máxima. |
 | RN5 | Se puede crear una ronda con fechas ya pasadas: se muestra como activa o como pasada según el día de hoy. |
@@ -62,8 +64,8 @@ una lista ya hecha, ver E04-HU02). Puede haber varias rondas activas a la vez.
 ### CA3: Buscar verbos sin acentos
 
 - **Dado** que estoy eligiendo los verbos de una ronda
-- **Cuando** busco «ser» o «SER»
-- **Entonces** veo los verbos activos cuyo texto coincide, con o sin acento, y puedo marcarlos
+- **Cuando** busco «sw» o «SW»
+- **Entonces** veo los verbos activos cuyo infinitivo contiene ese texto, como *swim*, y puedo marcarlos
 
 ### CA4: Sin verbos
 
@@ -107,6 +109,24 @@ una lista ya hecha, ver E04-HU02). Puede haber varias rondas activas a la vez.
 - **Cuando** busco crear una ronda en ella
 - **Entonces** no puedo
 
+### CA11: Nombre demasiado largo o en blanco
+
+- **Dado** que estoy creando una ronda
+- **Cuando** indico un nombre de más de 100 caracteres o formado solo por espacios
+- **Entonces** se me indica el error y no se crea
+
+### CA12: Los marcados se conservan al buscar
+
+- **Dado** que he marcado *swim* y después busco otro verbo
+- **Cuando** marco el segundo
+- **Entonces** los dos siguen elegidos y veo que son dos y cuáles son
+
+### CA13: Curso de otro profesor
+
+- **Dado** un curso de otro profesor
+- **Cuando** intento crear una ronda en él, también conociendo su dirección
+- **Entonces** la ronda no se crea y se me responde igual que si el curso no existiera
+
 ## Fuera de alcance
 
 - Partir de los verbos de otra ronda (E04-HU02).
@@ -134,3 +154,7 @@ una lista ya hecha, ver E04-HU02). Puede haber varias rondas activas a la vez.
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU06) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU08) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-28 | Nombre de 100 caracteres como máximo, búsqueda por el infinitivo, verbos marcados que se conservan y zona horaria (R3, R8, R9, RN2, CA3, CA11, CA12), tras revisar los casos límite con el responsable de producto | Enric Miralles (redacción asistida por IA) |
+| 2026-12-28 | Validada por el responsable de producto | Enric Miralles (redacción asistida por IA) |
+| 2026-12-28 | Implementada. La comprobación por el responsable de producto queda por terminar | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Añadido el control de acceso a cursos ajenos (CA13), a petición del responsable de producto, sin cambiar lo implementado | Enric Miralles (redacción asistida por IA) |

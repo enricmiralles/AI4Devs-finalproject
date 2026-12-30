@@ -113,6 +113,11 @@ public abstract class ApiServiceBase
         return await this.SendAsync<RespuestaApi>(() => this.Client.DeleteAsync(url));
     }
 
+    protected async Task<RespuestaApi<T>> DeleteAsync<T>(string url)
+    {
+        return await this.SendAsync<RespuestaApi<T>>(() => this.Client.DeleteAsync(url));
+    }
+
     private async Task<TRespuesta> SendAsync<TRespuesta>(Func<Task<HttpResponseMessage>> llamada)
         where TRespuesta : RespuestaApi, new()
     {

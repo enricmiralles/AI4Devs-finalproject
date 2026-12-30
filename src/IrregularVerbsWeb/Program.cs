@@ -44,6 +44,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 ComprobarConfiguracionObligatoria(builder.Configuration, builder.Environment);
 ComprobarVersionClienteAdmitida(builder.Configuration);
+ComprobarZonaHoraria(builder.Configuration);
 
 // ---------- Razor Components (Blazor Web App: Server + WebAssembly, "Auto") ----------
 builder.Services.AddRazorComponents()
@@ -54,11 +55,13 @@ builder.Services.AddRazorComponents()
     {
         // Permitir explícitamente que estos claims viajen al cliente en el RenderMode.Auto
         options.SerializeAllClaims = true;
-    });
+    })
+    // Catálogo de verbos en caché: lo cargado en el prerender llega a la instancia interactiva.
+    .RegisterPersistentService<IVerbosService>(Microsoft.AspNetCore.Components.Web.RenderMode.InteractiveAuto);
 // Caché de los servicios con datos maestros (IServicioConCache): cada uno se registra encadenando
 // .RegisterPersistentService<IServicio>(RenderMode.InteractiveAuto) a AddRazorComponents, para que lo que el prerender deja en
 // sus propiedades [PersistentState] llegue a la instancia interactiva (circuito o WebAssembly) y la carga completa de una
-// página no repita la llamada. Hoy no hay ninguno; ejemplo (IClientesService) en la rama Estructura-código-inicial---Carga-brownfield.
+// página no repita la llamada. Ejemplo completo (IClientesService) en la rama Estructura-código-inicial---Carga-brownfield.
 
 #region Carga Settings Server
 
@@ -85,6 +88,7 @@ builder.Services.Configure<SignalRSettings>(options =>
 // Configurar MicrosoftApiOptionsSettings
 builder.Services.Configure<MicrosoftApiOptionsSettings>(builder.Configuration.GetSection("Microsoft"));
 builder.Services.Configure<SmtpSettings>(builder.Configuration.GetSection(SmtpSettings.Seccion));
+builder.Services.Configure<PlataformaSettings>(builder.Configuration.GetSection(PlataformaSettings.Seccion));
 
 
 
@@ -915,6 +919,18 @@ static void ComprobarVersionClienteAdmitida(IConfiguration cfg)
             $"La versión del cliente que sirve la aplicación ('{VersionCliente.Actual}', IrregularVerbsWeb.Client/VersionCliente.cs) "
             + "no está en la entrada 'Version' de la configuración (appsettings.json, o variables de entorno Version__0, Version__1...). "
             + "Añádela: si no, el servidor rechazaría a sus propios clientes. Ver \"Versión del cliente\" en docs/dev-standards/api-cliente.md.");
+    }
+}
+
+// La zona horaria de la plataforma decide qué día es «hoy» en las rondas: una mal escrita impide arrancar.
+static void ComprobarZonaHoraria(IConfiguration cfg)
+{
+    var ajustes = cfg.GetSection(PlataformaSettings.Seccion).Get<PlataformaSettings>() ?? new PlataformaSettings();
+
+    if (!TimeZoneInfo.TryFindSystemTimeZoneById(ajustes.ZonaHoraria, out _))
+    {
+        throw new InvalidOperationException(
+            $"La zona horaria '{ajustes.ZonaHoraria}' (Plataforma:ZonaHoraria) no existe. Usa un identificador IANA, p. ej. Europe/Madrid.");
     }
 }
 

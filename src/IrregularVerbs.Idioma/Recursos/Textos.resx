@@ -814,4 +814,241 @@
   <data name="CursoNombreNoValido" xml:space="preserve">
     <value>El nombre del curso es obligatorio y admite hasta 100 caracteres.</value>
   </data>
+  <data name="MisCursosTitulo" xml:space="preserve">
+    <value>Mis cursos</value>
+  </data>
+  <data name="MisCursosSinCursos" xml:space="preserve">
+    <value>Todavía no tienes cursos.</value>
+  </data>
+  <data name="CursoEstadoActivo" xml:space="preserve">
+    <value>Activo</value>
+  </data>
+  <data name="CursoEstadoFinalizado" xml:space="preserve">
+    <value>Finalizado</value>
+  </data>
+  <data name="CursoNumeroAlumnos" xml:space="preserve">
+    <value>Alumnos: {0}</value>
+  </data>
+  <data name="CursoVerRondas" xml:space="preserve">
+    <value>Ver rondas</value>
+  </data>
+  <data name="CursoPestanaRondas" xml:space="preserve">
+    <value>Rondas</value>
+  </data>
+  <data name="CursoNoEncontrado" xml:space="preserve">
+    <value>No se ha encontrado el curso.</value>
+  </data>
+  <data name="RondaNombreEtiqueta" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="RondaFechaInicioEtiqueta" xml:space="preserve">
+    <value>Fecha de inicio</value>
+  </data>
+  <data name="RondaFechaFinEtiqueta" xml:space="preserve">
+    <value>Fecha de fin</value>
+  </data>
+  <data name="RondaMaximoEtiqueta" xml:space="preserve">
+    <value>Máximo de verbos de la prueba (opcional)</value>
+  </data>
+  <data name="RondaMaximoAyuda" xml:space="preserve">
+    <value>Si lo dejas vacío entran todos.</value>
+  </data>
+  <data name="RondaNueva" xml:space="preserve">
+    <value>Nueva ronda</value>
+  </data>
+  <data name="RondaCreada" xml:space="preserve">
+    <value>La ronda se ha creado.</value>
+  </data>
+  <data name="RondaGuardar" xml:space="preserve">
+    <value>Guardar ronda</value>
+  </data>
+  <data name="RondaVerbos" xml:space="preserve">
+    <value>Verbos</value>
+  </data>
+  <data name="RondaBuscarVerbo" xml:space="preserve">
+    <value>Buscar por infinitivo</value>
+  </data>
+  <data name="RondaVerbosElegidos" xml:space="preserve">
+    <value>Verbos elegidos ({0})</value>
+  </data>
+  <data name="RondaQuitarVerbo" xml:space="preserve">
+    <value>Quitar {0}</value>
+  </data>
+  <data name="RondaSinCoincidencias" xml:space="preserve">
+    <value>Ningún verbo coincide con la búsqueda.</value>
+  </data>
+  <data name="VerboFormaAlternativa" xml:space="preserve">
+    <value>{0} o {1}</value>
+  </data>
+  <data name="CursoNumeroRondas" xml:space="preserve">
+    <value>Rondas: {0}</value>
+  </data>
+  <data name="CursoFinalizado" xml:space="preserve">
+    <value>El curso está finalizado.</value>
+  </data>
+  <data name="RondaDatosNoValidos" xml:space="preserve">
+    <value>Los datos de la ronda no son válidos.</value>
+  </data>
+  <data name="RondaNombreNoValido" xml:space="preserve">
+    <value>El nombre es obligatorio y admite como máximo 100 caracteres.</value>
+  </data>
+  <data name="RondaNombreRepetido" xml:space="preserve">
+    <value>Ya hay una ronda con ese nombre en el curso.</value>
+  </data>
+  <data name="RondaFechasNoValidas" xml:space="preserve">
+    <value>Indica las dos fechas; la de fin no puede ser anterior a la de inicio.</value>
+  </data>
+  <data name="RondaMaximoNoValido" xml:space="preserve">
+    <value>El máximo de verbos de la prueba debe ser un número entero de 1 o más.</value>
+  </data>
+  <data name="RondaSinVerbos" xml:space="preserve">
+    <value>La ronda necesita al menos un verbo.</value>
+  </data>
+  <data name="RondaVerboNoDisponible" xml:space="preserve">
+    <value>Alguno de los verbos elegidos ya no está disponible.</value>
+  </data>
+  <data name="RondaSinRondas" xml:space="preserve">
+    <value>El curso todavía no tiene rondas. Crea la primera.</value>
+  </data>
+  <data name="RondaSituacionNoEmpezada" xml:space="preserve">
+    <value>No empezada</value>
+  </data>
+  <data name="RondaSituacionActiva" xml:space="preserve">
+    <value>Activa</value>
+  </data>
+  <data name="RondaSituacionPasada" xml:space="preserve">
+    <value>Pasada</value>
+  </data>
+  <data name="RondaSituacionNoAbierta" xml:space="preserve">
+    <value>No abierta</value>
+  </data>
+  <data name="RondaSituacionSinVerbos" xml:space="preserve">
+    <value>Sin verbos</value>
+  </data>
+  <data name="RondaNumeroVerbos" xml:space="preserve">
+    <value>Número de verbos</value>
+  </data>
+  <data name="RondaMaximoPrueba" xml:space="preserve">
+    <value>Máximo de verbos de la prueba</value>
+  </data>
+  <data name="RondaTodos" xml:space="preserve">
+    <value>Todos</value>
+  </data>
+  <data name="RondaVerVerbos" xml:space="preserve">
+    <value>Ver verbos</value>
+  </data>
+  <data name="RondaVerboNuevo" xml:space="preserve">
+    <value>Nuevo</value>
+  </data>
+  <data name="RondaNoEncontrada" xml:space="preserve">
+    <value>No se ha encontrado la ronda.</value>
+  </data>
+  <data name="VerboInfinitivo" xml:space="preserve">
+    <value>Infinitivo</value>
+  </data>
+  <data name="VerboPasadoSimple" xml:space="preserve">
+    <value>Pasado simple</value>
+  </data>
+  <data name="VerboParticipio" xml:space="preserve">
+    <value>Participio</value>
+  </data>
+  <data name="VerboTraduccion" xml:space="preserve">
+    <value>Traducción</value>
+  </data>
+  <data name="RondaPartirDeOtra" xml:space="preserve">
+    <value>Partir de otra ronda</value>
+  </data>
+  <data name="RondaPartirDeNinguna" xml:space="preserve">
+    <value>Ninguna</value>
+  </data>
+  <data name="RondaPartirAyuda" xml:space="preserve">
+    <value>Copia sus verbos y el máximo de la prueba.</value>
+  </data>
+  <data name="RondaSustituirTitulo" xml:space="preserve">
+    <value>Sustituir los verbos elegidos</value>
+  </data>
+  <data name="RondaSustituirAviso" xml:space="preserve">
+    <value>Los verbos elegidos y el máximo se sustituirán por los de «{0}».</value>
+  </data>
+  <data name="RondaVerbosNoCopiados" xml:space="preserve">
+    <value>Verbos desactivados que no se han copiado: {0}.</value>
+  </data>
+  <data name="AlumnoSaludo" xml:space="preserve">
+    <value>¡Hola, {0}!</value>
+  </data>
+  <data name="CursoNombreEtiquetado" xml:space="preserve">
+    <value>Curso: {0}</value>
+  </data>
+  <data name="RondasActivas" xml:space="preserve">
+    <value>Rondas activas</value>
+  </data>
+  <data name="RondasPasadas" xml:space="preserve">
+    <value>Rondas pasadas</value>
+  </data>
+  <data name="RondasPasadasAyuda" xml:space="preserve">
+    <value>Rondas anteriores del curso {0}</value>
+  </data>
+  <data name="RondaActivaInsignia" xml:space="preserve">
+    <value>Ronda activa</value>
+  </data>
+  <data name="RondaSinRondasAlumno" xml:space="preserve">
+    <value>Todavía no tienes rondas.</value>
+  </data>
+  <data name="RondaPracticas" xml:space="preserve">
+    <value>Prácticas</value>
+  </data>
+  <data name="RondaPruebas" xml:space="preserve">
+    <value>Pruebas</value>
+  </data>
+  <data name="RondaPuntuacionMaxima" xml:space="preserve">
+    <value>Puntuación máxima</value>
+  </data>
+  <data name="RondaBotonEditar" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="RondaBotonBorrar" xml:space="preserve">
+    <value>Borrar</value>
+  </data>
+  <data name="RondaEditarTitulo" xml:space="preserve">
+    <value>Editar ronda</value>
+  </data>
+  <data name="RondaGuardada" xml:space="preserve">
+    <value>Los cambios de la ronda se han guardado.</value>
+  </data>
+  <data name="RondaBorrada" xml:space="preserve">
+    <value>La ronda se ha borrado.</value>
+  </data>
+  <data name="RondaVerboDesactivado" xml:space="preserve">
+    <value>Desactivado</value>
+  </data>
+  <data name="RondaConfirmar" xml:space="preserve">
+    <value>Confirmar</value>
+  </data>
+  <data name="RondaAvisoTitulo" xml:space="preserve">
+    <value>Revisa lo que se va a perder</value>
+  </data>
+  <data name="RondaAvisoVerbosQuitados" xml:space="preserve">
+    <value>Estos verbos están desactivados y se quitarán de la ronda: {0}.</value>
+  </data>
+  <data name="RondaAvisoSinVerbos" xml:space="preserve">
+    <value>La ronda se quedará sin verbos.</value>
+  </data>
+  <data name="RondaAvisoBorraActividad" xml:space="preserve">
+    <value>Se borrarán {0} prácticas y {1} pruebas.</value>
+  </data>
+  <data name="RondaAvisoBorraPruebas" xml:space="preserve">
+    <value>Se borrarán {0} pruebas de {1} alumnos.</value>
+  </data>
+  <data name="RondaBorrarTitulo" xml:space="preserve">
+    <value>Borrar la ronda</value>
+  </data>
+  <data name="RondaBorrarConfirmacion" xml:space="preserve">
+    <value>¿Borrar la ronda «{0}»? No se puede deshacer.</value>
+  </data>
+  <data name="RondaBorrarActividad" xml:space="preserve">
+    <value>La ronda tiene actividad: se borrarán {0} prácticas y {1} pruebas.</value>
+  </data>
+  <data name="RondaBorrarAlternativa" xml:space="preserve">
+    <value>Si solo quieres bloquearla, puedes cambiar sus fechas.</value>
+  </data>
 </root>

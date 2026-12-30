@@ -1,0 +1,249 @@
+@page "/mis-cursos/{CursoId:int}/rondas/nueva"
+@attribute [Authorize(Policy = nameof(Rol.Profesor))]
+@inject ICursosService CursosService
+@inject IVerbosService VerbosService
+@inject IRondasService RondasService
+@inject NavigationManager Navigation
+@inject IStringLocalizer<RecursosApp> L
+
+@* Página dedicada y no un Modal: elegir entre tantos verbos no cabe bien. *@
+<PageTitle>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaNueva)]</PageTitle>
+
+<header class="flex flex-col items-start gap-1">
+    <a class="enlace" href="mis-cursos/@CursoId">@(Curso?.Nombre ?? L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MisCursosTitulo)])</a>
+    <h1 class="titulo-pagina">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaNueva)]</h1>
+</header>
+
+@if (!string.IsNullOrEmpty(mensajeError))
+{
+    <Alerta Tipo="TipoAlerta.Error">@mensajeError</Alerta>
+}
+
+@if (Curso is null || Curso.Id != CursoId || Verbos is null)
+{
+    @if (!cargaFallida)
+    {
+        <p class="texto-secundario">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.Cargando)]</p>
+    }
+}
+else if (Curso.EsProfesor && !Curso.Finalizado)
+{
+    @if (Rondas is { Count: > 0 })
+    {
+        <div class="tarjeta campo">
+            <label class="campo-etiqueta" for="rondaOrigen">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaPartirDeOtra)]</label>
+            <select id="rondaOrigen" class="campo-control md:max-w-md" @bind:get="origen" @bind:set="ElegirOrigenAsync" disabled="@copiando">
+                <option value="">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaPartirDeNinguna)]</option>
+                @foreach (var ronda in Rondas)
+                {
+                    <option value="@ronda.Id">@ronda.Nombre</option>
+                }
+            </select>
+            <div class="campo-ayuda">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaPartirAyuda)]</div>
+        </div>
+    }
+
+    @if (noCopiados > 0)
+    {
+        <Alerta Tipo="TipoAlerta.Aviso">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaVerbosNoCopiados), noCopiados]</Alerta>
+    }
+
+    <Modal Visible="pendiente is not null" Titulo="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaSustituirTitulo)]" OnCerrar="Descartar">
+        <ChildContent>
+            <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaSustituirAviso), pendiente?.Nombre ?? string.Empty]</p>
+        </ChildContent>
+        <Pie>
+            <button type="button" class="boton boton-secundario" @onclick="Descartar">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonCancelar)]</button>
+            <button type="button" class="boton boton-principal" @onclick="() => Copiar(pendiente!)">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonAceptar)]</button>
+        </Pie>
+    </Modal>
+
+    <EditForm EditContext="contexto" OnValidSubmit="GuardarAsync" id="formularioRonda" class="formulario tarjeta">
+        <DataAnnotationsValidator />
+        <CamposRonda Datos="formulario" />
+        <ValidationMessage For="() => formulario.IdsVerbos" />
+    </EditForm>
+
+    @* Fuera del formulario: así Intro en el buscador no guarda la ronda. *@
+    <SelectorVerbos Verbos="Verbos" Elegidos="elegidos" OnMarcar="e => Marcar(e.IdVerbo, e.Marcado)" />
+
+    <div class="flex flex-wrap justify-end gap-3">
+        <a class="boton boton-secundario" href="mis-cursos/@CursoId">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonCancelar)]</a>
+        <button type="submit" form="formularioRonda" class="boton boton-principal" disabled="@guardando">
+            @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaGuardar)]
+        </button>
+    </div>
+}
+
+<HeaderRenderInfo Texto="NuevaRonda" />
+
+@code {
+    [Parameter]
+    public int CursoId { get; set; }
+
+    /// <summary>
+    /// Se persiste del prerender al render interactivo. Motivo: la página se inicializa dos veces y, sin persistirlo, la
+    /// llamada a la API se repetiría en la segunda.
+    /// </summary>
+    [PersistentState]
+    public CursoDetalleDTO? Curso { get; set; }
+
+    /// <summary>Las rondas del curso, como punto de partida. Se persisten por el mismo motivo que <see cref="Curso"/>.</summary>
+    [PersistentState]
+    public List<RondaResumenDTO>? Rondas { get; set; }
+
+    /// <summary>Curso al que pertenecen <see cref="Rondas"/>: solo se informa si la carga ha ido bien.</summary>
+    [PersistentState]
+    public int? CursoDeRondas { get; set; }
+
+    private string origen = string.Empty;
+    private RondaDetalleDTO? pendiente;
+    private bool copiando;
+    private int noCopiados;
+
+    // El catálogo no se persiste aquí: lo guarda en caché el servicio.
+    private List<VerboDTO>? Verbos;
+
+    private readonly CrearRondaRequest formulario = new();
+    private readonly HashSet<int> elegidos = new();
+    private EditContext contexto = default!;
+    private bool guardando;
+    private bool cargaFallida;
+    private string? mensajeError;
+
+    protected override void OnInitialized() => contexto = new EditContext(formulario);
+
+    protected override async Task OnParametersSetAsync()
+    {
+        // Guarda: compara con el parámetro. Motivo: no repetir la llamada tras el prerender y recargar si cambia la ruta.
+        if (Curso?.Id != CursoId)
+        {
+            var curso = await CursosService.ObtenerAsync(CursoId);
+
+            if (!curso.Success)
+            {
+                cargaFallida = true;
+                mensajeError = curso.Mensaje;
+                return;
+            }
+
+            Curso = curso.Data;
+        }
+
+        // Guarda: no repetir la llamada tras el prerender.
+        if (CursoDeRondas != CursoId && Curso!.EsProfesor)
+        {
+            var rondas = await RondasService.ListarAsync(CursoId);
+
+            if (rondas.Success)
+            {
+                Rondas = rondas.Data;
+                CursoDeRondas = CursoId;
+            }
+            else
+            {
+                // Sin la lista no se puede partir de otra, pero sí crear la ronda.
+                mensajeError = rondas.Mensaje;
+            }
+        }
+
+        var verbos = await VerbosService.ListarActivosAsync();
+
+        if (verbos.Success)
+        {
+            Verbos = verbos.Data;
+        }
+        else
+        {
+            cargaFallida = true;
+            mensajeError = verbos.Mensaje;
+        }
+    }
+
+    private async Task ElegirOrigenAsync(string valor)
+    {
+        mensajeError = null;
+
+        if (!int.TryParse(valor, out int idRonda))
+        {
+            origen = string.Empty;
+            return;
+        }
+
+        copiando = true;
+        var resultado = await RondasService.ObtenerAsync(idRonda);
+        copiando = false;
+
+        if (!resultado.Success)
+        {
+            mensajeError = resultado.Mensaje;
+        }
+        else if (elegidos.Count > 0)
+        {
+            // La copia sustituye lo marcado: se confirma antes. El selector no cambia hasta que se acepta.
+            pendiente = resultado.Data;
+        }
+        else
+        {
+            Copiar(resultado.Data!);
+        }
+    }
+
+    // Copia los verbos activos y el máximo (sin máximo en el origen, queda sin él). El nombre y las fechas no cambian.
+    private void Copiar(RondaDetalleDTO ronda)
+    {
+        pendiente = null;
+        origen = ronda.Id.ToString();
+        noCopiados = ronda.Verbos.Count(v => !v.Activo);
+
+        elegidos.Clear();
+        elegidos.UnionWith(ronda.Verbos.Where(v => v.Activo).Select(v => v.Verbo.Id));
+        formulario.MaximoVerbosPrueba = ronda.MaximoVerbosPrueba;
+        VerbosCambiados();
+    }
+
+    private void Descartar() => pendiente = null;
+
+    private void Marcar(int idVerbo, bool marcado)
+    {
+        if (marcado)
+        {
+            elegidos.Add(idVerbo);
+        }
+        else
+        {
+            elegidos.Remove(idVerbo);
+        }
+
+        VerbosCambiados();
+    }
+
+    private void VerbosCambiados()
+    {
+        formulario.IdsVerbos = elegidos.ToList();
+
+        // El mensaje «elige al menos un verbo» se actualiza al marcar, sin esperar a otro intento de guardar.
+        if (contexto.GetValidationMessages().Any())
+        {
+            contexto.NotifyFieldChanged(contexto.Field(nameof(CrearRondaRequest.IdsVerbos)));
+        }
+    }
+
+    private async Task GuardarAsync()
+    {
+        guardando = true;
+        mensajeError = null;
+
+        var resultado = await RondasService.CrearAsync(CursoId, formulario);
+
+        if (resultado.Success)
+        {
+            Navigation.NavigateTo($"mis-cursos/{CursoId}?creada=true");
+        }
+        else
+        {
+            mensajeError = resultado.Mensaje;
+            guardando = false;
+        }
+    }
+}

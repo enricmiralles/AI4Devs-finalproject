@@ -91,6 +91,70 @@ namespace IrregularVerbs.Infrastructure.Persistence.DBContext.Migrations
                     b.ToTable("CursoAlumnos", (string)null);
                 });
 
+            modelBuilder.Entity("IrregularVerbs.Domain.Rondas.Ronda", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CursoId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateOnly>("FechaFin")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly>("FechaInicio")
+                        .HasColumnType("date");
+
+                    b.Property<int?>("MaximoVerbosPrueba")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("NombreNormalizado")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<int>("VersionVerbos")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(1);
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CursoId", "NombreNormalizado")
+                        .IsUnique()
+                        .HasDatabaseName("IX_Rondas_CursoId_NombreNormalizado");
+
+                    b.ToTable("Rondas", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Rondas_Fechas", "\"FechaFin\" >= \"FechaInicio\"");
+
+                            t.HasCheckConstraint("CK_Rondas_Maximo", "\"MaximoVerbosPrueba\" > 0");
+                        });
+                });
+
+            modelBuilder.Entity("IrregularVerbs.Domain.Rondas.RondaVerbo", b =>
+                {
+                    b.Property<int>("RondaId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("VerboId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("RondaId", "VerboId");
+
+                    b.HasIndex("VerboId");
+
+                    b.ToTable("RondaVerbos", (string)null);
+                });
+
             modelBuilder.Entity("IrregularVerbs.Domain.Usuario.Usuario", b =>
                 {
                     b.Property<int>("Id")
@@ -575,6 +639,30 @@ namespace IrregularVerbs.Infrastructure.Persistence.DBContext.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("IrregularVerbs.Domain.Rondas.Ronda", b =>
+                {
+                    b.HasOne("IrregularVerbs.Domain.Cursos.Curso", null)
+                        .WithMany()
+                        .HasForeignKey("CursoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("IrregularVerbs.Domain.Rondas.RondaVerbo", b =>
+                {
+                    b.HasOne("IrregularVerbs.Domain.Rondas.Ronda", null)
+                        .WithMany("Verbos")
+                        .HasForeignKey("RondaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("IrregularVerbs.Domain.Verbos.Verbo", null)
+                        .WithMany()
+                        .HasForeignKey("VerboId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("IrregularVerbs.Domain.Verbos.Verbo", b =>
                 {
                     b.OwnsMany("IrregularVerbs.Domain.Verbos.FormaVerbo", "Formas", b1 =>
@@ -724,6 +812,11 @@ namespace IrregularVerbs.Infrastructure.Persistence.DBContext.Migrations
             modelBuilder.Entity("IrregularVerbs.Domain.Cursos.Curso", b =>
                 {
                     b.Navigation("Alumnos");
+                });
+
+            modelBuilder.Entity("IrregularVerbs.Domain.Rondas.Ronda", b =>
+                {
+                    b.Navigation("Verbos");
                 });
 
             modelBuilder.Entity("OpenIddict.EntityFrameworkCore.Models.OpenIddictEntityFrameworkCoreApplication", b =>

@@ -4,10 +4,10 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.22 |
+| Versión | 0.25 |
 | Estado | Borrador |
 | Responsable de producto | Enric Miralles |
-| Última actualización | 2026-12-21 |
+| Última actualización | 2026-12-30 |
 
 ## 1. Encuadre del problema
 
@@ -139,7 +139,7 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
   de la plataforma, sin gestión de cursos. Su profesor es la cuenta administradora inicial, que recibe también el perfil
   de profesor. La gestión de cursos que se describe a continuación llega con E13, después de E12 ([ADR-N-0026](adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas)).
 - El profesor crea sus cursos, con un nombre que no repite entre los suyos, y decide qué alumnos tiene cada uno. Solo
-  puede borrar un curso que nunca ha tenido alumnos ni rondas.
+  puede borrar un curso que nunca ha tenido alumnos y no tiene rondas.
 - Un alumno solo está en un curso activo a la vez, pero conserva los cursos de años anteriores. Si ya está en otro
   curso activo, no se le puede añadir a uno nuevo: quien lleva ese curso tiene que darlo de baja antes.
 - Dar de baja a un alumno de un curso no borra nada: el alumno lo conserva como curso pasado y el profesor sigue viendo
@@ -153,7 +153,7 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
   profesor a quien tiene cursos activos.
 
 **Rondas (profesor)**
-- En cada curso, el profesor crea y edita rondas. Para cada ronda decide:
+- En cada curso, el profesor crea, edita y borra rondas. Para cada ronda decide:
   - las fechas entre las que está activa;
   - la lista completa de verbos, que normalmente acumula los de las rondas anteriores pero no tiene por qué;
   - el número máximo de verbos de la prueba, que es opcional (sin él, entran todos).
@@ -161,11 +161,12 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
   tiene al menos un verbo. Puede haber varias rondas activas a la vez, aunque se solapen.
 - El profesor puede crear una ronda partiendo de los verbos y del máximo de otra de su curso, y ve qué verbos son
   nuevos en cada ronda.
-- El nombre, las fechas y el máximo se cambian siempre, sin perder nada. Si se cambian los verbos de una ronda que ya
-  tiene pruebas, se borran todas sus pruebas (las prácticas se conservan), con aviso y confirmación previos. Solo se
-  borra una ronda sin prácticas ni pruebas.
-- Una ronda que no ha empezado y se queda sin verbos porque se desactivan en el catálogo se conserva, marcada como sin
-  verbos, y no admite práctica ni prueba hasta que se le añada alguno.
+- El nombre, las fechas y el máximo se cambian siempre. Cambiar los verbos de una ronda con pruebas las borra (las
+  prácticas se conservan), con aviso y confirmación.
+- Una ronda se puede borrar aunque tenga actividad: antes se advierte de lo que se perderá y de que se puede bloquear
+  cambiando sus fechas.
+- Los verbos desactivados en el catálogo salen de las rondas sin empezar. Una ronda que se queda sin verbos se conserva,
+  sin prácticas ni pruebas, y no admite ninguna hasta que se le añada alguno.
 - El alumno ve las rondas ya empezadas de su curso activo y sus verbos.
 
 **Práctica (alumno)**
@@ -218,10 +219,10 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
   con él y su nota puede subir o bajar.
 
 **Seguimiento e historial**
-- Al entrar, el alumno va directamente a su curso activo. Desde ahí puede consultar las rondas pasadas y los cursos
+- Al entrar, quien solo es alumno va directamente a su curso activo; el profesor y el administrador pasan antes por
+  «Mis cursos». Desde el curso puede consultar las rondas pasadas y los cursos
   finalizados. De cada ronda ve los verbos, el número de prácticas y de pruebas y su nota máxima.
-- Si el alumno no tiene curso activo, ve un mensaje y sus cursos pasados; quien es profesor y alumno entra en su curso
-  activo como alumno. Los cursos pasados, también aquellos de los que lo dieron de baja, son de solo consulta: ve sus resultados y
+- Si el alumno no tiene curso activo, ve un mensaje y sus cursos pasados. Los cursos pasados, también aquellos de los que lo dieron de baja, son de solo consulta: ve sus resultados y
   los verbos de sus rondas, pero ni practica ni hace pruebas en ellas.
 - El profesor ve, para cada alumno y ronda, el número de prácticas, el número de pruebas y la nota máxima, por ronda y
   por alumno. Los alumnos dados de baja se ocultan por defecto y se pueden mostrar. La nota máxima es un número entero
@@ -347,3 +348,5 @@ historia.
 | 0.21 | 2026-12-21 | El catálogo precargado trae las imágenes de los verbos que la tienen, con la propia versión; la imagen sigue siendo opcional | [ADR-N-0025](adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado) |
 | 0.22 | 2026-12-21 | Practicar solo los verbos fallados en una prueba queda fuera de alcance, como posible mejora futura | — |
 | 0.23 | 2026-12-24 | Las traducciones de un verbo no tienen orden: una sola es la principal, la que se muestra como respuesta correcta y como pista | — |
+| 0.24 | 2026-12-28 | Pantalla «Mis cursos»: el profesor y el administrador pasan siempre por ella, aunque también sean alumnos, y quien solo es alumno va directamente a su curso (E04-HU09) | — |
+| 0.25 | 2026-12-30 | Rondas: se pueden borrar aunque tengan actividad, tras advertirlo; un curso sin alumnos cuyas rondas se han borrado se puede borrar; una ronda que se queda sin verbos pierde sus prácticas y pruebas | [ADR-N-0028](adr-negocio.md#adr-n-0028-rondas-edición-borrado-con-actividad-verbos-desactivados-y-rondas-sin-verbos) |

@@ -1,0 +1,53 @@
+@* Los verbos de una ronda. En móvil cada fila se apila: se oculta la cabecera y cada celda lleva su etiqueta. *@
+@inject IStringLocalizer<RecursosApp> L
+
+<div class="tabla-contenedor">
+    <table class="tabla">
+        <thead class="max-md:hidden">
+            <tr>
+                @foreach (var columna in Columnas)
+                {
+                    <th scope="col">@columna</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var fila in Verbos)
+            {
+                <tr class="max-md:block max-md:py-2" @key="fila.Verbo.Id">
+                    <td class="max-md:block max-md:border-0 max-md:py-1">
+                        <span class="flex flex-wrap items-center gap-2">
+                            <strong>@L.Forma(fila.Verbo.Infinitivo)</strong>
+                            @if (fila.EsNuevo)
+                            {
+                                <span class="insignia insignia-accion">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaVerboNuevo)]</span>
+                            }
+                        </span>
+                    </td>
+                    <td class="max-md:block max-md:border-0 max-md:py-1">
+                        <span class="campo-ayuda md:hidden">@Columnas[1]: </span>@L.Forma(fila.Verbo.PasadoSimple)
+                    </td>
+                    <td class="max-md:block max-md:border-0 max-md:py-1">
+                        <span class="campo-ayuda md:hidden">@Columnas[2]: </span>@L.Forma(fila.Verbo.Participio)
+                    </td>
+                    <td class="max-md:block max-md:border-0 max-md:py-1">
+                        <span class="campo-ayuda md:hidden">@Columnas[3]: </span>@fila.Verbo.Traduccion()
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public IReadOnlyList<VerboRondaDTO> Verbos { get; set; } = default!;
+
+    private string[] Columnas =>
+    [
+        L[nameof(IrregularVerbs.Idioma.Recursos.Textos.VerboInfinitivo)],
+        L[nameof(IrregularVerbs.Idioma.Recursos.Textos.VerboPasadoSimple)],
+        L[nameof(IrregularVerbs.Idioma.Recursos.Textos.VerboParticipio)],
+        L[nameof(IrregularVerbs.Idioma.Recursos.Textos.VerboTraduccion)],
+    ];
+}
