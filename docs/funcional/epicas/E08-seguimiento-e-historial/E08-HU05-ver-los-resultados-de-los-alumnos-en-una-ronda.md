@@ -31,7 +31,7 @@ alumno en todas las rondas están en E08-HU06.
 | R4 | Los alumnos dados de baja del curso no aparecen por defecto. El profesor puede mostrarlos, y entonces aparecen marcados como baja. |
 | R5 | Se muestra el total de alumnos de la lista y cuántos de ellos han practicado alguna vez en la ronda. |
 | R6 | Si el curso no tiene alumnos, se le indica. |
-| R7 | En una ronda que todavía no ha empezado, todos los alumnos aparecen con 0 prácticas, 0 pruebas y «sin pruebas». |
+| R7 | En una ronda que todavía no ha empezado, cada alumno aparece con la actividad que tenga: 0 prácticas, 0 pruebas y «sin pruebas», salvo que la conserve porque se ha retrasado el inicio de la ronda (E04-HU04). |
 | R8 | En un curso finalizado, los resultados se ven en solo lectura. |
 | R9 | Se ve bien en el móvil, la tableta y el ordenador, y en castellano y en catalán. |
 
@@ -136,3 +136,4 @@ alumno en todas las rondas están en E08-HU06.
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU10) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU05, E13-HU11) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Las rondas no empezadas muestran la actividad que conserven (R7) | Enric Miralles (redacción asistida por IA) |
