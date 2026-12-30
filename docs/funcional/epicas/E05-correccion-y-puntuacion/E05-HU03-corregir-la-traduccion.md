@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E05 — Corrección y puntuación](epica.md) |
-| Estado | Validada |
+| Estado | Implementada |
 | Prioridad | Alta (prioridad 1 del plazo) |
 | Perfil | Alumno |
 | Validada por | Enric Miralles (2026-12-30) |
@@ -128,3 +128,4 @@ la respuesta entera y no se aplica la proporción de las palabras de E05-HU02.
 | 2026-12-30 | Casos límite: puntuación final, apóstrofos y punto volado (R2, R7, CA8, CA9) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | La corrección ya no devuelve mensajes que expliquen el resultado (R4, R5, CA7) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Validada | Enric Miralles |
+| 2026-12-30 | Implementada: validada la implementación por el responsable de producto | Enric Miralles |
