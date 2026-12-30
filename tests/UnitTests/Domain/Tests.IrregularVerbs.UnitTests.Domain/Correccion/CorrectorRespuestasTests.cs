@@ -90,14 +90,14 @@ namespace Tests.IrregularVerbs.UnitTests.Domain.Correccion
             string respuesta, ResultadoRespuesta resultado, int numerador, int denominador) =>
             ComprobarPasado(Be(), respuesta, resultado, numerador, denominador);
 
-        // E05-HU02: CA3, CA4, CA9 (sin los errores leves), CA10 y los ejemplos de RN4 con dos alternativas.
+        // E05-HU02: CA3, CA4, CA9, CA10 y los ejemplos de RN4 con dos alternativas.
         [Theory]
         [InlineData("learned", ResultadoRespuesta.Correcta, 1, 1)]
         [InlineData("learnt / learned", ResultadoRespuesta.Correcta, 1, 1)]
         [InlineData("learnt o learned", ResultadoRespuesta.Correcta, 1, 1)]
         [InlineData("learnt or learned", ResultadoRespuesta.Correcta, 1, 1)]
         [InlineData("learnt went", ResultadoRespuesta.Parcial, 1, 2)]
-        [InlineData("learnt learnd", ResultadoRespuesta.Parcial, 1, 2)]
+        [InlineData("learnt learnd", ResultadoRespuesta.Parcial, 3, 4)]
         [InlineData("learnt learnt", ResultadoRespuesta.Parcial, 1, 2)]
         [InlineData("learnt learned went", ResultadoRespuesta.Parcial, 2, 3)]
         public void HU02_dos_alternativas(string respuesta, ResultadoRespuesta resultado, int numerador, int denominador) =>
@@ -128,6 +128,35 @@ namespace Tests.IrregularVerbs.UnitTests.Domain.Correccion
         [InlineData("y")]
         public void HU02_solo_separadores_es_sin_responder(string respuesta) =>
             ComprobarPasado(Be(), respuesta, ResultadoRespuesta.SinResponder, 0, 1);
+
+        // E05-HU05: CA1 a CA7, CA16, CA17 y CA21.
+        [Theory]
+        [InlineData("give", "gave", "given", CampoVerbo.Participio, "giben", 0.5, "given")]
+        [InlineData("go", "went", "gone", CampoVerbo.PasadoSimple, "wdnt", 0.5, "went")]
+        [InlineData("stand", "stood", "stood", CampoVerbo.PasadoSimple, "stod", 0.5, "stood")]
+        [InlineData("teach", "taught", "taught", CampoVerbo.PasadoSimple, "taughtt", 0.5, "taught")]
+        [InlineData("bring", "brought", "brought", CampoVerbo.Participio, "brougth", 0.5, "brought")]
+        [InlineData("bring", "brought", "brought", CampoVerbo.Participio, "brogth", 0, "brought")]
+        [InlineData("choose", "chose", "chosen", CampoVerbo.Infinitivo, "chose", 0, "choose")]
+        [InlineData("build", "built", "built", CampoVerbo.PasadoSimple, "duilt", 0.5, "built")]
+        [InlineData("send", "sent", "sent", CampoVerbo.PasadoSimple, "sant", 0, "sent")]
+        [InlineData("send", "sent", "sent", CampoVerbo.PasadoSimple, "cent", 0.5, "sent")]
+        public void HU05_errores_leves_en_una_forma(
+            string infinitivo, string pasado, string participio, CampoVerbo campo, string respuesta, double puntos, string correcta) =>
+            Comprobar(
+                CorrectorRespuestas.CorregirForma(Crear(infinitivo, pasado, participio), campo, respuesta),
+                puntos == 0 ? ResultadoRespuesta.Incorrecta : ResultadoRespuesta.Parcial,
+                (decimal)puntos,
+                correcta);
+
+        // E05-HU05: CA8 y CA15, y cada palabra escrita cuenta una sola vez.
+        [Theory]
+        [InlineData("was wre", 3, 4)]
+        [InlineData("wre was", 3, 4)]
+        [InlineData("wre", 1, 4)]
+        [InlineData("wsa wre", 1, 2)]
+        public void HU05_errores_leves_en_dos_palabras(string respuesta, int numerador, int denominador) =>
+            ComprobarPasado(Be(), respuesta, ResultadoRespuesta.Parcial, numerador, denominador);
 
         [Fact]
         public void La_traduccion_no_se_corrige_como_una_forma() => Assert.Throws<ArgumentOutOfRangeException>(

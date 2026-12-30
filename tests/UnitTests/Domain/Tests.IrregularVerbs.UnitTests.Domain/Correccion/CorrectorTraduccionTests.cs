@@ -52,6 +52,30 @@ namespace Tests.IrregularVerbs.UnitTests.Domain.Correccion
         public void CA8_punto_volado_escrito_como_punto(string respuesta) => Comprobar(
             Crear("il·luminar"), respuesta, ResultadoRespuesta.Correcta, 1m, "il·luminar");
 
+        // E05-HU05: CA9, CA11, CA12, CA18 a CA20 y CA22.
+        [Theory]
+        [InlineData("conseguri", "conseguir")]
+        [InlineData("illuminar", "il·luminar")]
+        [InlineData("fermal", "fer mal")]
+        [InlineData("sonyar", "soñar")]
+        [InlineData("ensenar", "enseñar")]
+        [InlineData("comenssar", "començar")]
+        [InlineData("comencar", "començar")]
+        public void HU05_un_error_leve_en_la_traduccion(string respuesta, string correcta) => Comprobar(
+            Crear(correcta), respuesta, ResultadoRespuesta.Parcial, 0.5m, correcta);
+
+        // E05-HU05: CA10 y CA13.
+        [Theory]
+        [InlineData("posra-se d'acrod", "posar-se d'acord")]
+        [InlineData("r", "ir")]
+        public void HU05_traduccion_que_no_es_un_error_leve(string respuesta, string correcta) => Comprobar(
+            Crear(correcta), respuesta, ResultadoRespuesta.Incorrecta, 0m, correcta);
+
+        // E05-HU05: CA14.
+        [Fact]
+        public void HU05_parecida_a_dos_traducciones_muestra_la_principal() => Comprobar(
+            Crear("aprendre", "aprender"), "aprende", ResultadoRespuesta.Parcial, 0.5m, "aprendre");
+
         [Fact]
         public void CA9_apostrofo_del_movil() => Comprobar(
             Crear("asseure's"), "asseure’s", ResultadoRespuesta.Correcta, 1m, "asseure's");
