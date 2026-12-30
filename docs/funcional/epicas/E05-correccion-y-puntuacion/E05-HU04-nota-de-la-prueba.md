@@ -89,7 +89,7 @@ guarda su resultado se resuelve en E07; la nota máxima de cada ronda, en E08.
 ## Decisiones relacionadas
 
 - [ADR-N-0002: Puntuación parcial de los errores leves de escritura](../../adr-negocio.md#adr-n-0002-puntuación-parcial-de-los-errores-leves-de-escritura)
-- [ADR-N-0029: Criterios de corrección: puntuación por palabra escrita y más errores leves](../../adr-negocio.md#adr-n-0029-criterios-de-corrección-puntuación-por-palabra-escrita-y-más-errores-leves)
+- [ADR-N-0030: Criterios de corrección sin mensajes que expliquen el resultado](../../adr-negocio.md#adr-n-0030-criterios-de-corrección-sin-mensajes-que-expliquen-el-resultado)
 
 ## Dudas abiertas
 

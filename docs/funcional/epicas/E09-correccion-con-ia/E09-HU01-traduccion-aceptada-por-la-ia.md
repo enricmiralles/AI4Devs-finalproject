@@ -33,7 +33,7 @@ La IA nunca cambia el resultado de una respuesta que ya es correcta o parcialmen
 | R1 | Solo se consulta la IA para la traducción, nunca para las formas en inglés. |
 | R2 | Solo se consulta si la corrección de E05 ha dado la traducción por incorrecta: no es correcta (E05-HU03) ni un error leve de escritura o de acento (E05-HU05 y E05-HU06), y no está en blanco. Una traducción correcta o parcialmente correcta no se consulta. |
 | R3 | La IA comprueba si la respuesta es un sinónimo de las traducciones del verbo o una traducción del verbo en cualquier idioma, salvo el inglés. |
-| R4 | Si la IA la acepta, la traducción es correcta y vale 1 punto. Se muestra un aviso («Aceptada como sinónimo» o «Aceptada como traducción en otro idioma») y la traducción principal del catálogo. |
+| R4 | Si la IA la acepta, la traducción es correcta y vale 1 punto, y se muestra la traducción principal del catálogo. |
 | R5 | Si la IA no la acepta, la traducción sigue siendo incorrecta y vale 0, como en E05-HU03. |
 | R6 | Si el servicio de IA no responde a tiempo o no está disponible, la traducción se corrige como si no hubiera IA (vale 0) y no se muestra ningún aviso. |
 | R7 | Se consulta la IA cada vez que hay que corregir, también cuando se vuelve a corregir una prueba porque el administrador ha modificado el verbo (E12-HU10 y E07). |
@@ -55,13 +55,13 @@ La IA nunca cambia el resultado de una respuesta que ya es correcta o parcialmen
 
 - **Dado** el verbo *get*, con las traducciones «conseguir» y «aconseguir»
 - **Cuando** respondo «obtener» y la IA lo acepta como sinónimo
-- **Entonces** la traducción es correcta, vale 1 punto, se me avisa de que se ha aceptado como sinónimo y veo «conseguir» como traducción del catálogo
+- **Entonces** la traducción es correcta, vale 1 punto y veo «conseguir» como traducción del catálogo
 
 ### CA2: Traducción en otro idioma
 
 - **Dado** el verbo *eat*, con las traducciones «comer» y «menjar»
 - **Cuando** respondo «manger» (en francés) y la IA lo acepta
-- **Entonces** la traducción es correcta, vale 1 punto y se me avisa de que se ha aceptado como traducción en otro idioma
+- **Entonces** la traducción es correcta y vale 1 punto
 
 ### CA3: La IA no la acepta
 
@@ -110,7 +110,7 @@ La IA nunca cambia el resultado de una respuesta que ya es correcta o parcialmen
 
 - [ADR-N-0001: Traducción válida en cualquier idioma de la plataforma](../../adr-negocio.md#adr-n-0001-traducción-válida-en-cualquier-idioma-de-la-plataforma)
 - [ADR-N-0005: Corrección por pasos con la IA como último recurso](../../adr-negocio.md#adr-n-0005-corrección-por-pasos-con-la-ia-como-último-recurso)
-- [ADR-N-0029: Criterios de corrección: puntuación por palabra escrita y más errores leves](../../adr-negocio.md#adr-n-0029-criterios-de-corrección-puntuación-por-palabra-escrita-y-más-errores-leves)
+- [ADR-N-0030: Criterios de corrección sin mensajes que expliquen el resultado](../../adr-negocio.md#adr-n-0030-criterios-de-corrección-sin-mensajes-que-expliquen-el-resultado)
 
 ## Dudas abiertas
 
@@ -131,3 +131,4 @@ La IA nunca cambia el resultado de una respuesta que ya es correcta o parcialmen
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU05) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-24 | Las traducciones no tienen orden: una es la principal, la que se muestra (R4) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Referencia corregida a E12-HU10 (R7) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | La corrección ya no devuelve mensajes que expliquen el resultado (E05): se quita el aviso de aceptación (R4, CA1, CA2) | Enric Miralles (redacción asistida por IA) |

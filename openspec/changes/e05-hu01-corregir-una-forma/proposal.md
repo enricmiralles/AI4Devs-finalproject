@@ -12,7 +12,7 @@ es la base de esa corrección: las demás historias de E05 la amplían.
 ## What Changes
 
 - Corrección de una forma de una sola palabra (infinitivo, pasado simple o participio) frente al catálogo, con su
-  resultado, sus puntos, la forma del verbo que se ha escrito por error y la respuesta correcta.
+  estado, sus puntos y la respuesta correcta, sin mensajes que expliquen el resultado (R11).
 - Campos que se corrigen según la pista.
 
 Fuera del alcance de este cambio:

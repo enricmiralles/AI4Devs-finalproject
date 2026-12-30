@@ -29,13 +29,14 @@ Esta historia es la base de la corrección. Las demás la amplían: las formas c
 | R1 | Cada forma que el alumno completa se corrige comparándola con la del catálogo. |
 | R2 | Una respuesta igual a la del catálogo es correcta y vale 1 punto. |
 | R3 | Al comparar no se tienen en cuenta las mayúsculas ni los espacios del principio y del final, y varios espacios seguidos cuentan como uno. |
-| R4 | Una respuesta en blanco vale 0 y se indica que no se ha respondido. |
-| R5 | Una respuesta distinta de la del catálogo vale 0 y se indica que es incorrecta. |
-| R6 | Si la respuesta es exactamente otra forma del mismo verbo (p. ej. el pasado escrito en el lugar del participio), vale 0 y se indica qué forma ha escrito el alumno (p. ej. «Has escrito el pasado»). Si coincide con varias (p. ej. «come» como pasado de *come*), se indica la primera en este orden: infinitivo, pasado simple y participio. Escribir solo una de las dos palabras de otra forma (p. ej. «was» como participio de *be*) cuenta igual. |
+| R4 | Una respuesta en blanco vale 0 y consta como sin responder. |
+| R5 | Una respuesta distinta de la del catálogo vale 0 y es incorrecta, también si es otra forma del mismo verbo. |
+| R6 | *Eliminado: la corrección no devuelve mensajes.* |
 | R7 | Siempre se muestra la respuesta correcta, tanto si el alumno ha acertado como si no. |
 | R8 | La forma que se da como pista no se corrige ni puntúa. |
 | R9 | Los signos de puntuación al final de la respuesta (punto, coma, punto y coma, dos puntos, exclamación e interrogación) no se tienen en cuenta. |
 | R10 | Los distintos tipos de apóstrofo (p. ej. «’» y «'») son el mismo. |
+| R11 | La corrección de cada respuesta da su estado (correcta, parcialmente correcta, incorrecta o sin responder), sus puntos y la respuesta correcta, sin ningún mensaje que explique el resultado. |
 
 ## Reglas de negocio
 
@@ -71,13 +72,13 @@ Esta historia es la base de la corrección. Las demás la amplían: las formas c
 
 - **Dado** que tengo que completar el pasado de *go*
 - **Cuando** lo dejo en blanco
-- **Entonces** se indica que no he respondido, vale 0 y veo «went» como respuesta correcta
+- **Entonces** la forma consta como sin responder, vale 0 y veo «went» como respuesta correcta
 
 ### CA5: Otra forma del mismo verbo
 
 - **Dado** que tengo que completar el participio de *sing*
 - **Cuando** respondo «sang»
-- **Entonces** la forma vale 0, se me indica que he escrito el pasado y veo «sung» como respuesta correcta
+- **Entonces** la forma es incorrecta, vale 0 y veo «sung» como respuesta correcta
 
 ### CA6: Formas iguales en el verbo
 
@@ -99,15 +100,11 @@ Esta historia es la base de la corrección. Las demás la amplían: las formas c
 
 ### CA9: Coincide con varias formas
 
-- **Dado** que tengo que completar el pasado de *come* (*come*, *came*, *come*)
-- **Cuando** respondo «come»
-- **Entonces** la forma vale 0, se me indica que he escrito el infinitivo y veo «came» como respuesta correcta
+*Eliminado: la corrección no devuelve mensajes.*
 
 ### CA10: Una palabra de otra forma
 
-- **Dado** que tengo que completar el participio de *be*
-- **Cuando** respondo «was»
-- **Entonces** la forma vale 0, se me indica que he escrito el pasado y veo «been» como respuesta correcta
+*Eliminado: la corrección no devuelve mensajes.*
 
 ### CA11: Puntuación al final
 
@@ -128,15 +125,15 @@ Esta historia es la base de la corrección. Las demás la amplían: las formas c
 
 - [ADR-N-0002: Puntuación parcial de los errores leves de escritura](../../adr-negocio.md#adr-n-0002-puntuación-parcial-de-los-errores-leves-de-escritura)
 - [ADR-N-0016: Los acentos en las búsquedas y en la corrección](../../adr-negocio.md#adr-n-0016-los-acentos-en-las-búsquedas-y-en-la-corrección)
-- [ADR-N-0029: Criterios de corrección: puntuación por palabra escrita y más errores leves](../../adr-negocio.md#adr-n-0029-criterios-de-corrección-puntuación-por-palabra-escrita-y-más-errores-leves)
+- [ADR-N-0030: Criterios de corrección sin mensajes que expliquen el resultado](../../adr-negocio.md#adr-n-0030-criterios-de-corrección-sin-mensajes-que-expliquen-el-resultado)
 
 ## Dudas abiertas
 
 | Duda | Responde | Respuesta |
 |---|---|---|
 | ¿Se tienen en cuenta las mayúsculas y los espacios de sobra? | Responsable de producto | No (R3). |
-| Si el alumno escribe otra forma del mismo verbo, ¿cómo se trata? | Responsable de producto | Vale 0 y se le indica qué forma ha escrito (R6): es una confusión real, no un despiste, aunque se parezca a un error leve de escritura (E05-HU05). |
-| Si la respuesta coincide con otras dos formas, ¿cuál se indica? | Responsable de producto | La primera: infinitivo, pasado simple y participio (R6). |
+| Si el alumno escribe otra forma del mismo verbo, ¿cómo se trata? | Responsable de producto | Vale 0: es una confusión real, no un despiste, aunque se parezca a un error leve de escritura (E05-HU05). |
+| ¿La corrección explica el motivo del resultado? | Responsable de producto | No: da el estado, los puntos y la respuesta correcta (R11). |
 | ¿Cuenta un punto que el teclado añade al final? | Responsable de producto | No: la puntuación final se ignora (R9). |
 
 ## Historial
@@ -146,3 +143,4 @@ Esta historia es la base de la corrección. Las demás la amplían: las formas c
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU05) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Casos límite: otra forma que coincide con varias o con una sola de sus palabras, puntuación final y apóstrofos (R6, R9, R10, CA9 a CA11). Referencia corregida a E12-HU10 (RN5) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | La corrección ya no devuelve mensajes que expliquen el resultado (R4, R5, R6, R11, CA4, CA5; CA9 y CA10 eliminados) | Enric Miralles (redacción asistida por IA) |

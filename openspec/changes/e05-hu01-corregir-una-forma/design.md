@@ -18,18 +18,17 @@ formas del catálogo son solo letras sin acentos. Ver proposal.md.
   a los de práctica y prueba a anidar requests.
 - **`ResultadoRespuesta` en `IrregularVerbs.Shared`**, con los valores numéricos de `readme.md` (3.2): lo usarán el
   dominio y los DTO. Se declara completo para que los números no cambien.
-- **Resultado por campo:** campo, `ResultadoRespuesta`, puntos (`decimal`, 0 a 1), forma escrita (`CampoVerbo?`) y la
-  `FormaVerbo` correcta. El dominio no genera textos: el mensaje lo compone quien lo muestra.
-- **Orden de la comprobación:** normalizar; en blanco; igual a la forma pedida (antes que las demás, RN4); otra forma;
-  incorrecta. HU05 añadirá el error leve entre los dos últimos pasos.
+- **Resultado por campo:** campo, `ResultadoRespuesta`, puntos (`decimal`, 0 a 1) y la `FormaVerbo` correcta. El
+  dominio no genera textos (R11).
+- **Orden de la comprobación:** normalizar; en blanco; igual a la forma pedida; incorrecta. No hace falta reconocer
+  otras formas del verbo: valen 0 como cualquier otra respuesta. HU05 añadirá el error leve antes de «incorrecta» y ahí
+  excluirá las otras formas.
 - **Normalización en un solo sitio**, reutilizable por la traducción: forma compuesta Unicode, apóstrofos, espacios,
   puntuación final y comparación sin mayúsculas.
-- **Forma pedida con dos palabras:** la corrección la rechaza con una excepción de programación hasta HU02. Como forma
-  *distinta* de la pedida sí se reconoce ya (cualquiera de sus palabras, o las dos separadas por un espacio); HU02 le
-  aplicará sus separadores.
+- **Forma pedida con dos palabras:** la corrección la rechaza con una excepción de programación hasta HU02.
 - **Campos a completar:** los cuatro `CampoVerbo` menos la pista.
 
-Ninguna decisión se propone como ADR. El modelo de datos y los endpoints de `readme.md` no cambian.
+Ninguna decisión se propone como ADR. Sigue el modelo de datos y los endpoints de `readme.md`.
 
 ## Risks / Trade-offs
 

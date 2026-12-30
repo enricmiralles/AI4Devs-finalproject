@@ -32,7 +32,7 @@ las palabras que el alumno ha acertado, y las palabras de más reducen esa parte
 | R3 | En una forma con dos alternativas, vale cualquiera de las dos, y dar las dos no resta. Si escribe varias palabras y no son las dos alternativas bien escritas, se puntúa cada palabra escrita (R5). |
 | R4 | Si el alumno escribe más palabras de las que pide la forma, se descuenta en la misma proporción. |
 | R5 | La puntuación de la forma es: la suma de lo que vale cada palabra acertada (1 si está bien escrita; 1/2 con un error leve, E05-HU05) ÷ el mayor de estos dos números: las palabras que pide la forma o las que ha escrito el alumno. Cada palabra del catálogo se acierta una sola vez. |
-| R6 | Si falta una palabra de las que pide la forma, se indica «Falta una palabra»; si escribe más de las que pide y alguna no cuenta como acertada, «Sobran palabras». Estos avisos se muestran junto con el de error de escritura cuando se dan a la vez. |
+| R6 | *Eliminado: la corrección no devuelve mensajes.* |
 | R7 | Como respuesta correcta se muestran las dos palabras de la forma, indicando si hay que dar las dos o si vale cualquiera (como en el catálogo, E12-HU03). |
 
 ## Reglas de negocio
@@ -71,7 +71,7 @@ las palabras que el alumno ha acertado, y las palabras de más reducen esa parte
 
 - **Dado** que tengo que completar el pasado de *be* (*was / were*, las dos)
 - **Cuando** respondo «was»
-- **Entonces** la forma vale medio punto, se me indica que falta una palabra y veo «was / were» como respuesta correcta
+- **Entonces** la forma es parcialmente correcta, vale medio punto y veo «was / were» como respuesta correcta
 
 ### CA3: Una alternativa
 
@@ -89,19 +89,19 @@ las palabras que el alumno ha acertado, y las palabras de más reducen esa parte
 
 - **Dado** que tengo que completar el pasado de *go*
 - **Cuando** respondo «went goed»
-- **Entonces** la forma vale medio punto, se me indica que sobran palabras y veo «went» como respuesta correcta
+- **Entonces** la forma es parcialmente correcta, vale medio punto y veo «went» como respuesta correcta
 
 ### CA6: Palabras de más en una forma de dos palabras
 
 - **Dado** que tengo que completar el pasado de *be* (*was / were*, las dos)
 - **Cuando** respondo «was were been»
-- **Entonces** la forma vale 2/3 de punto y se me indica que sobran palabras
+- **Entonces** la forma es parcialmente correcta y vale 2/3 de punto
 
 ### CA7: Palabra repetida
 
 - **Dado** que tengo que completar el pasado de *be* (*was / were*, las dos)
 - **Cuando** respondo «was was»
-- **Entonces** la forma vale medio punto y se me indica que falta una palabra
+- **Entonces** la forma es parcialmente correcta y vale medio punto
 
 ### CA8: Las alternativas unidas con «o»
 
@@ -113,13 +113,13 @@ las palabras que el alumno ha acertado, y las palabras de más reducen esa parte
 
 - **Dado** que tengo que completar el pasado de *learn* (*learnt / learned*, cualquiera)
 - **Cuando** respondo «learnt learnd»
-- **Entonces** la forma vale 3/4 de punto y se me avisa del error de escritura
+- **Entonces** la forma es parcialmente correcta y vale 3/4 de punto
 
 ### CA10: Las dos alternativas y una palabra de más
 
 - **Dado** que tengo que completar el pasado de *learn* (*learnt / learned*, cualquiera)
 - **Cuando** respondo «learnt learned went»
-- **Entonces** la forma vale 2/3 de punto y se me indica que sobran palabras
+- **Entonces** la forma es parcialmente correcta y vale 2/3 de punto
 
 ## Fuera de alcance
 
@@ -130,7 +130,7 @@ las palabras que el alumno ha acertado, y las palabras de más reducen esa parte
 ## Decisiones relacionadas
 
 - [ADR-N-0014: Catálogo precargado y ciclo de vida de sus verbos](../../adr-negocio.md#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos)
-- [ADR-N-0029: Criterios de corrección: puntuación por palabra escrita y más errores leves](../../adr-negocio.md#adr-n-0029-criterios-de-corrección-puntuación-por-palabra-escrita-y-más-errores-leves)
+- [ADR-N-0030: Criterios de corrección sin mensajes que expliquen el resultado](../../adr-negocio.md#adr-n-0030-criterios-de-corrección-sin-mensajes-que-expliquen-el-resultado)
 
 ## Dudas abiertas
 
@@ -148,3 +148,4 @@ las palabras que el alumno ha acertado, y las palabras de más reducen esa parte
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU03) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Casos límite: «o» y «or» como separadores, cada palabra escrita puntúa también en las alternativas y avisos combinados (R1, R3, R5, R6, RN4, CA8 a CA10) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | La corrección ya no devuelve mensajes que expliquen el resultado (R6 eliminado, CA2, CA5 a CA7, CA9, CA10) | Enric Miralles (redacción asistida por IA) |

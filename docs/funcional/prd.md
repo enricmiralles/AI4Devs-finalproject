@@ -4,7 +4,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.26 |
+| Versión | 0.27 |
 | Estado | Borrador |
 | Responsable de producto | Enric Miralles |
 | Última actualización | 2026-12-30 |
@@ -41,12 +41,12 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 ## 3. Propuesta de valor
 
 - **Para el alumno.** Practica los verbos que le tocan, cuando quiere y desde cualquier dispositivo, en las mismas
-  condiciones que la prueba del aula. Recibe la corrección al momento, con el motivo del error, y una nota orientativa.
+  condiciones que la prueba del aula. Recibe la corrección al momento, con la respuesta correcta, y una nota orientativa.
   Cada verbo se presenta como una tarjeta con sus tres formas, la traducción y una imagen que ayuda a recordarlo.
 - **Una corrección que distingue el despiste de no saberse el verbo.** Este es el elemento diferencial:
   - Se aceptan las respuestas alternativas válidas.
   - Un error leve de escritura (*b* por *v*, una *o* en lugar de *oo*, dos letras cambiadas de orden) cuenta en parte
-    y se avisa del error, en vez de dar toda la respuesta por mala. La herramienta aplica su propio criterio de
+    en vez de dar toda la respuesta por mala. La herramienta aplica su propio criterio de
     puntuación, independiente del que use cada profesor en el aula.
   - Si es posible, se reconocen sinónimos y traducciones al otro idioma.
 - **Pensada para un entorno bilingüe.** La traducción vale en castellano o en catalán, indistintamente, sea cual sea
@@ -177,8 +177,8 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 - El alumno elige la forma que se le da como pista (o «al azar») y la plataforma le propone los verbos de la ronda uno
   tras otro, en orden alfabético, hasta que decide parar. Cada vez continúa por el verbo siguiente al último que
   practicó en esa ronda. Las rondas de los cursos anteriores se consultan desde el historial.
-- La corrección es inmediata, con las mismas reglas que la prueba: se muestra la respuesta correcta y, si hay error,
-  de qué tipo es.
+- La corrección es inmediata, con las mismas reglas que la prueba: se indica si cada respuesta es correcta, parcialmente
+  correcta, incorrecta o sin responder y se muestra la respuesta correcta, sin explicar el motivo.
 
 **Prueba (alumno)**
 - Solo se puede hacer en las rondas activas, sin límite de tiempo y tantas veces como se quiera.
@@ -199,7 +199,7 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 **Corrección y puntuación**
 - Cada forma que hay que completar vale un punto. La nota final es el porcentaje sobre el total.
 - No se tienen en cuenta las mayúsculas ni los espacios de sobra. Si la respuesta es otra forma del mismo verbo (p. ej.
-  el pasado en el lugar del participio), vale 0 y se indica qué forma se ha escrito.
+  el pasado en el lugar del participio), vale 0.
 - Si una forma tiene dos palabras obligatorias y el alumno solo da una, puntúa en proporción a las que faltan (0,5 si
   da 1 de 2). Si da más palabras de las que pide la forma, se descuenta en la misma proporción. El orden de las
   palabras no importa.
@@ -207,7 +207,7 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
   respuesta entera: varias traducciones a la vez no se dan por buenas.
 - La corrección distingue las palabras con acento de las que no lo llevan (p. ej. «reir» no es igual a «reír»). Las
   búsquedas de la plataforma (cuentas, catálogo...), en cambio, no distinguen los acentos.
-- Un error leve de escritura cuenta como parcialmente correcto, con un aviso que explica el error, y la palabra vale la
+- Un error leve de escritura cuenta como parcialmente correcto y la palabra vale la
   mitad. Son errores leves: una tecla vecina, una letra que falta, una que sobra, dos letras cambiadas de orden y un
   acento o una diéresis que falta, que sobra o equivocado. En la traducción también lo son un espacio o un signo mal
   puesto y una «n» por «ñ» o una «c» por «ç», o al revés. Se admite uno solo por palabra en las formas y uno solo en
@@ -352,3 +352,4 @@ historia.
 | 0.24 | 2026-12-28 | Pantalla «Mis cursos»: el profesor y el administrador pasan siempre por ella, aunque también sean alumnos, y quien solo es alumno va directamente a su curso (E04-HU09) | — |
 | 0.25 | 2026-12-30 | Rondas: se pueden borrar aunque tengan actividad, tras advertirlo; un curso sin alumnos cuyas rondas se han borrado se puede borrar; una ronda que se queda sin verbos pierde sus prácticas y pruebas | [ADR-N-0028](adr-negocio.md#adr-n-0028-rondas-edición-borrado-con-actividad-verbos-desactivados-y-rondas-sin-verbos) |
 | 0.26 | 2026-12-30 | Casos límite de la corrección (E05): más errores leves en la traducción y cada palabra escrita puntúa en las formas con dos alternativas | [ADR-N-0029](adr-negocio.md#adr-n-0029-criterios-de-corrección-puntuación-por-palabra-escrita-y-más-errores-leves) |
+| 0.27 | 2026-12-30 | La corrección da el estado, los puntos y la respuesta correcta, sin mensajes que expliquen el resultado | [ADR-N-0030](adr-negocio.md#adr-n-0030-criterios-de-corrección-sin-mensajes-que-expliquen-el-resultado) |
