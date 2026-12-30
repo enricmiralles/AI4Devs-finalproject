@@ -170,7 +170,7 @@ entera SHALL compararse con cada traducción (R3).
 #### Scenario: E05-HU03 CA6 Sin el acento
 - **GIVEN** el verbo *laugh*, con la traducción «reír»
 - **WHEN** el alumno responde «reir»
-- **THEN** la traducción es incorrecta y vale 0
+- **THEN** la traducción no es correcta: es parcialmente correcta y vale 1/2
 
 #### Scenario: E05-HU03 CA9 Apóstrofo del móvil
 - **GIVEN** el verbo *sit*, con la traducción «asseure's»
@@ -225,7 +225,8 @@ incorrecta (E05-HU05 R1 a R3, R5). Se muestra la respuesta correcta, sin explica
 ### Requirement: Letra cambiada que es un error leve
 Una letra cambiada por otra SHALL ser un error leve solo si sus teclas son vecinas en el teclado QWERTY de castellano y
 catalán (la de al lado en la misma fila o las dos que la tocan en la fila de arriba y en la de abajo) o si se confunden
-por su forma (*b/d*, *p/q*, *b/p* y *n/u*, en los dos sentidos) o por su sonido (E05-HU05 R1, R12, R13).
+por su forma (*b/d*, *p/q*, *b/p* y *n/u*, en los dos sentidos) o por su sonido (E05-HU05 R1, R12, R13), o si es la
+misma letra con otro acento o diéresis (E05-HU06 R1).
 
 #### Scenario: E05-HU05 CA1 Tecla de al lado
 - **GIVEN** que hay que completar el participio de *give*
@@ -333,3 +334,42 @@ cambiado por otro de ellos es un error leve (E05-HU05 R7, R8).
 - **GIVEN** el verbo *learn*, con las traducciones «aprendre» (la principal) y «aprender»
 - **WHEN** el alumno responde «aprende»
 - **THEN** la traducción vale 1/2 y la respuesta correcta es «aprendre»
+
+### Requirement: Errores de acento
+Un acento o una diéresis que falta, que sobra o equivocado SHALL ser un error leve, en las formas y en la traducción, y
+contar como el único admitido (E05-HU06 R1, R2, R4, R5). Las mayúsculas SHALL NOT cambiar nada (RN3).
+
+#### Scenario: E05-HU06 CA1 Falta el acento
+- **GIVEN** el verbo *laugh*, con la traducción «reír»
+- **WHEN** el alumno responde «reir»
+- **THEN** la traducción vale 1/2 y la respuesta correcta es «reír»
+
+#### Scenario: E05-HU06 CA2 Sobra el acento
+- **GIVEN** el verbo *take*, con las traducciones «coger» y «agafar»
+- **WHEN** el alumno responde «cóger»
+- **THEN** la traducción vale 1/2 y la respuesta correcta es «coger»
+
+#### Scenario: E05-HU06 CA3 Acento equivocado
+- **GIVEN** el verbo *know*, con la traducción «conèixer»
+- **WHEN** el alumno responde «conéixer»
+- **THEN** la traducción es parcialmente correcta y vale 1/2
+
+#### Scenario: E05-HU06 CA4 Falta la diéresis
+- **GIVEN** el verbo *argue*, con las traducciones «discutir» y «argüir»
+- **WHEN** el alumno responde «arguir»
+- **THEN** la traducción vale 1/2 y la respuesta correcta es «argüir»
+
+#### Scenario: E05-HU06 CA5 Acento y otro error
+- **GIVEN** el verbo *laugh*, con la traducción «reír»
+- **WHEN** el alumno responde «rier»
+- **THEN** la traducción es incorrecta, vale 0 y la respuesta correcta es «reír»
+
+#### Scenario: E05-HU06 CA6 Acento en una forma
+- **GIVEN** que hay que completar el pasado de *go*
+- **WHEN** el alumno responde «wént»
+- **THEN** la forma es parcialmente correcta y vale 1/2
+
+#### Scenario: E05-HU06 CA7 Mayúsculas
+- **GIVEN** el verbo *laugh*, con la traducción «reír»
+- **WHEN** el alumno responde «REÍR»
+- **THEN** la traducción es correcta y vale 1 punto
