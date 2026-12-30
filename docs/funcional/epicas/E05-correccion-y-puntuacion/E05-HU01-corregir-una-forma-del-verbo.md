@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E05 — Corrección y puntuación](epica.md) |
-| Estado | Validada |
+| Estado | Implementada |
 | Prioridad | Alta (prioridad 1 del plazo) |
 | Perfil | Alumno |
 | Validada por | Enric Miralles (2026-12-30) |
@@ -145,3 +145,4 @@ Esta historia es la base de la corrección. Las demás la amplían: las formas c
 | 2026-12-30 | Casos límite: otra forma que coincide con varias o con una sola de sus palabras, puntuación final y apóstrofos (R6, R9, R10, CA9 a CA11). Referencia corregida a E12-HU10 (RN5) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | La corrección ya no devuelve mensajes que expliquen el resultado (R4, R5, R6, R11, CA4, CA5; CA9 y CA10 eliminados) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Validada | Enric Miralles |
+| 2026-12-30 | Implementada: validada la implementación por el responsable de producto | Enric Miralles |
