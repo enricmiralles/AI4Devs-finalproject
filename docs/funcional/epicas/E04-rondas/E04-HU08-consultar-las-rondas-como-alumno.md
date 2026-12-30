@@ -3,10 +3,10 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E04 — Rondas](epica.md) |
-| Estado | Pendiente de validar |
+| Estado | Validada |
 | Prioridad | Alta |
 | Perfil | Alumno |
-| Validada por | — |
+| Validada por | Enric Miralles |
 
 ## Historia
 
@@ -132,3 +132,4 @@ qué ronda practicar (E06) o hacer la prueba (E07).
 | 2026-12-10 | Los verbos de la ronda se muestran en orden alfabético del infinitivo (R3, CA2), según ADR-N-0020 | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU05, E12-HU06, E12-HU09) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU08) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Validada por negocio | Enric Miralles |

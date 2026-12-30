@@ -5,7 +5,7 @@
 | Estado | Borrador |
 | Prioridad | Alta |
 | Responsable de negocio | Enric Miralles |
-| Última actualización | 2026-12-28 |
+| Última actualización | 2026-12-30 |
 
 ## Objetivo de negocio
 
@@ -47,7 +47,7 @@ saber en cada momento y cómo será la prueba.
 | [E04-HU04](E04-HU04-cambiar-nombre-fechas-y-maximo-de-una-ronda.md) | Cambiar el nombre, las fechas y el máximo de una ronda | Media | Pendiente de validar |
 | [E04-HU05](E04-HU05-cambiar-los-verbos-de-una-ronda.md) | Cambiar los verbos de una ronda | Alta | Pendiente de validar |
 | [E04-HU06](E04-HU06-borrar-una-ronda-sin-actividad.md) | Borrar una ronda sin actividad | Baja | Pendiente de validar |
-| [E04-HU08](E04-HU08-consultar-las-rondas-como-alumno.md) | Consultar las rondas de mi curso como alumno | Alta | Pendiente de validar |
+| [E04-HU08](E04-HU08-consultar-las-rondas-como-alumno.md) | Consultar las rondas de mi curso como alumno | Alta | Validada |
 | [E04-HU09](E04-HU09-mis-cursos.md) | Entrar a mis cursos | Alta | Implementada |
 
 Orden de implementación propuesto: E04-HU09, E04-HU01, E04-HU03 y E04-HU08 (el profesor crea y consulta rondas y el alumno las ve,
