@@ -18,7 +18,8 @@ hechas, **para** corregir la lista de verbos o ajustarla sin hacerlo por descuid
 La lista de verbos define la prueba: las notas de las pruebas ya hechas solo son comparables si se hicieron con los
 mismos verbos. Por eso, si el profesor cambia los verbos de una ronda que ya tiene pruebas hechas, esas pruebas se
 borran, y antes de hacerlo se le avisa y debe confirmarlo. Las prácticas no se borran: se conserva su recuento. Si la
-ronda todavía no tiene pruebas (porque no ha empezado, o porque nadie ha hecho ninguna), el cambio se hace sin aviso.
+ronda no tiene pruebas, el cambio se hace sin aviso. Si las tiene, se avisa sea cual sea su situación, también si no ha
+empezado porque se le ha retrasado el inicio (E04-HU04).
 
 ## Requerimientos
 
@@ -30,8 +31,8 @@ ronda todavía no tiene pruebas (porque no ha empezado, o porque nadie ha hecho 
 | R4 | Si la ronda tiene pruebas hechas y el profesor cambia su lista de verbos, antes de guardar se le avisa de que se borrarán todas las pruebas de la ronda, con cuántas pruebas y de cuántos alumnos son. Debe confirmar para que se guarde y, si cancela, no cambia nada. |
 | R5 | Al confirmar, se guardan los verbos nuevos y se borran todas las pruebas de la ronda, de todos los alumnos. |
 | R6 | Las prácticas hechas se conservan y siguen contando en el recuento de la ronda. |
-| R7 | Si el profesor deja la lista como estaba, no se considera un cambio: no hay aviso ni se borra nada. |
-| R8 | En la lista de verbos de la ronda, los verbos desactivados en el catálogo que la ronda ya conservaba (E12-HU06) se indican como tales. El profesor puede quitarlos, pero no volver a añadirlos si los quita. |
+| R7 | Solo cuenta la lista que se guarda: si queda igual que la guardada, no es un cambio (no hay aviso ni se borra nada), aunque el profesor haya quitado y vuelto a poner verbos antes de guardar. |
+| R8 | En la lista de verbos de la ronda, los verbos desactivados en el catálogo que la ronda ya conservaba (E12-HU06) se indican como tales. El profesor puede quitarlos, pero, una vez guardada la lista sin ellos, no puede volver a añadirlos. |
 
 ## Reglas de negocio
 
@@ -39,11 +40,13 @@ ronda todavía no tiene pruebas (porque no ha empezado, o porque nadie ha hecho 
 |---|---|
 | RN1 | Cualquier cambio en la lista de verbos (añadir o quitar) de una ronda con pruebas borra todas sus pruebas, no solo las de los verbos afectados. |
 | RN2 | El borrado de pruebas no se puede deshacer. |
-| RN3 | Las pruebas se borran también en las rondas pasadas: el aviso y la confirmación son los mismos. |
+| RN3 | El aviso y la confirmación se piden siempre que la ronda tenga pruebas, sea activa, pasada o no empezada. |
 | RN4 | Solo se pueden añadir verbos activos del catálogo (E12-HU06). |
 | RN5 | Cambiar los verbos de una ronda puede cambiar qué verbos son nuevos en las demás (E04-HU03, RN5), pero no borra nada en ellas. |
 | RN6 | En un curso finalizado no se pueden cambiar los verbos de sus rondas (E13-HU08), ni en los cursos de otros profesores. |
 | RN7 | No se avisa a los alumnos. Dejan de ver las pruebas borradas en su historial y, si era su mejor nota, ya no cuenta. |
+| RN8 | Al confirmar se borran todas las pruebas que haya en ese momento, también las enviadas después de mostrarse el aviso, sin volver a avisar. |
+| RN9 | Una prueba en curso se descarta en cuanto se guarda un cambio de verbos (E07-HU03), aunque un cambio posterior deje la lista como estaba. |
 
 ## Criterios de aceptación
 
@@ -99,7 +102,7 @@ ronda todavía no tiene pruebas (porque no ha empezado, o porque nadie ha hecho 
 
 - **Dado** una ronda activa con un verbo que el administrador ha desactivado
 - **Cuando** abro su lista de verbos
-- **Entonces** el verbo aparece como desactivado, puedo quitarlo y, si lo quito, no puedo volver a añadirlo
+- **Entonces** el verbo aparece como desactivado y puedo quitarlo; una vez guardada la lista sin él, no puedo volver a añadirlo
 
 ### CA10: Ronda pasada con pruebas
 
@@ -137,6 +140,48 @@ ronda todavía no tiene pruebas (porque no ha empezado, o porque nadie ha hecho 
 - **Cuando** intento cambiar sus verbos aunque la pantalla no me lo ofrezca
 - **Entonces** no se cambia nada, no se borra ninguna prueba y se me indica que el curso está finalizado
 
+### CA16: Ronda no empezada con pruebas
+
+- **Dado** una ronda con pruebas cuyo inicio he retrasado a un día posterior a hoy
+- **Cuando** cambio sus verbos
+- **Entonces** se me avisa del borrado y se me pide confirmación
+
+### CA17: Quitar y volver a poner un verbo desactivado
+
+- **Dado** una ronda con pruebas y un verbo desactivado
+- **Cuando** lo quito, lo vuelvo a marcar antes de guardar y guardo
+- **Entonces** el verbo sigue en la ronda, no se me avisa y no se borra ninguna prueba
+
+### CA18: Prueba enviada mientras veo el aviso
+
+- **Dado** que estoy viendo el aviso de borrado de 5 pruebas y un alumno envía otra
+- **Cuando** confirmo
+- **Entonces** se borran las 6 pruebas, sin un aviso nuevo
+
+### CA19: Volver a la lista anterior con una prueba en curso
+
+- **Dado** un alumno con una prueba empezada en una ronda
+- **Cuando** cambio sus verbos, guardo, vuelvo a dejarlos como estaban y guardo
+- **Entonces** el alumno no puede enviar esa prueba
+
+### CA20: Solo quitar verbos
+
+- **Dado** una ronda con pruebas y varios verbos
+- **Cuando** quito uno y pido guardar
+- **Entonces** se me avisa del borrado y se me pide confirmación
+
+### CA21: Sustituir un verbo por otro
+
+- **Dado** una ronda con pruebas
+- **Cuando** quito un verbo, añado otro y pido guardar
+- **Entonces** se me avisa del borrado y se me pide confirmación
+
+### CA22: Prácticas y pruebas en la misma ronda
+
+- **Dado** una ronda con prácticas y pruebas
+- **Cuando** cambio sus verbos y confirmo
+- **Entonces** se borran las pruebas y se conservan las prácticas
+
 ## Fuera de alcance
 
 - Cambiar el nombre, las fechas o el máximo de la prueba (E04-HU04).
@@ -163,3 +208,4 @@ ronda todavía no tiene pruebas (porque no ha empezado, o porque nadie ha hecho 
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU08) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Añadido el control de acceso a rondas ajenas (CA12) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Añadido el rechazo de los cambios que la pantalla no ofrece (CA13 a CA15) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Precisados cuándo se avisa (RN3), qué cuenta como cambio (R7, R8, CA9), qué pruebas se borran (RN8) y el descarte de la prueba en curso (RN9); añadidos CA16 a CA22 | Enric Miralles (redacción asistida por IA) |

@@ -35,10 +35,10 @@ profesor le añade al menos un verbo, la ronda funciona con normalidad.
 
 | ID | Regla |
 |---|---|
-| RN1 | Una ronda solo se queda sin verbos por la desactivación de verbos del catálogo en una ronda que no había empezado. El profesor no puede dejar una ronda sin verbos (E04-HU01, E04-HU05). |
+| RN1 | Una ronda solo se queda sin verbos porque se le quitan verbos desactivados estando sin empezar (E12-HU06), también si vuelve a no empezada al retrasar su inicio. El profesor no puede dejar una ronda sin verbos al editar su lista (E04-HU01, E04-HU05). |
 | RN2 | No se avisa al profesor ni a los alumnos de que la ronda se ha quedado sin verbos. El profesor lo ve en la lista de su curso. |
 | RN3 | Si el administrador reactiva los verbos, no vuelven a la ronda (E12-HU06). |
-| RN4 | Una ronda que ya había empezado no se queda sin verbos: conserva los desactivados (E12-HU06). |
+| RN4 | Una ronda que ha empezado no se queda sin verbos al desactivarlos: conserva los desactivados (E12-HU06). |
 
 ## Criterios de aceptación
 
@@ -105,3 +105,4 @@ profesor le añade al menos un verbo, la ronda funciona con normalidad.
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Movida de E04-HU07 a E12-HU09: la consulta y la edición del catálogo se aplazan a después de E09 ([ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Contemplada la ronda que vuelve a no empezada (RN1, RN4) | Enric Miralles (redacción asistida por IA) |

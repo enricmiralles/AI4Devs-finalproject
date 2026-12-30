@@ -35,11 +35,13 @@ nada ni se avisa de pérdidas: los resultados ya guardados se conservan. Cambiar
 | ID | Regla |
 |---|---|
 | RN1 | Las prácticas y pruebas ya hechas se conservan siempre al cambiar el nombre, las fechas o el máximo. |
-| RN2 | El nuevo máximo solo afecta a las pruebas que se hagan a partir del cambio: la nota de las pruebas ya hechas no cambia. |
+| RN2 | El nuevo máximo solo afecta a las pruebas que se empiecen después del cambio: una prueba empezada antes mantiene sus verbos aunque se envíe después, y la nota de las pruebas ya hechas no cambia. |
 | RN3 | Si se alargan las fechas de una ronda pasada y vuelve a estar activa, admite pruebas de nuevo, salvo que su curso esté finalizado. |
 | RN4 | En un curso finalizado no se puede cambiar ninguna ronda (E13-HU08), ni en los cursos de otros profesores. |
 | RN5 | Cambiar las fechas de una ronda puede cambiar qué verbos son nuevos en las demás (E04-HU03, RN5). No se borra nada por ello. |
 | RN6 | No se avisa a los alumnos de los cambios. |
+| RN7 | Si al cambiar el inicio la ronda pasa a no empezada, los alumnos dejan de verla, con sus notas, también en el historial. No se borra nada. |
+| RN8 | Si una ronda ya empezada pasa a no empezada, se le quitan los verbos desactivados que conservaba (E12-HU06). No vuelven aunque después se cambien otra vez las fechas. |
 
 ## Criterios de aceptación
 
@@ -88,7 +90,7 @@ nada ni se avisa de pérdidas: los resultados ya guardados se conservan. Cambiar
 ### CA8: Curso finalizado
 
 - **Dado** una ronda de un curso mío finalizado
-- **Cuando** busco cambiar su nombre o sus fechas
+- **Cuando** busco cambiar su nombre, sus fechas o su máximo
 - **Entonces** no puedo
 
 ### CA9: Adelantar el inicio de una ronda con pruebas
@@ -108,6 +110,78 @@ nada ni se avisa de pérdidas: los resultados ya guardados se conservan. Cambiar
 - **Dado** una ronda de un curso mío finalizado
 - **Cuando** intento cambiar su nombre, sus fechas o su máximo aunque la pantalla no me lo ofrezca
 - **Entonces** no se cambia nada y se me indica que el curso está finalizado
+
+### CA12: Máximo con una prueba empezada
+
+- **Dado** un alumno con una prueba empezada en una ronda con un máximo de 10 verbos
+- **Cuando** cambio el máximo a 5 y después el alumno la envía
+- **Entonces** la prueba se corrige y se guarda con los verbos con que se empezó
+
+### CA13: El alumno deja de ver una ronda no empezada
+
+- **Dado** una ronda con pruebas de un alumno
+- **Cuando** retraso su inicio a un día posterior a hoy
+- **Entonces** el alumno no ve la ronda ni sus notas, tampoco en el historial
+
+### CA14: Verbo desactivado en una ronda que pasa a no empezada
+
+- **Dado** una ronda activa con varios verbos, uno de ellos desactivado
+- **Cuando** retraso su inicio a un día posterior a hoy
+- **Entonces** el verbo desactivado deja de estar en la ronda
+
+### CA15: Cambiar mayúsculas o acentos de su propio nombre
+
+- **Dado** una ronda mía llamada «semana 1»
+- **Cuando** la llamo «Semana 1»
+- **Entonces** el cambio se guarda
+
+### CA16: Nombre repetido con acentos o espacios
+
+- **Dado** dos rondas de mi curso, «Semana 1» y «Semana 2»
+- **Cuando** llamo a la segunda « Sémana 1 »
+- **Entonces** se me indica que el nombre ya existe en el curso y no se guarda
+
+### CA17: Nombre no válido
+
+- **Dado** una ronda mía
+- **Cuando** dejo el nombre vacío, formado solo por espacios o con más de 100 caracteres
+- **Entonces** se me indica el error y no se guarda
+
+### CA18: Fecha sin indicar
+
+- **Dado** una ronda mía
+- **Cuando** dejo sin indicar la fecha de inicio o la de fin
+- **Entonces** se me indica el error y no se guarda
+
+### CA19: Máximo no válido
+
+- **Dado** una ronda mía
+- **Cuando** indico como máximo 0, un número negativo o uno con decimales
+- **Entonces** se me indica el error y no se guarda
+
+### CA20: Máximo mayor que la ronda
+
+- **Dado** una ronda de 8 verbos sin máximo
+- **Cuando** le pongo un máximo de 10
+- **Entonces** se guarda y las pruebas siguientes incluyen los 8 verbos
+
+### CA21: Ronda de un solo día que termina hoy
+
+- **Dado** una ronda activa
+- **Cuando** pongo hoy como fecha de inicio y de fin
+- **Entonces** se guarda y la ronda sigue activa hasta el final del día
+
+### CA22: Acortar una ronda activa
+
+- **Dado** una ronda activa con prácticas y pruebas
+- **Cuando** pongo como fecha de fin el día de ayer
+- **Entonces** la ronda pasa a pasada y no se borra nada
+
+### CA23: Cambian los verbos nuevos de otra ronda
+
+- **Dado** «Semana 1» y una posterior «Semana 2», las dos con *eat*
+- **Cuando** cambio el inicio de «Semana 1» a una fecha posterior al de «Semana 2»
+- **Entonces** en «Semana 2» *eat* aparece como nuevo
 
 ## Fuera de alcance
 
@@ -132,3 +206,4 @@ nada ni se avisa de pérdidas: los resultados ya guardados se conservan. Cambiar
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU08) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Añadido el control de acceso a rondas ajenas (CA10) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Añadido el rechazo del cambio en un curso finalizado (CA11) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Precisado el alcance del nuevo máximo (RN2); añadidos el efecto de volver a no empezada (RN7, RN8, CA13, CA14) y los casos límite (CA8, CA12 a CA23) | Enric Miralles (redacción asistida por IA) |
