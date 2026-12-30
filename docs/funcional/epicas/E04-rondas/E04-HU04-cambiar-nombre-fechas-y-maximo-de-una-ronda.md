@@ -3,10 +3,10 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E04 — Rondas](epica.md) |
-| Estado | Pendiente de validar |
+| Estado | Validada |
 | Prioridad | Media |
 | Perfil | Profesor |
-| Validada por | — |
+| Validada por | Enric Miralles (2026-12-30) |
 
 ## Historia
 
@@ -233,3 +233,4 @@ propia historia (E04-HU05), aunque se hace en la misma pantalla.
 | 2026-12-30 | Añadido el rechazo del cambio en un curso finalizado (CA11) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Precisado el alcance del nuevo máximo (RN2); añadidos el efecto de volver a no empezada (RN7, RN8, CA13, CA14) y los casos límite (CA8, CA12 a CA23) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Añadidos el aviso al quitarse verbos desactivados, el borrado si la ronda se queda sin verbos, la pantalla común y el guardado desde dos pestañas (R6 a R8, RN9, RN10, CA14, CA24 a CA26) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Historia validada | Enric Miralles (redacción asistida por IA) |

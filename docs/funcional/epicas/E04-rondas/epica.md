@@ -44,8 +44,8 @@ saber en cada momento y cómo será la prueba.
 | [E04-HU01](E04-HU01-crear-una-ronda.md) | Crear una ronda | Alta | Implementada |
 | [E04-HU02](E04-HU02-crear-una-ronda-a-partir-de-otra.md) | Crear una ronda a partir de otra | Media | Implementada |
 | [E04-HU03](E04-HU03-consultar-las-rondas-de-mi-curso.md) | Consultar las rondas de mi curso | Alta | Implementada |
-| [E04-HU04](E04-HU04-cambiar-nombre-fechas-y-maximo-de-una-ronda.md) | Cambiar el nombre, las fechas y el máximo de una ronda | Media | Pendiente de validar |
-| [E04-HU05](E04-HU05-cambiar-los-verbos-de-una-ronda.md) | Cambiar los verbos de una ronda | Alta | Pendiente de validar |
+| [E04-HU04](E04-HU04-cambiar-nombre-fechas-y-maximo-de-una-ronda.md) | Cambiar el nombre, las fechas y el máximo de una ronda | Media | Validada |
+| [E04-HU05](E04-HU05-cambiar-los-verbos-de-una-ronda.md) | Cambiar los verbos de una ronda | Alta | Validada |
 | [E04-HU06](E04-HU06-borrar-una-ronda-sin-actividad.md) | Borrar una ronda sin actividad | Baja | Pendiente de validar |
 | [E04-HU08](E04-HU08-consultar-las-rondas-como-alumno.md) | Consultar las rondas de mi curso como alumno | Alta | Implementada |
 | [E04-HU09](E04-HU09-mis-cursos.md) | Entrar a mis cursos | Alta | Implementada |
