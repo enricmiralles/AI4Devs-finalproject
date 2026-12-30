@@ -27,12 +27,12 @@ las palabras que el alumno ha acertado, y las palabras de más reducen esa parte
 
 | ID | Requerimiento |
 |---|---|
-| R1 | El alumno puede escribir varias palabras en una forma, separadas por espacios, barras o comas, en cualquier orden. |
+| R1 | El alumno puede escribir varias palabras en una forma, separadas por espacios, barras o comas, en cualquier orden. Las palabras «o» y «or» sueltas entre ellas también separan y no cuentan como palabras. |
 | R2 | En una forma con dos palabras obligatorias, cada palabra acertada vale la mitad del punto. |
-| R3 | En una forma con dos alternativas, vale cualquiera de las dos, y dar las dos no resta: cuentan como una sola palabra. |
+| R3 | En una forma con dos alternativas, vale cualquiera de las dos, y dar las dos no resta. Si escribe varias palabras y no son las dos alternativas bien escritas, se puntúa cada palabra escrita (R5). |
 | R4 | Si el alumno escribe más palabras de las que pide la forma, se descuenta en la misma proporción. |
-| R5 | La puntuación de la forma es: palabras acertadas (como máximo, las que pide la forma) ÷ el mayor de estos dos números: las palabras que pide la forma o las que ha escrito el alumno. |
-| R6 | Si falta una palabra, se indica «Falta una palabra»; si sobran, «Sobran palabras». |
+| R5 | La puntuación de la forma es: la suma de lo que vale cada palabra acertada (1 si está bien escrita; 1/2 con un error leve, E05-HU05) ÷ el mayor de estos dos números: las palabras que pide la forma o las que ha escrito el alumno. Cada palabra del catálogo se acierta una sola vez. |
+| R6 | Si falta una palabra de las que pide la forma, se indica «Falta una palabra»; si escribe más de las que pide y alguna no cuenta como acertada, «Sobran palabras». Estos avisos se muestran junto con el de error de escritura cuando se dan a la vez. |
 | R7 | Como respuesta correcta se muestran las dos palabras de la forma, indicando si hay que dar las dos o si vale cualquiera (como en el catálogo, E12-HU03). |
 
 ## Reglas de negocio
@@ -55,6 +55,9 @@ las palabras que el alumno ha acertado, y las palabras de más reducen esa parte
 | *learnt / learned* (cualquiera) | «learned» | 1 |
 | *learnt / learned* (cualquiera) | «learnt / learned» | 1 |
 | *learnt / learned* (cualquiera) | «learnt went» | 1/2 |
+| *learnt / learned* (cualquiera) | «learnt or learned» | 1 |
+| *learnt / learned* (cualquiera) | «learnt learnd» | 3/4 (con E05-HU05; sin ella, 1/2) |
+| *learnt / learned* (cualquiera) | «learnt learned went» | 2/3 |
 
 ## Criterios de aceptación
 
@@ -100,6 +103,24 @@ las palabras que el alumno ha acertado, y las palabras de más reducen esa parte
 - **Cuando** respondo «was was»
 - **Entonces** la forma vale medio punto y se me indica que falta una palabra
 
+### CA8: Las alternativas unidas con «o»
+
+- **Dado** que tengo que completar el pasado de *learn* (*learnt / learned*, cualquiera)
+- **Cuando** respondo «learnt o learned»
+- **Entonces** la forma es correcta y vale 1 punto
+
+### CA9: Una alternativa bien y la otra con un error
+
+- **Dado** que tengo que completar el pasado de *learn* (*learnt / learned*, cualquiera)
+- **Cuando** respondo «learnt learnd»
+- **Entonces** la forma vale 3/4 de punto y se me avisa del error de escritura
+
+### CA10: Las dos alternativas y una palabra de más
+
+- **Dado** que tengo que completar el pasado de *learn* (*learnt / learned*, cualquiera)
+- **Cuando** respondo «learnt learned went»
+- **Entonces** la forma vale 2/3 de punto y se me indica que sobran palabras
+
 ## Fuera de alcance
 
 - Cómo indica el administrador las formas con dos palabras (E12-HU03).
@@ -117,6 +138,8 @@ las palabras que el alumno ha acertado, y las palabras de más reducen esa parte
 |---|---|---|
 | ¿Cómo se puntúan las palabras de más? | Responsable de producto | Con la misma regla de proporción que las que faltan (R5 y RN4). |
 | ¿Importa el orden de las dos palabras y cómo se separan? | Responsable de producto | No: cualquier orden, separadas por espacios, barras o comas (R1, RN3). |
+| ¿Se puede escribir «learnt o learned», como se muestra la respuesta? | Responsable de producto | Sí: «o» y «or» separan y no cuentan (R1). |
+| Si una alternativa está bien y la otra mal escrita, ¿cuánto vale? | Responsable de producto | Se puntúa cada palabra escrita: «learnt learnd» vale 3/4 (R3, R5). |
 
 ## Historial
 
@@ -124,3 +147,4 @@ las palabras que el alumno ha acertado, y las palabras de más reducen esa parte
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU03) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Casos límite: «o» y «or» como separadores, cada palabra escrita puntúa también en las alternativas y avisos combinados (R1, R3, R5, R6, RN4, CA8 a CA10) | Enric Miralles (redacción asistida por IA) |

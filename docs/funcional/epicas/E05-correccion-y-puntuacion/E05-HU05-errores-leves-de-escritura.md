@@ -36,6 +36,10 @@ respuestas valen 0.
 | R5 | Se aplica a las tres formas y a la traducción. |
 | R6 | En una forma con dos palabras, cada palabra se comprueba por separado y la proporción de E05-HU02 se aplica sobre lo que vale cada una (p. ej. «was wre» en *was / were* vale 1/2 + 1/4 = 3/4 de punto). |
 | R7 | La traducción se comprueba entera: admite un solo error leve en toda la respuesta, frente a cualquiera de las traducciones del catálogo. Como respuesta correcta se muestra la traducción a la que se parece. |
+| R8 | En la traducción, los espacios, guiones, apóstrofos y puntos volados cuentan como letras: uno que falta, que sobra o cambiado por otro (p. ej. «despertar se» por «despertar-se») es un error leve. |
+| R9 | Una palabra o traducción respondida con una sola letra no se considera un error leve: es incorrecta. |
+| R10 | Si el error leve se parece por igual a varias traducciones, se muestra la principal si es una de ellas y, si no, la primera que se añadió. |
+| R11 | El aviso de error de escritura se muestra junto con los de palabras que faltan o sobran (E05-HU02) cuando se dan a la vez. |
 
 ## Reglas de negocio
 
@@ -110,6 +114,36 @@ respuestas valen 0.
 - **Cuando** respondo «posra-se d'acrod» (dos pares de letras cambiadas de orden, en palabras distintas)
 - **Entonces** la traducción es incorrecta y vale 0
 
+### CA11: Signo que falta en la traducción
+
+- **Dado** el verbo *light*, con la traducción «il·luminar»
+- **Cuando** respondo «illuminar»
+- **Entonces** la traducción vale medio punto y se me avisa de que falta un signo
+
+### CA12: Espacio que falta
+
+- **Dado** el verbo *hurt*, con la traducción «fer mal»
+- **Cuando** respondo «fermal»
+- **Entonces** la traducción vale medio punto
+
+### CA13: Respuesta de una sola letra
+
+- **Dado** el verbo *go*, con la traducción «ir»
+- **Cuando** respondo «r»
+- **Entonces** la traducción es incorrecta y vale 0
+
+### CA14: Parecida a dos traducciones
+
+- **Dado** el verbo *learn*, con las traducciones «aprendre» (la principal) y «aprender»
+- **Cuando** respondo «aprende»
+- **Entonces** la traducción vale medio punto y veo «aprendre» como respuesta correcta
+
+### CA15: Falta una palabra y además hay un error
+
+- **Dado** que tengo que completar el pasado de *be* (*was / were*, las dos)
+- **Cuando** respondo «wre»
+- **Entonces** la forma vale 1/4 de punto, se me indica que falta una palabra y se me avisa del error de escritura
+
 ## Fuera de alcance
 
 - Los acentos que faltan o que sobran (E05-HU06).
@@ -132,9 +166,13 @@ respuestas valen 0.
 | Si el error leve coincide con otra forma del mismo verbo, ¿cómo se trata? | Responsable de producto | Es incorrecta (RN2). |
 | En la traducción, que puede tener varias palabras, ¿se admite un error leve por palabra o uno en toda la respuesta? | Responsable de producto | Uno en toda la respuesta (R7). |
 | ¿«Tecla de al lado» es solo la de la misma fila o también la de arriba y la de abajo? | Responsable de producto | La de al lado en la misma fila y las dos que la tocan en la fila de arriba y en la de abajo (R1). |
+| ¿Un espacio, guion o punto volado mal puesto es un error leve? | Responsable de producto | Sí, en la traducción (R8). |
+| ¿Se admite un error leve en una respuesta de una sola letra? | Responsable de producto | No (R9). |
+| Si se parece a dos traducciones, ¿cuál se muestra? | Responsable de producto | La principal, si es una de ellas (R10). |
 
 ## Historial
 
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Casos límite: signos y espacios de la traducción, respuestas de una letra, empates entre traducciones y avisos combinados (R8 a R11, CA11 a CA15) | Enric Miralles (redacción asistida por IA) |

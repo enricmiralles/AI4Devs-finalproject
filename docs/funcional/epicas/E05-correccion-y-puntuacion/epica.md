@@ -5,7 +5,7 @@
 | Estado | Borrador |
 | Prioridad | Alta (núcleo); la tolerancia a errores de escritura, según el plazo |
 | Responsable de negocio | Enric Miralles |
-| Última actualización | 2026-12-10 |
+| Última actualización | 2026-12-30 |
 
 ## Objetivo de negocio
 
@@ -23,14 +23,16 @@ Es el elemento diferencial del producto: distinguir un despiste de no saberse el
 - Cada forma que hay que completar vale un punto. La nota es el porcentaje sobre el total.
 - Si una forma tiene dos palabras obligatorias y el alumno solo da una, puntúa en proporción (0,5 si da 1 de 2). Si la
   forma tiene una sola palabra y el alumno da más de una, se descuenta en la misma proporción.
-- En una forma con dos alternativas opcionales vale cualquiera de las dos, y dar las dos no resta.
+- En una forma con dos alternativas opcionales vale cualquiera de las dos, y dar las dos no resta; si escribe de más o
+  alguna está mal, se puntúa cada palabra escrita.
 - La traducción es correcta si coincide con cualquiera de las del catálogo, en castellano o en catalán.
 - La corrección distingue las palabras con acento de las que no lo llevan: una respuesta sin un acento que lleva el
   catálogo, o con uno que no lleva (p. ej. «reir» en lugar de «reír»), no es igual a la respuesta correcta. Las
   búsquedas de la plataforma, en cambio, no distinguen los acentos.
 - Se muestra siempre la respuesta correcta y, si hay error, de qué tipo es.
 - **Prioridad 2 del plazo.** Un error leve de escritura (una tecla de al lado, una letra que falta o sobra, dos letras
-  cambiadas de orden) cuenta como parcialmente correcto, con un aviso y un descuento.
+  cambiadas de orden; en la traducción, también un espacio o un signo, o una «ñ» o «ç») cuenta como parcialmente
+  correcto, con un aviso y un descuento.
 - La corrección es determinista: solo usa los datos del catálogo y las reglas anteriores. La corrección con IA de las
   traducciones incorrectas es la épica [E09](../E09-correccion-con-ia/epica.md).
 

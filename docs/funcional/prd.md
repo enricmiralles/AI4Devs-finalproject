@@ -4,7 +4,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.25 |
+| Versión | 0.26 |
 | Estado | Borrador |
 | Responsable de producto | Enric Miralles |
 | Última actualización | 2026-12-30 |
@@ -209,7 +209,8 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
   búsquedas de la plataforma (cuentas, catálogo...), en cambio, no distinguen los acentos.
 - Un error leve de escritura cuenta como parcialmente correcto, con un aviso que explica el error, y la palabra vale la
   mitad. Son errores leves: una tecla vecina, una letra que falta, una que sobra, dos letras cambiadas de orden y un
-  acento o una diéresis que falta, que sobra o equivocado. Se admite uno solo por palabra en las formas y uno solo en
+  acento o una diéresis que falta, que sobra o equivocado. En la traducción también lo son un espacio o un signo mal
+  puesto y una «n» por «ñ» o una «c» por «ç», o al revés. Se admite uno solo por palabra en las formas y uno solo en
   toda la traducción.
 - La nota se muestra como un número entero redondeado.
 - **Condicional según el plazo:** solo para la traducción y solo cuando la respuesta no es correcta ni es un error leve
@@ -350,3 +351,4 @@ historia.
 | 0.23 | 2026-12-24 | Las traducciones de un verbo no tienen orden: una sola es la principal, la que se muestra como respuesta correcta y como pista | — |
 | 0.24 | 2026-12-28 | Pantalla «Mis cursos»: el profesor y el administrador pasan siempre por ella, aunque también sean alumnos, y quien solo es alumno va directamente a su curso (E04-HU09) | — |
 | 0.25 | 2026-12-30 | Rondas: se pueden borrar aunque tengan actividad, tras advertirlo; un curso sin alumnos cuyas rondas se han borrado se puede borrar; una ronda que se queda sin verbos pierde sus prácticas y pruebas | [ADR-N-0028](adr-negocio.md#adr-n-0028-rondas-edición-borrado-con-actividad-verbos-desactivados-y-rondas-sin-verbos) |
+| 0.26 | 2026-12-30 | Casos límite de la corrección (E05): más errores leves en la traducción y cada palabra escrita puntúa en las formas con dos alternativas | — |

@@ -32,6 +32,7 @@ del plazo: si no cabe, una respuesta con un acento mal puesto vale 0.
 | R3 | Se muestra un aviso que indica el error («Falta el acento», «Sobra el acento», «El acento no es este» o lo mismo con la diéresis) y la respuesta correcta. |
 | R4 | El error de acento cuenta como el único error leve admitido (E05-HU05): si además hay otro error leve en la misma palabra de una forma, o en cualquier parte de la traducción, la respuesta es incorrecta. |
 | R5 | Se aplica a la traducción y a las formas: una forma no lleva acentos, así que un acento en una forma es un acento que sobra. |
+| R6 | Escribir «n» por «ñ» o «c» por «ç», o al revés, se trata como un error de acento: vale la mitad, cuenta como el único error leve admitido y se avisa de la letra correcta. |
 
 ## Reglas de negocio
 
@@ -86,6 +87,18 @@ del plazo: si no cabe, una respuesta con un acento mal puesto vale 0.
 - **Cuando** respondo «REÍR»
 - **Entonces** la traducción es correcta y vale 1 punto
 
+### CA8: Eñe
+
+- **Dado** el verbo *dream*, con las traducciones «somiar» y «soñar»
+- **Cuando** respondo «sonar»
+- **Entonces** la traducción vale medio punto, se me avisa de que es con «ñ» y veo «soñar» como respuesta correcta
+
+### CA9: Ce trencada
+
+- **Dado** el verbo *begin*, con la traducción «començar»
+- **Cuando** respondo «comencar»
+- **Entonces** la traducción vale medio punto y se me avisa de que es con «ç»
+
 ## Fuera de alcance
 
 - Las búsquedas de la plataforma, que no distinguen los acentos (ADR-N-0016).
@@ -104,6 +117,7 @@ del plazo: si no cabe, una respuesta con un acento mal puesto vale 0.
 | ¿Un acento que falta o que sobra es un error leve de escritura o una respuesta incorrecta? | Responsable de producto | Un error leve, con el mismo descuento (R2, RN2). Sin la prioridad 2 del plazo, la respuesta es incorrecta. |
 | ¿Un acento equivocado (abierto por cerrado, como «conéixer» por «conèixer») cuenta igual? | Responsable de producto | Sí, como un acento que falta o que sobra (R1). |
 | ¿La diéresis (p. ej. «argüir») se trata como un acento? | Responsable de producto | Sí (R1). |
+| ¿Cómo se tratan «n» por «ñ» y «c» por «ç»? | Responsable de producto | Como un error de acento (R6). |
 
 ## Historial
 
@@ -111,3 +125,4 @@ del plazo: si no cabe, una respuesta con un acento mal puesto vale 0.
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU02) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Casos límite: «ñ» y «ç» se tratan como un error de acento (R6, CA8, CA9) | Enric Miralles (redacción asistida por IA) |
