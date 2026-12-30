@@ -60,7 +60,7 @@ porque solo ocurre al desactivar verbos del catálogo ([ADR-N-0025](../../adr-ne
 ## Decisiones relacionadas
 
 - [ADR-N-0014: Catálogo precargado y ciclo de vida de sus verbos](../../adr-negocio.md#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos)
-- [ADR-N-0018: Rondas: edición, borrado y rondas sin verbos](../../adr-negocio.md#adr-n-0018-rondas-edición-borrado-y-rondas-sin-verbos)
+- [ADR-N-0027: Rondas: edición, borrado, verbos desactivados y rondas sin verbos](../../adr-negocio.md#adr-n-0027-rondas-edición-borrado-verbos-desactivados-y-rondas-sin-verbos)
 
 ## Dudas abiertas
 

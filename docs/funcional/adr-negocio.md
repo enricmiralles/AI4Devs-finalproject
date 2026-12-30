@@ -22,7 +22,7 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-N-0015](#adr-n-0015-varios-administradores) | Varios administradores | 2026-12-10 | Aceptada |
 | [ADR-N-0016](#adr-n-0016-los-acentos-en-las-búsquedas-y-en-la-corrección) | Los acentos en las búsquedas y en la corrección | 2026-12-10 | Aceptada |
 | [ADR-N-0017](#adr-n-0017-pertenencia-a-las-clases-y-gestión-de-los-alumnos-por-el-profesor) | Pertenencia a las clases y gestión de los alumnos por el profesor | 2026-12-10 | Aceptada |
-| [ADR-N-0018](#adr-n-0018-rondas-edición-borrado-y-rondas-sin-verbos) | Rondas: edición, borrado y rondas sin verbos | 2026-12-10 | Aceptada |
+| [ADR-N-0018](#adr-n-0018-rondas-edición-borrado-y-rondas-sin-verbos) | Rondas: edición, borrado y rondas sin verbos | 2026-12-10 | Sustituida por ADR-N-0027 |
 | [ADR-N-0019](#adr-n-0019-criterios-de-corrección-proporción-de-palabras-errores-leves-y-corrección-con-ia) | Criterios de corrección: proporción de palabras, errores leves y corrección con IA | 2026-12-10 | Aceptada |
 | [ADR-N-0020](#adr-n-0020-práctica-seguida-la-plataforma-propone-los-verbos-y-el-alumno-elige-la-pista) | Práctica seguida: la plataforma propone los verbos y el alumno elige la pista | 2026-12-10 | Aceptada |
 | [ADR-N-0021](#adr-n-0021-la-corrección-con-ia-pasa-a-una-épica-propia-e09-y-solo-actúa-sobre-lo-incorrecto) | La corrección con IA pasa a una épica propia (E09) y solo actúa sobre lo incorrecto | 2026-12-10 | Aceptada |
@@ -30,6 +30,7 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-N-0023](#adr-n-0023-seguimiento-e-historial-vistas-del-alumno-y-del-profesor) | Seguimiento e historial: vistas del alumno y del profesor | 2026-12-10 | Aceptada |
 | [ADR-N-0025](#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado) | El mantenimiento del catálogo se aplaza: primera fase con un catálogo fijo precargado | 2026-12-21 | Aceptada |
 | [ADR-N-0026](#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas) | La gestión de cursos se aplaza: primera fase con un curso de pruebas | 2026-12-21 | Aceptada |
+| [ADR-N-0027](#adr-n-0027-rondas-edición-borrado-verbos-desactivados-y-rondas-sin-verbos) | Rondas: edición, borrado, verbos desactivados y rondas sin verbos | 2026-12-30 | Aceptada |
 
 ## Decisiones
 
@@ -671,7 +672,7 @@ controla quién está en su clase y los problemas habituales se resuelven en la 
 
 ## ADR-N-0018: Rondas: edición, borrado y rondas sin verbos
 
-- **Estado:** Aceptada
+- **Estado:** Sustituida por ADR-N-0027
 - **Fecha:** 2026-12-10
 - **Decisores:** Responsable de producto (Enric Miralles)
 
@@ -1116,6 +1117,58 @@ semanas para las épicas de prioridad 1.
 - Sustituye a: —
 - Ámbito: PRD, 4.1 (cursos), 6 y 7; E03 (E03-HU14); E08; E13
 - Relacionadas: ADR-N-0007, ADR-N-0017, ADR-N-0025
+
+## ADR-N-0027: Rondas: edición, borrado, verbos desactivados y rondas sin verbos
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-30
+- **Decisores:** Responsable de producto (Enric Miralles)
+
+### Contexto y planteamiento del problema
+
+Al retrasar el inicio de una ronda ya empezada, esta vuelve a no empezada y puede conservar verbos desactivados, que las
+rondas sin empezar no deben tener. Puede tener ya prácticas y pruebas. ADR-N-0018 no contemplaba este caso.
+
+### Opciones consideradas
+
+1. Al quitar los verbos desactivados, conservar las prácticas y las pruebas.
+2. Borrar las pruebas, como en cualquier otro cambio de la lista de verbos.
+
+### Resultado de la decisión
+
+Opción elegida: «conservar las prácticas y las pruebas», y borrarlas solo si la ronda se queda sin verbos. Se mantiene
+el resto de ADR-N-0018:
+
+- **Datos de la ronda.** Nombre libre, único en el curso; fechas de día completo, inicio y fin incluidos, con el fin no
+  anterior al inicio; varias rondas pueden solaparse y no hay duración mínima ni máxima. El máximo de verbos de la
+  prueba es opcional (sin él, entran todos). El profesor no puede guardar una ronda sin verbos.
+- **Cambios.** El nombre, las fechas y el máximo se cambian siempre, sin perder nada salvo en el caso de una ronda que
+  se queda sin verbos. Cambiar los verbos (añadir o quitar) de una ronda con pruebas borra todas sus pruebas, con aviso
+  de cuántas y de cuántos alumnos, y solo si el profesor confirma; las prácticas se conservan. Sin pruebas, se cambian
+  sin aviso.
+- **Verbos desactivados.** Si una ronda vuelve a no empezada, se le quitan, avisando antes al profesor, que debe
+  confirmar.
+- **Borrado.** Solo se borra una ronda sin prácticas ni pruebas. Un curso que ha tenido rondas, aunque se hayan borrado,
+  no se puede borrar.
+- **Rondas sin verbos.** Una ronda no empezada que se queda sin verbos se conserva, marcada como sin verbos, y pierde
+  sus prácticas y pruebas; no admite práctica ni prueba hasta que se le añada alguno. Si la causa es una desactivación,
+  no se avisa al profesor, pero sí al administrador de que se borrarán.
+- **Ayudas.** El profesor puede partir de los verbos y del máximo de otra ronda del curso (no de sus fechas), ver qué
+  verbos son nuevos en cada ronda (los que no están en ninguna ronda anterior, la que empieza antes) y buscar en el
+  catálogo sin distinguir acentos.
+- **Alumno.** Ve las rondas ya empezadas de su curso activo y sus verbos, no las no empezadas ni las sin verbos.
+
+#### Consecuencias de la decisión
+
+- Bueno, porque retrasar una fecha no hace perder las pruebas mientras la ronda conserve algún verbo.
+- Malo, porque una ronda así puede tener notas hechas con una lista de verbos distinta de la actual.
+- Malo, porque las prácticas y pruebas de una ronda que se queda sin verbos no se pueden recuperar.
+
+### Más información
+
+- Sustituye a: ADR-N-0018
+- Ámbito: PRD, 4.1 (rondas); E04 (E04-HU04, E04-HU05); E06 (E06-HU03); E12 (E12-HU06, E12-HU09)
+- Relacionadas: ADR-N-0014, ADR-N-0017
 
 ## ADR-N-nnnn: <Título breve de la decisión>
 

@@ -110,7 +110,7 @@ seguimiento y el historial (E08); hasta entonces, en el piloto, se consulta dire
 
 ## Decisiones relacionadas
 
-- [ADR-N-0018: Rondas: edición, borrado y rondas sin verbos](../../adr-negocio.md#adr-n-0018-rondas-edición-borrado-y-rondas-sin-verbos)
+- [ADR-N-0027: Rondas: edición, borrado, verbos desactivados y rondas sin verbos](../../adr-negocio.md#adr-n-0027-rondas-edición-borrado-verbos-desactivados-y-rondas-sin-verbos)
 - [ADR-N-0020: Práctica seguida: la plataforma propone los verbos y el alumno elige la pista](../../adr-negocio.md#adr-n-0020-práctica-seguida-la-plataforma-propone-los-verbos-y-el-alumno-elige-la-pista)
 
 ## Dudas abiertas
@@ -128,3 +128,4 @@ seguimiento y el historial (E08); hasta entonces, en el piloto, se consulta dire
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU05, E12-HU06) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU05, E13-HU08) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Añadida la excepción de la ronda que se queda sin verbos (RN4) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Enlace actualizado a ADR-N-0027, que sustituye a ADR-N-0018, sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |

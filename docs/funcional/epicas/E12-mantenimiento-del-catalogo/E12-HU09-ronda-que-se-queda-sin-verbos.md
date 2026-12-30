@@ -98,6 +98,7 @@ profesor le añade al menos un verbo, la ronda funciona con normalidad.
 
 ## Decisiones relacionadas
 
+- [ADR-N-0027: Rondas: edición, borrado, verbos desactivados y rondas sin verbos](../../adr-negocio.md#adr-n-0027-rondas-edición-borrado-verbos-desactivados-y-rondas-sin-verbos)
 - [ADR-N-0014: Catálogo precargado y ciclo de vida de sus verbos](../../adr-negocio.md#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos)
 
 ## Dudas abiertas

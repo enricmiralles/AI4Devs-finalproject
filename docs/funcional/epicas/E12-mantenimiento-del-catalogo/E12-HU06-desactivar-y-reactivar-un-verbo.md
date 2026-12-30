@@ -27,7 +27,7 @@ incluyen.
 | ID | Requerimiento |
 |---|---|
 | R1 | El administrador puede desactivar un verbo activo y reactivar uno desactivado. |
-| R2 | Antes de desactivar un verbo, se muestran los cursos y las rondas que lo incluyen, separadas en dos grupos: las rondas ya empezadas (que lo conservan) y las que todavía no han empezado (de las que se quitará). El administrador confirma o cancela. |
+| R2 | Antes de desactivar un verbo, se muestran los cursos y las rondas que lo incluyen, separadas en dos grupos: las rondas ya empezadas (que lo conservan) y las que todavía no han empezado (de las que se quitará). Si alguna ronda se va a quedar sin verbos y tiene prácticas o pruebas, se avisa de que se borrarán. El administrador confirma o cancela. |
 | R3 | Si el verbo no está en ninguna ronda, solo se pide confirmación. |
 | R4 | Un verbo desactivado no se puede añadir a ninguna ronda, ni nueva ni ya existente, y no aparece en la consulta del catálogo del profesor (E12-HU08). |
 | R5 | Las rondas ya empezadas (activas o pasadas) que incluyen el verbo no cambian: se sigue practicando, entra en la prueba de las rondas activas y se ve en el historial. |
@@ -100,6 +100,12 @@ incluyen.
 - **Cuando** el profesor retrasa el inicio de la ronda a un día posterior a hoy
 - **Entonces** el verbo deja de estar en la lista de verbos de esa ronda
 
+### CA10: Aviso del borrado de prácticas y pruebas
+
+- **Dado** una ronda no empezada con prácticas y pruebas, cuyo único verbo voy a desactivar
+- **Cuando** pido desactivarlo
+- **Entonces** se me avisa de que la ronda se quedará sin verbos y se borrarán sus prácticas y pruebas, y se me pide confirmación
+
 ## Fuera de alcance
 
 - Qué pasa con una ronda que todavía no ha empezado y se queda sin verbos al desactivar los suyos (E04).
@@ -125,3 +131,4 @@ incluyen.
 | 2026-12-21 | Movida de E02-HU06 a E12-HU06: la consulta y la edición del catálogo se aplazan a después de E09 ([ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Los verbos desactivados se quitan también de las rondas que vuelven a no empezadas (R6, CA9) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Añadida la excepción de la ronda que se queda sin verbos (RN3) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Añadido el aviso al administrador del borrado de prácticas y pruebas (R2, CA10) | Enric Miralles (redacción asistida por IA) |

@@ -214,6 +214,7 @@ propia historia (E04-HU05), aunque se hace en la misma pantalla.
 
 ## Decisiones relacionadas
 
+- [ADR-N-0027: Rondas: edición, borrado, verbos desactivados y rondas sin verbos](../../adr-negocio.md#adr-n-0027-rondas-edición-borrado-verbos-desactivados-y-rondas-sin-verbos)
 
 ## Dudas abiertas
 
