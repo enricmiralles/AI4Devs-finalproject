@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E05 — Corrección y puntuación](epica.md) |
-| Estado | Validada |
+| Estado | Implementada |
 | Prioridad | Media (prioridad 2 del plazo) |
 | Perfil | Alumno |
 | Validada por | Enric Miralles |
@@ -236,3 +236,4 @@ Procede de E05-HU06 (CA9).
 | 2026-12-30 | Validada | Enric Miralles |
 | 2026-12-30 | Las confusiones entre *c*, *ç*, *s* y *ss*, y entre *ñ*, *ny* y *n*, son un error leve (R1, R13, CA18 a CA21). Cambio validado | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Recibe de E05-HU06 el R6 y los criterios CA8 y CA9 (R13, CA19 y CA22), [ADR-N-0032](../../adr-negocio.md#adr-n-0032-las-grafías-que-se-confunden-por-su-sonido-son-un-error-leve). Validada | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Implementada | Enric Miralles |
