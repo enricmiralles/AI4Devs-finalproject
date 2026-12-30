@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E05 — Corrección y puntuación](epica.md) |
-| Estado | Validada |
+| Estado | Implementada |
 | Prioridad | Media (prioridad 2 del plazo) |
 | Perfil | Alumno |
 | Validada por | Enric Miralles |
@@ -127,3 +127,4 @@ del plazo: si no cabe, una respuesta con un acento mal puesto vale 0.
 | 2026-12-30 | R6, CA8 y CA9 («ñ» y «ç») se mueven a E05-HU05 (R13, CA19 y CA22), [ADR-N-0032](../../adr-negocio.md#adr-n-0032-las-grafías-que-se-confunden-por-su-sonido-son-un-error-leve) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Alcance precisado: los acentos solo cambian la corrección de palabras y traducciones | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Validada | Enric Miralles |
+| 2026-12-30 | Implementada | Enric Miralles |
