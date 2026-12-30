@@ -214,7 +214,7 @@ propia historia (E04-HU05), aunque se hace en la misma pantalla.
 
 ## Decisiones relacionadas
 
-- [ADR-N-0027: Rondas: edición, borrado, verbos desactivados y rondas sin verbos](../../adr-negocio.md#adr-n-0027-rondas-edición-borrado-verbos-desactivados-y-rondas-sin-verbos)
+- [ADR-N-0028: Rondas: edición, borrado con actividad, verbos desactivados y rondas sin verbos](../../adr-negocio.md#adr-n-0028-rondas-edición-borrado-con-actividad-verbos-desactivados-y-rondas-sin-verbos)
 
 ## Dudas abiertas
 
@@ -234,3 +234,4 @@ propia historia (E04-HU05), aunque se hace en la misma pantalla.
 | 2026-12-30 | Precisado el alcance del nuevo máximo (RN2); añadidos el efecto de volver a no empezada (RN7, RN8, CA13, CA14) y los casos límite (CA8, CA12 a CA23) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Añadidos el aviso al quitarse verbos desactivados, el borrado si la ronda se queda sin verbos, la pantalla común y el guardado desde dos pestañas (R6 a R8, RN9, RN10, CA14, CA24 a CA26) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Historia validada | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Enlace actualizado a ADR-N-0028, que sustituye a ADR-N-0027, sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |

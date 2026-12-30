@@ -98,7 +98,7 @@ profesor le añade al menos un verbo, la ronda funciona con normalidad.
 
 ## Decisiones relacionadas
 
-- [ADR-N-0027: Rondas: edición, borrado, verbos desactivados y rondas sin verbos](../../adr-negocio.md#adr-n-0027-rondas-edición-borrado-verbos-desactivados-y-rondas-sin-verbos)
+- [ADR-N-0028: Rondas: edición, borrado con actividad, verbos desactivados y rondas sin verbos](../../adr-negocio.md#adr-n-0028-rondas-edición-borrado-con-actividad-verbos-desactivados-y-rondas-sin-verbos)
 - [ADR-N-0014: Catálogo precargado y ciclo de vida de sus verbos](../../adr-negocio.md#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos)
 
 ## Dudas abiertas
@@ -115,3 +115,4 @@ profesor le añade al menos un verbo, la ronda funciona con normalidad.
 | 2026-12-21 | Movida de E04-HU07 a E12-HU09: la consulta y la edición del catálogo se aplazan a después de E09 ([ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Contemplada la ronda que vuelve a no empezada (RN1, RN4) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Una ronda que se queda sin verbos pierde sus prácticas y pruebas (R4, RN5, CA8) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Enlace actualizado a ADR-N-0028, que sustituye a ADR-N-0027, sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |

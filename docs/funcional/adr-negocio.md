@@ -30,7 +30,8 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-N-0023](#adr-n-0023-seguimiento-e-historial-vistas-del-alumno-y-del-profesor) | Seguimiento e historial: vistas del alumno y del profesor | 2026-12-10 | Aceptada |
 | [ADR-N-0025](#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado) | El mantenimiento del catálogo se aplaza: primera fase con un catálogo fijo precargado | 2026-12-21 | Aceptada |
 | [ADR-N-0026](#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas) | La gestión de cursos se aplaza: primera fase con un curso de pruebas | 2026-12-21 | Aceptada |
-| [ADR-N-0027](#adr-n-0027-rondas-edición-borrado-verbos-desactivados-y-rondas-sin-verbos) | Rondas: edición, borrado, verbos desactivados y rondas sin verbos | 2026-12-30 | Aceptada |
+| [ADR-N-0027](#adr-n-0027-rondas-edición-borrado-verbos-desactivados-y-rondas-sin-verbos) | Rondas: edición, borrado, verbos desactivados y rondas sin verbos | 2026-12-30 | Sustituida por ADR-N-0028 |
+| [ADR-N-0028](#adr-n-0028-rondas-edición-borrado-con-actividad-verbos-desactivados-y-rondas-sin-verbos) | Rondas: edición, borrado con actividad, verbos desactivados y rondas sin verbos | 2026-12-30 | Aceptada |
 
 ## Decisiones
 
@@ -1120,7 +1121,7 @@ semanas para las épicas de prioridad 1.
 
 ## ADR-N-0027: Rondas: edición, borrado, verbos desactivados y rondas sin verbos
 
-- **Estado:** Aceptada
+- **Estado:** Sustituida por ADR-N-0028
 - **Fecha:** 2026-12-30
 - **Decisores:** Responsable de producto (Enric Miralles)
 
@@ -1169,6 +1170,61 @@ el resto de ADR-N-0018:
 - Sustituye a: ADR-N-0018
 - Ámbito: PRD, 4.1 (rondas); E04 (E04-HU04, E04-HU05); E06 (E06-HU03); E12 (E12-HU06, E12-HU09)
 - Relacionadas: ADR-N-0014, ADR-N-0017
+
+## ADR-N-0028: Rondas: edición, borrado con actividad, verbos desactivados y rondas sin verbos
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-30
+- **Decisores:** Responsable de producto (Enric Miralles)
+
+### Contexto y planteamiento del problema
+
+ADR-N-0027 solo permitía borrar una ronda sin prácticas ni pruebas, y un curso que había tenido rondas no se podía
+borrar. El profesor debe poder borrar una ronda aunque tenga actividad.
+
+### Opciones consideradas
+
+1. Borrar solo las rondas sin actividad; las demás se bloquean cambiando sus fechas.
+2. Borrar cualquier ronda, advirtiendo antes de lo que se pierde y de que se puede bloquear cambiando sus fechas.
+
+### Resultado de la decisión
+
+Opción elegida: «borrar cualquier ronda con advertencia», porque el profesor debe poder borrarla aunque tenga actividad.
+Se mantiene el resto de ADR-N-0027:
+
+- **Datos de la ronda.** Nombre libre, único en el curso; fechas de día completo, inicio y fin incluidos, con el fin no
+  anterior al inicio; varias rondas pueden solaparse y no hay duración mínima ni máxima. El máximo de verbos de la
+  prueba es opcional (sin él, entran todos). El profesor no puede guardar una ronda sin verbos.
+- **Cambios.** El nombre, las fechas y el máximo se cambian siempre, sin perder nada salvo en el caso de una ronda que
+  se queda sin verbos. Cambiar los verbos (añadir o quitar) de una ronda con pruebas borra todas sus pruebas, con aviso
+  de cuántas y de cuántos alumnos, y solo si el profesor confirma; las prácticas se conservan. Sin pruebas, se cambian
+  sin aviso.
+- **Verbos desactivados.** Si una ronda vuelve a no empezada, se le quitan, avisando antes al profesor, que debe
+  confirmar.
+- **Borrado.** Se puede borrar cualquier ronda, junto con sus prácticas y pruebas. Si tiene actividad, antes se advierte
+  de cuántas se van a borrar y de que se puede bloquear cambiando sus fechas. Un curso cuyas rondas se han borrado
+  todas se puede borrar si cumple las demás condiciones.
+- **Rondas sin verbos.** Una ronda no empezada que se queda sin verbos se conserva, marcada como sin verbos, y pierde
+  sus prácticas y pruebas; no admite práctica ni prueba hasta que se le añada alguno. Si la causa es una desactivación,
+  no se avisa al profesor, pero sí al administrador de que se borrarán.
+- **Ayudas.** El profesor puede partir de los verbos y del máximo de otra ronda del curso (no de sus fechas), ver qué
+  verbos son nuevos en cada ronda (los que no están en ninguna ronda anterior, la que empieza antes) y buscar en el
+  catálogo sin distinguir acentos.
+- **Alumno.** Ve las rondas ya empezadas de su curso activo y sus verbos, no las no empezadas ni las sin verbos.
+
+#### Consecuencias de la decisión
+
+- Bueno, porque el profesor puede quitar cualquier ronda.
+- Bueno, porque retrasar una fecha no hace perder las pruebas mientras la ronda conserve algún verbo.
+- Malo, porque las prácticas y pruebas de una ronda borrada o que se queda sin verbos no se pueden recuperar.
+- Malo, porque una ronda con el inicio retrasado puede tener notas hechas con una lista de verbos distinta de la actual.
+
+### Más información
+
+- Sustituye a: ADR-N-0027
+- Ámbito: PRD, 4.1 (cursos y rondas); E04 (E04-HU04 a E04-HU06); E06 (E06-HU03); E12 (E12-HU06, E12-HU09); E13 (E13-HU10)
+- Relacionadas: ADR-N-0014, ADR-N-0017 (cambia su regla de que un curso que ha tenido rondas no se puede borrar; el resto
+  sigue vigente)
 
 ## ADR-N-nnnn: <Título breve de la decisión>
 

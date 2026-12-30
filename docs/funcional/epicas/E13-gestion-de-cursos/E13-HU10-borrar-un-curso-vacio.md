@@ -15,16 +15,16 @@ en mi lista.
 
 ## Descripción
 
-Un curso que nunca ha tenido alumnos ni rondas no contiene nada que conservar, así que se puede borrar. Un curso que
+Un curso que nunca ha tenido alumnos y no tiene rondas no contiene nada que conservar, así que se puede borrar. Un curso que
 ya se ha usado no se borra: se finaliza (E13-HU08), para no perder lo que hicieron sus alumnos.
 
 ## Requerimientos
 
 | ID | Requerimiento |
 |---|---|
-| R1 | El profesor borra un curso suyo que nunca ha tenido alumnos (ni actuales ni dados de baja) ni rondas, tras confirmarlo. |
+| R1 | El profesor borra un curso suyo que nunca ha tenido alumnos (ni actuales ni dados de baja) y no tiene rondas, tras confirmarlo. Las rondas que haya tenido y se hayan borrado (E04-HU06) no cuentan. |
 | R2 | El curso desaparece de su lista y su nombre queda libre para otro curso. |
-| R3 | Si el curso ha tenido alumnos o rondas, no se ofrece borrarlo. |
+| R3 | Si el curso ha tenido alumnos o tiene rondas, no se ofrece borrarlo. |
 
 ## Reglas de negocio
 
@@ -37,7 +37,7 @@ ya se ha usado no se borra: se finaliza (E13-HU08), para no perder lo que hicier
 
 ### CA1: Borrar un curso sin uso
 
-- **Dado** un curso mío sin alumnos ni rondas
+- **Dado** un curso mío que nunca ha tenido alumnos y no tiene rondas
 - **Cuando** lo borro y confirmo
 - **Entonces** el curso desaparece de mi lista
 
@@ -59,9 +59,15 @@ ya se ha usado no se borra: se finaliza (E13-HU08), para no perder lo que hicier
 - **Cuando** cancelo
 - **Entonces** el curso sigue en mi lista
 
+### CA5: Curso con las rondas borradas
+
+- **Dado** un curso mío que nunca ha tenido alumnos y cuyas rondas he borrado todas
+- **Cuando** busco la opción de borrarlo
+- **Entonces** la tengo disponible
+
 ## Fuera de alcance
 
-- Borrar un curso con alumnos o rondas, o borrar sus rondas para poder borrarlo (E04).
+- Borrar un curso que ha tenido alumnos o que tiene rondas.
 
 ## Decisiones relacionadas
 
@@ -71,7 +77,7 @@ ya se ha usado no se borra: se finaliza (E13-HU08), para no perder lo que hicier
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| ¿Se puede borrar un curso? | Responsable de producto | Solo si nunca ha tenido alumnos ni rondas (R1, R3). |
+| ¿Se puede borrar un curso? | Responsable de producto | Solo si nunca ha tenido alumnos y no tiene rondas (R1, R3). |
 
 ## Historial
 
@@ -79,3 +85,4 @@ ya se ha usado no se borra: se finaliza (E13-HU08), para no perder lo que hicier
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Movida de E03-HU10 a E13-HU10: la gestión de cursos se aplaza a después de E12 ([ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas)). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Las rondas borradas no impiden borrar el curso (R1, R3, CA5) | Enric Miralles (redacción asistida por IA) |

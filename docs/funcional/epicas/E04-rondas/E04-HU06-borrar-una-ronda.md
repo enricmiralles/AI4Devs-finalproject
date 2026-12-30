@@ -36,7 +36,6 @@ cambiando sus fechas (E04-HU04). Si aun así confirma, se borran la ronda, sus p
 |---|---|
 | RN1 | Una ronda borrada, con sus prácticas y pruebas, no se puede recuperar. |
 | RN2 | Borrar una ronda cambia qué verbos son nuevos en las demás (E04-HU03, RN5). No se borra nada de las otras rondas. |
-| RN3 | Un curso que ha tenido alguna ronda, aunque se haya borrado, no se puede borrar (E13-HU10). |
 | RN4 | En un curso finalizado no se pueden borrar sus rondas (E13-HU08), ni en los cursos de otros profesores. |
 | RN5 | Al confirmar se borran todas las prácticas y pruebas que haya en ese momento, también las hechas después de mostrarse la advertencia, sin volver a avisar. |
 | RN6 | Una prueba o una práctica que un alumno tenga a medias en una ronda borrada no se puede enviar ni se guarda. |
@@ -80,11 +79,11 @@ cambiando sus fechas (E04-HU04). Si aun así confirma, se borran la ronda, sus p
 - **Cuando** creo otra ronda llamada «Semana 4» en el mismo curso
 - **Entonces** se crea sin problema
 
-### CA7: El curso ya no se puede borrar
+### CA7: El curso se puede borrar
 
-- **Dado** un curso sin alumnos con una ronda que acabo de borrar
-- **Cuando** busco la opción de borrar el curso
-- **Entonces** no la tengo disponible, porque ha tenido rondas
+- **Dado** un curso mío sin alumnos, ni actuales ni dados de baja, con una sola ronda
+- **Cuando** borro la ronda y busco la opción de borrar el curso
+- **Entonces** la tengo disponible
 
 ### CA8: Ronda de otro profesor
 
@@ -124,6 +123,7 @@ cambiando sus fechas (E04-HU04). Si aun así confirma, se borran la ronda, sus p
 
 ## Decisiones relacionadas
 
+- [ADR-N-0028: Rondas: edición, borrado con actividad, verbos desactivados y rondas sin verbos](../../adr-negocio.md#adr-n-0028-rondas-edición-borrado-con-actividad-verbos-desactivados-y-rondas-sin-verbos)
 - [ADR-N-0017: Pertenencia a las clases y gestión de los alumnos por el profesor](../../adr-negocio.md#adr-n-0017-pertenencia-a-las-clases-y-gestión-de-los-alumnos-por-el-profesor)
 
 ## Dudas abiertas
@@ -141,3 +141,4 @@ cambiando sus fechas (E04-HU04). Si aun así confirma, se borran la ronda, sus p
 | 2026-12-30 | Añadido el control de acceso a rondas ajenas (CA8) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Añadido el rechazo del borrado que la pantalla no ofrece (CA9, CA10) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Se puede borrar una ronda con actividad, con advertencia previa; la historia pasa a llamarse «Borrar una ronda» | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Un curso cuyas rondas se borran se puede borrar: se quita RN3 y cambia CA7 | Enric Miralles (redacción asistida por IA) |

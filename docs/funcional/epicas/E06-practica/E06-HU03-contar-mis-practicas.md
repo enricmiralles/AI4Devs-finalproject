@@ -110,7 +110,7 @@ seguimiento y el historial (E08); hasta entonces, en el piloto, se consulta dire
 
 ## Decisiones relacionadas
 
-- [ADR-N-0027: Rondas: edición, borrado, verbos desactivados y rondas sin verbos](../../adr-negocio.md#adr-n-0027-rondas-edición-borrado-verbos-desactivados-y-rondas-sin-verbos)
+- [ADR-N-0028: Rondas: edición, borrado con actividad, verbos desactivados y rondas sin verbos](../../adr-negocio.md#adr-n-0028-rondas-edición-borrado-con-actividad-verbos-desactivados-y-rondas-sin-verbos)
 - [ADR-N-0020: Práctica seguida: la plataforma propone los verbos y el alumno elige la pista](../../adr-negocio.md#adr-n-0020-práctica-seguida-la-plataforma-propone-los-verbos-y-el-alumno-elige-la-pista)
 
 ## Dudas abiertas
@@ -130,3 +130,4 @@ seguimiento y el historial (E08); hasta entonces, en el piloto, se consulta dire
 | 2026-12-30 | Añadida la excepción de la ronda que se queda sin verbos (RN4) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Enlace actualizado a ADR-N-0027, que sustituye a ADR-N-0018, sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Una ronda con prácticas se puede borrar, y sus prácticas se borran con ella (RN6) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Enlace actualizado a ADR-N-0028, que sustituye a ADR-N-0027, sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
