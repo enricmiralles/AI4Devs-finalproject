@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | Borrador |
+| Estado | Completada |
 | Prioridad | Alta (núcleo); la tolerancia a errores de escritura, según el plazo |
 | Responsable de negocio | Enric Miralles |
 | Última actualización | 2026-12-30 |
