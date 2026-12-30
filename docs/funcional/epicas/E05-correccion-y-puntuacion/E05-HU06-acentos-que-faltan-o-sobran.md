@@ -99,6 +99,7 @@ del plazo: si no cabe, una respuesta con un acento mal puesto vale 0.
 
 - Las búsquedas de la plataforma, que no distinguen los acentos (ADR-N-0016).
 - Otros errores leves de escritura (E05-HU05).
+- Cualquier cambio que no sea la corrección de las palabras de las formas y de las traducciones.
 
 ## Decisiones relacionadas
 
@@ -124,3 +125,4 @@ del plazo: si no cabe, una respuesta con un acento mal puesto vale 0.
 | 2026-12-30 | Casos límite: «ñ» y «ç» se tratan como un error de acento (R6, CA8, CA9) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | La corrección ya no devuelve mensajes que expliquen el resultado (R3 eliminado, R6 y criterios de aceptación) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | R6, CA8 y CA9 («ñ» y «ç») se mueven a E05-HU05 (R13, CA19 y CA22), [ADR-N-0032](../../adr-negocio.md#adr-n-0032-las-grafías-que-se-confunden-por-su-sonido-son-un-error-leve) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Alcance precisado: los acentos solo cambian la corrección de palabras y traducciones | Enric Miralles (redacción asistida por IA) |
