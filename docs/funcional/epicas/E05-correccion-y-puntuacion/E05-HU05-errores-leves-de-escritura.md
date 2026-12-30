@@ -3,10 +3,10 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E05 — Corrección y puntuación](epica.md) |
-| Estado | Pendiente de validar |
+| Estado | Validada |
 | Prioridad | Media (prioridad 2 del plazo) |
 | Perfil | Alumno |
-| Validada por | — |
+| Validada por | Enric Miralles |
 
 ## Historia
 
@@ -197,3 +197,4 @@ respuestas valen 0.
 | 2026-12-30 | Casos límite: signos y espacios de la traducción, respuestas de una letra, empates entre traducciones y avisos combinados (R8 a R11, CA11 a CA15) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | La corrección ya no devuelve mensajes que expliquen el resultado (R4, R11 eliminado, RN5 y criterios de aceptación) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Las letras que se confunden por su forma son un error leve (R1, R12, CA16 y CA17), [ADR-N-0031](../../adr-negocio.md#adr-n-0031-las-letras-que-se-confunden-por-su-forma-son-un-error-leve) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Validada | Enric Miralles |
