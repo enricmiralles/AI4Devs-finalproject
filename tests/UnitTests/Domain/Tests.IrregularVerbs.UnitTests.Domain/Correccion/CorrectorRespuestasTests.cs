@@ -37,7 +37,6 @@ namespace Tests.IrregularVerbs.UnitTests.Domain.Correccion
         [Theory]
         [InlineData("goed")]
         [InlineData("wént")]
-        [InlineData("went goed")]
         public void CA3_CA8_respuesta_incorrecta(string respuesta) => Comprobar(
             CorrectorRespuestas.CorregirForma(Go(), CampoVerbo.PasadoSimple, respuesta), ResultadoRespuesta.Incorrecta, 0m, "went");
 
@@ -59,19 +58,76 @@ namespace Tests.IrregularVerbs.UnitTests.Domain.Correccion
             CorrectorRespuestas.CorregirForma(Crear("cut", "cut", "cut"), CampoVerbo.Participio, "cut"),
             ResultadoRespuesta.Correcta, 1m, "cut");
 
-        [Theory]
-        [InlineData(CombinacionPalabras.Ambas)]
-        [InlineData(CombinacionPalabras.Alternativas)]
-        public void Una_forma_pedida_de_dos_palabras_no_se_admite(CombinacionPalabras combinacion)
-        {
-            Verbo verbo = Crear(
-                new FormaVerbo(CampoVerbo.Infinitivo, "be"),
-                new FormaVerbo(CampoVerbo.PasadoSimple, "was", "were", combinacion),
-                new FormaVerbo(CampoVerbo.Participio, "been"));
+        private static Verbo Be() => Crear(
+            new FormaVerbo(CampoVerbo.Infinitivo, "be"),
+            new FormaVerbo(CampoVerbo.PasadoSimple, "was", "were", CombinacionPalabras.Ambas),
+            new FormaVerbo(CampoVerbo.Participio, "been"));
 
-            Assert.Throws<NotSupportedException>(
-                () => CorrectorRespuestas.CorregirForma(verbo, CampoVerbo.PasadoSimple, "was"));
+        private static Verbo Learn() => Crear(
+            new FormaVerbo(CampoVerbo.Infinitivo, "learn"),
+            new FormaVerbo(CampoVerbo.PasadoSimple, "learnt", "learned", CombinacionPalabras.Alternativas),
+            new FormaVerbo(CampoVerbo.Participio, "learnt", "learned", CombinacionPalabras.Alternativas));
+
+        private static void ComprobarPasado(
+            Verbo verbo, string respuesta, ResultadoRespuesta resultado, int numerador, int denominador)
+        {
+            CorreccionForma correccion = CorrectorRespuestas.CorregirForma(verbo, CampoVerbo.PasadoSimple, respuesta);
+
+            Assert.Equal(resultado, correccion.Resultado);
+            Assert.Equal((decimal)numerador / denominador, correccion.Puntos);
+            Assert.Same(verbo.PasadoSimple, correccion.RespuestaCorrecta);
         }
+
+        // E05-HU02: CA1, CA2, CA6, CA7 y los ejemplos de RN4 con dos palabras obligatorias.
+        [Theory]
+        [InlineData("was were", ResultadoRespuesta.Correcta, 1, 1)]
+        [InlineData("were, was", ResultadoRespuesta.Correcta, 1, 1)]
+        [InlineData("was", ResultadoRespuesta.Parcial, 1, 2)]
+        [InlineData("was was", ResultadoRespuesta.Parcial, 1, 2)]
+        [InlineData("was were been", ResultadoRespuesta.Parcial, 2, 3)]
+        [InlineData("been", ResultadoRespuesta.Incorrecta, 0, 1)]
+        public void HU02_dos_palabras_obligatorias(
+            string respuesta, ResultadoRespuesta resultado, int numerador, int denominador) =>
+            ComprobarPasado(Be(), respuesta, resultado, numerador, denominador);
+
+        // E05-HU02: CA3, CA4, CA9 (sin los errores leves), CA10 y los ejemplos de RN4 con dos alternativas.
+        [Theory]
+        [InlineData("learned", ResultadoRespuesta.Correcta, 1, 1)]
+        [InlineData("learnt / learned", ResultadoRespuesta.Correcta, 1, 1)]
+        [InlineData("learnt o learned", ResultadoRespuesta.Correcta, 1, 1)]
+        [InlineData("learnt or learned", ResultadoRespuesta.Correcta, 1, 1)]
+        [InlineData("learnt went", ResultadoRespuesta.Parcial, 1, 2)]
+        [InlineData("learnt learnd", ResultadoRespuesta.Parcial, 1, 2)]
+        [InlineData("learnt learnt", ResultadoRespuesta.Parcial, 1, 2)]
+        [InlineData("learnt learned went", ResultadoRespuesta.Parcial, 2, 3)]
+        public void HU02_dos_alternativas(string respuesta, ResultadoRespuesta resultado, int numerador, int denominador) =>
+            ComprobarPasado(Learn(), respuesta, resultado, numerador, denominador);
+
+        // E05-HU02: CA5 y los ejemplos de RN4 con una palabra.
+        [Theory]
+        [InlineData("went goed", 2)]
+        [InlineData("went gone goed", 3)]
+        public void HU02_las_palabras_de_mas_restan(string respuesta, int escritas) =>
+            ComprobarPasado(Go(), respuesta, ResultadoRespuesta.Parcial, 1, escritas);
+
+        // E05-HU02: R1, RN3 y CA8.
+        [Theory]
+        [InlineData("was/were")]
+        [InlineData("was,were")]
+        [InlineData("were / was.")]
+        [InlineData("was o were")]
+        [InlineData("was OR were")]
+        [InlineData("was y were")]
+        [InlineData("was i were")]
+        [InlineData("was And were")]
+        public void HU02_los_separadores_no_cuentan_como_palabras(string respuesta) =>
+            ComprobarPasado(Be(), respuesta, ResultadoRespuesta.Correcta, 1, 1);
+
+        [Theory]
+        [InlineData("/")]
+        [InlineData("y")]
+        public void HU02_solo_separadores_es_sin_responder(string respuesta) =>
+            ComprobarPasado(Be(), respuesta, ResultadoRespuesta.SinResponder, 0, 1);
 
         [Fact]
         public void La_traduccion_no_se_corrige_como_una_forma() => Assert.Throws<ArgumentOutOfRangeException>(
