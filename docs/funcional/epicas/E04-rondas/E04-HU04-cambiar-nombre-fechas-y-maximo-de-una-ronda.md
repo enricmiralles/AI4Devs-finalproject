@@ -16,9 +16,10 @@ corregir un error o ajustar el calendario sin perder lo que mis alumnos ya han h
 ## Descripción
 
 El profesor puede cambiar estos tres datos de una ronda en cualquier momento, también cuando ya tiene prácticas o
-pruebas, y también si la ronda es pasada (por ejemplo, para alargarla un día). Como no cambia los verbos, no se borra
-nada ni se avisa de pérdidas: los resultados ya guardados se conservan. Cambiar los verbos tiene su propia historia
-(E04-HU05).
+pruebas, y también si la ronda es pasada (por ejemplo, para alargarla un día). Los resultados ya guardados se
+conservan. La excepción es retrasar el inicio de una ronda ya empezada que conserva verbos desactivados: se le quitan,
+con aviso y confirmación, y, si se queda sin ninguno, se borran sus prácticas y pruebas. Cambiar los verbos tiene su
+propia historia (E04-HU05), aunque se hace en la misma pantalla.
 
 ## Requerimientos
 
@@ -27,21 +28,26 @@ nada ni se avisa de pérdidas: los resultados ya guardados se conservan. Cambiar
 | R1 | El profesor cambia el nombre, la fecha de inicio, la fecha de fin y el máximo de verbos de la prueba de una ronda de un curso suyo activo. |
 | R2 | Puede quitar el máximo, de modo que la prueba incluya todos los verbos. |
 | R3 | Se aplican las mismas validaciones que al crear la ronda (E04-HU01): nombre único en el curso, fin no anterior al inicio, máximo entero de 1 o más. |
-| R4 | Al cambiar solo el nombre, las fechas o el máximo, no se muestra ningún aviso de pérdida de datos y no se borra ninguna práctica ni prueba. |
+| R4 | Al cambiar solo el nombre, las fechas o el máximo, no se muestra ningún aviso de pérdida de datos y no se borra ninguna práctica ni prueba, salvo en el caso de R6 y R7. |
 | R5 | La situación de la ronda (no empezada, activa, pasada) se recalcula con las fechas nuevas. |
+| R6 | Si el nuevo inicio hace que una ronda ya empezada pase a no empezada y conserva verbos desactivados, antes de guardar se avisa de qué verbos se le quitarán. Debe confirmar para que se guarde. |
+| R7 | Si con ello la ronda se queda sin verbos, el aviso indica además que se borrarán sus prácticas y pruebas. |
+| R8 | Estos datos y los verbos (E04-HU05) se editan en la misma pantalla. Si el profesor cancela un aviso, no se guarda ningún cambio. |
 
 ## Reglas de negocio
 
 | ID | Regla |
 |---|---|
-| RN1 | Las prácticas y pruebas ya hechas se conservan siempre al cambiar el nombre, las fechas o el máximo. |
+| RN1 | Las prácticas y pruebas ya hechas se conservan al cambiar el nombre, las fechas o el máximo, también si con las fechas se quitan verbos desactivados y la ronda conserva alguno. Solo se borran si se queda sin verbos (RN9). |
 | RN2 | El nuevo máximo solo afecta a las pruebas que se empiecen después del cambio: una prueba empezada antes mantiene sus verbos aunque se envíe después, y la nota de las pruebas ya hechas no cambia. |
 | RN3 | Si se alargan las fechas de una ronda pasada y vuelve a estar activa, admite pruebas de nuevo, salvo que su curso esté finalizado. |
 | RN4 | En un curso finalizado no se puede cambiar ninguna ronda (E13-HU08), ni en los cursos de otros profesores. |
 | RN5 | Cambiar las fechas de una ronda puede cambiar qué verbos son nuevos en las demás (E04-HU03, RN5). No se borra nada por ello. |
 | RN6 | No se avisa a los alumnos de los cambios. |
-| RN7 | Si al cambiar el inicio la ronda pasa a no empezada, los alumnos dejan de verla, con sus notas, también en el historial. No se borra nada. |
+| RN7 | Si al cambiar el inicio la ronda pasa a no empezada, los alumnos dejan de verla, con sus notas, también en el historial. |
 | RN8 | Si una ronda ya empezada pasa a no empezada, se le quitan los verbos desactivados que conservaba (E12-HU06). No vuelven aunque después se cambien otra vez las fechas. |
+| RN9 | Una ronda que se queda sin verbos (E12-HU09) pierde sus prácticas y pruebas, y no se pueden recuperar. |
+| RN10 | Si se guarda dos veces desde dos pestañas, el segundo guardado sustituye al primero sin avisar de que la ronda había cambiado, aunque con ello se borren pruebas enviadas entre los dos. |
 
 ## Criterios de aceptación
 
@@ -125,9 +131,9 @@ nada ni se avisa de pérdidas: los resultados ya guardados se conservan. Cambiar
 
 ### CA14: Verbo desactivado en una ronda que pasa a no empezada
 
-- **Dado** una ronda activa con varios verbos, uno de ellos desactivado
-- **Cuando** retraso su inicio a un día posterior a hoy
-- **Entonces** el verbo desactivado deja de estar en la ronda
+- **Dado** una ronda activa con pruebas y varios verbos, uno de ellos desactivado
+- **Cuando** retraso su inicio a un día posterior a hoy y pido guardar
+- **Entonces** se me avisa de qué verbo se quitará y, si confirmo, deja de estar en la ronda y se conservan sus prácticas y pruebas
 
 ### CA15: Cambiar mayúsculas o acentos de su propio nombre
 
@@ -183,6 +189,24 @@ nada ni se avisa de pérdidas: los resultados ya guardados se conservan. Cambiar
 - **Cuando** cambio el inicio de «Semana 1» a una fecha posterior al de «Semana 2»
 - **Entonces** en «Semana 2» *eat* aparece como nuevo
 
+### CA24: La ronda se queda sin verbos
+
+- **Dado** una ronda activa con prácticas y pruebas cuyos verbos están todos desactivados
+- **Cuando** retraso su inicio a un día posterior a hoy y confirmo el aviso, que me indica que se borrarán sus prácticas y pruebas
+- **Entonces** la ronda queda sin verbos y sin prácticas ni pruebas
+
+### CA25: Cancelar el aviso
+
+- **Dado** una ronda activa con un verbo desactivado, en la que he cambiado el nombre y retrasado el inicio
+- **Cuando** cancelo el aviso
+- **Entonces** no se guarda ningún cambio
+
+### CA26: Guardar desde dos pestañas
+
+- **Dado** la misma ronda abierta en dos pestañas
+- **Cuando** guardo en una y después en la otra
+- **Entonces** queda lo guardado en la segunda, sin avisarme de que la ronda había cambiado
+
 ## Fuera de alcance
 
 - Cambiar los verbos de la ronda (E04-HU05).
@@ -207,3 +231,4 @@ nada ni se avisa de pérdidas: los resultados ya guardados se conservan. Cambiar
 | 2026-12-30 | Añadido el control de acceso a rondas ajenas (CA10) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Añadido el rechazo del cambio en un curso finalizado (CA11) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Precisado el alcance del nuevo máximo (RN2); añadidos el efecto de volver a no empezada (RN7, RN8, CA13, CA14) y los casos límite (CA8, CA12 a CA23) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Añadidos el aviso al quitarse verbos desactivados, el borrado si la ronda se queda sin verbos, la pantalla común y el guardado desde dos pestañas (R6 a R8, RN9, RN10, CA14, CA24 a CA26) | Enric Miralles (redacción asistida por IA) |

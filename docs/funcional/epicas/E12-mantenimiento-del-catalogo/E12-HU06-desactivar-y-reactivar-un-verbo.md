@@ -41,7 +41,7 @@ incluyen.
 |---|---|
 | RN1 | Una ronda ha empezado cuando ha llegado su fecha de inicio, aunque ya haya terminado. |
 | RN2 | No se avisa al profesor de que se ha desactivado un verbo ni de que se ha quitado de sus rondas: lo ve en la ronda. |
-| RN3 | Desactivar y reactivar un verbo no cambia ninguna nota ni ningún resultado ya guardado. |
+| RN3 | Desactivar y reactivar un verbo no cambia ninguna nota ni ningún resultado ya guardado, salvo que una ronda no empezada se quede sin verbos: entonces se borran sus prácticas y pruebas (E12-HU09). |
 | RN4 | Solo el administrador desactiva y reactiva verbos. |
 
 ## Criterios de aceptación
@@ -124,3 +124,4 @@ incluyen.
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Movida de E02-HU06 a E12-HU06: la consulta y la edición del catálogo se aplazan a después de E09 ([ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Los verbos desactivados se quitan también de las rondas que vuelven a no empezadas (R6, CA9) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Añadida la excepción de la ronda que se queda sin verbos (RN3) | Enric Miralles (redacción asistida por IA) |

@@ -33,6 +33,7 @@ empezado porque se le ha retrasado el inicio (E04-HU04).
 | R6 | Las prácticas hechas se conservan y siguen contando en el recuento de la ronda. |
 | R7 | Solo cuenta la lista que se guarda: si queda igual que la guardada, no es un cambio (no hay aviso ni se borra nada), aunque el profesor haya quitado y vuelto a poner verbos antes de guardar. |
 | R8 | En la lista de verbos de la ronda, los verbos desactivados en el catálogo que la ronda ya conservaba (E12-HU06) se indican como tales. El profesor puede quitarlos, pero, una vez guardada la lista sin ellos, no puede volver a añadirlos. |
+| R9 | Los verbos se editan en la misma pantalla que el nombre, las fechas y el máximo (E04-HU04). Si el profesor cancela un aviso, no se guarda ningún cambio. |
 
 ## Reglas de negocio
 
@@ -47,6 +48,7 @@ empezado porque se le ha retrasado el inicio (E04-HU04).
 | RN7 | No se avisa a los alumnos. Dejan de ver las pruebas borradas en su historial y, si era su mejor nota, ya no cuenta. |
 | RN8 | Al confirmar se borran todas las pruebas que haya en ese momento, también las enviadas después de mostrarse el aviso, sin volver a avisar. |
 | RN9 | Una prueba en curso se descarta en cuanto se guarda un cambio de verbos (E07-HU03), aunque un cambio posterior deje la lista como estaba. |
+| RN10 | Si se guarda dos veces desde dos pestañas, el segundo guardado sustituye al primero sin avisar de que la ronda había cambiado, aunque con ello se borren pruebas enviadas entre los dos. |
 
 ## Criterios de aceptación
 
@@ -182,6 +184,12 @@ empezado porque se le ha retrasado el inicio (E04-HU04).
 - **Cuando** cambio sus verbos y confirmo
 - **Entonces** se borran las pruebas y se conservan las prácticas
 
+### CA23: Cancelar descarta todo
+
+- **Dado** una ronda con pruebas, en la que he cambiado el nombre y los verbos
+- **Cuando** cancelo el aviso de borrado de pruebas
+- **Entonces** no se guarda ni el nombre ni los verbos
+
 ## Fuera de alcance
 
 - Cambiar el nombre, las fechas o el máximo de la prueba (E04-HU04).
@@ -209,3 +217,4 @@ empezado porque se le ha retrasado el inicio (E04-HU04).
 | 2026-12-30 | Añadido el control de acceso a rondas ajenas (CA12) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Añadido el rechazo de los cambios que la pantalla no ofrece (CA13 a CA15) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Precisados cuándo se avisa (RN3), qué cuenta como cambio (R7, R8, CA9), qué pruebas se borran (RN8) y el descarte de la prueba en curso (RN9); añadidos CA16 a CA22 | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Añadidos la pantalla común con E04-HU04 y el guardado desde dos pestañas (R9, RN10, CA23) | Enric Miralles (redacción asistida por IA) |
