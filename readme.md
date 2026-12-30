@@ -766,7 +766,7 @@ En la primera fase solo existe el curso de pruebas de la precarga, con la cuenta
 | `FechaCreacion` | `timestamptz` | | |
 
 - Relaciones: N:1 con `Usuario` (profesor), 1:N con `CursoAlumno` y con `Ronda` (ambas `Restrict`: solo se borra un curso
-  que nunca ha tenido alumnos ni rondas).
+  que nunca ha tenido alumnos y no tiene rondas).
 
 **`CursoAlumno` (`CursoAlumnos`)** — pertenencia de un alumno a un curso (N:M entre `Curso` y `Usuario`).
 
@@ -796,8 +796,8 @@ En la primera fase solo existe el curso de pruebas de la precarga, con la cuenta
 | `MaximoVerbosPrueba` | `int` | *nullable*, `CHECK (> 0)` | Sin valor, entran todos los verbos en la prueba. |
 | `VersionVerbos` | `int` | default `1` | Sube cada vez que cambia la lista de verbos; una prueba en curso con otra versión no se puede enviar. |
 
-- Relaciones: N:1 con `Curso`; N:M con `Verbo` (`RondaVerbo`); 1:N con `Practica` y `Prueba` (`Restrict`: solo se borra
-  una ronda sin prácticas ni pruebas).
+- Relaciones: N:1 con `Curso`; N:M con `Verbo` (`RondaVerbo`); 1:N con `Practica` y `Prueba` (`Restrict`: al borrar
+  una ronda, la aplicación borra antes sus prácticas y pruebas).
 - Datos calculados, no guardados: si está activa, pasada o sin empezar (fechas frente a hoy), si está sin verbos (ninguna
   fila en `RondaVerbo`) y qué verbos son nuevos (los que no estaban en ninguna ronda anterior del curso, por
   `FechaInicio`).
@@ -969,7 +969,7 @@ Propuesta esquemática de la API que necesitan las épicas, agrupada por entidad
 | | `/api/cursos/{id}` | GET — Prof, Adm, Alum (solo sus cursos) | — | Datos del curso y si quien consulta es su profesor |
 | | `/api/cursos` | POST — Prof | Nombre | Id del curso creado |
 | | `/api/cursos/{id}` | PUT — Prof | Nombre | — |
-| | `/api/cursos/{id}` | DELETE — Prof | — | — (solo si nunca ha tenido alumnos ni rondas) |
+| | `/api/cursos/{id}` | DELETE — Prof | — | — (solo si nunca ha tenido alumnos y no tiene rondas) |
 | | `/api/cursos/{id}/finalizacion` | POST / DELETE — Prof | — | — (finaliza / reabre el curso) |
 | | `/api/cursos/{id}/profesor` | PUT — Adm | Id del nuevo profesor | — (pasa el curso a otro profesor) |
 | **Alumnos del curso** (`AlumnosCursoController`; E13-HU02 a HU07) — Prof | `/api/cursos/{id}/alumnos` | GET | Incluir los dados de baja | Lista de alumnos: id, nombre, apellidos, correo, situación de la cuenta, fecha de alta y baja |
@@ -980,10 +980,9 @@ Propuesta esquemática de la API que necesitan las épicas, agrupada por entidad
 | | `/api/cursos/{id}/alumnos/{alumnoId}/bloqueo` | DELETE | — | — (desbloquea la cuenta del alumno) |
 | **Rondas** (`RondasController`; E04, E12-HU09) | `/api/cursos/{id}/rondas` | GET — Prof, Alum | — | Rondas del curso: id, nombre, fechas, situación (activa, pasada, sin empezar, sin verbos), número de verbos y máximo de la prueba. Alum: solo las empezadas, con sus prácticas, pruebas y nota máxima (E08-HU02) |
 | | `/api/cursos/{id}/rondas` | POST — Prof | Nombre, fechas de inicio y fin, máximo de verbos de la prueba, ids de los verbos | Id de la ronda creada |
-| | `/api/rondas/{id}` | GET — Prof | — | Datos de la ronda, sus verbos (marcando los nuevos) y si tiene prácticas o pruebas (para el aviso al cambiar los verbos). Sirve también como punto de partida de una ronda nueva (E04-HU02), que marca los verbos desactivados para no copiarlos |
-| | `/api/rondas/{id}` | PUT — Prof | Nombre, fechas, máximo de verbos de la prueba | — |
-| | `/api/rondas/{id}/verbos` | PUT — Prof | Lista completa de ids de verbos y confirmación de borrar las pruebas | — (sube la versión de los verbos y borra las pruebas de la ronda) |
-| | `/api/rondas/{id}` | DELETE — Prof | — | — (solo sin prácticas ni pruebas) |
+| | `/api/rondas/{id}` | GET — Prof | — | Datos de la ronda, sus verbos (marcando los nuevos) número total de prácticas y pruebas (para la advertencia al borrarla) y si el curso está finalizado. Sirve también como punto de partida de una ronda nueva (E04-HU02), que marca los verbos desactivados para no copiarlos |
+| | `/api/rondas/{id}` | PUT — Prof | Nombre, fechas, máximo de verbos de la prueba, lista completa de ids de verbos y confirmación (todo en un solo guardado) | Si se ha guardado y, si no, lo que se perdería (verbos desactivados que se quitan, prácticas, pruebas y alumnos con pruebas). Al cambiar los verbos sube su versión y borra las pruebas; las prácticas solo se borran si la ronda se queda sin verbos |
+| | `/api/rondas/{id}` | DELETE — Prof | Confirmación (`?confirmado=`) | Si se ha borrado, con sus prácticas y pruebas, y, si tiene actividad y no va confirmado, lo que se perdería |
 | | `/api/rondas/{id}/tarjetas` | GET — Prof, Alum | — | Datos de la ronda (id, nombre, fechas, situación y los de la lista) y de su curso (id y nombre), y sus verbos en orden alfabético, con las tres formas, la traducción principal y la URL de la imagen (E04-HU08, E06-HU01). Alum: solo las rondas empezadas y con verbos de su curso activo |
 | **Práctica** (`PracticasController`; E06, con la corrección de E05 y E09) — Alum | `/api/rondas/{id}/practica/siguiente` | GET | Pista elegida (forma, traducción o al azar) | Verbo siguiente al último practicado (vuelve al primero tras el último): id, campo de la pista y su texto, campos a completar, URL de la imagen, posición del verbo en la ronda y total de verbos de la ronda (para «Verbo 3 de 10») |
 | | `/api/rondas/{id}/practica` | POST | Id del verbo, campo de la pista, respuestas por campo | Corrección por campo (resultado, tipo de error, respuesta correcta) y número de prácticas del alumno en la ronda. Cuenta como práctica si hay alguna forma respondida |
