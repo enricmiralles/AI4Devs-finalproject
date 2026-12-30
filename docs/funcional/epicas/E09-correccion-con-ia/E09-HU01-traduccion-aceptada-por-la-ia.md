@@ -110,7 +110,7 @@ La IA nunca cambia el resultado de una respuesta que ya es correcta o parcialmen
 
 - [ADR-N-0001: Traducción válida en cualquier idioma de la plataforma](../../adr-negocio.md#adr-n-0001-traducción-válida-en-cualquier-idioma-de-la-plataforma)
 - [ADR-N-0005: Corrección por pasos con la IA como último recurso](../../adr-negocio.md#adr-n-0005-corrección-por-pasos-con-la-ia-como-último-recurso)
-- [ADR-N-0019: Criterios de corrección: proporción de palabras, errores leves y corrección con IA](../../adr-negocio.md#adr-n-0019-criterios-de-corrección-proporción-de-palabras-errores-leves-y-corrección-con-ia)
+- [ADR-N-0029: Criterios de corrección: puntuación por palabra escrita y más errores leves](../../adr-negocio.md#adr-n-0029-criterios-de-corrección-puntuación-por-palabra-escrita-y-más-errores-leves)
 
 ## Dudas abiertas
 

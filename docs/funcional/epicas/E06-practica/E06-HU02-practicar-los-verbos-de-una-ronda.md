@@ -149,7 +149,7 @@ Cuántas prácticas se cuentan lo recoge E06-HU03, y continuar donde se dejó la
 ## Decisiones relacionadas
 
 - [ADR-N-0002: Puntuación parcial de los errores leves de escritura](../../adr-negocio.md#adr-n-0002-puntuación-parcial-de-los-errores-leves-de-escritura)
-- [ADR-N-0019: Criterios de corrección: proporción de palabras, errores leves y corrección con IA](../../adr-negocio.md#adr-n-0019-criterios-de-corrección-proporción-de-palabras-errores-leves-y-corrección-con-ia)
+- [ADR-N-0029: Criterios de corrección: puntuación por palabra escrita y más errores leves](../../adr-negocio.md#adr-n-0029-criterios-de-corrección-puntuación-por-palabra-escrita-y-más-errores-leves)
 - [ADR-N-0020: Práctica seguida: la plataforma propone los verbos y el alumno elige la pista](../../adr-negocio.md#adr-n-0020-práctica-seguida-la-plataforma-propone-los-verbos-y-el-alumno-elige-la-pista)
 
 ## Dudas abiertas

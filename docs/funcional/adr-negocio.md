@@ -23,7 +23,7 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-N-0016](#adr-n-0016-los-acentos-en-las-búsquedas-y-en-la-corrección) | Los acentos en las búsquedas y en la corrección | 2026-12-10 | Aceptada |
 | [ADR-N-0017](#adr-n-0017-pertenencia-a-las-clases-y-gestión-de-los-alumnos-por-el-profesor) | Pertenencia a las clases y gestión de los alumnos por el profesor | 2026-12-10 | Aceptada |
 | [ADR-N-0018](#adr-n-0018-rondas-edición-borrado-y-rondas-sin-verbos) | Rondas: edición, borrado y rondas sin verbos | 2026-12-10 | Sustituida por ADR-N-0027 |
-| [ADR-N-0019](#adr-n-0019-criterios-de-corrección-proporción-de-palabras-errores-leves-y-corrección-con-ia) | Criterios de corrección: proporción de palabras, errores leves y corrección con IA | 2026-12-10 | Aceptada |
+| [ADR-N-0019](#adr-n-0019-criterios-de-corrección-proporción-de-palabras-errores-leves-y-corrección-con-ia) | Criterios de corrección: proporción de palabras, errores leves y corrección con IA | 2026-12-10 | Sustituida por ADR-N-0029 |
 | [ADR-N-0020](#adr-n-0020-práctica-seguida-la-plataforma-propone-los-verbos-y-el-alumno-elige-la-pista) | Práctica seguida: la plataforma propone los verbos y el alumno elige la pista | 2026-12-10 | Aceptada |
 | [ADR-N-0021](#adr-n-0021-la-corrección-con-ia-pasa-a-una-épica-propia-e09-y-solo-actúa-sobre-lo-incorrecto) | La corrección con IA pasa a una épica propia (E09) y solo actúa sobre lo incorrecto | 2026-12-10 | Aceptada |
 | [ADR-N-0022](#adr-n-0022-la-prueba-se-responde-verbo-a-verbo-con-detalle-de-errores-al-terminar-y-se-descarta-si-no-se-envía-a-tiempo) | La prueba se responde verbo a verbo, con detalle de errores al terminar, y se descarta si no se envía a tiempo | 2026-12-10 | Aceptada |
@@ -32,6 +32,7 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-N-0026](#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas) | La gestión de cursos se aplaza: primera fase con un curso de pruebas | 2026-12-21 | Aceptada |
 | [ADR-N-0027](#adr-n-0027-rondas-edición-borrado-verbos-desactivados-y-rondas-sin-verbos) | Rondas: edición, borrado, verbos desactivados y rondas sin verbos | 2026-12-30 | Sustituida por ADR-N-0028 |
 | [ADR-N-0028](#adr-n-0028-rondas-edición-borrado-con-actividad-verbos-desactivados-y-rondas-sin-verbos) | Rondas: edición, borrado con actividad, verbos desactivados y rondas sin verbos | 2026-12-30 | Aceptada |
+| [ADR-N-0029](#adr-n-0029-criterios-de-corrección-puntuación-por-palabra-escrita-y-más-errores-leves) | Criterios de corrección: puntuación por palabra escrita y más errores leves | 2026-12-30 | Aceptada |
 
 ## Decisiones
 
@@ -726,7 +727,7 @@ rondas, y no se pierde ningún resultado sin que lo confirme.
 
 ## ADR-N-0019: Criterios de corrección: proporción de palabras, errores leves y corrección con IA
 
-- **Estado:** Aceptada
+- **Estado:** Sustituida por ADR-N-0029
 - **Fecha:** 2026-12-10
 - **Decisores:** Responsable de producto (Enric Miralles)
 
@@ -1225,6 +1226,65 @@ Se mantiene el resto de ADR-N-0027:
 - Ámbito: PRD, 4.1 (cursos y rondas); E04 (E04-HU04 a E04-HU06); E06 (E06-HU03); E12 (E12-HU06, E12-HU09); E13 (E13-HU10)
 - Relacionadas: ADR-N-0014, ADR-N-0017 (cambia su regla de que un curso que ha tenido rondas no se puede borrar; el resto
   sigue vigente)
+
+## ADR-N-0029: Criterios de corrección: puntuación por palabra escrita y más errores leves
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-30
+- **Decisores:** Responsable de producto (Enric Miralles)
+
+### Contexto y planteamiento del problema
+
+Al revisar los casos límite de E05 antes de implementarla, los criterios de ADR-N-0019 no resolvían cuánto vale una
+forma con dos alternativas cuando una está bien y la otra mal, ni qué pasa con otras diferencias leves al escribir.
+
+### Opciones consideradas
+
+Para una forma con dos alternativas, una bien escrita y la otra con un error leve:
+
+1. Puntuar cada palabra escrita (3/4 de punto).
+2. Tratar toda la forma como un error leve (1/2 punto).
+
+### Resultado de la decisión
+
+Opción elegida: «puntuar cada palabra escrita», porque si el alumno escribe de más se le puntúa según lo que ha
+escrito. Los criterios quedan así:
+
+- **Mayúsculas, espacios y signos.** No se tienen en cuenta las mayúsculas, los espacios de sobra ni la puntuación
+  final. Los distintos tipos de apóstrofo son el mismo y el punto volado se puede escribir como un punto.
+- **Otra forma del mismo verbo.** Vale 0 y se indica qué forma se ha escrito, aunque se parezca a un error leve. Si
+  coincide con varias, se indica la primera: infinitivo, pasado simple y participio.
+- **Proporción de palabras.** Una forma vale la suma de lo que valen las palabras acertadas dividido por el mayor entre
+  las palabras que pide y las que escribe el alumno. Las dos alternativas bien escritas valen 1; si escribe de más o
+  alguna está mal, se puntúa cada palabra escrita. Las palabras se separan con espacios, barras, comas, «o» u «or», en
+  cualquier orden.
+- **Traducción.** Se compara la respuesta entera: si el alumno escribe varias traducciones, vale 0.
+- **Errores leves de escritura.** Una tecla vecina (la de al lado en la misma fila o una de las dos que la tocan en la
+  fila de arriba o en la de abajo), una letra que falta, una que sobra o dos letras seguidas cambiadas de orden. En la
+  traducción también lo es un espacio, guion, apóstrofo o punto volado que falta, que sobra o cambiado. La palabra vale
+  la mitad. Se admite uno solo por palabra en las formas y uno solo en toda la traducción, y ninguno en una respuesta de
+  una sola letra.
+- **Acentos, diéresis, «ñ» y «ç».** Un acento o una diéresis que falta, que sobra o equivocado, y una «n» por «ñ» o una
+  «c» por «ç» (o al revés), son un error leve, con el mismo descuento, y cuentan como el único admitido.
+- **Nota.** Se muestra como un número entero redondeado y se guarda la nota exacta.
+- **Corrección con IA.** Acepta un sinónimo o una traducción del verbo en cualquier idioma, salvo el inglés. Se le
+  pregunta cada vez que hay que corregir, sin recordar sus decisiones. Si no responde, la traducción se corrige sin ella,
+  sin aviso. Solo se le envían el verbo y la respuesta, nunca datos del alumno.
+
+#### Consecuencias de la decisión
+
+- Bueno, porque un despiste o una falta de ortografía puntúa en parte, siempre con su aviso.
+- Bueno, porque escribir varias respuestas a la vez no sube la nota.
+- Malo, porque, al no recordar las decisiones de la IA, la misma respuesta puede corregirse distinto en dos momentos, y
+  cada corrección de una traducción dudosa tiene coste.
+- Malo, porque si la IA no responde, una traducción válida vale 0 y el alumno no sabe por qué.
+- Neutral, porque sin las prioridades 2 y 3 del plazo los errores leves, los acentos y los sinónimos valen 0.
+
+### Más información
+
+- Sustituye a: ADR-N-0019
+- Ámbito: PRD, 4.1 (corrección y puntuación); E05
+- Relacionadas: ADR-N-0001, ADR-N-0002, ADR-N-0005, ADR-N-0016
 
 ## ADR-N-nnnn: <Título breve de la decisión>
 
