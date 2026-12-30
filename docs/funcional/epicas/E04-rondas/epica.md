@@ -21,7 +21,7 @@ saber en cada momento y cómo será la prueba.
 
 ### Incluido
 
-- En cada curso, el profesor crea y edita rondas. Para cada ronda decide:
+- En cada curso, el profesor crea, edita y borra rondas. Para cada ronda decide:
   - las fechas entre las que está activa;
   - la lista completa de verbos del catálogo, que normalmente acumula los de las rondas anteriores pero no tiene por
     qué;
@@ -67,8 +67,9 @@ porque solo ocurre al desactivar verbos del catálogo ([ADR-N-0025](../../adr-ne
 Las dudas pendientes están en cada historia, en su apartado «Dudas abiertas». Las que tenía la épica se han resuelto
 así:
 
-- Una ronda con prácticas o pruebas se puede editar: el nombre, las fechas y el máximo sin aviso y sin perder nada
-  (E04-HU04); si se cambian los verbos, se borran todas las pruebas de la ronda, con aviso y confirmación, y las
+- Una ronda con prácticas o pruebas se puede editar: el nombre, las fechas y el máximo sin perder nada
+  (E04-HU04), salvo que al retrasar el inicio se quiten verbos desactivados, con aviso, y la ronda se quede sin
+  ninguno; si se cambian los verbos, se borran todas las pruebas de la ronda, con aviso y confirmación, y las
   prácticas se conservan (E04-HU05). Una ronda se puede borrar aunque tenga actividad: antes se advierte de cuántas prácticas y
   pruebas se borrarán y de que se puede bloquear cambiando sus fechas (E04-HU06).
 - Una ronda no empezada que se queda sin verbos por una desactivación se conserva, marcada como sin verbos, y no admite
