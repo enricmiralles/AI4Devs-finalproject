@@ -39,9 +39,12 @@ namespace Tests.IrregularVerbs.UnitTests.Domain.Correccion
         public void CA3_CA8_respuesta_incorrecta(string respuesta) => Comprobar(
             CorrectorRespuestas.CorregirForma(Go(), CampoVerbo.PasadoSimple, respuesta), ResultadoRespuesta.Incorrecta, 0m, "went");
 
-        [Fact]
-        public void HU06_CA6_acento_en_una_forma() => Comprobar(
-            CorrectorRespuestas.CorregirForma(Go(), CampoVerbo.PasadoSimple, "wént"), ResultadoRespuesta.Parcial, 0.5m, "went");
+        [Theory]
+        [InlineData("wént")]
+        [InlineData("wënt")]
+        [InlineData("wênt")]
+        public void HU06_CA6_acento_en_una_forma(string respuesta) => Comprobar(
+            CorrectorRespuestas.CorregirForma(Go(), CampoVerbo.PasadoSimple, respuesta), ResultadoRespuesta.Parcial, 0.5m, "went");
 
         [Theory]
         [InlineData(null)]

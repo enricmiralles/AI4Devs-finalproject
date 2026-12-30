@@ -18,7 +18,7 @@ namespace IrregularVerbs.Domain.Correccion
         private static readonly string[] ParesPorForma = ["bd", "pq", "bp", "nu"];
 
         // Vocales que solo difieren en el acento o la diéresis. La «ñ» y la «ç» no son acentos: van por el sonido.
-        private static readonly string[] Acentuadas = ["aáà", "eéè", "iíìï", "oóò", "uúùü"];
+        private static readonly string[] Acentuadas = ["aáàäâ", "eéèëê", "iíìïî", "oóòöô", "uúùüû", "yýÿ"];
 
         /// <summary>Grafías que suenan igual o casi: cambiar una por otra de su grupo es un solo error.</summary>
         public static IReadOnlyList<IReadOnlyList<string>> GrafiasPorSonido { get; } =

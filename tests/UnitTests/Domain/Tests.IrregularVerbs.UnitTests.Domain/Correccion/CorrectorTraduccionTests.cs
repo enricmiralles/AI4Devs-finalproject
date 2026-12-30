@@ -94,8 +94,14 @@ namespace Tests.IrregularVerbs.UnitTests.Domain.Correccion
         public void HU05_parecida_a_dos_traducciones_muestra_la_principal() => Comprobar(
             Crear("aprendre", "aprender"), "aprende", ResultadoRespuesta.Parcial, 0.5m, "aprendre");
 
-        [Fact]
-        public void CA9_apostrofo_del_movil() => Comprobar(
-            Crear("asseure's"), "asseure’s", ResultadoRespuesta.Correcta, 1m, "asseure's");
+        [Theory]
+        [InlineData("asseure’s")]
+        [InlineData("asseure‘s")]
+        [InlineData("asseure´s")]
+        [InlineData("asseure`s")]
+        [InlineData("asseureʼs")]
+        [InlineData("asseure′s")]
+        public void CA9_apostrofo_del_movil(string respuesta) => Comprobar(
+            Crear("asseure's"), respuesta, ResultadoRespuesta.Correcta, 1m, "asseure's");
     }
 }
