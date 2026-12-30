@@ -97,6 +97,12 @@ nada ni se avisa de pérdidas: los resultados ya guardados se conservan. Cambiar
 - **Cuando** cambio su fecha de inicio a un día posterior a hoy
 - **Entonces** la ronda pasa a no empezada, no se borra ninguna práctica ni prueba, y los alumnos no pueden practicar ni hacer pruebas hasta que llegue la fecha
 
+### CA10: Ronda de otro profesor
+
+- **Dado** una ronda de un curso de otro profesor
+- **Cuando** intento cambiar su nombre, sus fechas o su máximo, también conociendo su dirección
+- **Entonces** no veo sus datos, no se cambia nada y se me responde igual que si la ronda no existiera
+
 ## Fuera de alcance
 
 - Cambiar los verbos de la ronda (E04-HU05).
@@ -118,3 +124,4 @@ nada ni se avisa de pérdidas: los resultados ya guardados se conservan. Cambiar
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU08) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Añadido el control de acceso a rondas ajenas (CA10) | Enric Miralles (redacción asistida por IA) |

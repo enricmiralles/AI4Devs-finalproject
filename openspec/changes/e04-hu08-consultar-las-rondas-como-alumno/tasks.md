@@ -9,6 +9,7 @@
 - [ ] 2.1 `GET /api/rondas/{id}/tarjetas` y documentación de Swagger de los dos endpoints
 - [ ] 2.2 Subir `VersionCliente.Actual` y añadirla a `Version`
 - [ ] 2.3 Tests de integración del alumno y del profesor (curso finalizado preparado en la BD)
+- [ ] 2.4 Tests de integración de CA11 y CA12: otro curso, baja, sin curso, otro profesor, ronda no empezada y sin verbos
 
 ## 3. Cliente (frontend.md, localizacion.md)
 

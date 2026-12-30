@@ -113,6 +113,12 @@ ronda todavía no tiene pruebas (porque no ha empezado, o porque nadie ha hecho 
 - **Cuando** busco cambiar sus verbos
 - **Entonces** no puedo
 
+### CA12: Ronda de otro profesor
+
+- **Dado** una ronda de un curso de otro profesor, con pruebas hechas
+- **Cuando** intento ver o cambiar sus verbos, también conociendo su dirección
+- **Entonces** no veo sus verbos ni cuántas pruebas o alumnos tiene, no se cambia ni se borra nada y se me responde igual que si la ronda no existiera
+
 ## Fuera de alcance
 
 - Cambiar el nombre, las fechas o el máximo de la prueba (E04-HU04).
@@ -137,3 +143,4 @@ ronda todavía no tiene pruebas (porque no ha empezado, o porque nadie ha hecho 
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU06) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU08) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Añadido el control de acceso a rondas ajenas (CA12) | Enric Miralles (redacción asistida por IA) |

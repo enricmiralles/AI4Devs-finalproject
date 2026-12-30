@@ -64,8 +64,18 @@ El alumno SHALL ver solo las rondas de su curso (RN4).
 
 #### Scenario: CA9 Rondas de otro curso
 - **GIVEN** un alumno de un curso
-- **WHEN** consulta rondas, también si pide directamente una de otro curso o una que no ha empezado
-- **THEN** solo puede ver las empezadas de su curso
+- **WHEN** consulta rondas
+- **THEN** solo ve las de su curso
+
+#### Scenario: CA11 Abrir una ronda ajena
+- **GIVEN** una persona que no es el profesor del curso de una ronda ni alumno en activo de ese curso
+- **WHEN** intenta abrirla, también conociendo su dirección
+- **THEN** no ve sus datos ni sus verbos y se le responde igual que si la ronda no existiera
+
+#### Scenario: CA12 Abrir una ronda que todavía no puede ver
+- **GIVEN** un alumno de un curso con una ronda que no ha empezado o que está sin verbos
+- **WHEN** intenta abrirla conociendo su dirección
+- **THEN** no ve sus datos ni sus verbos y se le responde igual que si la ronda no existiera
 
 ### Requirement: Campos de resultados
 De cada ronda SHALL mostrarse los campos de número de prácticas, número de pruebas y nota máxima, sin valor (R8).

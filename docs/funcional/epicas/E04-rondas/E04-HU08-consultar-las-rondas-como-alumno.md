@@ -106,6 +106,18 @@ activo no se ven rondas desde esta consulta (R7).
 - **Cuando** la consulto
 - **Entonces** veo los campos de prácticas, pruebas y nota máxima, todavía sin valor
 
+### CA11: Abrir una ronda ajena
+
+- **Dado** una persona que no es el profesor del curso de una ronda ni alumno en activo de ese curso
+- **Cuando** intenta abrirla, también conociendo su dirección
+- **Entonces** no ve sus datos ni sus verbos y se le responde igual que si la ronda no existiera
+
+### CA12: Abrir una ronda que todavía no puede ver
+
+- **Dado** un alumno de un curso con una ronda que no ha empezado o que está sin verbos
+- **Cuando** intenta abrirla conociendo su dirección
+- **Entonces** no ve sus datos ni sus verbos y se le responde igual que si la ronda no existiera
+
 ## Fuera de alcance
 
 - Rellenar las prácticas, las pruebas y la nota máxima de cada ronda, y las rondas de cursos anteriores (E08).
@@ -133,3 +145,4 @@ activo no se ven rondas desde esta consulta (R7).
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU08) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Validada por negocio | Enric Miralles |
 | 2026-12-30 | CA8 movido a E08-HU01 (CA8), porque choca con R7; el identificador CA8 no se reutiliza | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Añadido el control de acceso directo a una ronda (CA11, CA12), a petición del responsable de producto | Enric Miralles (redacción asistida por IA) |
