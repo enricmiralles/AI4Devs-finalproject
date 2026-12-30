@@ -3,10 +3,10 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E05 — Corrección y puntuación](epica.md) |
-| Estado | Pendiente de validar |
+| Estado | Implementada |
 | Prioridad | Alta (prioridad 1 del plazo) |
 | Perfil | Alumno |
-| Validada por | — |
+| Validada por | Enric Miralles |
 
 ## Historia
 
@@ -27,12 +27,12 @@ las palabras que el alumno ha acertado, y las palabras de más reducen esa parte
 
 | ID | Requerimiento |
 |---|---|
-| R1 | El alumno puede escribir varias palabras en una forma, separadas por espacios, barras o comas, en cualquier orden. |
+| R1 | El alumno puede escribir varias palabras en una forma, separadas por espacios, barras o comas, en cualquier orden. Las palabras «o», «or», «y», «i» y «and» sueltas entre ellas también separan y no cuentan como palabras. |
 | R2 | En una forma con dos palabras obligatorias, cada palabra acertada vale la mitad del punto. |
-| R3 | En una forma con dos alternativas, vale cualquiera de las dos, y dar las dos no resta: cuentan como una sola palabra. |
+| R3 | En una forma con dos alternativas, vale cualquiera de las dos, y dar las dos no resta. Si escribe varias palabras y no son las dos alternativas bien escritas, se puntúa cada palabra escrita (R5). |
 | R4 | Si el alumno escribe más palabras de las que pide la forma, se descuenta en la misma proporción. |
-| R5 | La puntuación de la forma es: palabras acertadas (como máximo, las que pide la forma) ÷ el mayor de estos dos números: las palabras que pide la forma o las que ha escrito el alumno. |
-| R6 | Si falta una palabra, se indica «Falta una palabra»; si sobran, «Sobran palabras». |
+| R5 | La puntuación de la forma es: la suma de lo que vale cada palabra acertada (1 si está bien escrita; 1/2 con un error leve, E05-HU05) ÷ el mayor de estos dos números: las palabras que pide la forma o las que ha escrito el alumno. Cada palabra del catálogo se acierta una sola vez. |
+| R6 | *Eliminado: la corrección no devuelve mensajes.* |
 | R7 | Como respuesta correcta se muestran las dos palabras de la forma, indicando si hay que dar las dos o si vale cualquiera (como en el catálogo, E12-HU03). |
 
 ## Reglas de negocio
@@ -55,6 +55,9 @@ las palabras que el alumno ha acertado, y las palabras de más reducen esa parte
 | *learnt / learned* (cualquiera) | «learned» | 1 |
 | *learnt / learned* (cualquiera) | «learnt / learned» | 1 |
 | *learnt / learned* (cualquiera) | «learnt went» | 1/2 |
+| *learnt / learned* (cualquiera) | «learnt or learned» | 1 |
+| *learnt / learned* (cualquiera) | «learnt learnd» | 3/4 (con E05-HU05; sin ella, 1/2) |
+| *learnt / learned* (cualquiera) | «learnt learned went» | 2/3 |
 
 ## Criterios de aceptación
 
@@ -68,7 +71,7 @@ las palabras que el alumno ha acertado, y las palabras de más reducen esa parte
 
 - **Dado** que tengo que completar el pasado de *be* (*was / were*, las dos)
 - **Cuando** respondo «was»
-- **Entonces** la forma vale medio punto, se me indica que falta una palabra y veo «was / were» como respuesta correcta
+- **Entonces** la forma es parcialmente correcta, vale medio punto y veo «was / were» como respuesta correcta
 
 ### CA3: Una alternativa
 
@@ -86,19 +89,37 @@ las palabras que el alumno ha acertado, y las palabras de más reducen esa parte
 
 - **Dado** que tengo que completar el pasado de *go*
 - **Cuando** respondo «went goed»
-- **Entonces** la forma vale medio punto, se me indica que sobran palabras y veo «went» como respuesta correcta
+- **Entonces** la forma es parcialmente correcta, vale medio punto y veo «went» como respuesta correcta
 
 ### CA6: Palabras de más en una forma de dos palabras
 
 - **Dado** que tengo que completar el pasado de *be* (*was / were*, las dos)
 - **Cuando** respondo «was were been»
-- **Entonces** la forma vale 2/3 de punto y se me indica que sobran palabras
+- **Entonces** la forma es parcialmente correcta y vale 2/3 de punto
 
 ### CA7: Palabra repetida
 
 - **Dado** que tengo que completar el pasado de *be* (*was / were*, las dos)
 - **Cuando** respondo «was was»
-- **Entonces** la forma vale medio punto y se me indica que falta una palabra
+- **Entonces** la forma es parcialmente correcta y vale medio punto
+
+### CA8: Las alternativas unidas con «o»
+
+- **Dado** que tengo que completar el pasado de *learn* (*learnt / learned*, cualquiera)
+- **Cuando** respondo «learnt o learned»
+- **Entonces** la forma es correcta y vale 1 punto
+
+### CA9: Una alternativa bien y la otra con un error
+
+- **Dado** que tengo que completar el pasado de *learn* (*learnt / learned*, cualquiera)
+- **Cuando** respondo «learnt learnd»
+- **Entonces** la forma es parcialmente correcta y vale 3/4 de punto
+
+### CA10: Las dos alternativas y una palabra de más
+
+- **Dado** que tengo que completar el pasado de *learn* (*learnt / learned*, cualquiera)
+- **Cuando** respondo «learnt learned went»
+- **Entonces** la forma es parcialmente correcta y vale 2/3 de punto
 
 ## Fuera de alcance
 
@@ -109,7 +130,7 @@ las palabras que el alumno ha acertado, y las palabras de más reducen esa parte
 ## Decisiones relacionadas
 
 - [ADR-N-0014: Catálogo precargado y ciclo de vida de sus verbos](../../adr-negocio.md#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos)
-- [ADR-N-0019: Criterios de corrección: proporción de palabras, errores leves y corrección con IA](../../adr-negocio.md#adr-n-0019-criterios-de-corrección-proporción-de-palabras-errores-leves-y-corrección-con-ia)
+- [ADR-N-0030: Criterios de corrección sin mensajes que expliquen el resultado](../../adr-negocio.md#adr-n-0030-criterios-de-corrección-sin-mensajes-que-expliquen-el-resultado)
 
 ## Dudas abiertas
 
@@ -117,6 +138,9 @@ las palabras que el alumno ha acertado, y las palabras de más reducen esa parte
 |---|---|---|
 | ¿Cómo se puntúan las palabras de más? | Responsable de producto | Con la misma regla de proporción que las que faltan (R5 y RN4). |
 | ¿Importa el orden de las dos palabras y cómo se separan? | Responsable de producto | No: cualquier orden, separadas por espacios, barras o comas (R1, RN3). |
+| ¿Se puede escribir «learnt o learned», como se muestra la respuesta? | Responsable de producto | Sí: «o» y «or» separan y no cuentan (R1). |
+| ¿Se puede escribir «was y were»? | Responsable de producto | Sí: «y», «i» y «and» separan y no cuentan, igual que «o» y «or» (R1). |
+| Si una alternativa está bien y la otra mal escrita, ¿cuánto vale? | Responsable de producto | Se puntúa cada palabra escrita: «learnt learnd» vale 3/4 (R3, R5). |
 
 ## Historial
 
@@ -124,3 +148,8 @@ las palabras que el alumno ha acertado, y las palabras de más reducen esa parte
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU03) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Casos límite: «o» y «or» como separadores, cada palabra escrita puntúa también en las alternativas y avisos combinados (R1, R3, R5, R6, RN4, CA8 a CA10) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | La corrección ya no devuelve mensajes que expliquen el resultado (R6 eliminado, CA2, CA5 a CA7, CA9, CA10) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | «y», «i» y «and» también son separadores (R1) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Historia validada | Enric Miralles |
+| 2026-12-30 | Implementada | Enric Miralles |

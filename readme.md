@@ -634,8 +634,7 @@ erDiagram
         smallint Campo "UK con PruebaVerboId; distinto de la pista"
         string Texto "max 200, nullable = en blanco"
         decimal Puntos "0 a 1"
-        smallint Resultado "Correcta, ErrorLeve, Parcial, OtraForma..."
-        smallint FormaEscrita "nullable; si Resultado = OtraForma"
+        smallint Resultado "Correcta, Parcial, Incorrecta..."
     }
 
     %% ---------- Relaciones ----------
@@ -680,8 +679,7 @@ erDiagram
     primeros; la pista y la respuesta pueden ser cualquiera de los cuatro).
   - `CombinacionPalabras`: `Una = 1` (una palabra), `Ambas = 2` (dos palabras obligatorias, *was / were*),
     `Alternativas = 3` (vale cualquiera, *learnt / learned*).
-  - `ResultadoRespuesta`: `Correcta = 1`, `ErrorLeve = 2` (error leve de escritura), `Parcial = 3` (faltan o sobran
-    palabras), `OtraForma = 4`, `Incorrecta = 5`, `SinResponder = 6`, `AceptadaPorIA = 7` (E09).
+  - `ResultadoRespuesta`: `Correcta = 1`, `Parcial = 2` (parcialmente correcta), `Incorrecta = 3`, `SinResponder = 4`.
 
 #### Seguridad (Identity y OpenIddict)
 
@@ -867,13 +865,12 @@ respuestas ni el resultado (los alumnos son menores).
 | `Campo` | `smallint` | `CampoVerbo` 1-4, distinto de la pista; único (`PruebaVerboId`, `Campo`) | Forma o traducción respondida. |
 | `Texto` | `varchar(200)` | *nullable* | Lo que escribió el alumno; `null` si lo dejó en blanco. |
 | `Puntos` | `numeric(5,4)` | `CHECK (0 <= Puntos <= 1)` | Puntuación del campo (mitad por error leve, proporción por palabras que faltan o sobran). |
-| `Resultado` | `smallint` | `ResultadoRespuesta` | Tipo de resultado que se muestra al alumno. |
-| `FormaEscrita` | `smallint` | *nullable*, `CampoVerbo` | Qué otra forma del verbo escribió, si `Resultado = OtraForma`. |
+| `Resultado` | `smallint` | `ResultadoRespuesta` | Estado que se muestra al alumno. |
 
 - Se guardan las respuestas para volver a corregir las pruebas cuando el administrador modifica las formas o las
-  traducciones de un verbo (E12-HU10): se recalculan `Puntos`, `Resultado`, `FormaEscrita` y los totales de `Prueba`.
-- No se guarda ninguna decisión de la IA aparte de `Resultado = AceptadaPorIA` (la corrección con IA no recuerda sus
-  decisiones).
+  traducciones de un verbo (E12-HU10): se recalculan `Puntos`, `Resultado` y los totales de `Prueba`.
+- No se guarda ninguna decisión de la IA: una traducción que acepta queda como `Correcta` (la corrección con IA no
+  recuerda sus decisiones).
 
 #### Logs (`LogDbContext`)
 
@@ -985,10 +982,10 @@ Propuesta esquemática de la API que necesitan las épicas, agrupada por entidad
 | | `/api/rondas/{id}` | DELETE — Prof | Confirmación (`?confirmado=`) | Si se ha borrado, con sus prácticas y pruebas, y, si tiene actividad y no va confirmado, lo que se perdería |
 | | `/api/rondas/{id}/tarjetas` | GET — Prof, Alum | — | Datos de la ronda (id, nombre, fechas, situación y los de la lista) y de su curso (id y nombre), y sus verbos en orden alfabético, con las tres formas, la traducción principal y la URL de la imagen (E04-HU08, E06-HU01). Alum: solo las rondas empezadas y con verbos de su curso activo |
 | **Práctica** (`PracticasController`; E06, con la corrección de E05 y E09) — Alum | `/api/rondas/{id}/practica/siguiente` | GET | Pista elegida (forma, traducción o al azar) | Verbo siguiente al último practicado (vuelve al primero tras el último): id, campo de la pista y su texto, campos a completar, URL de la imagen, posición del verbo en la ronda y total de verbos de la ronda (para «Verbo 3 de 10») |
-| | `/api/rondas/{id}/practica` | POST | Id del verbo, campo de la pista, respuestas por campo | Corrección por campo (resultado, tipo de error, respuesta correcta) y número de prácticas del alumno en la ronda. Cuenta como práctica si hay alguna forma respondida |
+| | `/api/rondas/{id}/practica` | POST | Id del verbo, campo de la pista, respuestas por campo | Corrección por campo (resultado, puntos y respuesta correcta) y número de prácticas del alumno en la ronda. Cuenta como práctica si hay alguna forma respondida |
 | **Prueba** (`PruebasController`; E07, con la corrección de E05 y E09) — Alum | `/api/rondas/{id}/pruebas` | POST | — | Prueba nueva (descarta la que hubiera en curso): id y verbos en orden aleatorio, con la pista de cada uno, los campos a completar y la URL de la imagen (si el verbo la tiene) |
 | | `/api/pruebas/{id}` | DELETE | — | — (abandona la prueba: se descarta) |
-| | `/api/pruebas/{id}/envio` | POST | Respuestas de todos los verbos, por campo (en blanco si no se responden) | Nota (0-100, redondeada), puntos obtenidos y posibles, número de verbos con errores y detalle de errores: un bloque por verbo con algún error, en orden alfabético del infinitivo, con el infinitivo, el campo de la pista y su texto y, de cada forma completada (infinitivo, pasado simple, participio y traducción), la respuesta del alumno, la respuesta correcta, el resultado (correcta, parcialmente correcta, incorrecta o sin responder) y el tipo de error. Si la ronda ya no está activa o cambiaron sus verbos, error y la prueba se descarta |
+| | `/api/pruebas/{id}/envio` | POST | Respuestas de todos los verbos, por campo (en blanco si no se responden) | Nota (0-100, redondeada), puntos obtenidos y posibles, número de verbos con errores y detalle de errores: un bloque por verbo con algún error, en orden alfabético del infinitivo, con el infinitivo, el campo de la pista y su texto y, de cada forma completada (infinitivo, pasado simple, participio y traducción), la respuesta del alumno, la respuesta correcta, el resultado (correcta, parcialmente correcta, incorrecta o sin responder). Si la ronda ya no está activa o cambiaron sus verbos, error y la prueba se descarta |
 | **Seguimiento** (`SeguimientoController`; E08) — Prof | `/api/rondas/{id}/resultados` | GET | Incluir los alumnos dados de baja | Por alumno: prácticas, pruebas y nota máxima; totales y resumen «X de Y han practicado» |
 | | `/api/cursos/{id}/alumnos/{alumnoId}/resultados` | GET | — | Por ronda del curso: prácticas, pruebas y nota máxima del alumno, con totales |
 | **Mis cursos** (`MisCursosController`; E13-HU14 y HU15) — Alum | `/api/mis-cursos` | GET | — | Curso activo y cursos pasados (finalizados o de baja): id, nombre, profesor, situación |

@@ -20,7 +20,7 @@ cada historia.
 | [E02 — Catálogo de verbos](E02-catalogo-de-verbos/epica.md) | Un catálogo común, fijo y precargado, con las formas y las traducciones de los verbos | 1 | Borrador |
 | [E03 — Cursos](E03-cursos/epica.md) | Un curso de pruebas con alumnos de pruebas, sin gestión de cursos | 1 | Completada |
 | [E04 — Rondas](E04-rondas/epica.md) | Que el profesor planifique el estudio en rondas | 8 | Borrador |
-| [E05 — Corrección y puntuación](E05-correccion-y-puntuacion/epica.md) | Decidir si una respuesta es correcta y cuánto vale | 6 | Borrador |
+| [E05 — Corrección y puntuación](E05-correccion-y-puntuacion/epica.md) | Decidir si una respuesta es correcta y cuánto vale | 6 | Completada |
 | [E06 — Práctica](E06-practica/epica.md) | Que el alumno estudie con corrección inmediata | 4 | Borrador |
 | [E07 — Prueba](E07-prueba/epica.md) | Que el alumno se autoevalúe como en el aula | 4 | Borrador |
 | [E08 — Seguimiento e historial](E08-seguimiento-e-historial/epica.md) | Que el alumno vea su progreso y el profesor el uso | 4 | Borrador |

@@ -3,10 +3,10 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E05 — Corrección y puntuación](epica.md) |
-| Estado | Pendiente de validar |
+| Estado | Implementada |
 | Prioridad | Alta (prioridad 1 del plazo) |
 | Perfil | Alumno |
-| Validada por | — |
+| Validada por | Enric Miralles |
 
 ## Historia
 
@@ -39,7 +39,7 @@ guarda su resultado se resuelve en E07; la nota máxima de cada ronda, en E08.
 | RN1 | La nota va de 0 a 100. |
 | RN2 | El redondeo se aplica siempre, también cerca de los extremos: una nota exacta de 99,6 se muestra como 100 y una de 0,2, como 0. |
 | RN3 | La nota es orientativa y no tiene valor académico. |
-| RN4 | Cuando una prueba se vuelve a corregir (E12-HU05 y E07), la nota se calcula con esta misma regla. |
+| RN4 | Cuando una prueba se vuelve a corregir (E12-HU10 y E07), la nota se calcula con esta misma regla. |
 
 ## Criterios de aceptación
 
@@ -89,7 +89,7 @@ guarda su resultado se resuelve en E07; la nota máxima de cada ronda, en E08.
 ## Decisiones relacionadas
 
 - [ADR-N-0002: Puntuación parcial de los errores leves de escritura](../../adr-negocio.md#adr-n-0002-puntuación-parcial-de-los-errores-leves-de-escritura)
-- [ADR-N-0019: Criterios de corrección: proporción de palabras, errores leves y corrección con IA](../../adr-negocio.md#adr-n-0019-criterios-de-corrección-proporción-de-palabras-errores-leves-y-corrección-con-ia)
+- [ADR-N-0030: Criterios de corrección sin mensajes que expliquen el resultado](../../adr-negocio.md#adr-n-0030-criterios-de-corrección-sin-mensajes-que-expliquen-el-resultado)
 
 ## Dudas abiertas
 
@@ -104,3 +104,6 @@ guarda su resultado se resuelve en E07; la nota máxima de cada ronda, en E08.
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU05) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Referencia corregida a E12-HU10 (RN4) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Validada | Enric Miralles |
+| 2026-12-30 | Implementada | Enric Miralles |
