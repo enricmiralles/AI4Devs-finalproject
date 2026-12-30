@@ -31,7 +31,7 @@ E05-HU06 añada los errores de acento.
   *n/u*) junto a `TecladoQwerty`.
 - **Confusiones por el sonido (R13):** dos grupos explícitos, {*c*, *ç*, *s*, *ss*} y {*ñ*, *ny*, *n*}. En la primera
   diferencia se prueba a cambiar una grafía por otra del mismo grupo y comparar el resto, así que «ss» por «ç» o «ny»
-  por «ñ» cuentan como un solo error. E05-HU06 queda solo con acentos y diéresis; su R6 da el mismo valor.
+  por «ñ» cuentan como un solo error. E05-HU06 queda solo con acentos y diéresis (ADR-N-0032).
 - **Signos (R8).** Una sustitución entre espacio, guion, apóstrofo y punto es un error leve; entre una letra y un signo,
   no. Los signos que faltan o sobran ya los cubren la inserción y el borrado. La regla vale para la traducción; las
   formas no llegan con signos separadores. El punto volado ya se compara como punto.
@@ -43,7 +43,7 @@ E05-HU06 añada los errores de acento.
 - **Traducción.** Primero la coincidencia exacta con cualquiera; si no hay, el error leve. En los dos casos se
   mantiene el orden actual (principal y después menor `Id`).
 
-Ninguna decisión se propone como ADR (la de negocio es ADR-N-0031). No cambia el modelo de datos ni los endpoints de
+Ninguna decisión se propone como ADR (las de negocio son ADR-N-0031 y ADR-N-0032). No cambia el modelo de datos ni los endpoints de
 `readme.md`, cuya columna `Puntos` ya contempla la mitad por error leve.
 
 ## Risks / Trade-offs

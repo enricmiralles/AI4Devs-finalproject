@@ -35,6 +35,7 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-N-0029](#adr-n-0029-criterios-de-corrección-puntuación-por-palabra-escrita-y-más-errores-leves) | Criterios de corrección: puntuación por palabra escrita y más errores leves | 2026-12-30 | Sustituida por ADR-N-0030 |
 | [ADR-N-0030](#adr-n-0030-criterios-de-corrección-sin-mensajes-que-expliquen-el-resultado) | Criterios de corrección sin mensajes que expliquen el resultado | 2026-12-30 | Aceptada |
 | [ADR-N-0031](#adr-n-0031-las-letras-que-se-confunden-por-su-forma-son-un-error-leve) | Las letras que se confunden por su forma son un error leve | 2026-12-30 | Aceptada |
+| [ADR-N-0032](#adr-n-0032-las-grafías-que-se-confunden-por-su-sonido-son-un-error-leve) | Las grafías que se confunden por su sonido son un error leve | 2026-12-30 | Aceptada |
 
 ## Decisiones
 
@@ -1381,6 +1382,39 @@ ADR-N-0030: la palabra vale la mitad y cuenta como el único admitido. Se aplica
 - Sustituye a: — (amplía los errores leves de escritura de ADR-N-0030, que sigue vigente)
 - Ámbito: PRD, 3 y 4.1 (corrección y puntuación); E05-HU05
 - Relacionadas: ADR-N-0002, ADR-N-0030
+
+## ADR-N-0032: Las grafías que se confunden por su sonido son un error leve
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-30
+- **Decisores:** Responsable de producto (Enric Miralles)
+
+### Contexto y planteamiento del problema
+
+Además de las letras que se confunden por su forma (ADR-N-0031), hay grafías que se confunden por su sonido: *c*, *ç*,
+*s* y *ss*, y *ñ* con *ny* o *n*.
+
+### Opciones consideradas
+
+1. Error leve en las formas en inglés y en la traducción.
+2. Error leve solo en la traducción.
+
+### Resultado de la decisión
+
+Opción elegida: «en las formas en inglés y en la traducción», como el resto de errores leves de escritura.
+
+Confundir *c*, *ç*, *s* y *ss* entre sí, o *ñ* con *ny* o *n*, en cualquier sentido, es un solo error leve, con las
+reglas de ADR-N-0030.
+
+#### Consecuencias de la decisión
+
+- Neutral, porque también en inglés una respuesta como «cent» por *sent* vale la mitad.
+
+### Más información
+
+- Sustituye a: — (amplía los errores leves de escritura de ADR-N-0030 y ADR-N-0031, que siguen vigentes)
+- Ámbito: PRD, 4.1 (corrección y puntuación); E05-HU05; E05-HU06
+- Relacionadas: ADR-N-0002, ADR-N-0030, ADR-N-0031
 
 ## ADR-N-nnnn: <Título breve de la decisión>
 

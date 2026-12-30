@@ -32,7 +32,8 @@ Es el elemento diferencial del producto: distinguir un despiste de no saberse el
 - De cada respuesta se da su estado (correcta, parcialmente correcta, incorrecta o sin responder), sus puntos y la
   respuesta correcta, sin mensajes que expliquen el resultado.
 - **Prioridad 2 del plazo.** Un error leve de escritura (una tecla de al lado, una letra que se confunde con otra por su
-  forma, como *b* y *d*, una letra que falta o sobra, dos letras cambiadas de orden; en la traducción, también un espacio o un signo, o una «ñ» o «ç») cuenta como parcialmente
+  forma, como *b* y *d*, una letra que falta o sobra, dos letras cambiadas de orden; una confusión por el sonido, como *c* y *s*
+  o *ñ* y *ny*; en la traducción, también un espacio o un signo) cuenta como parcialmente
   correcto, con un descuento.
 - La corrección es determinista: solo usa los datos del catálogo y las reglas anteriores. La corrección con IA de las
   traducciones incorrectas es la épica [E09](../E09-correccion-con-ia/epica.md).
@@ -68,6 +69,7 @@ su identificador no se reutiliza.
 - [ADR-N-0016: Los acentos en las búsquedas y en la corrección](../../adr-negocio.md#adr-n-0016-los-acentos-en-las-búsquedas-y-en-la-corrección)
 - [ADR-N-0030: Criterios de corrección sin mensajes que expliquen el resultado](../../adr-negocio.md#adr-n-0030-criterios-de-corrección-sin-mensajes-que-expliquen-el-resultado)
 - [ADR-N-0031: Las letras que se confunden por su forma son un error leve](../../adr-negocio.md#adr-n-0031-las-letras-que-se-confunden-por-su-forma-son-un-error-leve)
+- [ADR-N-0032: Las grafías que se confunden por su sonido son un error leve](../../adr-negocio.md#adr-n-0032-las-grafías-que-se-confunden-por-su-sonido-son-un-error-leve)
 
 ## Dudas abiertas
 

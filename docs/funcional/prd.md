@@ -209,8 +209,9 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
   búsquedas de la plataforma (cuentas, catálogo...), en cambio, no distinguen los acentos.
 - Un error leve de escritura cuenta como parcialmente correcto y la palabra vale la
   mitad. Son errores leves: una tecla vecina, una letra que se confunde con otra por su forma (*b/d*, *p/q*, *b/p* y
-  *n/u*), una letra que falta, una que sobra, dos letras cambiadas de orden y un acento o una diéresis que falta, que sobra o equivocado. En la traducción también lo son un espacio o un signo mal
-  puesto y una «n» por «ñ» o una «c» por «ç», o al revés. Se admite uno solo por palabra en las formas y uno solo en
+  *n/u*), grafías que se confunden por su sonido (*c*, *ç*, *s* y *ss*; *ñ*, *ny* y *n*), una letra que falta, una que
+  sobra, dos letras cambiadas de orden y un acento o una diéresis que falta, que sobra o equivocado. En la traducción
+  también lo es un espacio o un signo mal puesto. Se admite uno solo por palabra en las formas y uno solo en
   toda la traducción.
 - La nota se muestra como un número entero redondeado.
 - **Condicional según el plazo:** solo para la traducción y solo cuando la respuesta no es correcta ni es un error leve
@@ -354,3 +355,4 @@ historia.
 | 0.26 | 2026-12-30 | Casos límite de la corrección (E05): más errores leves en la traducción y cada palabra escrita puntúa en las formas con dos alternativas | [ADR-N-0029](adr-negocio.md#adr-n-0029-criterios-de-corrección-puntuación-por-palabra-escrita-y-más-errores-leves) |
 | 0.27 | 2026-12-30 | La corrección da el estado, los puntos y la respuesta correcta, sin mensajes que expliquen el resultado | [ADR-N-0030](adr-negocio.md#adr-n-0030-criterios-de-corrección-sin-mensajes-que-expliquen-el-resultado) |
 | 0.28 | 2026-12-30 | Las letras que se confunden por su forma (*b/d*, *p/q*, *b/p* y *n/u*) son un error leve de escritura | [ADR-N-0031](adr-negocio.md#adr-n-0031-las-letras-que-se-confunden-por-su-forma-son-un-error-leve) |
+| 0.29 | 2026-12-30 | Las grafías que se confunden por su sonido (*c*, *ç*, *s* y *ss*; *ñ*, *ny* y *n*) son un error leve de escritura | [ADR-N-0032](adr-negocio.md#adr-n-0032-las-grafías-que-se-confunden-por-su-sonido-son-un-error-leve) |

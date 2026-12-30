@@ -66,6 +66,11 @@ cambie el número de letras (E05-HU05 R13).
 - **WHEN** el alumno responde «ensenar»
 - **THEN** la traducción vale 1/2 y la respuesta correcta es «enseñar»
 
+#### Scenario: E05-HU05 CA22 «c» por «ç»
+- **GIVEN** el verbo *begin*, con la traducción «començar»
+- **WHEN** el alumno responde «comencar»
+- **THEN** la traducción es parcialmente correcta y vale 1/2
+
 #### Scenario: E05-HU05 CA20 «ss» por «ç»
 - **GIVEN** el verbo *begin*, con la traducción «començar»
 - **WHEN** el alumno responde «comenssar»

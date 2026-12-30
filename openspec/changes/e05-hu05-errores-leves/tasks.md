@@ -8,7 +8,7 @@
 ## 2. Domain: puntuación (docs/dev-standards/backend.md y tests.md)
 
 - [ ] 2.1 Puntuar el error leve en `CorrectorRespuestas.CorregirForma` (asignación de palabras y RN2) con un test por CA1 a CA8, CA15 a CA17 y CA21 de E05-HU05, y actualizar E05-HU02 CA9 a 3/4; se verifica ejecutando los tests de Domain.
-- [ ] 2.2 Puntuar el error leve en `CorregirTraduccion` con un test por CA9 a CA14 y CA18 a CA20; se verifica ejecutando los tests de Domain.
+- [ ] 2.2 Puntuar el error leve en `CorregirTraduccion` con un test por CA9 a CA14, CA18 a CA20 y CA22; se verifica ejecutando los tests de Domain.
 
 ## 3. Comprobación final
 

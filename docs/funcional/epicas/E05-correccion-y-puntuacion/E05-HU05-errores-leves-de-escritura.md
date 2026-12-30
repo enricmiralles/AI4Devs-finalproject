@@ -23,6 +23,8 @@ con un descuento
 También se tienen en cuenta las letras que se confunden por su forma, como *b* y *d*, una confusión habitual en personas
 con dislexia. Se aplica a todos los alumnos
 ([ADR-N-0031](../../adr-negocio.md#adr-n-0031-las-letras-que-se-confunden-por-su-forma-son-un-error-leve)).
+También las grafías que se confunden por su sonido
+([ADR-N-0032](../../adr-negocio.md#adr-n-0032-las-grafías-que-se-confunden-por-su-sonido-son-un-error-leve)).
 
 Solo se comprueba si la respuesta no es correcta, después de compararla con el catálogo y antes de la corrección con IA (E09)
 ([ADR-N-0005](../../adr-negocio.md#adr-n-0005-corrección-por-pasos-con-la-ia-como-último-recurso)). Los acentos se
@@ -45,7 +47,7 @@ respuestas valen 0.
 | R10 | Si el error leve se parece por igual a varias traducciones, se muestra la principal si es una de ellas y, si no, la primera que se añadió. |
 | R11 | *Eliminado: la corrección no devuelve mensajes.* |
 | R12 | Las letras que se confunden por su forma son *b* y *d*, *p* y *q*, *b* y *p*, y *n* y *u*, en los dos sentidos. |
-| R13 | Las grafías que se confunden por su sonido son *c*, *ç*, *s* y *ss* entre sí, y *ñ* con *ny* o con *n*, en los dos sentidos. Cambiar una por otra es un solo error leve, aunque cambie el número de letras. |
+| R13 | Las grafías que se confunden por su sonido son *c*, *ç*, *s* y *ss* entre sí, y *ñ* con *ny* o con *n*, en los dos sentidos. Cambiar una por otra es un solo error leve, aunque cambie el número de letras. Las parejas *n*/*ñ* y *c*/*ç* proceden de E05-HU06 (R6). |
 
 ## Reglas de negocio
 
@@ -174,6 +176,14 @@ respuestas valen 0.
 - **Cuando** respondo «ensenar»
 - **Entonces** la traducción vale medio punto y veo «enseñar» como respuesta correcta
 
+### CA22: «c» por «ç»
+
+Procede de E05-HU06 (CA9).
+
+- **Dado** el verbo *begin*, con la traducción «començar»
+- **Cuando** respondo «comencar»
+- **Entonces** la traducción es parcialmente correcta y vale medio punto
+
 ### CA20: «ss» por «ç»
 
 - **Dado** el verbo *begin*, con la traducción «començar»
@@ -199,6 +209,7 @@ respuestas valen 0.
 - [ADR-N-0005: Corrección por pasos con la IA como último recurso](../../adr-negocio.md#adr-n-0005-corrección-por-pasos-con-la-ia-como-último-recurso)
 - [ADR-N-0030: Criterios de corrección sin mensajes que expliquen el resultado](../../adr-negocio.md#adr-n-0030-criterios-de-corrección-sin-mensajes-que-expliquen-el-resultado)
 - [ADR-N-0031: Las letras que se confunden por su forma son un error leve](../../adr-negocio.md#adr-n-0031-las-letras-que-se-confunden-por-su-forma-son-un-error-leve)
+- [ADR-N-0032: Las grafías que se confunden por su sonido son un error leve](../../adr-negocio.md#adr-n-0032-las-grafías-que-se-confunden-por-su-sonido-son-un-error-leve)
 
 ## Dudas abiertas
 
@@ -224,3 +235,4 @@ respuestas valen 0.
 | 2026-12-30 | Las letras que se confunden por su forma son un error leve (R1, R12, CA16 y CA17), [ADR-N-0031](../../adr-negocio.md#adr-n-0031-las-letras-que-se-confunden-por-su-forma-son-un-error-leve) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Validada | Enric Miralles |
 | 2026-12-30 | Las confusiones entre *c*, *ç*, *s* y *ss*, y entre *ñ*, *ny* y *n*, son un error leve (R1, R13, CA18 a CA21). Cambio validado | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Recibe de E05-HU06 el R6 y los criterios CA8 y CA9 (R13, CA19 y CA22), [ADR-N-0032](../../adr-negocio.md#adr-n-0032-las-grafías-que-se-confunden-por-su-sonido-son-un-error-leve). Validada | Enric Miralles (redacción asistida por IA) |
