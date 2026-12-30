@@ -3,10 +3,10 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E05 — Corrección y puntuación](epica.md) |
-| Estado | Pendiente de validar |
+| Estado | Validada |
 | Prioridad | Alta (prioridad 1 del plazo) |
 | Perfil | Alumno |
-| Validada por | — |
+| Validada por | Enric Miralles (2026-12-30) |
 
 ## Historia
 
@@ -127,3 +127,4 @@ la respuesta entera y no se aplica la proporción de las palabras de E05-HU02.
 | 2026-12-24 | Las traducciones no tienen orden: una es la principal, la que se muestra (R6, CA4, CA7) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Casos límite: puntuación final, apóstrofos y punto volado (R2, R7, CA8, CA9) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | La corrección ya no devuelve mensajes que expliquen el resultado (R4, R5, CA7) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Validada | Enric Miralles |
