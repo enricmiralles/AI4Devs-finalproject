@@ -108,7 +108,10 @@ namespace Tests.IrregularVerbs.IntegrationTests.Rondas
             var (idCurso, cliente, verbos) = await PrepararAsync();
             var otro = await PrepararAsync();
 
+            // El curso ajeno responde igual que uno que no existe, y la ronda no queda creada.
             Assert.Equal("CursoNoEncontrado", await CodigoAsync(await CrearAsync(otro.Cliente, idCurso, Datos(verbos))));
+            Assert.Equal("CursoNoEncontrado", await CodigoAsync(await CrearAsync(otro.Cliente, int.MaxValue, Datos(verbos))));
+            Assert.Empty(await (await cliente.GetAsync($"/api/cursos/{idCurso}/rondas")).LeerAsync<List<RondaResumenDTO>>());
 
             await factory.SqlAsync($"UPDATE \"Cursos\" SET \"Finalizado\" = TRUE WHERE \"Id\" = {idCurso}");
 

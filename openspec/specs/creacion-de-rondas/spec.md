@@ -92,15 +92,16 @@ ronda (R5).
 - **WHEN** intento guardarla sin nombre o sin una fecha
 - **THEN** se indica qué falta y no se crea
 
-### Requirement: Permisos
-Solo el profesor de un curso activo SHALL poder crear rondas en él (RN7).
+### Requirement: Permisos para crear rondas
+Solo el profesor de un curso activo SHALL poder crear rondas en él (RN7). Un curso de otro profesor SHALL tratarse como
+inexistente.
 
 #### Scenario: CA10 Curso finalizado
 - **GIVEN** un curso mío finalizado
 - **WHEN** busco crear una ronda en él
 - **THEN** no puedo
 
-#### Scenario: RN7 Curso de otro profesor
+#### Scenario: CA13 Curso de otro profesor
 - **GIVEN** un curso de otro profesor
-- **WHEN** intento crear una ronda en él
-- **THEN** no puedo
+- **WHEN** intento crear una ronda en él, también conociendo su dirección
+- **THEN** la ronda no se crea y se me responde igual que si el curso no existiera

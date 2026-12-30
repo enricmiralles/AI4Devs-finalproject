@@ -80,10 +80,10 @@ con la misma fecha ninguna es anterior (RN4). SHALL calcularse al consultar (RN5
 - **WHEN** *eat* pasa a estar también en «Semana 1»
 - **THEN** en «Semana 2» deja de aparecer como nuevo
 
-### Requirement: Solo las rondas propias
-El profesor SHALL ver solo las rondas de sus cursos (RN6).
+### Requirement: Control de acceso a las rondas
+El profesor SHALL ver solo las rondas de sus cursos (RN6). Las de otro profesor SHALL tratarse como inexistentes.
 
-#### Scenario: RN6 Ronda ajena
-- **GIVEN** una ronda del curso de otro profesor
-- **WHEN** intento abrirla
-- **THEN** no puedo verla
+#### Scenario: CA12 Rondas de otro profesor
+- **GIVEN** un curso de otro profesor, con rondas
+- **WHEN** intento consultar como profesor sus rondas o una de ellas, también conociendo su dirección
+- **THEN** no veo sus datos ni sus verbos y se me responde igual que si no existieran

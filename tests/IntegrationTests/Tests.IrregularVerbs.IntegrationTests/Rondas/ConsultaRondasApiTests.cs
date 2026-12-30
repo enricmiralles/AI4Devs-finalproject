@@ -1,4 +1,5 @@
 using System.Net.Http.Json;
+using System.Text.Json;
 using IrregularVerbs.DTO.Rondas;
 using IrregularVerbs.DTO.Verbos;
 using IrregularVerbs.Shared;
@@ -31,6 +32,15 @@ namespace Tests.IrregularVerbs.IntegrationTests.Rondas
                 FechaFin = inicio.AddDays(6),
                 IdsVerbos = verbos.Select(v => v.Id).ToList(),
             })).LeerAsync<int>();
+
+        private static async Task AssertSinDatosAsync(HttpResponseMessage respuesta, string codigo)
+        {
+            string cuerpo = await respuesta.Content.ReadAsStringAsync();
+
+            Assert.Equal(codigo, (await respuesta.LeerPeticionInvalidaAsync()).CodigoError);
+            using var json = JsonDocument.Parse(cuerpo);
+            Assert.False(json.RootElement.TryGetProperty("data", out JsonElement datos) && datos.ValueKind != JsonValueKind.Null);
+        }
 
         [Fact]
         public async Task Lista_ordenada_y_detalle_con_los_verbos_nuevos()
@@ -100,11 +110,18 @@ namespace Tests.IrregularVerbs.IntegrationTests.Rondas
             int id = await CrearAsync(cliente, idCurso, "Uno", new DateOnly(2026, 12, 1), verbos[0]);
             var otro = await PrepararAsync();
 
-            var lista = await (await otro.Cliente.GetAsync($"/api/cursos/{idCurso}/rondas")).LeerPeticionInvalidaAsync();
-            var detalle = await (await otro.Cliente.GetAsync($"/api/rondas/{id}")).LeerPeticionInvalidaAsync();
+            // Lo ajeno responde igual que lo que no existe, y sin datos. El detalle es también el punto de partida de una copia.
+            foreach (int curso in new[] { idCurso, int.MaxValue })
+            {
+                HttpResponseMessage lista = await otro.Cliente.GetAsync($"/api/cursos/{curso}/rondas");
+                await AssertSinDatosAsync(lista, "CursoNoEncontrado");
+            }
 
-            Assert.Equal("CursoNoEncontrado", lista.CodigoError);
-            Assert.Equal("RondaNoEncontrada", detalle.CodigoError);
+            foreach (int ronda in new[] { id, int.MaxValue })
+            {
+                HttpResponseMessage detalle = await otro.Cliente.GetAsync($"/api/rondas/{ronda}");
+                await AssertSinDatosAsync(detalle, "RondaNoEncontrada");
+            }
         }
     }
 }
