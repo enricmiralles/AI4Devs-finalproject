@@ -6,9 +6,6 @@ La práctica (E06) y la prueba (E07) necesitan decidir si cada forma que complet
 cuál era la respuesta. [E05-HU01](../../../docs/funcional/epicas/E05-correccion-y-puntuacion/E05-HU01-corregir-una-forma-del-verbo.md)
 es la base de esa corrección: las demás historias de E05 la amplían.
 
-> La historia está en «Pendiente de validar», y la regla de `openspec/config.yaml` pide partir de una `Validada`. La
-> propuesta se ha preparado a petición del responsable de producto; la historia debería validarse antes de implementar.
-
 ## What Changes
 
 - Corrección de una forma de una sola palabra (infinitivo, pasado simple o participio) frente al catálogo, con su
