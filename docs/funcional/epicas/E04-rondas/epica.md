@@ -46,7 +46,7 @@ saber en cada momento y cómo será la prueba.
 | [E04-HU03](E04-HU03-consultar-las-rondas-de-mi-curso.md) | Consultar las rondas de mi curso | Alta | Implementada |
 | [E04-HU04](E04-HU04-cambiar-nombre-fechas-y-maximo-de-una-ronda.md) | Cambiar el nombre, las fechas y el máximo de una ronda | Media | Validada |
 | [E04-HU05](E04-HU05-cambiar-los-verbos-de-una-ronda.md) | Cambiar los verbos de una ronda | Alta | Validada |
-| [E04-HU06](E04-HU06-borrar-una-ronda-sin-actividad.md) | Borrar una ronda sin actividad | Baja | Pendiente de validar |
+| [E04-HU06](E04-HU06-borrar-una-ronda.md) | Borrar una ronda | Baja | Pendiente de validar |
 | [E04-HU08](E04-HU08-consultar-las-rondas-como-alumno.md) | Consultar las rondas de mi curso como alumno | Alta | Implementada |
 | [E04-HU09](E04-HU09-mis-cursos.md) | Entrar a mis cursos | Alta | Implementada |
 
@@ -69,6 +69,7 @@ así:
 
 - Una ronda con prácticas o pruebas se puede editar: el nombre, las fechas y el máximo sin aviso y sin perder nada
   (E04-HU04); si se cambian los verbos, se borran todas las pruebas de la ronda, con aviso y confirmación, y las
-  prácticas se conservan (E04-HU05). Solo se borra una ronda sin prácticas ni pruebas (E04-HU06).
+  prácticas se conservan (E04-HU05). Una ronda se puede borrar aunque tenga actividad: antes se advierte de cuántas prácticas y
+  pruebas se borrarán y de que se puede bloquear cambiando sus fechas (E04-HU06).
 - Una ronda no empezada que se queda sin verbos por una desactivación se conserva, marcada como sin verbos, y no admite
   práctica ni prueba hasta que se le añada alguno (E12-HU09, antes E04-HU07).
