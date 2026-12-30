@@ -22,6 +22,25 @@ namespace IrregularVerbs.DTO.Rondas
 
         /// <summary>Sin valor, la prueba incluye todos los verbos.</summary>
         public int? MaximoVerbosPrueba { get; set; }
+
+        /// <summary>Prácticas de la persona en la ronda. Sin valor mientras no se registren resultados.</summary>
+        public int? NumeroPracticas { get; set; }
+
+        /// <summary>Pruebas de la persona en la ronda. Sin valor mientras no se registren resultados.</summary>
+        public int? NumeroPruebas { get; set; }
+
+        /// <summary>Mejor nota de la persona en la ronda, de 0 a 100. Sin valor mientras no se registren resultados.</summary>
+        public int? NotaMaxima { get; set; }
+    }
+
+    /// <summary>Una ronda con sus verbos para estudiarlos, en orden alfabético del infinitivo.</summary>
+    public class RondaTarjetasDTO : RondaResumenDTO
+    {
+        public int CursoId { get; set; }
+
+        public string CursoNombre { get; set; } = string.Empty;
+
+        public List<VerboDTO> Verbos { get; set; } = new();
     }
 
     /// <summary>Una ronda con sus verbos, en orden alfabético del infinitivo.</summary>

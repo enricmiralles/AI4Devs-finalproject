@@ -4,7 +4,6 @@ using IrregularVerbs.Application.Cursos.IRepositories;
 using IrregularVerbs.Application.Interfaces;
 using IrregularVerbs.Domain.Cursos;
 using IrregularVerbs.DTO.Cursos;
-using IrregularVerbs.Shared;
 using IrregularVerbs.Shared.Exceptions;
 using MediatR;
 
@@ -25,11 +24,9 @@ namespace IrregularVerbs.Application.Cursos.Queries
             int idUsuario = await currentUser.GetUserId(cancellationToken);
             Curso? curso = await repositorio.ObtenerAsync(request.IdCurso, cancellationToken);
 
-            bool esProfesor = curso?.ProfesorId == idUsuario && await currentUser.CumplePoliticaAsync(nameof(Rol.Profesor));
-            bool esAlumno = curso is { Finalizado: false }
-                && curso.Alumnos.Any(a => a.AlumnoId == idUsuario && a.FechaBaja is null);
+            PapelEnCurso papel = await curso.PapelAsync(idUsuario, currentUser);
 
-            if (curso is null || (!esProfesor && !esAlumno))
+            if (curso is null || papel == PapelEnCurso.Ninguno)
             {
                 throw new ValidationException("CursoNoEncontrado", string.Empty, null);
             }
@@ -39,7 +36,7 @@ namespace IrregularVerbs.Application.Cursos.Queries
                 Id = curso.Id,
                 Nombre = curso.Nombre,
                 Finalizado = curso.Finalizado,
-                EsProfesor = esProfesor,
+                EsProfesor = papel == PapelEnCurso.Profesor,
             };
         }
     }

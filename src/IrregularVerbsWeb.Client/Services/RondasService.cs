@@ -19,6 +19,9 @@ public sealed class RondasService : ApiServiceBase, IRondasService
 
     public Task<RespuestaApi<RondaDetalleDTO>> ObtenerAsync(int idRonda) => this.GetAsync<RondaDetalleDTO>($"rondas/{idRonda}");
 
+    public Task<RespuestaApi<RondaTarjetasDTO>> ObtenerTarjetasAsync(int idRonda)
+        => this.GetAsync<RondaTarjetasDTO>($"rondas/{idRonda}/tarjetas");
+
     public Task<RespuestaApi<int>> CrearAsync(int idCurso, CrearRondaRequest peticion)
         => this.PostAsync<int>($"cursos/{idCurso}/rondas", peticion);
 }

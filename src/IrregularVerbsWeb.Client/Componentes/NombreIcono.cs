@@ -22,4 +22,9 @@ public enum NombreIcono
     Libro,
     Administracion,
     Cursos,
+    FechaInicio,
+    FechaFin,
+    Lista,
+    Practica,
+    Prueba,
 }

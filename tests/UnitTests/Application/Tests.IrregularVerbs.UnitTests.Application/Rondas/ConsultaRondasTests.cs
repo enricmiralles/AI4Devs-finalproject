@@ -5,6 +5,7 @@ using IrregularVerbs.Application.Rondas.Queries;
 using IrregularVerbs.Application.Verbos.IRepositories;
 using IrregularVerbs.Domain.Cursos;
 using IrregularVerbs.Domain.Rondas;
+using IrregularVerbs.Shared;
 using IrregularVerbs.Shared.Exceptions;
 
 namespace Tests.IrregularVerbs.UnitTests.Application.Rondas
@@ -23,6 +24,7 @@ namespace Tests.IrregularVerbs.UnitTests.Application.Rondas
         {
             usuario.GetUserId(Arg.Any<CancellationToken>()).Returns(Yo);
             fecha.Hoy().Returns(new DateOnly(2026, 12, 28));
+            usuario.CumplePoliticaAsync(nameof(Rol.Profesor)).Returns(true);
         }
 
         private void CursoDe(int profesorId)

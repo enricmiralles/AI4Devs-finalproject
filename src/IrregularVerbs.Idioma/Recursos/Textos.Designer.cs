@@ -106,6 +106,15 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to ¡Hola, {0}!.
+        /// </summary>
+        public static string AlumnoSaludo {
+            get {
+                return ResourceManager.GetString("AlumnoSaludo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Aceptar.
         /// </summary>
         public static string BotonAceptar {
@@ -471,6 +480,15 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string CursoNoEncontrado {
             get {
                 return ResourceManager.GetString("CursoNoEncontrado", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Curso: {0}.
+        /// </summary>
+        public static string CursoNombreEtiquetado {
+            get {
+                return ResourceManager.GetString("CursoNombreEtiquetado", resourceCulture);
             }
         }
         
@@ -1240,6 +1258,15 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Ronda activa.
+        /// </summary>
+        public static string RondaActivaInsignia {
+            get {
+                return ResourceManager.GetString("RondaActivaInsignia", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Buscar por infinitivo.
         /// </summary>
         public static string RondaBuscarVerbo {
@@ -1420,11 +1447,47 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Prácticas.
+        /// </summary>
+        public static string RondaPracticas {
+            get {
+                return ResourceManager.GetString("RondaPracticas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pruebas.
+        /// </summary>
+        public static string RondaPruebas {
+            get {
+                return ResourceManager.GetString("RondaPruebas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Puntuación máxima.
+        /// </summary>
+        public static string RondaPuntuacionMaxima {
+            get {
+                return ResourceManager.GetString("RondaPuntuacionMaxima", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Quitar {0}.
         /// </summary>
         public static string RondaQuitarVerbo {
             get {
                 return ResourceManager.GetString("RondaQuitarVerbo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rondas activas.
+        /// </summary>
+        public static string RondasActivas {
+            get {
+                return ResourceManager.GetString("RondasActivas", resourceCulture);
             }
         }
         
@@ -1443,6 +1506,15 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string RondaSinRondas {
             get {
                 return ResourceManager.GetString("RondaSinRondas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Todavía no tienes rondas..
+        /// </summary>
+        public static string RondaSinRondasAlumno {
+            get {
+                return ResourceManager.GetString("RondaSinRondasAlumno", resourceCulture);
             }
         }
         
@@ -1497,6 +1569,24 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string RondaSituacionSinVerbos {
             get {
                 return ResourceManager.GetString("RondaSituacionSinVerbos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rondas pasadas.
+        /// </summary>
+        public static string RondasPasadas {
+            get {
+                return ResourceManager.GetString("RondasPasadas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rondas anteriores del curso {0}.
+        /// </summary>
+        public static string RondasPasadasAyuda {
+            get {
+                return ResourceManager.GetString("RondasPasadasAyuda", resourceCulture);
             }
         }
         

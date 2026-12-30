@@ -26,7 +26,8 @@ namespace Tests.IrregularVerbs.E2E
             await IniciarSesionAsync(alumno.Email, alumno.Password);
 
             await Expect(Page).ToHaveURLAsync(new Regex("/mis-cursos/[0-9]+$"));
-            await Expect(Page.Locator("#panel-rondas")).ToBeEmptyAsync();
+            await Expect(Page.Locator("[role=tab][aria-selected=true]")).ToHaveCountAsync(1);
+            await Expect(Page.Locator("#panel-rondas")).Not.ToBeEmptyAsync();
         }
 
         private async Task IniciarSesionAsync(string email, string password)

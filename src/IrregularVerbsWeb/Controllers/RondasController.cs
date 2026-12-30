@@ -21,13 +21,13 @@ public class RondasController : BaseAPIController
     }
 
     /// <summary>Las rondas de un curso propio, de la más reciente a la más antigua.</summary>
-    /// <remarks>Profesor del curso.</remarks>
+    /// <remarks>Su profesor, que las ve todas, o un alumno en activo, que ve las empezadas y con verbos.</remarks>
     /// <param name="idCurso">Id del curso.</param>
     /// <param name="cancellationToken">Token de cancelación de la petición.</param>
     /// <response code="200">Rondas del curso.</response>
-    /// <response code="400">El curso no existe o no es del profesor (<c>CursoNoEncontrado</c>).</response>
+    /// <response code="400">El curso no existe o no es de la persona (<c>CursoNoEncontrado</c>).</response>
     /// <response code="401">No hay sesión.</response>
-    /// <response code="403">Sin el perfil de profesor.</response>
+    /// <response code="403">La sesión es de una aplicación, no de una persona.</response>
     /// <response code="500">Error inesperado.</response>
     [HttpGet("cursos/{idCurso:int}/rondas")]
     [ProducesResponseType<RespuestaApi<List<RondaResumenDTO>>>(StatusCodes.Status200OK)]
@@ -55,6 +55,24 @@ public class RondasController : BaseAPIController
     [ProducesResponseType<RespuestaApi>(StatusCodes.Status500InternalServerError)]
     public async Task<RespuestaApi<RondaDetalleDTO>> Obtener(int idRonda, CancellationToken cancellationToken)
         => this.Respuesta(await this.mediator.Send(new ObtenerRondaQuery(idRonda), cancellationToken));
+
+    /// <summary>Los verbos de una ronda, en orden alfabético del infinitivo, con los datos de la ronda.</summary>
+    /// <remarks>Su profesor, o un alumno en activo del curso si la ronda ha empezado y tiene verbos.</remarks>
+    /// <param name="idRonda">Id de la ronda.</param>
+    /// <param name="cancellationToken">Token de cancelación de la petición.</param>
+    /// <response code="200">La ronda y sus verbos.</response>
+    /// <response code="400">La ronda no existe o la persona no puede verla (<c>RondaNoEncontrada</c>).</response>
+    /// <response code="401">No hay sesión.</response>
+    /// <response code="403">La sesión es de una aplicación, no de una persona.</response>
+    /// <response code="500">Error inesperado.</response>
+    [HttpGet("rondas/{idRonda:int}/tarjetas")]
+    [ProducesResponseType<RespuestaApi<RondaTarjetasDTO>>(StatusCodes.Status200OK)]
+    [ProducesResponseType<RespuestaApi>(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType<RespuestaApi>(StatusCodes.Status500InternalServerError)]
+    public async Task<RespuestaApi<RondaTarjetasDTO>> ObtenerTarjetas(int idRonda, CancellationToken cancellationToken)
+        => this.Respuesta(await this.mediator.Send(new ObtenerTarjetasRondaQuery(idRonda), cancellationToken));
 
     /// <summary>Crea una ronda en un curso propio.</summary>
     /// <remarks>Profesor del curso.</remarks>

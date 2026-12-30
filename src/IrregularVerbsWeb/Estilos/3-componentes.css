@@ -78,6 +78,13 @@
     --tarjeta-radio: var(--radius-tarjeta);
     --tarjeta-sombra: var(--shadow-tarjeta);
 
+    /* Dato de una ronda */
+    --dato-fondo: var(--color-fondo-superficie-sutil);
+    --dato-borde: var(--color-borde-sutil);
+    --dato-radio: var(--radius-control);
+    --dato-etiqueta: var(--color-texto-secundario);
+    --dato-texto: var(--color-texto-principal);
+
     /* Insignia */
     --insignia-radio: var(--radius-pastilla);
     --insignia-neutra-fondo: var(--color-fondo-neutro);
@@ -394,6 +401,19 @@
     /* Tarjeta */
     .tarjeta {
         @apply rounded-(--tarjeta-radio) border border-(color:--tarjeta-borde) bg-(--tarjeta-fondo) p-6 shadow-(--tarjeta-sombra) sm:p-8;
+    }
+
+    /* Datos de una ronda: etiqueta con icono y valor. */
+    .dato {
+        @apply flex flex-col gap-1 rounded-(--dato-radio) border border-(color:--dato-borde) bg-(--dato-fondo) p-3;
+    }
+
+    .dato dt {
+        @apply flex items-center gap-1.5 text-ayuda text-(color:--dato-etiqueta);
+    }
+
+    .dato dd {
+        @apply font-titulos font-semibold text-(color:--dato-texto);
     }
 
     /* Insignias */

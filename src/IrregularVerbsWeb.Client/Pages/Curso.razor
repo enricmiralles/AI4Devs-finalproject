@@ -4,6 +4,7 @@
 @attribute [StreamRendering]
 @inject ICursosService CursosService
 @inject IRondasService RondasService
+@inject IMiCuentaService MiCuentaService
 @inject IStringLocalizer<RecursosApp> L
 
 <PageTitle>@(Datos?.Nombre ?? L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MisCursosTitulo)])</PageTitle>
@@ -28,7 +29,15 @@ else
         {
             <a class="enlace" href="mis-cursos">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MisCursosTitulo)]</a>
         }
-        <h1 class="titulo-pagina">@Datos.Nombre</h1>
+        @if (!Datos.EsProfesor && NombreAlumno is not null)
+        {
+            <h1 class="titulo-pagina">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.AlumnoSaludo), NombreAlumno]</h1>
+            <p class="texto-secundario">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CursoNombreEtiquetado), Datos.Nombre]</p>
+        }
+        else
+        {
+            <h1 class="titulo-pagina">@Datos.Nombre</h1>
+        }
     </header>
 
     @if (Creada)
@@ -42,8 +51,19 @@ else
         </button>
     </div>
 
-    @* Las rondas vistas por el alumno las añade E04-HU08: su apartado está vacío. *@
-    <div id="panel-rondas" role="tabpanel" aria-labelledby="pestana-rondas" class="flex flex-col gap-4">@if (Datos.EsProfesor)
+    <div id="panel-rondas" role="tabpanel" aria-labelledby="pestana-rondas" class="flex flex-col gap-4">
+        @if (!Datos.EsProfesor)
+        {
+            @if (Rondas is not null && CursoDeRondas == CursoId)
+            {
+                <PanelAlumno CursoId="CursoId" CursoNombre="@Datos.Nombre" Rondas="Rondas" />
+            }
+            else if (!cargaFallida)
+            {
+                <p class="texto-secundario">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.Cargando)]</p>
+            }
+        }
+        else
         {
             @if (!Datos.Finalizado)
             {
@@ -98,13 +118,17 @@ else
     [PersistentState]
     public CursoDetalleDTO? Datos { get; set; }
 
-    /// <summary>Las rondas del curso, si la persona es su profesora. Se persisten por el mismo motivo que <see cref="Datos"/>.</summary>
+    /// <summary>Las rondas del curso que la persona puede ver. Se persisten por el mismo motivo que <see cref="Datos"/>.</summary>
     [PersistentState]
     public List<RondaResumenDTO>? Rondas { get; set; }
 
     /// <summary>Curso al que pertenecen <see cref="Rondas"/>: solo se informa si la carga ha ido bien.</summary>
     [PersistentState]
     public int? CursoDeRondas { get; set; }
+
+    /// <summary>Para el saludo al alumno. Se persiste por el mismo motivo que <see cref="Datos"/>.</summary>
+    [PersistentState]
+    public string? NombreAlumno { get; set; }
 
     private bool cargaFallida;
     private string? mensajeError;
@@ -129,7 +153,14 @@ else
             Datos = curso.Data;
         }
 
-        if (Datos!.EsProfesor && CursoDeRondas != CursoId)
+        // Guarda: no repetir la llamada tras el prerender. Sin el nombre, la cabecera se queda en el nombre del curso.
+        if (!Datos!.EsProfesor && NombreAlumno is null)
+        {
+            var cuenta = await MiCuentaService.ObtenerAsync();
+            NombreAlumno = cuenta.Success ? cuenta.Data?.Nombre : null;
+        }
+
+        if (CursoDeRondas != CursoId)
         {
             var rondas = await RondasService.ListarAsync(CursoId);
 

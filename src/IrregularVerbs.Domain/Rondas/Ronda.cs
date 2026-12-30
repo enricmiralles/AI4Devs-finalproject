@@ -101,6 +101,10 @@ namespace IrregularVerbs.Domain.Rondas
             return cursoFinalizado || hoy > this.FechaFin ? SituacionRonda.Pasada : SituacionRonda.Activa;
         }
 
+        /// <summary>Un alumno solo ve las rondas ya empezadas y con verbos.</summary>
+        public bool VisibleParaAlumno(DateOnly hoy, bool cursoFinalizado)
+            => this.Situacion(hoy, cursoFinalizado) is SituacionRonda.Activa or SituacionRonda.Pasada;
+
         /// <summary>
         /// Los verbos de esta ronda que no están en ninguna ronda anterior del curso. Anterior es la que empieza antes: entre
         /// rondas con la misma fecha de inicio, ninguna lo es.

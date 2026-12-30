@@ -973,4 +973,34 @@
   <data name="RondaVerbosNoCopiados" xml:space="preserve">
     <value>Verbs desactivats que no s'han copiat: {0}.</value>
   </data>
+  <data name="AlumnoSaludo" xml:space="preserve">
+    <value>Hola, {0}!</value>
+  </data>
+  <data name="CursoNombreEtiquetado" xml:space="preserve">
+    <value>Curs: {0}</value>
+  </data>
+  <data name="RondasActivas" xml:space="preserve">
+    <value>Rondes actives</value>
+  </data>
+  <data name="RondasPasadas" xml:space="preserve">
+    <value>Rondes passades</value>
+  </data>
+  <data name="RondasPasadasAyuda" xml:space="preserve">
+    <value>Rondes anteriors del curs {0}</value>
+  </data>
+  <data name="RondaActivaInsignia" xml:space="preserve">
+    <value>Ronda activa</value>
+  </data>
+  <data name="RondaSinRondasAlumno" xml:space="preserve">
+    <value>Encara no tens rondes.</value>
+  </data>
+  <data name="RondaPracticas" xml:space="preserve">
+    <value>Pràctiques</value>
+  </data>
+  <data name="RondaPruebas" xml:space="preserve">
+    <value>Proves</value>
+  </data>
+  <data name="RondaPuntuacionMaxima" xml:space="preserve">
+    <value>Puntuació màxima</value>
+  </data>
 </root>
