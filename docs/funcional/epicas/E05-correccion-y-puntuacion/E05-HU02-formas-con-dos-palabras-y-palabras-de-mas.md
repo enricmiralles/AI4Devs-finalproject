@@ -3,10 +3,10 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E05 — Corrección y puntuación](epica.md) |
-| Estado | Pendiente de validar |
+| Estado | Validada |
 | Prioridad | Alta (prioridad 1 del plazo) |
 | Perfil | Alumno |
-| Validada por | — |
+| Validada por | Enric Miralles |
 
 ## Historia
 
@@ -27,7 +27,7 @@ las palabras que el alumno ha acertado, y las palabras de más reducen esa parte
 
 | ID | Requerimiento |
 |---|---|
-| R1 | El alumno puede escribir varias palabras en una forma, separadas por espacios, barras o comas, en cualquier orden. Las palabras «o» y «or» sueltas entre ellas también separan y no cuentan como palabras. |
+| R1 | El alumno puede escribir varias palabras en una forma, separadas por espacios, barras o comas, en cualquier orden. Las palabras «o», «or», «y», «i» y «and» sueltas entre ellas también separan y no cuentan como palabras. |
 | R2 | En una forma con dos palabras obligatorias, cada palabra acertada vale la mitad del punto. |
 | R3 | En una forma con dos alternativas, vale cualquiera de las dos, y dar las dos no resta. Si escribe varias palabras y no son las dos alternativas bien escritas, se puntúa cada palabra escrita (R5). |
 | R4 | Si el alumno escribe más palabras de las que pide la forma, se descuenta en la misma proporción. |
@@ -139,6 +139,7 @@ las palabras que el alumno ha acertado, y las palabras de más reducen esa parte
 | ¿Cómo se puntúan las palabras de más? | Responsable de producto | Con la misma regla de proporción que las que faltan (R5 y RN4). |
 | ¿Importa el orden de las dos palabras y cómo se separan? | Responsable de producto | No: cualquier orden, separadas por espacios, barras o comas (R1, RN3). |
 | ¿Se puede escribir «learnt o learned», como se muestra la respuesta? | Responsable de producto | Sí: «o» y «or» separan y no cuentan (R1). |
+| ¿Se puede escribir «was y were»? | Responsable de producto | Sí: «y», «i» y «and» separan y no cuentan, igual que «o» y «or» (R1). |
 | Si una alternativa está bien y la otra mal escrita, ¿cuánto vale? | Responsable de producto | Se puntúa cada palabra escrita: «learnt learnd» vale 3/4 (R3, R5). |
 
 ## Historial
@@ -149,3 +150,5 @@ las palabras que el alumno ha acertado, y las palabras de más reducen esa parte
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU03) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Casos límite: «o» y «or» como separadores, cada palabra escrita puntúa también en las alternativas y avisos combinados (R1, R3, R5, R6, RN4, CA8 a CA10) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | La corrección ya no devuelve mensajes que expliquen el resultado (R6 eliminado, CA2, CA5 a CA7, CA9, CA10) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | «y», «i» y «and» también son separadores (R1) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Historia validada | Enric Miralles |
