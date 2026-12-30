@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E08 — Seguimiento e historial](epica.md) |
-| Estado | Pendiente de validar |
+| Estado | Pendiente de revisar |
 | Prioridad | Alta |
 | Perfil | Alumno |
 | Validada por | — |
@@ -86,6 +86,14 @@ el perfil: el profesor y el administrador no saltan a ningún curso, sino que pa
 - **Cuando** elige su curso en el menú
 - **Entonces** vuelve a las rondas de su curso activo
 
+### CA8: Ronda que estaba activa en un curso finalizado
+
+Procede de [E04-HU08](../E04-rondas/E04-HU08-consultar-las-rondas-como-alumno.md), CA8.
+
+- **Dado** un alumno cuyo curso ha sido finalizado
+- **Cuando** abre una ronda que estaba activa
+- **Entonces** la ve como pasada y no puede hacer pruebas en ella
+
 ## Fuera de alcance
 
 - Las rondas del curso y su contenido (E04-HU08).
@@ -111,3 +119,4 @@ el perfil: el profesor y el administrador no saltan a ningún curso, sino que pa
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU03, E13-HU14, E13-HU15) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-28 | El profesor y el administrador pasan por «Mis cursos» aunque sean alumnos (R4, CA5), por E04-HU09 | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Recibe CA8 de E04-HU08. Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |

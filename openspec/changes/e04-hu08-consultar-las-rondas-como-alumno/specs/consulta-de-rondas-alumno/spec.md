@@ -54,11 +54,10 @@ pasado simple, participio y traducción (R3, R5, RN2, RN5).
 Las rondas empezadas de un curso finalizado SHALL considerarse pasadas, sin pruebas (RN3). Sin curso activo, el alumno
 SHALL NOT ver rondas en esta consulta (R7).
 
-#### Scenario: CA8 Curso finalizado
-- **GIVEN** un alumno cuyo curso ha sido finalizado
+#### Scenario: R7 Sin curso activo
+- **GIVEN** un alumno cuyo único curso ha sido finalizado
 - **WHEN** consulta las rondas como alumno
-- **THEN** no se le ofrece ninguna como activa ni puede hacer pruebas en ellas; las consultará como pasadas en el historial
-  (E08)
+- **THEN** no ve ninguna
 
 ### Requirement: Solo las rondas del propio curso
 El alumno SHALL ver solo las rondas de su curso (RN4).

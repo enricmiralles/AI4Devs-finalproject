@@ -5,7 +5,7 @@
 | Estado | Borrador |
 | Prioridad | Alta |
 | Responsable de negocio | Enric Miralles |
-| Última actualización | 2026-12-21 |
+| Última actualización | 2026-12-30 |
 
 ## Objetivo de negocio
 
@@ -39,7 +39,7 @@ herramienta.
 
 | Historia | Título | Prioridad | Estado |
 |---|---|---|---|
-| [E08-HU01](E08-HU01-entrar-directamente-en-mi-curso-activo.md) | Entrar directamente en mi curso activo | Alta | Pendiente de validar |
+| [E08-HU01](E08-HU01-entrar-directamente-en-mi-curso-activo.md) | Entrar directamente en mi curso activo | Alta | Pendiente de revisar |
 | [E08-HU02](E08-HU02-ver-mis-practicas-pruebas-y-nota-maxima.md) | Ver mis prácticas, mis pruebas y mi nota máxima en cada ronda | Alta | Pendiente de validar |
 | [E08-HU05](E08-HU05-ver-los-resultados-de-los-alumnos-en-una-ronda.md) | Ver los resultados de los alumnos en una ronda | Alta | Pendiente de validar |
 | [E08-HU06](E08-HU06-ver-los-resultados-de-un-alumno-en-todas-las-rondas.md) | Ver los resultados de un alumno en todas las rondas | Media | Pendiente de validar |

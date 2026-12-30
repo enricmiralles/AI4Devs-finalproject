@@ -32,6 +32,5 @@ Parte de la historia
 - Rellenar las prácticas, las pruebas y la nota máxima, y las rondas de cursos anteriores (E08).
 - Practicar y hacer la prueba (E06, E07): los botones «Practicar» y «Hacer prueba» del prototipo no se muestran.
 - El enlace «Cursos pasados» del menú del prototipo (E13-HU14).
-- CA8 no se puede cumplir desde esta consulta: sin curso activo manda R7 y el curso finalizado se verá en el historial
-  (E08), según lo decidido al preparar este cambio. Aquí solo queda cubierto que una ronda de un curso finalizado se
-  calcula como pasada.
+- Consultar las rondas de un curso finalizado (historial, E08). El CA8 de la historia se movió a E08-HU01; aquí solo queda
+  cubierto que una ronda de un curso finalizado se calcula como pasada (RN3).
