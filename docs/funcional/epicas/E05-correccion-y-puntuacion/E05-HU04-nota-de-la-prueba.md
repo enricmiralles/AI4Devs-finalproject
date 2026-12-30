@@ -3,10 +3,10 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E05 — Corrección y puntuación](epica.md) |
-| Estado | Pendiente de validar |
+| Estado | Validada |
 | Prioridad | Alta (prioridad 1 del plazo) |
 | Perfil | Alumno |
-| Validada por | — |
+| Validada por | Enric Miralles |
 
 ## Historia
 
@@ -105,3 +105,4 @@ guarda su resultado se resuelve en E07; la nota máxima de cada ronda, en E08.
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU05) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Referencia corregida a E12-HU10 (RN4) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Validada | Enric Miralles |

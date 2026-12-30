@@ -49,7 +49,7 @@ Es el elemento diferencial del producto: distinguir un despiste de no saberse el
 | [E05-HU01](E05-HU01-corregir-una-forma-del-verbo.md) | Corregir una forma del verbo | Alta (plazo 1) | Implementada |
 | [E05-HU02](E05-HU02-formas-con-dos-palabras-y-palabras-de-mas.md) | Formas con dos palabras y palabras de más | Alta (plazo 1) | Implementada |
 | [E05-HU03](E05-HU03-corregir-la-traduccion.md) | Corregir la traducción | Alta (plazo 1) | Implementada |
-| [E05-HU04](E05-HU04-nota-de-la-prueba.md) | Nota de la prueba | Alta (plazo 1) | Pendiente de validar |
+| [E05-HU04](E05-HU04-nota-de-la-prueba.md) | Nota de la prueba | Alta (plazo 1) | Validada |
 | [E05-HU05](E05-HU05-errores-leves-de-escritura.md) | Errores leves de escritura | Media (plazo 2) | Pendiente de validar |
 | [E05-HU06](E05-HU06-acentos-que-faltan-o-sobran.md) | Acentos que faltan o sobran | Media (plazo 2) | Pendiente de validar |
 
