@@ -38,7 +38,25 @@ namespace Tests.IrregularVerbs.UnitTests.Domain.Correccion
 
         [Fact]
         public void CA6_sin_el_acento() => Comprobar(
-            Crear("reír"), "reir", ResultadoRespuesta.Incorrecta, 0m, "reír");
+            Crear("reír"), "reir", ResultadoRespuesta.Parcial, 0.5m, "reír");
+
+        // E05-HU06: CA1 a CA4.
+        [Theory]
+        [InlineData("reir", "reír", "riure")]
+        [InlineData("cóger", "coger", "agafar")]
+        [InlineData("conéixer", "conèixer", "saber")]
+        [InlineData("arguir", "argüir", "discutir")]
+        public void HU06_un_error_de_acento(string respuesta, string correcta, string otra) => Comprobar(
+            Crear(correcta, otra), respuesta, ResultadoRespuesta.Parcial, 0.5m, correcta);
+
+        // E05-HU06: CA5 y CA7.
+        [Fact]
+        public void HU06_acento_y_otro_error() => Comprobar(
+            Crear("reír"), "rier", ResultadoRespuesta.Incorrecta, 0m, "reír");
+
+        [Fact]
+        public void HU06_las_mayusculas_no_cambian_nada() => Comprobar(
+            Crear("reír"), "REÍR", ResultadoRespuesta.Correcta, 1m, "reír");
 
         [Theory]
         [InlineData(null)]

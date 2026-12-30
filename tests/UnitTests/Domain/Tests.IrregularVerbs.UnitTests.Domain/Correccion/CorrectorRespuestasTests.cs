@@ -36,9 +36,12 @@ namespace Tests.IrregularVerbs.UnitTests.Domain.Correccion
         // CA8: la práctica y la prueba usan esta misma corrección, así que «goed» vale lo mismo en las dos.
         [Theory]
         [InlineData("goed")]
-        [InlineData("wént")]
         public void CA3_CA8_respuesta_incorrecta(string respuesta) => Comprobar(
             CorrectorRespuestas.CorregirForma(Go(), CampoVerbo.PasadoSimple, respuesta), ResultadoRespuesta.Incorrecta, 0m, "went");
+
+        [Fact]
+        public void HU06_CA6_acento_en_una_forma() => Comprobar(
+            CorrectorRespuestas.CorregirForma(Go(), CampoVerbo.PasadoSimple, "wént"), ResultadoRespuesta.Parcial, 0.5m, "went");
 
         [Theory]
         [InlineData(null)]

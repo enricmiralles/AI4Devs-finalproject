@@ -38,6 +38,17 @@ namespace Tests.IrregularVerbs.UnitTests.Domain.Correccion
         public void Confusiones_por_la_forma(char una, char otra, bool esperado) =>
             Assert.Equal(esperado, TecladoQwerty.SeConfundenPorForma(una, otra));
 
+        [Theory]
+        [InlineData('i', 'í', true)]
+        [InlineData('é', 'è', true)]
+        [InlineData('ü', 'u', true)]
+        [InlineData('í', 'ï', true)]
+        [InlineData('a', 'é', false)]
+        [InlineData('n', 'ñ', false)]
+        [InlineData('a', 'a', false)]
+        public void Solo_cambia_el_acento(char una, char otra, bool esperado) =>
+            Assert.Equal(esperado, TecladoQwerty.SoloCambiaElAcento(una, otra));
+
         [Fact]
         public void Confusiones_por_el_sonido() => Assert.Equal(
             ["c,ç,s,ss", "ñ,ny,n"],

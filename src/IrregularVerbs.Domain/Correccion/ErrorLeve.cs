@@ -44,6 +44,7 @@ namespace IrregularVerbs.Domain.Correccion
         private static bool CambioAdmitido(char escrito, char esperado) =>
             TecladoQwerty.SonVecinas(escrito, esperado)
             || TecladoQwerty.SeConfundenPorForma(escrito, esperado)
+            || TecladoQwerty.SoloCambiaElAcento(escrito, esperado)
             || (Signos.Contains(escrito) && Signos.Contains(esperado));
 
         // Grafías de distinta longitud incluidas: «ss» por «ç» o «ny» por «ñ» son un solo error.

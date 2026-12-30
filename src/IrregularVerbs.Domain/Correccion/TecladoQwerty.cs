@@ -2,7 +2,7 @@ namespace IrregularVerbs.Domain.Correccion
 {
     /// <summary>
     /// Qué letras se pueden cambiar por otras sin que sea más que un despiste: las de teclas vecinas en el teclado QWERTY
-    /// de castellano y catalán, y las que se confunden por su forma o por su sonido. Las letras van en minúsculas.
+    /// de castellano y catalán, las que se confunden por su forma o por su sonido y las que solo difieren en el acento. Las letras van en minúsculas.
     /// </summary>
     public static class TecladoQwerty
     {
@@ -16,6 +16,9 @@ namespace IrregularVerbs.Domain.Correccion
             .ToDictionary(t => t.Tecla, t => t.Posicion);
 
         private static readonly string[] ParesPorForma = ["bd", "pq", "bp", "nu"];
+
+        // Vocales que solo difieren en el acento o la diéresis. La «ñ» y la «ç» no son acentos: van por el sonido.
+        private static readonly string[] Acentuadas = ["aáà", "eéè", "iíìï", "oóò", "uúùü"];
 
         /// <summary>Grafías que suenan igual o casi: cambiar una por otra de su grupo es un solo error.</summary>
         public static IReadOnlyList<IReadOnlyList<string>> GrafiasPorSonido { get; } =
@@ -42,6 +45,9 @@ namespace IrregularVerbs.Domain.Correccion
                 _ => false,
             };
         }
+
+        public static bool SoloCambiaElAcento(char una, char otra) =>
+            Acentuadas.Any(grupo => una != otra && grupo.Contains(una) && grupo.Contains(otra));
 
         public static bool SeConfundenPorForma(char una, char otra) =>
             ParesPorForma.Any(par => una != otra && par.Contains(una) && par.Contains(otra));
