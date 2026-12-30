@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E04 — Rondas](epica.md) |
-| Estado | Validada |
+| Estado | Implementada |
 | Prioridad | Media |
 | Perfil | Profesor |
 | Validada por | Enric Miralles (2026-12-30) |
@@ -235,3 +235,4 @@ propia historia (E04-HU05), aunque se hace en la misma pantalla.
 | 2026-12-30 | Añadidos el aviso al quitarse verbos desactivados, el borrado si la ronda se queda sin verbos, la pantalla común y el guardado desde dos pestañas (R6 a R8, RN9, RN10, CA14, CA24 a CA26) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Historia validada | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Enlace actualizado a ADR-N-0028, que sustituye a ADR-N-0027, sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Implementada | Enric Miralles (redacción asistida por IA) |

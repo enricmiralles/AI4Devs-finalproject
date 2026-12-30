@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E04 — Rondas](epica.md) |
-| Estado | Validada |
+| Estado | Implementada |
 | Prioridad | Alta |
 | Perfil | Profesor |
 | Validada por | Enric Miralles (2026-12-30) |
@@ -219,3 +219,4 @@ empezado porque se le ha retrasado el inicio (E04-HU04).
 | 2026-12-30 | Precisados cuándo se avisa (RN3), qué cuenta como cambio (R7, R8, CA9), qué pruebas se borran (RN8) y el descarte de la prueba en curso (RN9); añadidos CA16 a CA22 | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Añadidos la pantalla común con E04-HU04 y el guardado desde dos pestañas (R9, RN10, CA23) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Historia validada | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Implementada | Enric Miralles (redacción asistida por IA) |

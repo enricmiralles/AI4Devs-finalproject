@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Épica | [E04 — Rondas](epica.md) |
-| Estado | Validada |
+| Estado | Implementada |
 | Prioridad | Baja |
 | Perfil | Profesor |
 | Validada por | Enric Miralles (2026-12-30) |
@@ -143,3 +143,4 @@ cambiando sus fechas (E04-HU04). Si aun así confirma, se borran la ronda, sus p
 | 2026-12-30 | Se puede borrar una ronda con actividad, con advertencia previa; la historia pasa a llamarse «Borrar una ronda» | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Un curso cuyas rondas se borran se puede borrar: se quita RN3 y cambia CA7 | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Historia validada | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Implementada | Enric Miralles (redacción asistida por IA) |
