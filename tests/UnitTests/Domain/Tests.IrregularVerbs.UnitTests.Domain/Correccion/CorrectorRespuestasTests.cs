@@ -16,7 +16,7 @@ namespace Tests.IrregularVerbs.UnitTests.Domain.Correccion
 
         private static Verbo Go() => Crear("go", "went", "gone");
 
-        private static void Comprobar(CorreccionRespuesta correccion, ResultadoRespuesta resultado, decimal puntos, string correcta)
+        private static void Comprobar(CorreccionForma correccion, ResultadoRespuesta resultado, decimal puntos, string correcta)
         {
             Assert.Equal(resultado, correccion.Resultado);
             Assert.Equal(puntos, correccion.Puntos);
