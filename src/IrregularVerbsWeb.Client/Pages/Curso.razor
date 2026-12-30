@@ -45,6 +45,11 @@ else
         <Alerta Tipo="TipoAlerta.Exito">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaCreada)]</Alerta>
     }
 
+    @if (Borrada)
+    {
+        <Alerta Tipo="TipoAlerta.Exito">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaBorrada)]</Alerta>
+    }
+
     <div class="pestanas" role="tablist">
         <button type="button" class="pestana" role="tab" id="pestana-rondas" aria-selected="true" aria-controls="panel-rondas">
             @L[nameof(IrregularVerbs.Idioma.Recursos.Textos.CursoPestanaRondas)]
@@ -110,6 +115,10 @@ else
     /// <summary>Se llega tras crear una ronda.</summary>
     [SupplyParameterFromQuery]
     public bool Creada { get; set; }
+
+    /// <summary>Se llega tras borrar una ronda.</summary>
+    [SupplyParameterFromQuery]
+    public bool Borrada { get; set; }
 
     /// <summary>
     /// Se persiste del prerender al render interactivo. Motivo: la página se inicializa dos veces y, sin persistirlo, la

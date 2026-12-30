@@ -1003,4 +1003,52 @@
   <data name="RondaPuntuacionMaxima" xml:space="preserve">
     <value>Puntuación máxima</value>
   </data>
+  <data name="RondaBotonEditar" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="RondaBotonBorrar" xml:space="preserve">
+    <value>Borrar</value>
+  </data>
+  <data name="RondaEditarTitulo" xml:space="preserve">
+    <value>Editar ronda</value>
+  </data>
+  <data name="RondaGuardada" xml:space="preserve">
+    <value>Los cambios de la ronda se han guardado.</value>
+  </data>
+  <data name="RondaBorrada" xml:space="preserve">
+    <value>La ronda se ha borrado.</value>
+  </data>
+  <data name="RondaVerboDesactivado" xml:space="preserve">
+    <value>Desactivado</value>
+  </data>
+  <data name="RondaConfirmar" xml:space="preserve">
+    <value>Confirmar</value>
+  </data>
+  <data name="RondaAvisoTitulo" xml:space="preserve">
+    <value>Revisa lo que se va a perder</value>
+  </data>
+  <data name="RondaAvisoVerbosQuitados" xml:space="preserve">
+    <value>Estos verbos están desactivados y se quitarán de la ronda: {0}.</value>
+  </data>
+  <data name="RondaAvisoSinVerbos" xml:space="preserve">
+    <value>La ronda se quedará sin verbos.</value>
+  </data>
+  <data name="RondaAvisoBorraActividad" xml:space="preserve">
+    <value>Se borrarán {0} prácticas y {1} pruebas.</value>
+  </data>
+  <data name="RondaAvisoBorraPruebas" xml:space="preserve">
+    <value>Se borrarán {0} pruebas de {1} alumnos.</value>
+  </data>
+  <data name="RondaBorrarTitulo" xml:space="preserve">
+    <value>Borrar la ronda</value>
+  </data>
+  <data name="RondaBorrarConfirmacion" xml:space="preserve">
+    <value>¿Borrar la ronda «{0}»? No se puede deshacer.</value>
+  </data>
+  <data name="RondaBorrarActividad" xml:space="preserve">
+    <value>La ronda tiene actividad: se borrarán {0} prácticas y {1} pruebas.</value>
+  </data>
+  <data name="RondaBorrarAlternativa" xml:space="preserve">
+    <value>Si solo quieres bloquearla, puedes cambiar sus fechas.</value>
+  </data>
 </root>

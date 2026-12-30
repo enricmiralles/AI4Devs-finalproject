@@ -51,6 +51,15 @@ namespace IrregularVerbs.DTO.Rondas
         public string CursoNombre { get; set; } = string.Empty;
 
         public List<VerboRondaDTO> Verbos { get; set; } = new();
+
+        /// <summary>Si el curso está finalizado, la ronda no se puede cambiar ni borrar.</summary>
+        public bool CursoFinalizado { get; set; }
+
+        /// <summary>Prácticas de todos los alumnos en la ronda.</summary>
+        public int TotalPracticas { get; set; }
+
+        /// <summary>Pruebas de todos los alumnos en la ronda.</summary>
+        public int TotalPruebas { get; set; }
     }
 
     /// <summary>Un verbo dentro de una ronda.</summary>

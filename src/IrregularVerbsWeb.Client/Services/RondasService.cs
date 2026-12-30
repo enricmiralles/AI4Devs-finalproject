@@ -24,4 +24,10 @@ public sealed class RondasService : ApiServiceBase, IRondasService
 
     public Task<RespuestaApi<int>> CrearAsync(int idCurso, CrearRondaRequest peticion)
         => this.PostAsync<int>($"cursos/{idCurso}/rondas", peticion);
+
+    public Task<RespuestaApi<ResultadoRondaDTO>> GuardarAsync(int idRonda, GuardarRondaRequest peticion)
+        => this.PutAsync<ResultadoRondaDTO>($"rondas/{idRonda}", peticion);
+
+    public Task<RespuestaApi<ResultadoRondaDTO>> BorrarAsync(int idRonda, bool confirmado)
+        => this.DeleteAsync<ResultadoRondaDTO>($"rondas/{idRonda}?confirmado={(confirmado ? "true" : "false")}");
 }

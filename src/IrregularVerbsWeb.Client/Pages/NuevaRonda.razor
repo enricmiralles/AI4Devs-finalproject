@@ -60,72 +60,12 @@ else if (Curso.EsProfesor && !Curso.Finalizado)
 
     <EditForm EditContext="contexto" OnValidSubmit="GuardarAsync" id="formularioRonda" class="formulario tarjeta">
         <DataAnnotationsValidator />
-        <CampoTexto Id="rondaNombre" @bind-Value="formulario.Nombre" autocomplete="off" maxlength="100"
-                    Etiqueta="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaNombreEtiqueta)]" />
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div class="campo">
-                <label class="campo-etiqueta" for="rondaInicio">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaFechaInicioEtiqueta)]</label>
-                <InputDate id="rondaInicio" class="campo-control" @bind-Value="formulario.FechaInicio" />
-                <ValidationMessage For="() => formulario.FechaInicio" />
-            </div>
-            <div class="campo">
-                <label class="campo-etiqueta" for="rondaFin">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaFechaFinEtiqueta)]</label>
-                <InputDate id="rondaFin" class="campo-control" @bind-Value="formulario.FechaFin" />
-                <ValidationMessage For="() => formulario.FechaFin" />
-            </div>
-        </div>
-        <div class="campo md:max-w-xs">
-            <label class="campo-etiqueta" for="rondaMaximo">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaMaximoEtiqueta)]</label>
-            <InputNumber id="rondaMaximo" class="campo-control" min="1" step="1" @bind-Value="formulario.MaximoVerbosPrueba"
-                         ParsingErrorMessage="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaMaximoNoValido)]" />
-            <div class="campo-ayuda">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaMaximoAyuda)]</div>
-            <ValidationMessage For="() => formulario.MaximoVerbosPrueba" />
-        </div>
+        <CamposRonda Datos="formulario" />
         <ValidationMessage For="() => formulario.IdsVerbos" />
     </EditForm>
 
     @* Fuera del formulario: así Intro en el buscador no guarda la ronda. *@
-    <section class="tarjeta flex flex-col gap-4">
-        <h2 class="titulo-seccion">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaVerbos)]</h2>
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
-            <div class="flex flex-col gap-3 md:col-span-2">
-                <input id="buscarVerbo" class="campo-control" type="search" autocomplete="off" @bind="filtro" @bind:event="oninput"
-                       placeholder="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaBuscarVerbo)]"
-                       aria-label="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaBuscarVerbo)]" />
-                <ul id="listaVerbos" class="flex max-h-96 flex-col gap-3 overflow-y-auto p-1">
-                    @foreach (var verbo in Coincidencias)
-                    {
-                        <li class="casilla-grupo" @key="verbo.Id">
-                            <input type="checkbox" class="casilla" id="verbo-@verbo.Id" checked="@elegidos.Contains(verbo.Id)"
-                                   @onchange="e => Marcar(verbo.Id, e.Value is true)" />
-                            <label class="casilla-etiqueta flex flex-col" for="verbo-@verbo.Id">
-                                <span><strong>@verbo.Infinitivo.Palabra1</strong> @L.Forma(verbo.PasadoSimple) · @L.Forma(verbo.Participio)</span>
-                                <span class="campo-ayuda">@verbo.Traduccion()</span>
-                            </label>
-                        </li>
-                    }
-                </ul>
-                @if (!Coincidencias.Any())
-                {
-                    <p class="texto-secundario">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaSinCoincidencias)]</p>
-                }
-            </div>
-            <div id="verbosElegidos" class="flex flex-col gap-2">
-                <h3 class="campo-etiqueta" aria-live="polite">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaVerbosElegidos), elegidos.Count]</h3>
-                <ul class="flex flex-wrap gap-2">
-                    @foreach (var verbo in Verbos.Where(v => elegidos.Contains(v.Id)))
-                    {
-                        <li @key="verbo.Id">
-                            <button type="button" class="boton boton-secundario boton-sm" @onclick="() => Marcar(verbo.Id, false)"
-                                    aria-label="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaQuitarVerbo), verbo.Infinitivo.Palabra1]">
-                                @verbo.Infinitivo.Palabra1 <Icono Nombre="NombreIcono.Cerrar" Class="size-4" />
-                            </button>
-                        </li>
-                    }
-                </ul>
-            </div>
-        </div>
-    </section>
+    <SelectorVerbos Verbos="Verbos" Elegidos="elegidos" OnMarcar="e => Marcar(e.IdVerbo, e.Marcado)" />
 
     <div class="flex flex-wrap justify-end gap-3">
         <a class="boton boton-secundario" href="mis-cursos/@CursoId">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonCancelar)]</a>
@@ -167,14 +107,9 @@ else if (Curso.EsProfesor && !Curso.Finalizado)
     private readonly CrearRondaRequest formulario = new();
     private readonly HashSet<int> elegidos = new();
     private EditContext contexto = default!;
-    private string filtro = string.Empty;
     private bool guardando;
     private bool cargaFallida;
     private string? mensajeError;
-
-    private IEnumerable<VerboDTO> Coincidencias => Verbos!.Where(v =>
-        TextoBusqueda.Contiene(v.Infinitivo.Palabra1, filtro.Trim())
-        || (v.Infinitivo.Palabra2 is not null && TextoBusqueda.Contiene(v.Infinitivo.Palabra2, filtro.Trim())));
 
     protected override void OnInitialized() => contexto = new EditContext(formulario);
 

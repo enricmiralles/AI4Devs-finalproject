@@ -15,4 +15,10 @@ public interface IRondasService
 
     /// <summary>Crea una ronda en un curso propio y devuelve su id. Perfil Profesor.</summary>
     Task<RespuestaApi<int>> CrearAsync(int idCurso, CrearRondaRequest peticion);
+
+    /// <summary>Cambia los datos y los verbos de una ronda propia. Perfil Profesor.</summary>
+    Task<RespuestaApi<ResultadoRondaDTO>> GuardarAsync(int idRonda, GuardarRondaRequest peticion);
+
+    /// <summary>Borra una ronda propia. Perfil Profesor.</summary>
+    Task<RespuestaApi<ResultadoRondaDTO>> BorrarAsync(int idRonda, bool confirmado);
 }

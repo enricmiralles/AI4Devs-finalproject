@@ -3,6 +3,7 @@
 @* StreamRendering: la tabla de verbos viene de la API. Motivo: no bloquear la respuesta del prerender hasta que llega. *@
 @attribute [StreamRendering]
 @inject IRondasService RondasService
+@inject NavigationManager Navigation
 @inject IStringLocalizer<RecursosApp> L
 
 <PageTitle>@(Datos?.Nombre ?? L[nameof(IrregularVerbs.Idioma.Recursos.Textos.MisCursosTitulo)])</PageTitle>
@@ -29,6 +30,40 @@ else
         </div>
     </header>
 
+    @if (Guardada)
+    {
+        <Alerta Tipo="TipoAlerta.Exito">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaGuardada)]</Alerta>
+    }
+
+    @if (!Datos.CursoFinalizado)
+    {
+        <div class="flex flex-wrap gap-3">
+            <a class="boton boton-secundario" href="mis-cursos/rondas/@Datos.Id/editar">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaBotonEditar)]</a>
+            <button type="button" class="boton boton-contorno-peligro" @onclick="PedirBorrado">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaBotonBorrar)]</button>
+        </div>
+
+        <Modal Visible="borrando" Titulo="@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaBorrarTitulo)]" OnCerrar="Cancelar">
+            <ChildContent>
+                <div class="flex flex-col gap-2">
+                    @if (!string.IsNullOrEmpty(errorBorrado))
+                    {
+                        <Alerta Tipo="TipoAlerta.Error">@errorBorrado</Alerta>
+                    }
+                    <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaBorrarConfirmacion), Datos.Nombre]</p>
+                    @if (actividad is not null)
+                    {
+                        <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaBorrarActividad), actividad.Practicas, actividad.Pruebas]</p>
+                        <p>@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaBorrarAlternativa)]</p>
+                    }
+                </div>
+            </ChildContent>
+            <Pie>
+                <button type="button" class="boton boton-secundario" @onclick="Cancelar">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.BotonCancelar)]</button>
+                <button type="button" class="boton boton-peligro" disabled="@enviando" @onclick="BorrarAsync">@L[nameof(IrregularVerbs.Idioma.Recursos.Textos.RondaBotonBorrar)]</button>
+            </Pie>
+        </Modal>
+    }
+
     <section class="tarjeta">
         <DatosRonda Ronda="Datos" />
     </section>
@@ -42,6 +77,10 @@ else
     [Parameter]
     public int RondaId { get; set; }
 
+    /// <summary>Se llega tras guardar los cambios de la ronda.</summary>
+    [SupplyParameterFromQuery]
+    public bool Guardada { get; set; }
+
     /// <summary>
     /// Se persiste del prerender al render interactivo. Motivo: la página se inicializa dos veces y, sin persistirlo, la
     /// llamada a la API se repetiría en la segunda.
@@ -51,6 +90,41 @@ else
 
     private bool cargaFallida;
     private string? mensajeError;
+
+    private bool borrando;
+    private bool enviando;
+    private AvisoRondaDTO? actividad;
+    private string? errorBorrado;
+
+    private void PedirBorrado()
+    {
+        errorBorrado = null;
+        actividad = Datos!.TotalPracticas + Datos.TotalPruebas > 0
+            ? new AvisoRondaDTO { Practicas = Datos.TotalPracticas, Pruebas = Datos.TotalPruebas }
+            : null;
+        borrando = true;
+    }
+
+    private void Cancelar() => borrando = false;
+
+    private async Task BorrarAsync()
+    {
+        enviando = true;
+        errorBorrado = null;
+
+        // Solo va confirmado si se ha visto la actividad: la surgida entretanto se avisa.
+        var resultado = await RondasService.BorrarAsync(RondaId, confirmado: actividad is not null);
+
+        if (resultado.Success && resultado.Data!.Realizado)
+        {
+            Navigation.NavigateTo($"mis-cursos/{Datos!.CursoId}?borrada=true");
+            return;
+        }
+
+        actividad = resultado.Data?.Aviso ?? actividad;
+        errorBorrado = resultado.Success ? null : resultado.Mensaje;
+        enviando = false;
+    }
 
     protected override async Task OnParametersSetAsync()
     {

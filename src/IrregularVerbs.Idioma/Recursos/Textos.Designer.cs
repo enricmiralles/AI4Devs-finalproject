@@ -1267,11 +1267,128 @@ namespace IrregularVerbs.Idioma.Recursos {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Se borrarán {0} prácticas y {1} pruebas..
+        /// </summary>
+        public static string RondaAvisoBorraActividad {
+            get {
+                return ResourceManager.GetString("RondaAvisoBorraActividad", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Se borrarán {0} pruebas de {1} alumnos..
+        /// </summary>
+        public static string RondaAvisoBorraPruebas {
+            get {
+                return ResourceManager.GetString("RondaAvisoBorraPruebas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to La ronda se quedará sin verbos..
+        /// </summary>
+        public static string RondaAvisoSinVerbos {
+            get {
+                return ResourceManager.GetString("RondaAvisoSinVerbos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Revisa lo que se va a perder.
+        /// </summary>
+        public static string RondaAvisoTitulo {
+            get {
+                return ResourceManager.GetString("RondaAvisoTitulo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Estos verbos están desactivados y se quitarán de la ronda: {0}..
+        /// </summary>
+        public static string RondaAvisoVerbosQuitados {
+            get {
+                return ResourceManager.GetString("RondaAvisoVerbosQuitados", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to La ronda se ha borrado..
+        /// </summary>
+        public static string RondaBorrada {
+            get {
+                return ResourceManager.GetString("RondaBorrada", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to La ronda tiene actividad: se borrarán {0} prácticas y {1} pruebas..
+        /// </summary>
+        public static string RondaBorrarActividad {
+            get {
+                return ResourceManager.GetString("RondaBorrarActividad", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Si solo quieres bloquearla, puedes cambiar sus fechas..
+        /// </summary>
+        public static string RondaBorrarAlternativa {
+            get {
+                return ResourceManager.GetString("RondaBorrarAlternativa", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ¿Borrar la ronda «{0}»? No se puede deshacer..
+        /// </summary>
+        public static string RondaBorrarConfirmacion {
+            get {
+                return ResourceManager.GetString("RondaBorrarConfirmacion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Borrar la ronda.
+        /// </summary>
+        public static string RondaBorrarTitulo {
+            get {
+                return ResourceManager.GetString("RondaBorrarTitulo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Borrar.
+        /// </summary>
+        public static string RondaBotonBorrar {
+            get {
+                return ResourceManager.GetString("RondaBotonBorrar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Editar.
+        /// </summary>
+        public static string RondaBotonEditar {
+            get {
+                return ResourceManager.GetString("RondaBotonEditar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Buscar por infinitivo.
         /// </summary>
         public static string RondaBuscarVerbo {
             get {
                 return ResourceManager.GetString("RondaBuscarVerbo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Confirmar.
+        /// </summary>
+        public static string RondaConfirmar {
+            get {
+                return ResourceManager.GetString("RondaConfirmar", resourceCulture);
             }
         }
         
@@ -1290,6 +1407,15 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string RondaDatosNoValidos {
             get {
                 return ResourceManager.GetString("RondaDatosNoValidos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Editar ronda.
+        /// </summary>
+        public static string RondaEditarTitulo {
+            get {
+                return ResourceManager.GetString("RondaEditarTitulo", resourceCulture);
             }
         }
         
@@ -1317,6 +1443,15 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string RondaFechasNoValidas {
             get {
                 return ResourceManager.GetString("RondaFechasNoValidas", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Los cambios de la ronda se han guardado..
+        /// </summary>
+        public static string RondaGuardada {
+            get {
+                return ResourceManager.GetString("RondaGuardada", resourceCulture);
             }
         }
         
@@ -1614,6 +1749,15 @@ namespace IrregularVerbs.Idioma.Recursos {
         public static string RondaTodos {
             get {
                 return ResourceManager.GetString("RondaTodos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Desactivado.
+        /// </summary>
+        public static string RondaVerboDesactivado {
+            get {
+                return ResourceManager.GetString("RondaVerboDesactivado", resourceCulture);
             }
         }
         

@@ -20,6 +20,8 @@ namespace IrregularVerbs.Infrastructure.Persistence.DBContext.EntitiesConfigurat
                 tabla.HasCheckConstraint("CK_Rondas_Maximo", "\"MaximoVerbosPrueba\" > 0");
             });
 
+            entityConfiguration.Ignore(r => r.Events);
+
             entityConfiguration.Property(r => r.Nombre).HasMaxLength(Ronda.NombreLongitudMaxima).IsRequired();
             entityConfiguration.Property(r => r.NombreNormalizado).HasMaxLength(Ronda.NombreLongitudMaxima).IsRequired();
             entityConfiguration.Property(r => r.VersionVerbos).HasDefaultValue(1);

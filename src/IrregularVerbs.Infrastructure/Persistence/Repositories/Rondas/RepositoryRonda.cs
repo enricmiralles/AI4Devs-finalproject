@@ -22,7 +22,20 @@ namespace IrregularVerbs.Infrastructure.Persistence.Repositories.Rondas
         public async Task<int> GuardarNuevaAsync(Ronda ronda, CancellationToken cancellationToken)
         {
             dbContext.Set<Ronda>().Add(ronda);
+            await this.GuardarCambiosAsync(cancellationToken);
 
+            return ronda.Id;
+        }
+
+        public Task<Ronda?> ObtenerParaModificarAsync(int idRonda, CancellationToken cancellationToken)
+            => dbContext.Set<Ronda>().Include(r => r.Verbos).SingleOrDefaultAsync(r => r.Id == idRonda, cancellationToken);
+
+        public Task<bool> ExisteOtraConNombreAsync(int cursoId, int idRonda, string nombreNormalizado, CancellationToken cancellationToken)
+            => dbContext.Set<Ronda>().AnyAsync(
+                r => r.CursoId == cursoId && r.Id != idRonda && r.NombreNormalizado == nombreNormalizado, cancellationToken);
+
+        public async Task GuardarCambiosAsync(CancellationToken cancellationToken)
+        {
             try
             {
                 await dbContext.SaveChangesAsync(cancellationToken);
@@ -36,8 +49,14 @@ namespace IrregularVerbs.Infrastructure.Persistence.Repositories.Rondas
                 // Sin excepción interna: el filtro de errores respondería con ella.
                 throw new ValidationException("RondaNombreRepetido", string.Empty, null);
             }
+        }
 
-            return ronda.Id;
+        public void DescartarCambios() => dbContext.ChangeTracker.Clear();
+
+        public async Task BorrarAsync(Ronda ronda, CancellationToken cancellationToken)
+        {
+            dbContext.Set<Ronda>().Remove(ronda);
+            await dbContext.SaveChangesAsync(cancellationToken);
         }
 
         public Task<Dictionary<int, int>> ContarPorCursoAsync(IReadOnlyCollection<int> idsCursos, CancellationToken cancellationToken)

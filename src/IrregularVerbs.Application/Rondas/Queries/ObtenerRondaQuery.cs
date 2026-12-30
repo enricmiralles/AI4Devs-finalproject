@@ -24,6 +24,7 @@ namespace IrregularVerbs.Application.Rondas.Queries
         IRepositoryCurso repositorioCurso,
         IRepositoryRonda repositorioRonda,
         IRepositoryVerbo repositorioVerbo,
+        IEnumerable<IProveedorActividadRonda> proveedoresActividad,
         ICurrentUser currentUser,
         IFechaPlataforma fecha) : IRequestHandler<ObtenerRondaQuery, RondaDetalleDTO>
     {
@@ -44,10 +45,15 @@ namespace IrregularVerbs.Application.Rondas.Queries
             List<Verbo> verbos = await repositorioVerbo.ListarPorIdsAsync(
                 ronda.Verbos.Select(v => v.VerboId).ToList(), cancellationToken);
 
+            ActividadRonda actividad = await proveedoresActividad.SumarAsync(ronda.Id, cancellationToken);
+
             var detalle = new RondaDetalleDTO
             {
                 CursoId = curso.Id,
                 CursoNombre = curso.Nombre,
+                CursoFinalizado = curso.Finalizado,
+                TotalPracticas = actividad.Practicas,
+                TotalPruebas = actividad.Pruebas,
                 Verbos = verbos
                     .Select(v => new VerboRondaDTO { Verbo = v.ADto(), EsNuevo = nuevos.Contains(v.Id), Activo = v.Activo })
                     .ToList(),

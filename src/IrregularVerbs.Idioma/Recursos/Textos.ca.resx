@@ -1003,4 +1003,52 @@
   <data name="RondaPuntuacionMaxima" xml:space="preserve">
     <value>Puntuació màxima</value>
   </data>
+  <data name="RondaBotonEditar" xml:space="preserve">
+    <value>Edita</value>
+  </data>
+  <data name="RondaBotonBorrar" xml:space="preserve">
+    <value>Esborra</value>
+  </data>
+  <data name="RondaEditarTitulo" xml:space="preserve">
+    <value>Edita la ronda</value>
+  </data>
+  <data name="RondaGuardada" xml:space="preserve">
+    <value>S'han desat els canvis de la ronda.</value>
+  </data>
+  <data name="RondaBorrada" xml:space="preserve">
+    <value>La ronda s'ha esborrat.</value>
+  </data>
+  <data name="RondaVerboDesactivado" xml:space="preserve">
+    <value>Desactivat</value>
+  </data>
+  <data name="RondaConfirmar" xml:space="preserve">
+    <value>Confirma</value>
+  </data>
+  <data name="RondaAvisoTitulo" xml:space="preserve">
+    <value>Revisa el que es perdrà</value>
+  </data>
+  <data name="RondaAvisoVerbosQuitados" xml:space="preserve">
+    <value>Aquests verbs estan desactivats i es trauran de la ronda: {0}.</value>
+  </data>
+  <data name="RondaAvisoSinVerbos" xml:space="preserve">
+    <value>La ronda es quedarà sense verbs.</value>
+  </data>
+  <data name="RondaAvisoBorraActividad" xml:space="preserve">
+    <value>S'esborraran {0} pràctiques i {1} proves.</value>
+  </data>
+  <data name="RondaAvisoBorraPruebas" xml:space="preserve">
+    <value>S'esborraran {0} proves de {1} alumnes.</value>
+  </data>
+  <data name="RondaBorrarTitulo" xml:space="preserve">
+    <value>Esborra la ronda</value>
+  </data>
+  <data name="RondaBorrarConfirmacion" xml:space="preserve">
+    <value>Vols esborrar la ronda «{0}»? No es pot desfer.</value>
+  </data>
+  <data name="RondaBorrarActividad" xml:space="preserve">
+    <value>La ronda té activitat: s'esborraran {0} pràctiques i {1} proves.</value>
+  </data>
+  <data name="RondaBorrarAlternativa" xml:space="preserve">
+    <value>Si només vols bloquejar-la, en pots canviar les dates.</value>
+  </data>
 </root>
