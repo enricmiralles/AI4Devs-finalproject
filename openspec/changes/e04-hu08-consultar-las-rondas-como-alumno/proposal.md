@@ -17,8 +17,7 @@ Parte de la historia
 - `consulta-de-rondas-alumno`: qué rondas y qué verbos ve el alumno de su curso activo.
 
 ### Modified Capabilities
-- `mis-cursos`: el apartado «Rondas» del alumno deja de estar vacío. La capacidad la crea el cambio
-  `e04-hu09-mis-cursos`, que hay que archivar antes que este.
+- `mis-cursos`: el apartado «Rondas» del alumno deja de estar vacío.
 
 ## Impact
 

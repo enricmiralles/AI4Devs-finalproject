@@ -115,6 +115,12 @@ de prácticas, de pruebas y las notas de cada alumno se consultan en el seguimie
 - **Cuando** la abro
 - **Entonces** veo *be*, *go* y *learn*, en ese orden, cada uno con su traducción principal; el pasado de *be* se ve como «was / were» y el de *learn* como «learnt o learned»
 
+### CA12: Rondas de otro profesor
+
+- **Dado** un curso de otro profesor, con rondas
+- **Cuando** intento consultar como profesor sus rondas o una de ellas, también conociendo su dirección
+- **Entonces** no veo sus datos ni sus verbos y se me responde igual que si no existieran
+
 ## Fuera de alcance
 
 - Las prácticas, las pruebas y las notas de cada alumno (E08).
@@ -140,3 +146,4 @@ de prácticas, de pruebas y las notas de cada alumno se consultan en el seguimie
 | 2026-12-28 | Orden de rondas y verbos, traducción principal y formas de dos palabras (R7 a R10, CA10, CA11), tras revisar los casos límite con el responsable de producto | Enric Miralles (redacción asistida por IA) |
 | 2026-12-28 | Validada por el responsable de producto | Enric Miralles (redacción asistida por IA) |
 | 2026-12-28 | Implementada. La comprobación por el responsable de producto queda por terminar | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Añadido el control de acceso a rondas ajenas (CA12), a petición del responsable de producto, sin cambiar lo implementado | Enric Miralles (redacción asistida por IA) |

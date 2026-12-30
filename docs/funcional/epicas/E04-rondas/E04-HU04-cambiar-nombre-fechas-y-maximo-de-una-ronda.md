@@ -103,6 +103,12 @@ nada ni se avisa de pérdidas: los resultados ya guardados se conservan. Cambiar
 - **Cuando** intento cambiar su nombre, sus fechas o su máximo, también conociendo su dirección
 - **Entonces** no veo sus datos, no se cambia nada y se me responde igual que si la ronda no existiera
 
+### CA11: Curso finalizado, sin pasar por la pantalla
+
+- **Dado** una ronda de un curso mío finalizado
+- **Cuando** intento cambiar su nombre, sus fechas o su máximo aunque la pantalla no me lo ofrezca
+- **Entonces** no se cambia nada y se me indica que el curso está finalizado
+
 ## Fuera de alcance
 
 - Cambiar los verbos de la ronda (E04-HU05).
@@ -125,3 +131,4 @@ nada ni se avisa de pérdidas: los resultados ya guardados se conservan. Cambiar
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU08) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Añadido el control de acceso a rondas ajenas (CA10) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Añadido el rechazo del cambio en un curso finalizado (CA11) | Enric Miralles (redacción asistida por IA) |

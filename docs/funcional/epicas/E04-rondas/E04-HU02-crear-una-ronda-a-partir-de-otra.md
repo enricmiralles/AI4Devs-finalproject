@@ -84,6 +84,12 @@ original: cambiar una no cambia la otra.
 - **Cuando** elijo una ronda como punto de partida
 - **Entonces** se me avisa de que se sustituirán y, si confirmo, quedan solo los verbos y el máximo de la ronda elegida; si cancelo, no cambia nada
 
+### CA8: Ronda de otro profesor como punto de partida
+
+- **Dado** una ronda de un curso de otro profesor
+- **Cuando** intento partir de ella, también conociendo su dirección
+- **Entonces** no veo sus datos ni sus verbos y se me responde igual que si la ronda no existiera
+
 ## Fuera de alcance
 
 - Compartir una misma ronda entre varios cursos.
@@ -108,3 +114,4 @@ original: cambiar una no cambia la otra.
 | 2026-12-28 | La copia sustituye lo ya marcado, con aviso (R6, CA7), tras revisar los casos límite con el responsable de producto | Enric Miralles (redacción asistida por IA) |
 | 2026-12-28 | Validada por el responsable de producto | Enric Miralles (redacción asistida por IA) |
 | 2026-12-28 | Implementada. La comprobación por el responsable de producto queda por terminar | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Añadido el control de acceso a rondas ajenas (CA8), a petición del responsable de producto, sin cambiar lo implementado | Enric Miralles (redacción asistida por IA) |

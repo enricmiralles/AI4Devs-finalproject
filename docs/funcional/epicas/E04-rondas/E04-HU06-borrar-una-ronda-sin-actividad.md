@@ -87,6 +87,18 @@ para no perder el trabajo de los alumnos: si el profesor no la quiere, la deja c
 - **Cuando** intento borrarla, también conociendo su dirección
 - **Entonces** no se borra y se me responde igual que si la ronda no existiera, sin saber si tiene actividad
 
+### CA9: Borrar una ronda con actividad sin pasar por la pantalla
+
+- **Dado** una ronda mía con alguna práctica o prueba
+- **Cuando** intento borrarla aunque la pantalla no me lo ofrezca
+- **Entonces** la ronda no se borra y se conservan sus prácticas y pruebas
+
+### CA10: Curso finalizado, sin pasar por la pantalla
+
+- **Dado** una ronda sin actividad de un curso mío finalizado
+- **Cuando** intento borrarla aunque la pantalla no me lo ofrezca
+- **Entonces** no se borra y se me indica que el curso está finalizado
+
 ## Fuera de alcance
 
 - Borrar una ronda con prácticas o pruebas.
@@ -109,3 +121,4 @@ para no perder el trabajo de los alumnos: si el profesor no la quiere, la deja c
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU08, E13-HU10) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Añadido el control de acceso a rondas ajenas (CA8) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Añadido el rechazo del borrado que la pantalla no ofrece (CA9, CA10) | Enric Miralles (redacción asistida por IA) |

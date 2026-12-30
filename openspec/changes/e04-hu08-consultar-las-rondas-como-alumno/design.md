@@ -23,8 +23,8 @@ del alumno - Verbos Irregulares». Ver `docs/dev-standards/` (`backend.md`, `api
 - **Verbos con `GET /api/rondas/{id}/tarjetas`** (`ObtenerTarjetasRondaQuery`, `[RequiereUsuario]`), la ruta que
   `readme.md` (4.2) da a profesor y alumno. `GET /api/rondas/{id}` sigue siendo solo del profesor (lleva verbos nuevos y
   activos). Para quien no puede verla (ajena, no empezada o sin verbos, siendo alumno): `RondaNoEncontrada`.
-  **Ampliación de `readme.md`:** la respuesta lleva, además de las tarjetas, los datos de la ronda y del curso, para pintar
-  la cabecera sin otra llamada; la URL de la imagen queda para E06-HU01. Se propone al usuario actualizar `readme.md`.
+  La respuesta lleva, además de las tarjetas, los datos de la ronda y del curso, para pintar la cabecera sin otra llamada
+  (recogido en `readme.md`, 4.2); la URL de la imagen queda para E06-HU01.
 
 ### Cliente
 

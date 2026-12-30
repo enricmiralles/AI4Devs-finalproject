@@ -119,6 +119,24 @@ ronda todavía no tiene pruebas (porque no ha empezado, o porque nadie ha hecho 
 - **Cuando** intento ver o cambiar sus verbos, también conociendo su dirección
 - **Entonces** no veo sus verbos ni cuántas pruebas o alumnos tiene, no se cambia ni se borra nada y se me responde igual que si la ronda no existiera
 
+### CA13: Sin confirmación
+
+- **Dado** una ronda con pruebas hechas
+- **Cuando** intento guardar otra lista de verbos sin haber confirmado el borrado
+- **Entonces** no se cambian los verbos ni se borra ninguna prueba
+
+### CA14: Añadir un verbo desactivado
+
+- **Dado** una ronda mía y un verbo desactivado en el catálogo
+- **Cuando** intento añadirlo aunque la pantalla no me lo ofrezca
+- **Entonces** no se guarda el cambio ni se borra ninguna prueba
+
+### CA15: Curso finalizado, sin pasar por la pantalla
+
+- **Dado** una ronda de un curso mío finalizado
+- **Cuando** intento cambiar sus verbos aunque la pantalla no me lo ofrezca
+- **Entonces** no se cambia nada, no se borra ninguna prueba y se me indica que el curso está finalizado
+
 ## Fuera de alcance
 
 - Cambiar el nombre, las fechas o el máximo de la prueba (E04-HU04).
@@ -144,3 +162,4 @@ ronda todavía no tiene pruebas (porque no ha empezado, o porque nadie ha hecho 
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU06) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU08) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Añadido el control de acceso a rondas ajenas (CA12) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Añadido el rechazo de los cambios que la pantalla no ofrece (CA13 a CA15) | Enric Miralles (redacción asistida por IA) |

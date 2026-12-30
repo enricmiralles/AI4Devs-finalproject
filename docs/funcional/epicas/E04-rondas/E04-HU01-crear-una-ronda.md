@@ -121,6 +121,12 @@ una lista ya hecha, ver E04-HU02). Puede haber varias rondas activas a la vez.
 - **Cuando** marco el segundo
 - **Entonces** los dos siguen elegidos y veo que son dos y cuáles son
 
+### CA13: Curso de otro profesor
+
+- **Dado** un curso de otro profesor
+- **Cuando** intento crear una ronda en él, también conociendo su dirección
+- **Entonces** la ronda no se crea y se me responde igual que si el curso no existiera
+
 ## Fuera de alcance
 
 - Partir de los verbos de otra ronda (E04-HU02).
@@ -151,3 +157,4 @@ una lista ya hecha, ver E04-HU02). Puede haber varias rondas activas a la vez.
 | 2026-12-28 | Nombre de 100 caracteres como máximo, búsqueda por el infinitivo, verbos marcados que se conservan y zona horaria (R3, R8, R9, RN2, CA3, CA11, CA12), tras revisar los casos límite con el responsable de producto | Enric Miralles (redacción asistida por IA) |
 | 2026-12-28 | Validada por el responsable de producto | Enric Miralles (redacción asistida por IA) |
 | 2026-12-28 | Implementada. La comprobación por el responsable de producto queda por terminar | Enric Miralles (redacción asistida por IA) |
+| 2026-12-30 | Añadido el control de acceso a cursos ajenos (CA13), a petición del responsable de producto, sin cambiar lo implementado | Enric Miralles (redacción asistida por IA) |
