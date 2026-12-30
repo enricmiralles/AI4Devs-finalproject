@@ -18,5 +18,7 @@ for var in ConnectionStrings__DefaultConnection ConnectionStrings__LogConnection
 done
 
 export ASPNETCORE_ENVIRONMENT=Development
+export DOTNET_WATCH_RESTART_ON_RUDE_EDIT=true
+
 cd src/IrregularVerbsWeb
 exec dotnet watch run --launch-profile https
