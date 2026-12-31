@@ -124,6 +124,8 @@ Mientras no la envíe, la prueba no existe como resultado: si la abandona, se de
 
 ## Decisiones relacionadas
 
+- [ADR-N-0022: La prueba se responde verbo a verbo, con detalle de errores al terminar, y se descarta si no se envía a tiempo](../../adr-negocio.md#adr-n-0022-la-prueba-se-responde-verbo-a-verbo-con-detalle-de-errores-al-terminar-y-se-descarta-si-no-se-envía-a-tiempo)
+- [ADR-N-0033: Práctica seguida que siempre continúa donde se dejó](../../adr-negocio.md#adr-n-0033-práctica-seguida-que-siempre-continúa-donde-se-dejó)
 
 ## Dudas abiertas
 
@@ -143,3 +145,4 @@ Mientras no la envíe, la prueba no existe como resultado: si la abandona, se de
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU05, E13-HU08) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-31 | La prueba usa la misma tarjeta que la práctica (R1) y las respuestas se pueden cambiar hasta enviarla (R3, CA10). Añadida la duda sobre la imagen | Enric Miralles (redacción asistida por IA) |
 | 2026-12-31 | La imagen del verbo no se ve nunca en la prueba (R7, CA11): duda resuelta | Enric Miralles (redacción asistida por IA) |
+| 2026-12-31 | Enlazadas las decisiones ADR-N-0022 y ADR-N-0033 | Enric Miralles (redacción asistida por IA) |

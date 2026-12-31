@@ -59,6 +59,7 @@ Cuántas prácticas se cuentan lo recoge E06-HU03, y continuar donde se dejó la
 | RN6 | Se puede practicar tantas veces como se quiera y sin límite de tiempo. |
 | RN7 | Los verbos se toman de la lista de la ronda en el momento de proponerlos: si el profesor cambia los verbos de la ronda mientras el alumno practica (E04-HU05), los siguientes verbos ya son los de la lista nueva. |
 | RN8 | Los verbos desactivados que conserva una ronda ya empezada también se practican (E12-HU06). |
+| RN9 | Si el profesor borra la ronda mientras el alumno practica, el verbo que tiene a la vista no se corrige ni cuenta como práctica (E04-HU06, RN6). |
 
 ## Criterios de aceptación
 
@@ -195,3 +196,4 @@ Cuántas prácticas se cuentan lo recoge E06-HU03, y continuar donde se dejó la
 | 2026-12-30 | La corrección ya no devuelve mensajes que expliquen el resultado (E05): se ajustan la descripción, R9 y CA3 | Enric Miralles (redacción asistida por IA) |
 | 2026-12-31 | La práctica usa la tarjeta de E06-HU01 (R14); no se cambia de verbo sin corregirlo (R10, CA14) y lo corregido ya no se modifica (R15, CA15). Añadida la duda sobre la imagen | Enric Miralles (redacción asistida por IA) |
 | 2026-12-31 | La imagen del verbo se ve siempre en la práctica (R16, CA16): duda resuelta. Enlace actualizado a ADR-N-0033, que sustituye a ADR-N-0020 | Enric Miralles (redacción asistida por IA) |
+| 2026-12-31 | Recogido qué pasa si se borra la ronda mientras se practica, ya decidido en E04-HU06 (RN9) | Enric Miralles (redacción asistida por IA) |

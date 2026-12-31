@@ -32,7 +32,7 @@ nota orientativa sin valor académico.
 - Solo cuenta una prueba que el alumno envía: una prueba abandonada o a medias se descarta y no se puede retomar.
 - Al enviarla, se corrige con los criterios de E05 y el catálogo vigente en ese momento, y el alumno ve su nota en
   porcentaje (de 0 a 100) y el detalle de sus errores agrupados por verbo. Una prueba que se envía cuando su ronda ya
-  no está activa se descarta.
+  no está activa, o el profesor ha cambiado sus verbos o la ha borrado, se descarta.
 - Se guarda el resultado de cada prueba, con las respuestas del alumno.
 
 ### Fuera de alcance
@@ -66,6 +66,7 @@ porque solo ocurre al modificar verbos del catálogo ([ADR-N-0025](../../adr-neg
 ## Decisiones relacionadas
 
 - [ADR-N-0022: La prueba se responde verbo a verbo, con detalle de errores al terminar, y se descarta si no se envía a tiempo](../../adr-negocio.md#adr-n-0022-la-prueba-se-responde-verbo-a-verbo-con-detalle-de-errores-al-terminar-y-se-descarta-si-no-se-envía-a-tiempo)
+- [ADR-N-0033: Práctica seguida que siempre continúa donde se dejó](../../adr-negocio.md#adr-n-0033-práctica-seguida-que-siempre-continúa-donde-se-dejó)
 - [ADR-N-0002: Puntuación parcial de los errores leves de escritura](../../adr-negocio.md#adr-n-0002-puntuación-parcial-de-los-errores-leves-de-escritura)
 - [ADR-N-0014: Catálogo precargado y ciclo de vida de sus verbos](../../adr-negocio.md#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos)
 

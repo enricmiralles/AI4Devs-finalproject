@@ -4,7 +4,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.31 |
+| Versión | 0.32 |
 | Estado | Borrador |
 | Responsable de producto | Enric Miralles |
 | Última actualización | 2026-12-31 |
@@ -196,8 +196,8 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 - De cada verbo se da una forma al azar como pista y el alumno completa las demás.
 - De cada verbo, la pista puede ser cualquiera de sus formas o la traducción.
 - Al enviarla, se corrige con el catálogo vigente en ese momento y el alumno ve su nota en porcentaje (de 0 a 100) y el
-  detalle de sus errores, agrupados por verbo. El detalle solo se ve al terminar la prueba. Si la ronda ya no está
-  activa en el momento de enviarla, la prueba se descarta.
+  detalle de sus errores, agrupados por verbo. El detalle solo se ve al terminar la prueba. Si en el momento
+  de enviarla la ronda ya no está activa, o el profesor ha cambiado sus verbos o la ha borrado, la prueba se descarta.
 - Se guarda el resultado de cada prueba, con las respuestas, para poder ver la evolución.
 
 **Corrección y puntuación**
@@ -362,3 +362,4 @@ historia.
 | 0.29 | 2026-12-30 | Las grafías que se confunden por su sonido (*c*, *ç*, *s* y *ss*; *ñ*, *ny* y *n*) son un error leve de escritura | [ADR-N-0032](adr-negocio.md#adr-n-0032-las-grafías-que-se-confunden-por-su-sonido-son-un-error-leve) |
 | 0.30 | 2026-12-31 | Una misma tarjeta para ver los verbos, practicar y hacer la prueba; el alumno entra directamente en las tarjetas, de una en una, y el profesor conserva la lista | — |
 | 0.31 | 2026-12-31 | La imagen del verbo se ve en las tarjetas y en la práctica, nunca en la prueba; la práctica siempre continúa donde se dejó y los cursos pasados son de solo consulta | [ADR-N-0033](adr-negocio.md#adr-n-0033-práctica-seguida-que-siempre-continúa-donde-se-dejó) |
+| 0.32 | 2026-12-31 | Alineado con las historias: la prueba también se descarta si el profesor ha cambiado los verbos de la ronda o la ha borrado | [ADR-N-0022](adr-negocio.md#adr-n-0022-la-prueba-se-responde-verbo-a-verbo-con-detalle-de-errores-al-terminar-y-se-descarta-si-no-se-envía-a-tiempo) |

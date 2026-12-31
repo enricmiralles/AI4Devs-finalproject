@@ -5,7 +5,7 @@
 | Estado | Completada |
 | Prioridad | Alta |
 | Responsable de negocio | Enric Miralles |
-| Última actualización | 2026-12-24 |
+| Última actualización | 2026-12-31 |
 
 ## Objetivo de negocio
 
@@ -31,7 +31,7 @@ de la plataforma, sin gestión de cursos. La gestión de cursos desde la platafo
 - Los alumnos de pruebas no tienen ningún perfil: son alumnos porque están en el curso
   ([ADR-N-0007](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)).
 - Las demás épicas usan el curso: el profesor prepara en él las rondas (E04) y ve los resultados de sus alumnos (E08), y
-  los alumnos entran directamente en él (E08-HU01).
+  los alumnos entran directamente en él (E04-HU09).
 - No hay gestión de cursos desde la plataforma.
 
 ### Fuera de alcance
@@ -50,8 +50,7 @@ de la plataforma, sin gestión de cursos. La gestión de cursos desde la platafo
 E03-HU01 a E03-HU13 se han movido a la épica [E13](../E13-gestion-de-cursos/epica.md) como E13-HU01 a E13-HU13; sus
 identificadores no se reutilizan.
 
-E03-HU14 se comprueba del todo con las épicas que usan el curso: al preparar las rondas (E04) y al entrar los alumnos
-(E08).
+E03-HU14 se comprueba del todo con las épicas que usan el curso: al preparar las rondas y al entrar los alumnos (E04).
 
 ## Decisiones relacionadas
 
