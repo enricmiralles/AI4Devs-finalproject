@@ -10,15 +10,15 @@
 
 ## Historia
 
-**Como** alumno, **quiero** responder la prueba verbo a verbo, en tarjetas como las de la práctica y pudiendo ir hacia
-delante y hacia atrás, **para** completar los verbos a mi ritmo y corregir una respuesta antes de enviar.
+**Como** alumno, **quiero** responder la prueba verbo a verbo, en las mismas tarjetas que en la práctica y pudiendo ir
+hacia delante y hacia atrás, **para** completar los verbos a mi ritmo y corregir una respuesta antes de enviar.
 
 ## Descripción
 
-Una vez empezada la prueba (E07-HU01), el alumno ve un verbo cada vez, en una tarjeta como la de la práctica (E06): la
-forma que se le da como pista y los campos de las demás formas, que completa. Puede pasar al verbo siguiente o volver
-al anterior, y lo que ha escrito se conserva al moverse. A diferencia de la práctica, **no hay corrección intermedia**:
-no sabe si acierta hasta que envía toda la prueba (E07-HU03).
+Una vez empezada la prueba (E07-HU01), el alumno ve un verbo cada vez, en la misma tarjeta que en la práctica
+(E06-HU01): la forma que se le da como pista y los campos de las demás formas, que completa. Puede pasar al verbo
+siguiente o volver al anterior; lo que ha escrito se conserva al moverse y lo puede cambiar hasta que envía la prueba.
+A diferencia de la práctica, **no hay corrección intermedia**: no sabe si acierta hasta que envía toda la prueba (E07-HU03).
 
 Mientras no la envíe, la prueba no existe como resultado: si la abandona, se descarta.
 
@@ -26,9 +26,9 @@ Mientras no la envíe, la prueba no existe como resultado: si la abandona, se de
 
 | ID | Requerimiento |
 |---|---|
-| R1 | La prueba se muestra de un verbo en uno, en una tarjeta con la pista del verbo y un campo para cada forma que hay que completar (las que no son la pista, incluida la traducción si no es la pista). |
+| R1 | La prueba se muestra de un verbo en uno, en la tarjeta de E06-HU01, con la pista del verbo y un campo para cada forma que hay que completar (las que no son la pista, incluida la traducción si no es la pista). |
 | R2 | El alumno puede pasar al verbo siguiente y volver al anterior, tantas veces como quiera. |
-| R3 | Lo que el alumno ha escrito en un verbo se conserva al ir a otro y volver. |
+| R3 | Lo que el alumno ha escrito en un verbo se conserva al ir a otro y volver, y puede cambiarlo tantas veces como quiera hasta enviar la prueba (E07-HU03). |
 | R4 | El alumno ve en qué verbo está y cuántos tiene la prueba (p. ej. «3 de 10»), y cuáles ha respondido ya y cuáles no. |
 | R5 | Puede dejar formas o verbos en blanco y seguir. |
 | R6 | En ningún momento antes de enviar se indica si una respuesta es correcta, ni se muestra la respuesta correcta ni ninguna nota. |
@@ -103,6 +103,12 @@ Mientras no la envíe, la prueba no existe como resultado: si la abandona, se de
 - **Cuando** tardo mucho en responder, con la ronda todavía activa
 - **Entonces** puedo seguir respondiendo sin que se acabe el tiempo
 
+### CA10: Cambiar una respuesta
+
+- **Dado** que he escrito «goed» en el pasado de *go* y he pasado a otros verbos
+- **Cuando** vuelvo a *go* antes de enviar la prueba y lo cambio por «went»
+- **Entonces** queda «went», y es lo que se corrige al enviarla
+
 ## Fuera de alcance
 
 - Retomar una prueba abandonada.
@@ -121,6 +127,7 @@ Mientras no la envíe, la prueba no existe como resultado: si la abandona, se de
 | ¿Hay corrección mientras se responde? | Responsable de producto | No: solo al final, al enviar (R6). |
 | ¿Se puede ir atrás? | Responsable de producto | Sí, en ambas direcciones, conservando lo escrito (R2, R3). |
 | ¿Qué pasa con una prueba en curso si el alumno es dado de baja o se finaliza el curso? | Responsable de producto | Se descarta (RN5). |
+| La imagen puede delatar la traducción: ¿se muestra en la prueba? | Responsable de producto | Pendiente |
 
 ## Historial
 
@@ -128,3 +135,4 @@ Mientras no la envíe, la prueba no existe como resultado: si la abandona, se de
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU05, E13-HU08) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-31 | La prueba usa la misma tarjeta que la práctica (R1) y las respuestas se pueden cambiar hasta enviarla (R3, CA10). Añadida la duda sobre la imagen | Enric Miralles (redacción asistida por IA) |

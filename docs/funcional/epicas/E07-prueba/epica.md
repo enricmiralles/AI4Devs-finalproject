@@ -5,7 +5,7 @@
 | Estado | Borrador |
 | Prioridad | Alta |
 | Responsable de negocio | Enric Miralles |
-| Última actualización | 2026-12-21 |
+| Última actualización | 2026-12-31 |
 
 ## Objetivo de negocio
 
@@ -26,8 +26,8 @@ nota orientativa sin valor académico.
   - si tiene más, entran todos los verbos nuevos y el resto se completa con una selección aleatoria, distinta en
     cada prueba. Si los nuevos superan el máximo, se elige al azar entre ellos.
 - De cada verbo se da una forma al azar como pista y el alumno completa las demás.
-- La prueba se hace verbo a verbo, en tarjetas como las de la práctica, en orden aleatorio y pudiendo ir hacia delante
-  y hacia atrás. No hay corrección intermedia.
+- La prueba se hace verbo a verbo, en la misma tarjeta que la práctica (E06-HU01), en orden aleatorio, pudiendo ir hacia
+  delante y hacia atrás y cambiar las respuestas hasta enviarla. No hay corrección intermedia.
 - Solo cuenta una prueba que el alumno envía: una prueba abandonada o a medias se descarta y no se puede retomar.
 - Al enviarla, se corrige con los criterios de E05 y el catálogo vigente en ese momento, y el alumno ve su nota en
   porcentaje (de 0 a 100) y el detalle de sus errores agrupados por verbo. Una prueba que se envía cuando su ronda ya
