@@ -72,9 +72,9 @@ incluyen.
 
 ### CA5: Ronda pasada
 
-- **Dado** un verbo que estaba en una ronda que ya ha terminado
+- **Dado** un verbo que está en una ronda ya terminada del curso activo de un alumno
 - **Cuando** lo desactivo
-- **Entonces** el alumno sigue viendo el verbo en esa ronda de su historial y puede practicarlo
+- **Entonces** el alumno sigue viendo el verbo en esa ronda y puede practicarlo
 
 ### CA6: Ronda no empezada
 
@@ -132,3 +132,4 @@ incluyen.
 | 2026-12-30 | Los verbos desactivados se quitan también de las rondas que vuelven a no empezadas (R6, CA9) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Añadida la excepción de la ronda que se queda sin verbos (RN3) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Añadido el aviso al administrador del borrado de prácticas y pruebas (R2, CA10) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-31 | CA5 precisado: se practica en las rondas pasadas del curso activo, no en las de los cursos pasados (E13-HU15) | Enric Miralles (redacción asistida por IA) |

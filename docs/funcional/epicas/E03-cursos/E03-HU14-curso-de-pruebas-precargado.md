@@ -55,7 +55,7 @@ Por eso esta historia se comprueba a través de esas épicas.
 
 - **Dado** una instalación nueva con dos alumnos de pruebas en la configuración
 - **Cuando** cualquiera de ellos entra en la plataforma con su usuario y su contraseña de la configuración
-- **Entonces** va directamente al curso de pruebas (E08-HU01)
+- **Entonces** va directamente al curso de pruebas (E04-HU09)
 
 ### CA3: Sin gestión de cursos
 
@@ -99,3 +99,4 @@ Por eso esta historia se comprueba a través de esas épicas.
 | 2026-12-24 | Cambio de criterio del responsable de producto: varios alumnos de pruebas en lugar de uno. La cuenta administradora inicial es profesora y alumna, y los demás se definen en una lista de la configuración, que se puede ampliar (R1 a R4, R6, R7, RN1, RN4, CA1, CA2, CA4). La historia sigue Validada | Enric Miralles (redacción asistida por IA) |
 | 2026-12-24 | Implementada. CA1 y CA2 se terminan de comprobar en pantalla con E04-HU01 y E08-HU01 | Enric Miralles (redacción asistida por IA) |
 | 2026-12-28 | La cuenta administradora entra en el curso desde «Mis cursos» (R4), por E04-HU09. La historia sigue Implementada | Enric Miralles (redacción asistida por IA) |
+| 2026-12-31 | Referencia actualizada a E04-HU09, sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |

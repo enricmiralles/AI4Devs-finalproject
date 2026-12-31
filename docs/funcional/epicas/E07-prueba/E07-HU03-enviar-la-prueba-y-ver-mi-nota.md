@@ -32,7 +32,7 @@ académico. Solo se puede enviar una prueba si su ronda sigue activa y no han ca
 | R4 | El alumno ve su nota en porcentaje, de 0 a 100, redondeada (E05-HU04). |
 | R5 | Se guarda el resultado de la prueba: el alumno, la ronda, la fecha y la hora, los verbos con la pista de cada uno, las respuestas del alumno y la nota exacta sin redondear. |
 | R6 | La nota es la de este envío: no se mezcla con la de otras pruebas. Cada prueba enviada es un resultado distinto. |
-| R7 | Si al enviar la ronda ya no está activa, o el profesor ha cambiado sus verbos, la prueba no se corrige ni se guarda: se descarta y se informa al alumno del motivo. |
+| R7 | Si al enviar la ronda ya no está activa, o el profesor ha cambiado sus verbos o la ha borrado (E04-HU06, RN6), la prueba no se corrige ni se guarda: se descarta y se informa al alumno del motivo. |
 | R8 | Una vez enviada, la prueba no se puede modificar ni volver a enviar. |
 | R9 | Tras enviarla, el alumno puede empezar otra prueba en la ronda, si sigue activa, o volver a la ronda. |
 
@@ -146,3 +146,4 @@ académico. Solo se puede enviar una prueba si su ronda sigue activa y no han ca
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU05, E12-HU10) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU05, E13-HU08) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-31 | La prueba también se descarta si se ha borrado la ronda, ya decidido en E04-HU06 (R7) | Enric Miralles (redacción asistida por IA) |

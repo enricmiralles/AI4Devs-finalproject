@@ -16,7 +16,7 @@
 ## Descripción
 
 Es la respuesta al problema de partida: el profesor no sabe cuánto se practica en casa. Al abrir una ronda de su curso
-(E04-HU03), ve una tabla con una fila por alumno y, en cada una, el número de prácticas, el número de pruebas y la nota
+(E04-HU03), además de la lista de sus verbos, ve una tabla con una fila por alumno y, en cada una, el número de prácticas, el número de pruebas y la nota
 máxima. Los alumnos dados de baja del curso se ocultan por defecto; el profesor puede mostrarlos. Solo ve estos datos
 de uso: no las respuestas ni el detalle de las pruebas, porque los alumnos son menores de edad. Los resultados de cada
 alumno en todas las rondas están en E08-HU06.
@@ -119,7 +119,7 @@ alumno en todas las rondas están en E08-HU06.
 ## Decisiones relacionadas
 
 - [ADR-N-0017: Pertenencia a las clases y gestión de los alumnos por el profesor](../../adr-negocio.md#adr-n-0017-pertenencia-a-las-clases-y-gestión-de-los-alumnos-por-el-profesor)
-- [ADR-N-0020: Práctica seguida: la plataforma propone los verbos y el alumno elige la pista](../../adr-negocio.md#adr-n-0020-práctica-seguida-la-plataforma-propone-los-verbos-y-el-alumno-elige-la-pista)
+- [ADR-N-0033: Práctica seguida que siempre continúa donde se dejó](../../adr-negocio.md#adr-n-0033-práctica-seguida-que-siempre-continúa-donde-se-dejó)
 
 ## Dudas abiertas
 
@@ -137,3 +137,5 @@ alumno en todas las rondas están en E08-HU06.
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU10) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU05, E13-HU11) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Las rondas no empezadas muestran la actividad que conserven (R7) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-31 | Enlace actualizado a ADR-N-0033, que sustituye a ADR-N-0020, sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-31 | Precisado que los resultados se ven además de la lista de verbos de la ronda (E04-HU03) | Enric Miralles (redacción asistida por IA) |

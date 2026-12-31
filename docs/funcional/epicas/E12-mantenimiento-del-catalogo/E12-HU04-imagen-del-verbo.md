@@ -15,7 +15,7 @@ ayude a los alumnos a recordarlo.
 
 ## Descripción
 
-Cada verbo puede tener una imagen de uso libre que se muestra en su tarjeta (E06). La imagen es opcional: el catálogo
+Cada verbo puede tener una imagen de uso libre que el alumno ve en su tarjeta y en la práctica (E06), nunca en la prueba (E07-HU02). La imagen es opcional: el catálogo
 llega precargado con las imágenes de algunos verbos (E02-HU09) y el administrador añade las que faltan o las cambia; un verbo sin imagen se puede usar en las
 rondas igualmente. Para localizar los verbos que todavía no tienen imagen, el catálogo tiene un filtro (E12-HU01).
 
@@ -109,3 +109,4 @@ rondas igualmente. Para localizar los verbos que todavía no tienen imagen, el c
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Movida de E02-HU04 a E12-HU04: la consulta y la edición del catálogo se aplazan a después de E09 ([ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | El catálogo precargado trae las imágenes de algunos verbos (E02-HU09, [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)): Descripción | Enric Miralles (redacción asistida por IA) |
+| 2026-12-31 | Precisado dónde se ve la imagen: en las tarjetas y en la práctica, nunca en la prueba (E07-HU02) | Enric Miralles (redacción asistida por IA) |

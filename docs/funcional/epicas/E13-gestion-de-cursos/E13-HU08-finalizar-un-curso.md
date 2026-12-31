@@ -63,7 +63,7 @@ avisa al profesor antes de finalizarla, porque dejan de admitir pruebas.
 
 - **Dado** que el curso de un alumno tenía una ronda activa y se ha finalizado
 - **Cuando** el alumno consulta esa ronda
-- **Entonces** puede practicar con sus verbos, pero no hacer pruebas
+- **Entonces** ve sus verbos y sus resultados desde su historial, pero no puede practicar ni hacer pruebas
 
 ### CA5: Ronda no empezada al finalizar
 
@@ -87,7 +87,7 @@ avisa al profesor antes de finalizarla, porque dejan de admitir pruebas.
 
 - Reabrir un curso finalizado (E13-HU09).
 - Finalizar varios cursos a la vez o de forma automática en una fecha.
-- Cómo ve el alumno sus cursos pasados (E08).
+- Cómo ve el alumno sus cursos pasados (E13-HU14 y E13-HU15).
 
 ## Decisiones relacionadas
 
@@ -106,3 +106,4 @@ avisa al profesor antes de finalizarla, porque dejan de admitir pruebas.
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Movida de E03-HU08 a E13-HU08: la gestión de cursos se aplaza a después de E12 ([ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas)). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |
+| 2026-12-31 | CA4 corregido: en un curso finalizado tampoco se practica, como ya decían R3 y E13-HU15. Referencias a los cursos pasados actualizadas a E13 | Enric Miralles (redacción asistida por IA) |

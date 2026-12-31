@@ -4,10 +4,10 @@
 
 | Campo | Valor |
 |---|---|
-| Versión | 0.27 |
+| Versión | 0.32 |
 | Estado | Borrador |
 | Responsable de producto | Enric Miralles |
-| Última actualización | 2026-12-30 |
+| Última actualización | 2026-12-31 |
 
 ## 1. Encuadre del problema
 
@@ -172,18 +172,22 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 **Práctica (alumno)**
 - Se puede practicar con los verbos de cualquier ronda del curso activo: las activas y las ya pasadas. Los cursos
   pasados (finalizados o de baja) son de solo consulta.
-- Los verbos de una ronda se muestran como tarjetas, en orden alfabético, con la imagen, las tres formas y la
-  traducción a la vista.
+- Al abrir una ronda, el alumno ve sus verbos como tarjetas, de una en una y en orden alfabético, con la imagen, las tres
+  formas y la traducción a la vista. El profesor los ve en una lista. La misma tarjeta se usa en la práctica y en la
+  prueba, con campos que completar.
 - El alumno elige la forma que se le da como pista (o «al azar») y la plataforma le propone los verbos de la ronda uno
   tras otro, en orden alfabético, hasta que decide parar. Cada vez continúa por el verbo siguiente al último que
   practicó en esa ronda. Las rondas de los cursos anteriores se consultan desde el historial.
-- La corrección es inmediata, con las mismas reglas que la prueba: se indica si cada respuesta es correcta, parcialmente
-  correcta, incorrecta o sin responder y se muestra la respuesta correcta, sin explicar el motivo.
+- Si el verbo tiene imagen, se ve siempre en las tarjetas y en la práctica.
+- La corrección es inmediata, antes de pasar al verbo siguiente, con las mismas reglas que la prueba: se indica si cada
+  respuesta es correcta, parcialmente correcta, incorrecta o sin responder y se muestra la respuesta correcta, sin
+  explicar el motivo.
 
 **Prueba (alumno)**
 - Solo se puede hacer en las rondas activas, sin límite de tiempo y tantas veces como se quiera.
-- Se hace verbo a verbo, en tarjetas como las de la práctica y en orden aleatorio. El alumno puede ir hacia delante y
-  hacia atrás, y no hay corrección intermedia.
+- Se hace verbo a verbo, en la misma tarjeta que la práctica y en orden aleatorio. El alumno puede ir hacia delante y
+  hacia atrás y cambiar sus respuestas hasta enviarla, no hay corrección intermedia y no se ve la imagen del
+  verbo.
 - Solo cuenta una prueba que se envía: una prueba abandonada o a medias se descarta y no se puede retomar.
 - Verbos que entran:
   - si la ronda tiene tantos verbos como el máximo o menos, entran todos;
@@ -192,8 +196,8 @@ ser profesor y alumno a la vez; por ejemplo, para comprobar lo que ve un alumno.
 - De cada verbo se da una forma al azar como pista y el alumno completa las demás.
 - De cada verbo, la pista puede ser cualquiera de sus formas o la traducción.
 - Al enviarla, se corrige con el catálogo vigente en ese momento y el alumno ve su nota en porcentaje (de 0 a 100) y el
-  detalle de sus errores, agrupados por verbo. El detalle solo se ve al terminar la prueba. Si la ronda ya no está
-  activa en el momento de enviarla, la prueba se descarta.
+  detalle de sus errores, agrupados por verbo. El detalle solo se ve al terminar la prueba. Si en el momento
+  de enviarla la ronda ya no está activa, o el profesor ha cambiado sus verbos o la ha borrado, la prueba se descarta.
 - Se guarda el resultado de cada prueba, con las respuestas, para poder ver la evolución.
 
 **Corrección y puntuación**
@@ -356,3 +360,6 @@ historia.
 | 0.27 | 2026-12-30 | La corrección da el estado, los puntos y la respuesta correcta, sin mensajes que expliquen el resultado | [ADR-N-0030](adr-negocio.md#adr-n-0030-criterios-de-corrección-sin-mensajes-que-expliquen-el-resultado) |
 | 0.28 | 2026-12-30 | Las letras que se confunden por su forma (*b/d*, *p/q*, *b/p* y *n/u*) son un error leve de escritura | [ADR-N-0031](adr-negocio.md#adr-n-0031-las-letras-que-se-confunden-por-su-forma-son-un-error-leve) |
 | 0.29 | 2026-12-30 | Las grafías que se confunden por su sonido (*c*, *ç*, *s* y *ss*; *ñ*, *ny* y *n*) son un error leve de escritura | [ADR-N-0032](adr-negocio.md#adr-n-0032-las-grafías-que-se-confunden-por-su-sonido-son-un-error-leve) |
+| 0.30 | 2026-12-31 | Una misma tarjeta para ver los verbos, practicar y hacer la prueba; el alumno entra directamente en las tarjetas, de una en una, y el profesor conserva la lista | — |
+| 0.31 | 2026-12-31 | La imagen del verbo se ve en las tarjetas y en la práctica, nunca en la prueba; la práctica siempre continúa donde se dejó y los cursos pasados son de solo consulta | [ADR-N-0033](adr-negocio.md#adr-n-0033-práctica-seguida-que-siempre-continúa-donde-se-dejó) |
+| 0.32 | 2026-12-31 | Alineado con las historias: la prueba también se descarta si el profesor ha cambiado los verbos de la ronda o la ha borrado | [ADR-N-0022](adr-negocio.md#adr-n-0022-la-prueba-se-responde-verbo-a-verbo-con-detalle-de-errores-al-terminar-y-se-descarta-si-no-se-envía-a-tiempo) |

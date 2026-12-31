@@ -21,7 +21,7 @@ hechas con ese verbo se recalculan. Así, si el administrador añade una traducc
 escrito deja de tenerla mal, y si corrige una forma mal escrita, deja de dar por buena una respuesta incorrecta
 ([ADR-N-0014](../../adr-negocio.md#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos)).
 
-El recálculo de las notas se resuelve en E07, que guarda las respuestas de cada prueba. La imagen se gestiona en
+El recálculo de las notas se resuelve en E12-HU10, con las respuestas de cada prueba que guarda E07-HU03. La imagen se gestiona en
 E12-HU04.
 
 ## Requerimientos
@@ -33,7 +33,7 @@ E12-HU04.
 | R3 | Se aplican las mismas reglas que en el alta (E12-HU02 y E12-HU03): datos obligatorios, al menos una traducción, infinitivo único y sin traducciones repetidas. |
 | R4 | Se puede modificar un verbo activo o desactivado. |
 | R5 | El cambio se aplica desde ese momento en todas las rondas que incluyen el verbo (activas, pasadas o todavía no empezadas): en la práctica, en la prueba y en el historial. |
-| R6 | Si cambian las formas o las traducciones, se recalculan las notas de las pruebas ya hechas que incluían el verbo, en cualquier ronda. La nota puede subir o bajar (E07). |
+| R6 | Si cambian las formas o las traducciones, se recalculan las notas de las pruebas ya hechas que incluían el verbo, en cualquier ronda. La nota puede subir o bajar (E12-HU10). |
 | R7 | Cambiar solo cuál es la traducción principal no recalcula ninguna nota: cambia la traducción que se muestra como respuesta correcta y como pista, pero se siguen aceptando las mismas. |
 | R8 | Si el verbo está en alguna ronda y el cambio va a recalcular notas, antes de guardar se avisa al administrador y se le pide confirmación. |
 | R9 | Si algún dato no es válido, se muestra un mensaje junto al dato que falla y el verbo no cambia. |
@@ -99,7 +99,7 @@ E12-HU04.
 
 ## Fuera de alcance
 
-- Cómo se recalculan las notas de las pruebas ya hechas (E07).
+- Cómo se recalculan las notas de las pruebas ya hechas (E12-HU10).
 - Cambiar la imagen (E12-HU04).
 - Guardar el historial de los cambios del catálogo o deshacer un cambio.
 - Avisar a los profesores o a los alumnos de que se ha modificado un verbo.
@@ -112,8 +112,8 @@ E12-HU04.
 
 | Duda | Responde | Respuesta |
 |---|---|---|
-| Si se modifica un verbo que ya está en rondas, ¿el cambio se aplica a todas? ¿Se recalculan las notas? | Responsable de producto | Se aplica a todas, también a las pasadas. Si cambian las formas o las traducciones, se recalculan las notas de las pruebas, que pueden subir o bajar (R5, R6). El recálculo se resuelve en E07. |
-| ¿Qué pasa con una prueba que el alumno está haciendo mientras se modifica uno de sus verbos? | Responsable de producto | Se decide en E07. |
+| Si se modifica un verbo que ya está en rondas, ¿el cambio se aplica a todas? ¿Se recalculan las notas? | Responsable de producto | Se aplica a todas, también a las pasadas. Si cambian las formas o las traducciones, se recalculan las notas de las pruebas, que pueden subir o bajar (R5, R6). El recálculo se resuelve en E12-HU10. |
+| ¿Qué pasa con una prueba que el alumno está haciendo mientras se modifica uno de sus verbos? | Responsable de producto | Se corrige al enviarla, con el catálogo vigente en ese momento (E07-HU03, RN2). |
 | Si el administrador quita la traducción principal de un verbo que tiene otras, ¿cuál pasa a ser la principal? | Responsable de producto | La primera que se añadió de las que quedan (R10). |
 
 ## Historial
@@ -124,3 +124,4 @@ E12-HU04.
 | 2026-12-21 | Movida de E02-HU05 a E12-HU05: la consulta y la edición del catálogo se aplazan a después de E09 ([ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado)). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |
 | 2026-12-24 | Las traducciones no tienen orden: una es la principal, la que se muestra (R2, R7, CA6) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-24 | Duda resuelta: al quitar la traducción principal sin marcar otra, se toma la primera que se añadió de las que quedan (R10, CA8) | Enric Miralles (redacción asistida por IA) |
+| 2026-12-31 | Referencias del recálculo actualizadas a E12-HU10 y recogida la respuesta de E07-HU03 sobre la prueba en curso | Enric Miralles (redacción asistida por IA) |

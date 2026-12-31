@@ -81,8 +81,8 @@ entrando.
 ## Fuera de alcance
 
 - Desactivar la cuenta del alumno (E13-HU07).
-- Qué pasa con una prueba que el alumno tiene a medias en el momento de la baja (E07).
-- Cómo se muestran los cursos pasados al alumno (E08).
+- Qué pasa con una prueba que el alumno tiene a medias en el momento de la baja: se descarta (E07-HU02 y E07-HU03).
+- Cómo se muestran los cursos pasados al alumno (E13-HU14 y E13-HU15).
 
 ## Decisiones relacionadas
 
@@ -100,3 +100,4 @@ entrando.
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Movida de E03-HU05 a E13-HU05: la gestión de cursos se aplaza a después de E12 ([ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas)). Pasa a «Pendiente de revisar» | Enric Miralles (redacción asistida por IA) |
+| 2026-12-31 | Referencias actualizadas a E07-HU02, E07-HU03, E13-HU14 y E13-HU15, sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |

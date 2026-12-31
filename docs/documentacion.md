@@ -136,7 +136,7 @@ correlativo: faltan ADR-N-0004, ADR-N-0010, ADR-N-0011, ADR-N-0012 y ADR-N-0024.
 - Como **excepción consciente a la regla de solo añadir**, se decidió hacer una limpieza y ajustar las reglas de los
   ADR (el criterio de "Cuándo se registra un ADR de negocio" y la brevedad y fidelidad de "Brevedad y fidelidad"), para
   que no vuelva a ocurrir.
-- Los identificadores borrados no se reutilizan: el siguiente ADR de negocio es el ADR-N-0025. Las filas de historial de
+- Los identificadores borrados no se reutilizan: después de la limpieza se siguió numerando desde el ADR-N-0025. Las filas de historial de
   algunas historias, y los artefactos ya archivados de OpenSpec, todavía citan esos identificadores: se conservan como
   registro de lo ocurrido en su momento.
 - Esta excepción no cambia la regla: a partir de aquí, un ADR aceptado sigue sin poder modificarse ni borrarse.

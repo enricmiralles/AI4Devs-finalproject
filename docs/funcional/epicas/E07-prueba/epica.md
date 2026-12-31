@@ -5,7 +5,7 @@
 | Estado | Borrador |
 | Prioridad | Alta |
 | Responsable de negocio | Enric Miralles |
-| Última actualización | 2026-12-21 |
+| Última actualización | 2026-12-31 |
 
 ## Objetivo de negocio
 
@@ -26,12 +26,13 @@ nota orientativa sin valor académico.
   - si tiene más, entran todos los verbos nuevos y el resto se completa con una selección aleatoria, distinta en
     cada prueba. Si los nuevos superan el máximo, se elige al azar entre ellos.
 - De cada verbo se da una forma al azar como pista y el alumno completa las demás.
-- La prueba se hace verbo a verbo, en tarjetas como las de la práctica, en orden aleatorio y pudiendo ir hacia delante
-  y hacia atrás. No hay corrección intermedia.
+- La prueba se hace verbo a verbo, en la misma tarjeta que la práctica (E06-HU01), en orden aleatorio, pudiendo ir hacia
+  delante y hacia atrás y cambiar las respuestas hasta enviarla. No hay corrección intermedia ni se ve
+  la imagen del verbo.
 - Solo cuenta una prueba que el alumno envía: una prueba abandonada o a medias se descarta y no se puede retomar.
 - Al enviarla, se corrige con los criterios de E05 y el catálogo vigente en ese momento, y el alumno ve su nota en
   porcentaje (de 0 a 100) y el detalle de sus errores agrupados por verbo. Una prueba que se envía cuando su ronda ya
-  no está activa se descarta.
+  no está activa, o el profesor ha cambiado sus verbos o la ha borrado, se descarta.
 - Se guarda el resultado de cada prueba, con las respuestas del alumno.
 
 ### Fuera de alcance
@@ -65,6 +66,7 @@ porque solo ocurre al modificar verbos del catálogo ([ADR-N-0025](../../adr-neg
 ## Decisiones relacionadas
 
 - [ADR-N-0022: La prueba se responde verbo a verbo, con detalle de errores al terminar, y se descarta si no se envía a tiempo](../../adr-negocio.md#adr-n-0022-la-prueba-se-responde-verbo-a-verbo-con-detalle-de-errores-al-terminar-y-se-descarta-si-no-se-envía-a-tiempo)
+- [ADR-N-0033: Práctica seguida que siempre continúa donde se dejó](../../adr-negocio.md#adr-n-0033-práctica-seguida-que-siempre-continúa-donde-se-dejó)
 - [ADR-N-0002: Puntuación parcial de los errores leves de escritura](../../adr-negocio.md#adr-n-0002-puntuación-parcial-de-los-errores-leves-de-escritura)
 - [ADR-N-0014: Catálogo precargado y ciclo de vida de sus verbos](../../adr-negocio.md#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos)
 

@@ -5,7 +5,7 @@
 | Estado | Borrador |
 | Prioridad | Baja (prioridad 3 del plazo, condicional) |
 | Responsable de negocio | Enric Miralles |
-| Última actualización | 2026-12-10 |
+| Última actualización | 2026-12-31 |
 
 ## Objetivo de negocio
 
@@ -43,8 +43,8 @@ y que no siempre responde igual ([ADR-N-0005](../../adr-negocio.md#adr-n-0005-co
 | [E09-HU01](E09-HU01-traduccion-aceptada-por-la-ia.md) | Traducción aceptada por la IA | Baja (plazo 3, condicional) | Pendiente de revisar |
 
 E09-HU01 era E05-HU07 y se movió aquí al separar la corrección con IA de E05. Depende de E05 (E05-HU03, E05-HU05 y
-E05-HU06) y se aplica en la práctica (E06) y la prueba (E07). Es la penúltima épica en implementarse, antes de E10
-(acceso con Google).
+E05-HU06) y se aplica en la práctica (E06) y la prueba (E07). Se implementa después de E08 y antes de E12
+(mantenimiento del catálogo), E13 (gestión de cursos) y E10 (acceso con Google).
 
 ## Decisiones relacionadas
 

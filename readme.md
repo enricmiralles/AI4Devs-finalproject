@@ -89,13 +89,15 @@ En cada curso su profesor podrá:
 
 Los alumnos podrán: 
 
-    - Acceder a las rondas de los cursos en los que estén, activas o pasadas, y de los cursos de años anteriores:
+    - Acceder a las rondas, activas o pasadas, de su curso activo:
 
-        - Practicar de forma libre con los verbos de cualquier ronda (ellos eligen la forma verbal que se les da como ejemplo, y rellenan el resto).
+        - Ver los verbos de cada ronda como tarjetas, de una en una.
+
+        - Practicar de forma libre con los verbos de cualquier ronda de ese curso (ellos eligen la forma verbal que se les da como ejemplo, y rellenan el resto).
 
         - Solo en las rondas activas, realizar una autoevaluación o prueba, simulando el sistema de evaluación que repiten en el aula (El sistema escogerá al azar un número máximo de verbos de cada ronda, y para cada verbo una forma verbal que se usará como pregunta o pista. Con esta forma verbal ya dada, los alumnos deberán completar el resto de formas verbales). Al finalizar la ronda obtendrán una puntuación.
 
-    - Acceder al historial de rondas pasadas, y consultar el contenido, número de prácticas, nº de pruebas realizadas y puntuación máxima obtenida.
+    - Acceder al historial de rondas pasadas, y consultar el contenido, número de prácticas, nº de pruebas realizadas y puntuación máxima obtenida. Los cursos de años anteriores son de solo consulta: no se practica ni se hacen pruebas en ellos.
 
 
 
@@ -952,7 +954,7 @@ Propuesta esquemática de la API que necesitan las épicas, agrupada por entidad
 | | `/api/usuarios/{id}/restablecimiento-password` | POST | — | — (contraseña temporal por correo y cambio obligatorio) |
 | | `/api/usuarios/{id}/password` | POST | Contraseña nueva | — (fija la contraseña) |
 | | `/api/usuarios/{id}/cambio-password` | POST | — | — (exige el cambio en el siguiente acceso) |
-| **Mi cuenta** (`MiCuentaController`, ya existe; E01-HU05, E08-HU01) — sesión de persona | `/api/mi-cuenta` | GET | — | Datos de la cuenta: nombre, correo, perfiles y curso activo como alumno (id y nombre, o ninguno), para llevarlo directamente a su curso |
+| **Mi cuenta** (`MiCuentaController`, ya existe; E01-HU05, E04-HU09) — sesión de persona | `/api/mi-cuenta` | GET | — | Datos de la cuenta: nombre, correo, perfiles y curso activo como alumno (id y nombre, o ninguno), para llevarlo directamente a su curso |
 | **Verbos** (`VerbosController`; E02, E12) | `/api/verbos` | GET | Texto de búsqueda (formas y traducciones, sin acentos), situación (activos, desactivados, todos), solo sin imagen. Prof: solo activos | Lista ordenada por infinitivo: id, tres formas, traducción principal, si tiene imagen, situación; y el total |
 | | `/api/verbos/{id}` | GET — Adm, Prof | — | Ficha del verbo: tres formas (palabras y combinación), traducciones con la principal indicada, URL de la imagen, situación |
 | | `/api/verbos` | POST — Adm | Tres formas (una o dos palabras y combinación), traducciones con la principal indicada | Id del verbo creado |
@@ -983,7 +985,7 @@ Propuesta esquemática de la API que necesitan las épicas, agrupada por entidad
 | | `/api/rondas/{id}/tarjetas` | GET — Prof, Alum | — | Datos de la ronda (id, nombre, fechas, situación y los de la lista) y de su curso (id y nombre), y sus verbos en orden alfabético, con las tres formas, la traducción principal y la URL de la imagen (E04-HU08, E06-HU01). Alum: solo las rondas empezadas y con verbos de su curso activo |
 | **Práctica** (`PracticasController`; E06, con la corrección de E05 y E09) — Alum | `/api/rondas/{id}/practica/siguiente` | GET | Pista elegida (forma, traducción o al azar) | Verbo siguiente al último practicado (vuelve al primero tras el último): id, campo de la pista y su texto, campos a completar, URL de la imagen, posición del verbo en la ronda y total de verbos de la ronda (para «Verbo 3 de 10») |
 | | `/api/rondas/{id}/practica` | POST | Id del verbo, campo de la pista, respuestas por campo | Corrección por campo (resultado, puntos y respuesta correcta) y número de prácticas del alumno en la ronda. Cuenta como práctica si hay alguna forma respondida |
-| **Prueba** (`PruebasController`; E07, con la corrección de E05 y E09) — Alum | `/api/rondas/{id}/pruebas` | POST | — | Prueba nueva (descarta la que hubiera en curso): id y verbos en orden aleatorio, con la pista de cada uno, los campos a completar y la URL de la imagen (si el verbo la tiene) |
+| **Prueba** (`PruebasController`; E07, con la corrección de E05 y E09) — Alum | `/api/rondas/{id}/pruebas` | POST | — | Prueba nueva (descarta la que hubiera en curso): id y verbos en orden aleatorio, con la pista de cada uno, los campos a completar y la URL de la imagen (si el verbo la tiene; la pantalla de la prueba no la muestra, E07-HU02) |
 | | `/api/pruebas/{id}` | DELETE | — | — (abandona la prueba: se descarta) |
 | | `/api/pruebas/{id}/envio` | POST | Respuestas de todos los verbos, por campo (en blanco si no se responden) | Nota (0-100, redondeada), puntos obtenidos y posibles, número de verbos con errores y detalle de errores: un bloque por verbo con algún error, en orden alfabético del infinitivo, con el infinitivo, el campo de la pista y su texto y, de cada forma completada (infinitivo, pasado simple, participio y traducción), la respuesta del alumno, la respuesta correcta, el resultado (correcta, parcialmente correcta, incorrecta o sin responder). Si la ronda ya no está activa o cambiaron sus verbos, error y la prueba se descarta |
 | **Seguimiento** (`SeguimientoController`; E08) — Prof | `/api/rondas/{id}/resultados` | GET | Incluir los alumnos dados de baja | Por alumno: prácticas, pruebas y nota máxima; totales y resumen «X de Y han practicado» |
