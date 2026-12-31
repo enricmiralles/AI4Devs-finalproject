@@ -5,7 +5,7 @@
 | Estado | Borrador |
 | Prioridad | Media |
 | Responsable de negocio | Enric Miralles |
-| Última actualización | 2026-12-21 |
+| Última actualización | 2026-12-31 |
 
 ## Objetivo de negocio
 
@@ -43,7 +43,8 @@ implementa después de E12 y antes de E10
   quedan libres para otro curso activo. Puede reabrirla si se ha equivocado.
 - El administrador consulta todos los cursos y puede pasar un curso a otro profesor.
 - No se puede quitar el perfil de profesor a quien tiene cursos activos (completa E01-HU09).
-- El alumno consulta sus cursos pasados (finalizados o de los que lo han dado de baja) y repasa sus rondas.
+- El alumno consulta sus cursos pasados (finalizados o de los que lo han dado de baja) y repasa sus rondas. Si no tiene
+  curso activo, los ve al entrar.
 
 ### Fuera de alcance
 
@@ -73,13 +74,15 @@ implementa después de E12 y antes de E10
 | [E13-HU13](E13-HU13-perfil-de-profesor-con-cursos-activos.md) | No quitar el perfil de profesor a quien tiene cursos activos | Media | Pendiente de revisar |
 | [E13-HU14](E13-HU14-consultar-mis-cursos-pasados.md) | Consultar mis cursos pasados | Media | Pendiente de revisar |
 | [E13-HU15](E13-HU15-repasar-las-rondas-de-un-curso-pasado.md) | Repasar las rondas de un curso pasado | Media | Pendiente de revisar |
+| [E13-HU16](E13-HU16-entrar-sin-curso-activo.md) | Entrar cuando no tengo curso activo | Alta | Pendiente de revisar |
 
-Procedencia: E13-HU01 a E13-HU13 eran E03-HU01 a E03-HU13; E13-HU14 era E08-HU03, y E13-HU15, E08-HU04. Están
+Procedencia: E13-HU01 a E13-HU13 eran E03-HU01 a E03-HU13; E13-HU14 era E08-HU03; E13-HU15, E08-HU04, y
+E13-HU16, E08-HU01. Están
 pendientes de revisar: antes de volver a validarlas hay que comprobar que siguen siendo coherentes con E03 a E12 tal
 como se hayan implementado.
 
 Orden de implementación propuesto: E13-HU01 a E13-HU04 (el profesor tiene sus cursos con alumnos), después E13-HU08 y
-E13-HU05 con E13-HU14 y E13-HU15, E13-HU07 y E13-HU06 y, por último, E13-HU11 a E13-HU13, E13-HU09 y E13-HU10.
+E13-HU05 con E13-HU14 a E13-HU16, E13-HU07 y E13-HU06 y, por último, E13-HU11 a E13-HU13, E13-HU09 y E13-HU10.
 
 ## Decisiones relacionadas
 
@@ -92,6 +95,6 @@ E13-HU05 con E13-HU14 y E13-HU15, E13-HU07 y E13-HU06 y, por último, E13-HU11 a
 
 ## Dudas abiertas
 
-- Revisar las quince historias (estado «Pendiente de revisar») antes de validarlas de nuevo.
+- Revisar las dieciséis historias (estado «Pendiente de revisar») antes de validarlas de nuevo.
 - Qué pasa con el curso y los alumnos de pruebas de E03 al llegar esta épica (duda abierta en E03-HU14).
 - Las dudas pendientes de cada historia están en su apartado «Dudas abiertas».

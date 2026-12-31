@@ -17,15 +17,15 @@ cada historia.
 | Épica | Objetivo | Historias | Estado |
 |---|---|---|---|
 | [E01 — Acceso y cuentas](E01-acceso-y-cuentas/epica.md) | Que solo entren las personas dadas de alta por un administrador o un profesor, con cuentas locales | 14 | Completada |
-| [E02 — Catálogo de verbos](E02-catalogo-de-verbos/epica.md) | Un catálogo común, fijo y precargado, con las formas y las traducciones de los verbos | 1 | Borrador |
+| [E02 — Catálogo de verbos](E02-catalogo-de-verbos/epica.md) | Un catálogo común, fijo y precargado, con las formas y las traducciones de los verbos | 1 | Completada |
 | [E03 — Cursos](E03-cursos/epica.md) | Un curso de pruebas con alumnos de pruebas, sin gestión de cursos | 1 | Completada |
-| [E04 — Rondas](E04-rondas/epica.md) | Que el profesor planifique el estudio en rondas | 8 | Borrador |
+| [E04 — Rondas](E04-rondas/epica.md) | Que el profesor planifique el estudio en rondas | 8 | Completada |
 | [E05 — Corrección y puntuación](E05-correccion-y-puntuacion/epica.md) | Decidir si una respuesta es correcta y cuánto vale | 6 | Completada |
 | [E06 — Práctica](E06-practica/epica.md) | Que el alumno estudie con corrección inmediata | 4 | Borrador |
 | [E07 — Prueba](E07-prueba/epica.md) | Que el alumno se autoevalúe como en el aula | 4 | Borrador |
-| [E08 — Seguimiento e historial](E08-seguimiento-e-historial/epica.md) | Que el alumno vea su progreso y el profesor el uso | 4 | Borrador |
+| [E08 — Seguimiento e historial](E08-seguimiento-e-historial/epica.md) | Que el alumno vea su progreso y el profesor el uso | 3 | Borrador |
 | [E09 — Corrección con IA](E09-correccion-con-ia/epica.md) | Que las traducciones válidas que el catálogo no recoge no penalicen, con IA solo para lo incorrecto | 1 | Borrador |
 | [E10 — Acceso con Google](E10-acceso-con-google/epica.md) | Que quien ya tiene cuenta entre con la cuenta de Google de su centro | 4 | Borrador |
 | [E11 — Avisos en tiempo real](E11-avisos-en-tiempo-real/epica.md) | Que los alumnos conectados sepan al momento que una ronda deja de estar activa. Fuera del MVP | 1 | Borrador |
 | [E12 — Mantenimiento del catálogo](E12-mantenimiento-del-catalogo/epica.md) | Que el administrador mantenga el catálogo (consulta, edición e imágenes) y el profesor lo consulte. Va después de E09 y antes de E10 | 10 | Borrador |
-| [E13 — Gestión de cursos](E13-gestion-de-cursos/epica.md) | Que el profesor organice a sus alumnos en cursos desde la plataforma y el alumno conserve sus cursos pasados. Va después de E12 y antes de E10 | 15 | Borrador |
+| [E13 — Gestión de cursos](E13-gestion-de-cursos/epica.md) | Que el profesor organice a sus alumnos en cursos desde la plataforma y el alumno conserve sus cursos pasados. Va después de E12 y antes de E10 | 16 | Borrador |

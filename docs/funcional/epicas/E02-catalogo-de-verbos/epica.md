@@ -2,10 +2,10 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | Borrador |
+| Estado | Completada |
 | Prioridad | Alta |
 | Responsable de negocio | Enric Miralles |
-| Última actualización | 2026-12-24 |
+| Última actualización | 2026-12-31 |
 
 ## Objetivo de negocio
 

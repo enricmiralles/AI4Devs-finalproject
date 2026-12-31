@@ -89,13 +89,15 @@ En cada curso su profesor podrá:
 
 Los alumnos podrán: 
 
-    - Acceder a las rondas de los cursos en los que estén, activas o pasadas, y de los cursos de años anteriores:
+    - Acceder a las rondas, activas o pasadas, de su curso activo:
 
-        - Practicar de forma libre con los verbos de cualquier ronda (ellos eligen la forma verbal que se les da como ejemplo, y rellenan el resto).
+        - Ver los verbos de cada ronda como tarjetas, de una en una.
+
+        - Practicar de forma libre con los verbos de cualquier ronda de ese curso (ellos eligen la forma verbal que se les da como ejemplo, y rellenan el resto).
 
         - Solo en las rondas activas, realizar una autoevaluación o prueba, simulando el sistema de evaluación que repiten en el aula (El sistema escogerá al azar un número máximo de verbos de cada ronda, y para cada verbo una forma verbal que se usará como pregunta o pista. Con esta forma verbal ya dada, los alumnos deberán completar el resto de formas verbales). Al finalizar la ronda obtendrán una puntuación.
 
-    - Acceder al historial de rondas pasadas, y consultar el contenido, número de prácticas, nº de pruebas realizadas y puntuación máxima obtenida.
+    - Acceder al historial de rondas pasadas, y consultar el contenido, número de prácticas, nº de pruebas realizadas y puntuación máxima obtenida. Los cursos de años anteriores son de solo consulta: no se practica ni se hacen pruebas en ellos.
 
 
 
@@ -952,7 +954,7 @@ Propuesta esquemática de la API que necesitan las épicas, agrupada por entidad
 | | `/api/usuarios/{id}/restablecimiento-password` | POST | — | — (contraseña temporal por correo y cambio obligatorio) |
 | | `/api/usuarios/{id}/password` | POST | Contraseña nueva | — (fija la contraseña) |
 | | `/api/usuarios/{id}/cambio-password` | POST | — | — (exige el cambio en el siguiente acceso) |
-| **Mi cuenta** (`MiCuentaController`, ya existe; E01-HU05, E08-HU01) — sesión de persona | `/api/mi-cuenta` | GET | — | Datos de la cuenta: nombre, correo, perfiles y curso activo como alumno (id y nombre, o ninguno), para llevarlo directamente a su curso |
+| **Mi cuenta** (`MiCuentaController`, ya existe; E01-HU05, E04-HU09) — sesión de persona | `/api/mi-cuenta` | GET | — | Datos de la cuenta: nombre, correo, perfiles y curso activo como alumno (id y nombre, o ninguno), para llevarlo directamente a su curso |
 | **Verbos** (`VerbosController`; E02, E12) | `/api/verbos` | GET | Texto de búsqueda (formas y traducciones, sin acentos), situación (activos, desactivados, todos), solo sin imagen. Prof: solo activos | Lista ordenada por infinitivo: id, tres formas, traducción principal, si tiene imagen, situación; y el total |
 | | `/api/verbos/{id}` | GET — Adm, Prof | — | Ficha del verbo: tres formas (palabras y combinación), traducciones con la principal indicada, URL de la imagen, situación |
 | | `/api/verbos` | POST — Adm | Tres formas (una o dos palabras y combinación), traducciones con la principal indicada | Id del verbo creado |

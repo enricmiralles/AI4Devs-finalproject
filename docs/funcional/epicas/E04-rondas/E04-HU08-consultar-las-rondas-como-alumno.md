@@ -91,7 +91,7 @@ qué ronda practicar (E06) o hacer la prueba (E07).
 
 ### CA8: Curso finalizado
 
-Movido a [E08-HU01](../E08-seguimiento-e-historial/E08-HU01-entrar-directamente-en-mi-curso-activo.md), CA8: sin curso
+Movido a [E13-HU16](../E13-gestion-de-cursos/E13-HU16-entrar-sin-curso-activo.md) (antes E08-HU01), CA8: sin curso
 activo no se ven rondas desde esta consulta (R7).
 
 ### CA9: Rondas de otro curso
@@ -148,3 +148,4 @@ activo no se ven rondas desde esta consulta (R7).
 | 2026-12-30 | Añadido el control de acceso directo a una ronda (CA11, CA12), a petición del responsable de producto | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Implementada | Enric Miralles (redacción asistida por IA) |
 | 2026-12-31 | Enlace actualizado a ADR-N-0033, que sustituye a ADR-N-0020, sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-31 | Enlace de CA8 actualizado: E08-HU01 es ahora E13-HU16, sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
