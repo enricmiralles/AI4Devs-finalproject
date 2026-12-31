@@ -27,7 +27,8 @@ nota orientativa sin valor académico.
     cada prueba. Si los nuevos superan el máximo, se elige al azar entre ellos.
 - De cada verbo se da una forma al azar como pista y el alumno completa las demás.
 - La prueba se hace verbo a verbo, en la misma tarjeta que la práctica (E06-HU01), en orden aleatorio, pudiendo ir hacia
-  delante y hacia atrás y cambiar las respuestas hasta enviarla. No hay corrección intermedia.
+  delante y hacia atrás y cambiar las respuestas hasta enviarla. No hay corrección intermedia ni se ve
+  la imagen del verbo.
 - Solo cuenta una prueba que el alumno envía: una prueba abandonada o a medias se descarta y no se puede retomar.
 - Al enviarla, se corrige con los criterios de E05 y el catálogo vigente en ese momento, y el alumno ve su nota en
   porcentaje (de 0 a 100) y el detalle de sus errores agrupados por verbo. Una prueba que se envía cuando su ronda ya

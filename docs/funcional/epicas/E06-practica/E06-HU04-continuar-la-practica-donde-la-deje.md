@@ -99,7 +99,7 @@ primero (orden alfabético).
 
 ## Decisiones relacionadas
 
-- [ADR-N-0020: Práctica seguida: la plataforma propone los verbos y el alumno elige la pista](../../adr-negocio.md#adr-n-0020-práctica-seguida-la-plataforma-propone-los-verbos-y-el-alumno-elige-la-pista)
+- [ADR-N-0033: Práctica seguida que siempre continúa donde se dejó](../../adr-negocio.md#adr-n-0033-práctica-seguida-que-siempre-continúa-donde-se-dejó)
 
 ## Dudas abiertas
 
@@ -113,3 +113,4 @@ primero (orden alfabético).
 |---|---|---|
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-10 | El alumno ya no puede elegir empezar desde el principio: se elimina R3 y CA3 pasa a comprobar que no se ofrece | Enric Miralles (redacción asistida por IA) |
+| 2026-12-31 | Enlace actualizado a ADR-N-0033, que sustituye a ADR-N-0020, sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |

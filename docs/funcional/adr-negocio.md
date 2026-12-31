@@ -24,7 +24,7 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-N-0017](#adr-n-0017-pertenencia-a-las-clases-y-gestión-de-los-alumnos-por-el-profesor) | Pertenencia a las clases y gestión de los alumnos por el profesor | 2026-12-10 | Aceptada |
 | [ADR-N-0018](#adr-n-0018-rondas-edición-borrado-y-rondas-sin-verbos) | Rondas: edición, borrado y rondas sin verbos | 2026-12-10 | Sustituida por ADR-N-0027 |
 | [ADR-N-0019](#adr-n-0019-criterios-de-corrección-proporción-de-palabras-errores-leves-y-corrección-con-ia) | Criterios de corrección: proporción de palabras, errores leves y corrección con IA | 2026-12-10 | Sustituida por ADR-N-0029 |
-| [ADR-N-0020](#adr-n-0020-práctica-seguida-la-plataforma-propone-los-verbos-y-el-alumno-elige-la-pista) | Práctica seguida: la plataforma propone los verbos y el alumno elige la pista | 2026-12-10 | Aceptada |
+| [ADR-N-0020](#adr-n-0020-práctica-seguida-la-plataforma-propone-los-verbos-y-el-alumno-elige-la-pista) | Práctica seguida: la plataforma propone los verbos y el alumno elige la pista | 2026-12-10 | Sustituida por ADR-N-0033 |
 | [ADR-N-0021](#adr-n-0021-la-corrección-con-ia-pasa-a-una-épica-propia-e09-y-solo-actúa-sobre-lo-incorrecto) | La corrección con IA pasa a una épica propia (E09) y solo actúa sobre lo incorrecto | 2026-12-10 | Aceptada |
 | [ADR-N-0022](#adr-n-0022-la-prueba-se-responde-verbo-a-verbo-con-detalle-de-errores-al-terminar-y-se-descarta-si-no-se-envía-a-tiempo) | La prueba se responde verbo a verbo, con detalle de errores al terminar, y se descarta si no se envía a tiempo | 2026-12-10 | Aceptada |
 | [ADR-N-0023](#adr-n-0023-seguimiento-e-historial-vistas-del-alumno-y-del-profesor) | Seguimiento e historial: vistas del alumno y del profesor | 2026-12-10 | Aceptada |
@@ -36,6 +36,7 @@ modifica nunca; si se sustituye, se añade una nueva y en la original solo se ca
 | [ADR-N-0030](#adr-n-0030-criterios-de-corrección-sin-mensajes-que-expliquen-el-resultado) | Criterios de corrección sin mensajes que expliquen el resultado | 2026-12-30 | Aceptada |
 | [ADR-N-0031](#adr-n-0031-las-letras-que-se-confunden-por-su-forma-son-un-error-leve) | Las letras que se confunden por su forma son un error leve | 2026-12-30 | Aceptada |
 | [ADR-N-0032](#adr-n-0032-las-grafías-que-se-confunden-por-su-sonido-son-un-error-leve) | Las grafías que se confunden por su sonido son un error leve | 2026-12-30 | Aceptada |
+| [ADR-N-0033](#adr-n-0033-práctica-seguida-que-siempre-continúa-donde-se-dejó) | Práctica seguida que siempre continúa donde se dejó | 2026-12-31 | Aceptada |
 
 ## Decisiones
 
@@ -807,7 +808,7 @@ real. Los criterios quedan así:
 
 ## ADR-N-0020: Práctica seguida: la plataforma propone los verbos y el alumno elige la pista
 
-- **Estado:** Aceptada
+- **Estado:** Sustituida por ADR-N-0033
 - **Fecha:** 2026-12-10
 - **Decisores:** Responsable de producto (Enric Miralles)
 
@@ -1415,6 +1416,46 @@ reglas de ADR-N-0030.
 - Sustituye a: — (amplía los errores leves de escritura de ADR-N-0030 y ADR-N-0031, que siguen vigentes)
 - Ámbito: PRD, 4.1 (corrección y puntuación); E05-HU05; E05-HU06
 - Relacionadas: ADR-N-0002, ADR-N-0030, ADR-N-0031
+
+## ADR-N-0033: Práctica seguida que siempre continúa donde se dejó
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-31
+- **Decisores:** Responsable de producto (Enric Miralles)
+
+### Contexto y planteamiento del problema
+
+ADR-N-0020 dejaba empezar la práctica desde el principio de la ronda porque no se contaba con una visualización de las
+tarjetas aparte de la práctica. Ahora el alumno entra directamente en las tarjetas al abrir una ronda (E06-HU01) y puede
+repasar en ellas todos sus verbos.
+
+### Opciones consideradas
+
+1. Continuar por el verbo siguiente al último practicado, con la opción de empezar desde el principio (ADR-N-0020).
+2. Continuar siempre por el verbo siguiente al último practicado.
+
+### Resultado de la decisión
+
+Opción elegida: «continuar siempre por el verbo siguiente al último practicado», porque para volver a ver los verbos ya
+están las tarjetas y no hace falta reempezar la práctica.
+
+Se mantiene el resto de ADR-N-0020, con estos cambios:
+
+- **Continuación.** El alumno no elige por qué verbo empieza. Si nunca ha practicado en la ronda, empieza por el primero.
+- **Tarjetas.** Se ven de una en una, y la misma tarjeta se usa en la práctica y en la prueba, con campos que completar.
+- **Imagen.** Si el verbo la tiene, se ve siempre en las tarjetas y en la práctica, y nunca en la prueba.
+- **Cursos pasados.** Son de solo consulta: se ven sus tarjetas, pero no se practica en ellos.
+
+#### Consecuencias de la decisión
+
+- Bueno, porque el alumno puede repasar los verbos en las tarjetas sin reempezar la práctica.
+- Neutral, porque en la práctica la imagen puede ayudar a acertar la traducción.
+
+### Más información
+
+- Sustituye a: ADR-N-0020
+- Ámbito: PRD, 4.1 (práctica y prueba); E06; E07-HU02; E13-HU15
+- Relacionadas: ADR-N-0022, ADR-N-0026
 
 ## ADR-N-nnnn: <Título breve de la decisión>
 

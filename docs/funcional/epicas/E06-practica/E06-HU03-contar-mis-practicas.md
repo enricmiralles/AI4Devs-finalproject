@@ -38,7 +38,7 @@ seguimiento y el historial (E08); hasta entonces, en el piloto, se consulta dire
 
 | ID | Regla |
 |---|---|
-| RN1 | Qué cuenta como práctica: ver [ADR-N-0020](../../adr-negocio.md#adr-n-0020-práctica-seguida-la-plataforma-propone-los-verbos-y-el-alumno-elige-la-pista). |
+| RN1 | Qué cuenta como práctica: ver [ADR-N-0033](../../adr-negocio.md#adr-n-0033-práctica-seguida-que-siempre-continúa-donde-se-dejó). |
 | RN2 | No se guardan las respuestas ni el resultado de la práctica: solo lo necesario para contar las prácticas y continuar donde se dejó (E06-HU04). Los alumnos son menores de edad. |
 | RN3 | Una práctica pertenece a la ronda en la que se hace. Si un verbo está en varias rondas, practicarlo en una no suma en las demás. |
 | RN4 | Las prácticas se conservan aunque el profesor cambie los verbos de la ronda (E04-HU05), aunque el verbo practicado ya no esté en ella, y aunque el administrador modifique o desactive el verbo (E12-HU05 y E12-HU06). La excepción es una ronda que se queda sin verbos: sus prácticas se borran (E12-HU09). |
@@ -111,7 +111,7 @@ seguimiento y el historial (E08); hasta entonces, en el piloto, se consulta dire
 ## Decisiones relacionadas
 
 - [ADR-N-0028: Rondas: edición, borrado con actividad, verbos desactivados y rondas sin verbos](../../adr-negocio.md#adr-n-0028-rondas-edición-borrado-con-actividad-verbos-desactivados-y-rondas-sin-verbos)
-- [ADR-N-0020: Práctica seguida: la plataforma propone los verbos y el alumno elige la pista](../../adr-negocio.md#adr-n-0020-práctica-seguida-la-plataforma-propone-los-verbos-y-el-alumno-elige-la-pista)
+- [ADR-N-0033: Práctica seguida que siempre continúa donde se dejó](../../adr-negocio.md#adr-n-0033-práctica-seguida-que-siempre-continúa-donde-se-dejó)
 
 ## Dudas abiertas
 
@@ -131,3 +131,4 @@ seguimiento y el historial (E08); hasta entonces, en el piloto, se consulta dire
 | 2026-12-30 | Enlace actualizado a ADR-N-0027, que sustituye a ADR-N-0018, sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Una ronda con prácticas se puede borrar, y sus prácticas se borran con ella (RN6) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Enlace actualizado a ADR-N-0028, que sustituye a ADR-N-0027, sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
+| 2026-12-31 | Enlace actualizado a ADR-N-0033, que sustituye a ADR-N-0020, sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |

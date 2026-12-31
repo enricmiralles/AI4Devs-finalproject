@@ -32,7 +32,7 @@ Mientras no la envíe, la prueba no existe como resultado: si la abandona, se de
 | R4 | El alumno ve en qué verbo está y cuántos tiene la prueba (p. ej. «3 de 10»), y cuáles ha respondido ya y cuáles no. |
 | R5 | Puede dejar formas o verbos en blanco y seguir. |
 | R6 | En ningún momento antes de enviar se indica si una respuesta es correcta, ni se muestra la respuesta correcta ni ninguna nota. |
-| R7 | En la tarjeta solo se muestra la pista: las demás formas del verbo no se ven. |
+| R7 | En la tarjeta solo se muestra la pista: las demás formas del verbo no se ven, y la imagen tampoco, aunque el verbo la tenga. |
 | R8 | El alumno puede abandonar la prueba en cualquier momento. Al abandonarla, o al salir de la plataforma o cerrar la pestaña sin enviarla, la prueba se descarta: no se guarda ni se corrige. |
 | R9 | Una prueba descartada no se puede retomar: al volver, el alumno empieza otra desde cero (E07-HU01). |
 | R10 | La prueba se puede hacer en el móvil, la tableta y el ordenador. |
@@ -109,6 +109,12 @@ Mientras no la envíe, la prueba no existe como resultado: si la abandona, se de
 - **Cuando** vuelvo a *go* antes de enviar la prueba y lo cambio por «went»
 - **Entonces** queda «went», y es lo que se corrige al enviarla
 
+### CA11: Sin imagen
+
+- **Dado** que el verbo *go* tiene imagen
+- **Cuando** me toca en la prueba, sea cual sea su pista
+- **Entonces** no veo la imagen
+
 ## Fuera de alcance
 
 - Retomar una prueba abandonada.
@@ -127,7 +133,7 @@ Mientras no la envíe, la prueba no existe como resultado: si la abandona, se de
 | ¿Hay corrección mientras se responde? | Responsable de producto | No: solo al final, al enviar (R6). |
 | ¿Se puede ir atrás? | Responsable de producto | Sí, en ambas direcciones, conservando lo escrito (R2, R3). |
 | ¿Qué pasa con una prueba en curso si el alumno es dado de baja o se finaliza el curso? | Responsable de producto | Se descarta (RN5). |
-| La imagen puede delatar la traducción: ¿se muestra en la prueba? | Responsable de producto | Pendiente |
+| La imagen puede delatar la traducción: ¿se muestra en la prueba? | Responsable de producto | No, nunca (R7). |
 
 ## Historial
 
@@ -136,3 +142,4 @@ Mientras no la envíe, la prueba no existe como resultado: si la abandona, se de
 | 2026-12-10 | Creación | Enric Miralles (redacción asistida por IA) |
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E13 (E13-HU05, E13-HU08) por [ADR-N-0026](../../adr-negocio.md#adr-n-0026-la-gestión-de-cursos-se-aplaza-primera-fase-con-un-curso-de-pruebas), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-31 | La prueba usa la misma tarjeta que la práctica (R1) y las respuestas se pueden cambiar hasta enviarla (R3, CA10). Añadida la duda sobre la imagen | Enric Miralles (redacción asistida por IA) |
+| 2026-12-31 | La imagen del verbo no se ve nunca en la prueba (R7, CA11): duda resuelta | Enric Miralles (redacción asistida por IA) |

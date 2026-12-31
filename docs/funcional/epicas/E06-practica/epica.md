@@ -23,7 +23,7 @@ sin que cuente como prueba.
 - Ver los verbos de una ronda como tarjetas, de una en una y en orden alfabético, con sus tres formas, la traducción y la
   imagen a la vista. El alumno entra directamente en ellas al abrir la ronda; el profesor conserva la lista (E04-HU03).
 - La misma tarjeta sirve para ver los verbos, para practicar y para hacer la prueba (E07): cambia si cada dato se muestra
-  o lo completa el alumno.
+  o lo completa el alumno. La imagen se ve en las tarjetas y en la práctica, nunca en la prueba.
 - Practicar con los verbos de cualquier ronda del curso activo, activa o pasada. Los cursos pasados (finalizados o de
   baja) se consultan desde el historial (E13) pero no se practican.
 - El alumno elige la forma que se le da como pista (o «al azar») y la plataforma le propone los verbos de la ronda uno
@@ -57,12 +57,12 @@ E07-HU03. Ver las tarjetas no cuenta en E08.
 
 - [ADR-N-0002: Puntuación parcial de los errores leves de escritura](../../adr-negocio.md#adr-n-0002-puntuación-parcial-de-los-errores-leves-de-escritura)
 - [ADR-N-0030: Criterios de corrección sin mensajes que expliquen el resultado](../../adr-negocio.md#adr-n-0030-criterios-de-corrección-sin-mensajes-que-expliquen-el-resultado)
-- [ADR-N-0020: Práctica seguida: la plataforma propone los verbos y el alumno elige la pista](../../adr-negocio.md#adr-n-0020-práctica-seguida-la-plataforma-propone-los-verbos-y-el-alumno-elige-la-pista)
+- [ADR-N-0033: Práctica seguida que siempre continúa donde se dejó](../../adr-negocio.md#adr-n-0033-práctica-seguida-que-siempre-continúa-donde-se-dejó)
 
 ## Dudas abiertas
 
 Las dudas pendientes están en cada historia, en su apartado «Dudas abiertas». Al redactar las historias se ha decidido
-([ADR-N-0020](../../adr-negocio.md#adr-n-0020-práctica-seguida-la-plataforma-propone-los-verbos-y-el-alumno-elige-la-pista)):
+([ADR-N-0033](../../adr-negocio.md#adr-n-0033-práctica-seguida-que-siempre-continúa-donde-se-dejó)):
 
 - El alumno no elige los verbos: elige la pista al empezar y la plataforma le propone los verbos en orden alfabético,
   continuando donde lo dejó (E06-HU02 y E06-HU04).

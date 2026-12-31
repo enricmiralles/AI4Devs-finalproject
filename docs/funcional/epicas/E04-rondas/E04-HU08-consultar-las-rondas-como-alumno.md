@@ -126,7 +126,7 @@ activo no se ven rondas desde esta consulta (R7).
 ## Decisiones relacionadas
 
 - [ADR-N-0007: El alumno no es un perfil](../../adr-negocio.md#adr-n-0007-el-alumno-no-es-un-perfil)
-- [ADR-N-0020: Práctica seguida: la plataforma propone los verbos y el alumno elige la pista](../../adr-negocio.md#adr-n-0020-práctica-seguida-la-plataforma-propone-los-verbos-y-el-alumno-elige-la-pista)
+- [ADR-N-0033: Práctica seguida que siempre continúa donde se dejó](../../adr-negocio.md#adr-n-0033-práctica-seguida-que-siempre-continúa-donde-se-dejó)
 
 ## Dudas abiertas
 
@@ -147,3 +147,4 @@ activo no se ven rondas desde esta consulta (R7).
 | 2026-12-30 | CA8 movido a E08-HU01 (CA8), porque choca con R7; el identificador CA8 no se reutiliza | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Añadido el control de acceso directo a una ronda (CA11, CA12), a petición del responsable de producto | Enric Miralles (redacción asistida por IA) |
 | 2026-12-30 | Implementada | Enric Miralles (redacción asistida por IA) |
+| 2026-12-31 | Enlace actualizado a ADR-N-0033, que sustituye a ADR-N-0020, sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |

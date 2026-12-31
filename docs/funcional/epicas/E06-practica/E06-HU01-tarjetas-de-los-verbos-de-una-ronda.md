@@ -22,17 +22,17 @@ si se sabe los verbos, el alumno practica (E06-HU02). El profesor, en cambio, ve
 
 **La tarjeta del verbo.** La plataforma presenta los verbos al alumno siempre con la misma tarjeta: la imagen, el
 infinitivo, el pasado simple, el participio y la traducción, en el mismo sitio y con el mismo aspecto. Lo que cambia es
-si cada dato se muestra o es un campo que el alumno completa:
+si cada dato se muestra o es un campo que el alumno completa, y que en la prueba no se ve la imagen:
 
 | Uso | Qué se muestra | Qué completa el alumno | Cambio de verbo | Corrección |
 |---|---|---|---|---|
 | Ver las tarjetas (esta historia) | Todos los datos | Nada | Libre, adelante y atrás | No hay |
-| Práctica (E06-HU02) | La pista | Las otras tres formas | Solo después de corregir el verbo | Al momento, en la propia tarjeta |
-| Prueba (E07-HU02) | La pista | Las otras tres formas | Libre, adelante y atrás; puede cambiar sus respuestas | Al enviar toda la prueba (E07-HU03) |
+| Práctica (E06-HU02) | La imagen y la pista | Las otras tres formas | Solo después de corregir el verbo | Al momento, en la propia tarjeta |
+| Prueba (E07-HU02) | La pista, sin la imagen | Las otras tres formas | Libre, adelante y atrás; puede cambiar sus respuestas | Al enviar toda la prueba (E07-HU03) |
 
 Las tarjetas se ven en las rondas activas y en las pasadas. Las rondas de los cursos pasados del alumno (finalizados o de
 los que se le ha dado de baja) se abren desde su historial (E13-HU15), y sus tarjetas son las mismas
-([ADR-N-0020](../../adr-negocio.md#adr-n-0020-práctica-seguida-la-plataforma-propone-los-verbos-y-el-alumno-elige-la-pista)).
+([ADR-N-0033](../../adr-negocio.md#adr-n-0033-práctica-seguida-que-siempre-continúa-donde-se-dejó)).
 
 ## Requerimientos
 
@@ -48,7 +48,7 @@ los que se le ha dado de baja) se abren desde su historial (E13-HU15), y sus tar
 | R8 | Desde las tarjetas, el alumno puede empezar a practicar (E06-HU02) y, si la ronda está activa, empezar una prueba (E07-HU01). |
 | R9 | Las tarjetas se ven de una en una, no en cuadrícula. El alumno pasa a la siguiente y vuelve a la anterior tantas veces como quiera. En la primera no hay anterior y en la última no hay siguiente. |
 | R10 | El alumno ve en qué verbo está y cuántos tiene la ronda (p. ej. «3 de 10»). |
-| R11 | La tarjeta tiene la misma estructura y un aspecto similar al verla, en la práctica (E06-HU02) y en la prueba (E07-HU02): cambia si cada dato se muestra o se completa. |
+| R11 | La tarjeta tiene la misma estructura y un aspecto similar al verla, en la práctica (E06-HU02) y en la prueba (E07-HU02): cambia si cada dato se muestra o se completa. La imagen se ve al verla y en la práctica, nunca en la prueba. |
 
 ## Reglas de negocio
 
@@ -154,7 +154,7 @@ los que se le ha dado de baja) se abren desde su historial (E13-HU15), y sus tar
 ## Decisiones relacionadas
 
 - [ADR-N-0014: Catálogo precargado y ciclo de vida de sus verbos](../../adr-negocio.md#adr-n-0014-catálogo-precargado-y-ciclo-de-vida-de-sus-verbos)
-- [ADR-N-0020: Práctica seguida: la plataforma propone los verbos y el alumno elige la pista](../../adr-negocio.md#adr-n-0020-práctica-seguida-la-plataforma-propone-los-verbos-y-el-alumno-elige-la-pista)
+- [ADR-N-0033: Práctica seguida que siempre continúa donde se dejó](../../adr-negocio.md#adr-n-0033-práctica-seguida-que-siempre-continúa-donde-se-dejó)
 
 ## Dudas abiertas
 
@@ -175,3 +175,4 @@ los que se le ha dado de baja) se abren desde su historial (E13-HU15), y sus tar
 | 2026-12-21 | Referencias actualizadas a las historias movidas a E12 (E12-HU03, E12-HU04, E12-HU05, E12-HU06, E12-HU09) por [ADR-N-0025](../../adr-negocio.md#adr-n-0025-el-mantenimiento-del-catálogo-se-aplaza-primera-fase-con-un-catálogo-fijo-precargado), sin cambiar su contenido | Enric Miralles (redacción asistida por IA) |
 | 2026-12-24 | Las traducciones no tienen orden: una es la principal, la que se muestra (R6) | Enric Miralles (redacción asistida por IA) |
 | 2026-12-31 | Definida la tarjeta común a la vista, la práctica y la prueba (R11, CA12); las tarjetas se ven de una en una (R9, R10, CA1, CA10, CA11), el alumno entra directamente en ellas (R1) y el profesor conserva la lista (RN6, CA13); desde ellas también se empieza una prueba (R8, CA5). Los cursos pasados se abren desde E13 | Enric Miralles (redacción asistida por IA) |
+| 2026-12-31 | La imagen se ve en las tarjetas y en la práctica, nunca en la prueba (R11). Enlace actualizado a ADR-N-0033, que sustituye a ADR-N-0020 | Enric Miralles (redacción asistida por IA) |
